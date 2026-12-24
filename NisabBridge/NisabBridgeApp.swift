@@ -1,0 +1,182 @@
+import AppKit
+import CloudKit
+import NisabCore
+import os
+import ServiceManagement
+import SwiftUI
+
+final class BridgeAppDelegate: NSObject, NSApplicationDelegate {
+    var reopenStatus: (() -> Void)?
+
+    func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool {
+        false
+    }
+
+    func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
+        guard let reopenStatus else { return true }
+        reopenStatus()
+        return false
+    }
+}
+
+@main
+struct NisabBridgeApp: App {
+    @NSApplicationDelegateAdaptor(BridgeAppDelegate.self) private var appDelegate
+    @Environment(\.openWindow) private var openWindow
+    @AppStorage("showMenuBarItem") private var showMenuBarItem = true
+    @State private var model: BridgeModel
+    @State private var setup: SetupModel
+    @State private var showsChecklist: Bool
+    @State private var updates = BridgeUpdates()
+    private let presentSetupAtLaunch: Bool
+    private static let statusWindowID = "status"
+    static let openAtLoginKey = "openAtLogin"
+
+    init() {
+        let model = BridgeModel()
+        let defaults = UserDefaults.standard
+        let stored = defaults.object(forKey: "setupCompleted") as? Bool
+        let completed = MacSetupInputs.setupCompleted(stored: stored) {
+            try BridgeModel.compatibilityStorage(create: false).loadState()
+        }
+        if stored == nil { defaults.set(completed, forKey: "setupCompleted") }
+
+        let identifier = Bundle.main.bundleIdentifier ?? "com.SamuraiStudios.NisabBridge"
+        let relocator = AppRelocator(
+            systemApplications: URL(filePath: "/Applications", directoryHint: .isDirectory),
+            userApplications: FileManager.default.homeDirectoryForCurrentUser.appending(path: "Applications", directoryHint: .isDirectory),
+            bundleIdentifier: identifier,
+            apps: AppRelocationWorkspace(bundleIdentifier: identifier)
+        )
+        let inApplications = !Self.registersLoginItem || relocator.isInstalled(Bundle.main.bundleURL)
+        if inApplications {
+            Self.updateLoginItem(defaults.object(forKey: Self.openAtLoginKey) as? Bool ?? true, model: model)
+            model.start()
+        }
+        presentSetupAtLaunch = !completed || !inApplications
+        _showsChecklist = State(initialValue: presentSetupAtLaunch)
+        _model = State(initialValue: model)
+        _setup = State(initialValue: SetupModel(bridge: model, relocator: relocator, inApplications: inApplications, completed: completed))
+    }
+
+    var body: some Scene {
+        statusWindow
+        MenuBarExtra("Nisab Bridge", systemImage: "text.alignleft", isInserted: $showMenuBarItem) {
+            BridgeMenu(model: model, updates: updates, showSettings: showSettings(using:))
+        }
+        .menuBarExtraStyle(.menu)
+    }
+
+    private var statusWindow: some Scene {
+        appDelegate.reopenStatus = { [setup, openWindow, checklist = $showsChecklist] in
+            if setup.completed, setup.inApplications { checklist.wrappedValue = false }
+            NSApplication.shared.setActivationPolicy(.regular)
+            openWindow(id: Self.statusWindowID)
+            NSApplication.shared.activate()
+        }
+        return Window("Nisab Bridge", id: Self.statusWindowID) {
+            windowContent
+        }
+        .defaultSize(width: 480, height: 355)
+        .windowResizability(.contentMinSize)
+        .restorationBehavior(.disabled)
+        .defaultLaunchBehavior(presentSetupAtLaunch ? .presented : .suppressed)
+    }
+
+    private var windowContent: some View {
+        ZStack {
+            if showsChecklist {
+                setupWindow
+            } else {
+                BridgeSettings(
+                    model: model, updates: updates, showMenuBarItem: $showMenuBarItem,
+                    showSetup: { showsChecklist = true }
+                )
+            }
+        }
+        .onAppear {
+            NSApplication.shared.setActivationPolicy(.regular)
+            NSApplication.shared.activate()
+        }
+        .onDisappear {
+            updates.cancel()
+            if setup.completed, setup.inApplications { showsChecklist = false }
+            NSApplication.shared.setActivationPolicy(.accessory)
+        }
+        .onReceive(NotificationCenter.default.publisher(for: NSWindow.didBecomeKeyNotification)) { _ in
+            if setup.inApplications { model.loginItemStatus = Self.loginItemStatus() }
+        }
+        .sheet(item: Bindable(updates).notice) { BridgeUpdateSheet(result: $0.result) }
+    }
+
+    private func showSettings(using action: OpenWindowAction) {
+        if setup.completed, setup.inApplications { showsChecklist = false }
+        NSApplication.shared.setActivationPolicy(.regular)
+        action(id: Self.statusWindowID)
+        NSApplication.shared.activate()
+    }
+
+    private var setupWindow: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 16) {
+                SetupView(rows: setup.rows, complete: setup.checklist.isComplete, status: model, action: setup.perform)
+                if setup.completed, setup.inApplications {
+                    Button("Settings…") { showsChecklist = false }
+                }
+            }
+            .padding(22)
+        }
+        .frame(minWidth: 400, minHeight: 300)
+        .onAppear {
+            if setup.inApplications { model.loginItemStatus = Self.loginItemStatus() }
+            NSApplication.shared.activate()
+            setup.refresh()
+        }
+        .onReceive(NotificationCenter.default.publisher(for: NSWindow.didBecomeKeyNotification)) { _ in setup.refresh() }
+        .onReceive(NotificationCenter.default.publisher(for: .CKAccountChanged).receive(on: RunLoop.main)) { _ in setup.refresh() }
+        .onChange(of: model.cliPath) { setup.refreshCodexBar() }
+    }
+
+    private static let logger = Logger(subsystem: "com.SamuraiStudios.NisabBridge", category: "lifecycle")
+
+    #if DEBUG
+    static let registersLoginItem = false
+    #else
+    static let registersLoginItem = true
+    #endif
+
+    private static func loginItemStatus() -> LoginItemStatus {
+        guard registersLoginItem else { return .offInDebug }
+        return describe(SMAppService.mainApp.status)
+    }
+
+    static func updateLoginItem(_ enabled: Bool, model: BridgeModel) {
+        model.loginItemError = nil
+        defer { model.loginItemStatus = loginItemStatus() }
+        guard registersLoginItem else { return }
+        let service = SMAppService.mainApp
+        let status = service.status
+        let registered = status == .enabled || status == .requiresApproval
+        do {
+            switch (enabled, registered) {
+            case (true, false): try service.register()
+            case (false, true): try service.unregister()
+            default: break
+            }
+        } catch {
+            let description = error.localizedDescription
+            logger.error("Could not change the login item: \(description, privacy: .public)")
+            model.loginItemError = description
+        }
+    }
+
+    private static func describe(_ status: SMAppService.Status) -> LoginItemStatus {
+        switch status {
+        case .enabled: .enabled
+        case .requiresApproval: .needsApproval
+        case .notRegistered: .notRegistered
+        case .notFound: .notFound
+        @unknown default: .unknown
+        }
+    }
+}

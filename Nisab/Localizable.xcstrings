@@ -1,0 +1,2377 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "%@ before the reset" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "قبل %@ من موعد التجدد"
+          }
+        }
+      }
+    },
+    "%@ of %@" : {
+      "comment" : "Money spent, then the monthly budget",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ من %2$@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ of %2$@"
+          }
+        }
+      }
+    },
+    "%@ over budget" : {
+      "comment" : "Money spent above the monthly budget",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تجاوز الميزانية بـ %@"
+          }
+        }
+      }
+    },
+    "%@ tokens" : {
+      "comment" : "A short count, such as 1.2M",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "استُخدم %@ توكن"
+          }
+        }
+      }
+    },
+    "%@ used" : {
+      "comment" : "A percentage, such as 42%",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "استُخدم %@"
+          }
+        }
+      }
+    },
+    "%@ used, %@" : {
+      "comment" : "A percentage, then when the limit resets",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "استُخدم %1$@، %2$@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ used, %2$@"
+          }
+        }
+      }
+    },
+    "%@, busiest day %@" : {
+      "comment" : "Read by VoiceOver: a summary, then the tokens used on the busiest day",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@، وأعلى استخدام في يوم واحد %2$@ توكن"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@, busiest day %2$@"
+          }
+        }
+      }
+    },
+    "%@: %@ used, %@ expected" : {
+      "comment" : "The limit, then two percentages",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@: استُخدم %2$@، والمتوقع %3$@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@: %2$@ used, %3$@ expected"
+          }
+        }
+      }
+    },
+    "%lld CONNECTED" : {
+      "comment" : "Share image, number of subscriptions",
+      "localizations" : {
+        "ar" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld اشتراكات متصلة"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld اشتراكًا متصلًا"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "اشتراك واحد متصل"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld اشتراك متصل"
+                }
+              },
+              "two" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "اشتراكان متصلان"
+                }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "لا اشتراكات متصلة"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld active days" : {
+      "comment" : "Number of days with any usage",
+      "localizations" : {
+        "ar" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld أيام نشطة"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld يومًا نشطًا"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "يوم نشط واحد"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld يوم نشط"
+                }
+              },
+              "two" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "يومان نشطان"
+                }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "لا أيام نشطة"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld points ahead of pace" : {
+      "localizations" : {
+        "ar" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "أسرع من المعدل بـ %lld نقاط"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "أسرع من المعدل بـ %lld نقطة"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "أسرع من المعدل بنقطة واحدة"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "أسرع من المعدل بـ %lld نقطة"
+                }
+              },
+              "two" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "أسرع من المعدل بنقطتين"
+                }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "عند تجاوز المعدل"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld providers not in USD left out" : {
+      "localizations" : {
+        "ar" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld خدمات بعملة غير الدولار لم تُحتسب"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld خدمة بعملة غير الدولار لم تُحتسب"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "خدمة واحدة بعملة غير الدولار لم تُحتسب"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld خدمة بعملة غير الدولار لم تُحتسب"
+                }
+              },
+              "two" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "خدمتان بعملة غير الدولار لم تُحتسبا"
+                }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "احتُسبت كل الخدمات"
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld provider not in USD left out"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld providers not in USD left out"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "+%lld more" : {
+      "comment" : "Share image, subscriptions that do not fit",
+      "localizations" : {
+        "ar" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "و%lld اشتراكات أخرى"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "و%lld اشتراكًا آخر"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "واشتراك آخر"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "و%lld اشتراك آخر"
+                }
+              },
+              "two" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "واشتراكان آخران"
+                }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "لا اشتراكات أخرى"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "30d cost" : {
+      "comment" : "Cost of the last 30 days",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "التكلفة في آخر 30 يومًا"
+          }
+        }
+      }
+    },
+    "30d tokens" : {
+      "comment" : "Tokens of the last 30 days",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "التوكن في آخر 30 يومًا"
+          }
+        }
+      }
+    },
+    "AGGREGATE ONLY · NO ACCOUNT DETAILS" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أرقام إجمالية فقط · بلا بيانات عن الحساب"
+          }
+        }
+      }
+    },
+    "AI USAGE SNAPSHOT" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ملخص استخدام الذكاء الاصطناعي"
+          }
+        }
+      }
+    },
+    "ALERT_BODY" : {
+      "comment" : "CloudKit puts the text of the alert here. Never translate.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@"
+          }
+        }
+      },
+      "shouldTranslate" : false
+    },
+    "ALERT_TITLE" : {
+      "comment" : "CloudKit puts the text of the alert here. Never translate.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@"
+          }
+        }
+      },
+      "shouldTranslate" : false
+    },
+    "About" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حول"
+          }
+        }
+      }
+    },
+    "Account" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الحساب"
+          }
+        }
+      }
+    },
+    "Active days" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الأيام النشطة"
+          }
+        }
+      }
+    },
+    "Add to Calendar" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إضافة إلى التقويم"
+          }
+        }
+      }
+    },
+    "Alerts" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "التنبيهات"
+          }
+        }
+      }
+    },
+    "Alerts can’t reach this device yet" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا تصل التنبيهات إلى هذا الجهاز حتى الآن"
+          }
+        }
+      }
+    },
+    "Alerts wait until quiet hours end. A session reset notice that would arrive during quiet hours is not sent." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تنتظر التنبيهات حتى تنتهي ساعات الهدوء. أما تنبيه تجدد الجلسة، فلا يُرسل إذا حلّ موعده خلالها."
+          }
+        }
+      }
+    },
+    "Breakdown" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "التفاصيل حسب النموذج أو اليوم"
+          }
+        }
+      }
+    },
+    "Cache read" : {
+      "comment" : "A type of tokens",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "قراءة الذاكرة المؤقتة"
+          }
+        }
+      }
+    },
+    "Cache write" : {
+      "comment" : "A type of tokens",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "كتابة الذاكرة المؤقتة"
+          }
+        }
+      }
+    },
+    "Changes not saved yet" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لم تُحفظ التغييرات بعد"
+          }
+        }
+      }
+    },
+    "Check that this device is online and signed in to iCloud." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تأكد من اتصال هذا الجهاز بالإنترنت ومن تسجيل الدخول إلى iCloud."
+          }
+        }
+      }
+    },
+    "Checking…" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "جارٍ التحقق…"
+          }
+        }
+      }
+    },
+    "Choose an alert to see its provider." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اختر تنبيهًا لعرض تفاصيل الخدمة."
+          }
+        }
+      }
+    },
+    "Clear local cache" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مسح البيانات المؤقتة"
+          }
+        }
+      }
+    },
+    "CodexBar" : {
+      "shouldTranslate" : false
+    },
+    "CodexBar ready" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تجهيز CodexBar"
+          }
+        }
+      }
+    },
+    "Compatibility" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "التوافق"
+          }
+        }
+      }
+    },
+    "Connect your Mac" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اربط جهاز Mac"
+          }
+        }
+      }
+    },
+    "Container" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الحاوية"
+          }
+        }
+      }
+    },
+    "Cost" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "التكلفة"
+          }
+        }
+      }
+    },
+    "Could not be determined" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تعذّر تحديد الحالة"
+          }
+        }
+      }
+    },
+    "Could not load sample data" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تعذّر تحميل البيانات التجريبية"
+          }
+        }
+      }
+    },
+    "Create a reminder before this reset credit expires" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لإنشاء تذكير قبل انتهاء صلاحية رصيد تجديد الحد"
+          }
+        }
+      }
+    },
+    "Credits" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الرصيد"
+          }
+        }
+      }
+    },
+    "Current window" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الفترة الحالية"
+          }
+        }
+      }
+    },
+    "DATA THROUGH %@" : {
+      "comment" : "Share image, the last day in the data",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "البيانات حتى %@"
+          }
+        }
+      }
+    },
+    "Daily spend over the last %lld days, %@ in total" : {
+      "localizations" : {
+        "ar" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "التكلفة اليومية خلال آخر %1$lld أيام، والإجمالي %2$@"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "التكلفة اليومية خلال آخر %1$lld يومًا، والإجمالي %2$@"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "التكلفة اليومية خلال آخر يوم، والإجمالي %2$@"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "التكلفة اليومية خلال آخر %1$lld يوم، والإجمالي %2$@"
+                }
+              },
+              "two" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "التكلفة اليومية خلال آخر يومين، والإجمالي %2$@"
+                }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "التكلفة اليومية، والإجمالي %2$@"
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Daily spend over the last %1$lld days, %2$@ in total"
+          }
+        }
+      }
+    },
+    "Daily tokens" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "التوكن اليومي"
+          }
+        }
+      }
+    },
+    "Daily usage, %@, %@ in total" : {
+      "comment" : "Read by VoiceOver: what is shown and the period, then the total",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الاستخدام اليومي، %1$@، والإجمالي %2$@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Daily usage, %1$@, %2$@ in total"
+          }
+        }
+      }
+    },
+    "Data" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "البيانات"
+          }
+        }
+      }
+    },
+    "Day" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اليوم"
+          }
+        }
+      }
+    },
+    "Details" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "التفاصيل"
+          }
+        }
+      }
+    },
+    "Done" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تم"
+          }
+        }
+      }
+    },
+    "EST. SPEND · %@" : {
+      "comment" : "Share image, estimated spend, followed by the period",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "التكلفة التقديرية · %@"
+          }
+        }
+      }
+    },
+    "Estimated at API prices" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تقدير حسب أسعار API"
+          }
+        }
+      }
+    },
+    "Exit" : {
+      "comment" : "Leaves the sample data",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "خروج"
+          }
+        }
+      }
+    },
+    "Exit sample data" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الخروج من البيانات التجريبية"
+          }
+        }
+      }
+    },
+    "Fills the app with made-up numbers so you can look around. Nothing is saved." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تملأ التطبيق بأرقام غير حقيقية لتتعرّف عليه. لا يُحفظ أي شيء."
+          }
+        }
+      }
+    },
+    "First reading" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أول قراءة"
+          }
+        }
+      }
+    },
+    "From" : {
+      "comment" : "The time quiet hours start",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "من"
+          }
+        }
+      }
+    },
+    "Helper version" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إصدار NisabBridge"
+          }
+        }
+      }
+    },
+    "History" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "السجل"
+          }
+        }
+      }
+    },
+    "History range" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الفترة الزمنية"
+          }
+        }
+      }
+    },
+    "History starts %@" : {
+      "comment" : "The first day with cost data",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تبدأ البيانات من %@"
+          }
+        }
+      }
+    },
+    "Input" : {
+      "comment" : "A type of tokens",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "المدخلات"
+          }
+        }
+      }
+    },
+    "Last 30 days" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "آخر 30 يومًا"
+          }
+        }
+      }
+    },
+    "Last data from the Mac at %@" : {
+      "comment" : "A time today",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "آخر بيانات من جهاز Mac الساعة %@"
+          }
+        }
+      }
+    },
+    "Last data from the Mac on %@ at %@" : {
+      "comment" : "A date, then a time",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "آخر بيانات من جهاز Mac في %1$@ الساعة %2$@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Last data from the Mac on %1$@ at %2$@"
+          }
+        }
+      }
+    },
+    "Last error" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "آخر خطأ"
+          }
+        }
+      }
+    },
+    "Last fetch" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "آخر جلب للبيانات"
+          }
+        }
+      }
+    },
+    "Last seen" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "آخر ظهور"
+          }
+        }
+      }
+    },
+    "Last updated %@" : {
+      "comment" : "A time today",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "آخر تحديث الساعة %@"
+          }
+        }
+      }
+    },
+    "Last updated %@ at %@" : {
+      "comment" : "A date, then a time",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "آخر تحديث في %1$@ الساعة %2$@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Last updated %1$@ at %2$@"
+          }
+        }
+      }
+    },
+    "Less" : {
+      "comment" : "Start of the color scale: days with fewer tokens",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أقل"
+          }
+        }
+      }
+    },
+    "Limits" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الحدود"
+          }
+        }
+      }
+    },
+    "Loading your thresholds from iCloud…" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "جارٍ تحميل إعدادات التنبيهات من iCloud…"
+          }
+        }
+      }
+    },
+    "Mac" : {
+      "shouldTranslate" : false
+    },
+    "Mac found" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "العثور على جهاز Mac"
+          }
+        }
+      }
+    },
+    "Model" : {
+      "comment" : "Shows the breakdown by AI model",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "النموذج"
+          }
+        }
+      }
+    },
+    "Monthly budget" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الميزانية الشهرية"
+          }
+        }
+      }
+    },
+    "Monthly budget, %@, %@" : {
+      "comment" : "Read by VoiceOver: money spent of the budget, then details",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الميزانية الشهرية، %1$@، %2$@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Monthly budget, %1$@, %2$@"
+          }
+        }
+      }
+    },
+    "More" : {
+      "comment" : "End of the color scale: days with more tokens",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أكثر"
+          }
+        }
+      }
+    },
+    "Name" : {
+      "comment" : "The name of the Mac",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الاسم"
+          }
+        }
+      }
+    },
+    "Never" : {
+      "comment" : "The Mac was never seen",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لم يظهر بعد"
+          }
+        }
+      }
+    },
+    "Nisab shows the AI usage limits from your Mac." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يعرض Nisab حدود استخدام الذكاء الاصطناعي من جهاز Mac."
+          }
+        }
+      }
+    },
+    "No alerts yet" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا توجد تنبيهات بعد"
+          }
+        }
+      }
+    },
+    "No cost data in USD. %@." : {
+      "comment" : "Ends with notes about the missing data",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا توجد بيانات تكلفة بالدولار. %@."
+          }
+        }
+      }
+    },
+    "No cost data yet. The Mac sends it every hour." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا توجد بيانات تكلفة بعد. يرسلها جهاز Mac كل ساعة."
+          }
+        }
+      }
+    },
+    "No cost for today yet" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا توجد تكلفة لهذا اليوم بعد"
+          }
+        }
+      }
+    },
+    "No data for %@ yet" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا توجد بيانات عن %@ بعد"
+          }
+        }
+      }
+    },
+    "No limits yet" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا توجد حدود بعد"
+          }
+        }
+      }
+    },
+    "None" : {
+      "comment" : "No error",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا يوجد"
+          }
+        }
+      }
+    },
+    "Not asked yet" : {
+      "comment" : "Notification permission",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لم يُطلب الإذن بعد"
+          }
+        }
+      }
+    },
+    "Not signed in" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لم يُسجَّل الدخول"
+          }
+        }
+      }
+    },
+    "Not yet" : {
+      "comment" : "No fetch from iCloud so far",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ليس بعد"
+          }
+        }
+      }
+    },
+    "Notifications" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الإشعارات"
+          }
+        }
+      }
+    },
+    "Notifications are off" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الإشعارات متوقفة"
+          }
+        }
+      }
+    },
+    "OK" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حسنًا"
+          }
+        }
+      }
+    },
+    "Off" : {
+      "comment" : "Notifications are off",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "متوقفة"
+          }
+        }
+      }
+    },
+    "On" : {
+      "comment" : "Notifications are on",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مفعّلة"
+          }
+        }
+      }
+    },
+    "Open Settings" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "فتح الإعدادات"
+          }
+        }
+      }
+    },
+    "Open notification settings" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "فتح إعدادات الإشعارات"
+          }
+        }
+      }
+    },
+    "Output" : {
+      "comment" : "A type of tokens",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "المخرجات"
+          }
+        }
+      }
+    },
+    "Pace" : {
+      "comment" : "Chart of usage against the time passed in the window",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "المعدل"
+          }
+        }
+      }
+    },
+    "Pace deficit" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تجاوز المعدل"
+          }
+        }
+      }
+    },
+    "Plan renews %@" : {
+      "comment" : "The day the subscription renews",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يتجدد الاشتراك في %@"
+          }
+        }
+      }
+    },
+    "Provider" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الخدمة"
+          }
+        }
+      }
+    },
+    "Providers" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الخدمات"
+          }
+        }
+      }
+    },
+    "Pull to refresh on the Limits tab once your Mac has synced." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "بعد مزامنة جهاز Mac، افتح «الحدود» واسحب الشاشة إلى الأسفل للتحديث."
+          }
+        }
+      }
+    },
+    "Quiet hours" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ساعات الهدوء"
+          }
+        }
+      }
+    },
+    "Reasoning" : {
+      "comment" : "A type of tokens",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الاستدلال"
+          }
+        }
+      }
+    },
+    "Recent windows (est.)" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الفترات الأخيرة (تقديري)"
+          }
+        }
+      }
+    },
+    "Restricted" : {
+      "comment" : "iCloud account status",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مقيّد"
+          }
+        }
+      }
+    },
+    "Runs out before reset" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ينفد قبل التجدد"
+          }
+        }
+      }
+    },
+    "SUBSCRIPTIONS" : {
+      "comment" : "Share image heading",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الاشتراكات"
+          }
+        }
+      }
+    },
+    "Same as yesterday" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مثل أمس"
+          }
+        }
+      }
+    },
+    "Sample data" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "بيانات تجريبية"
+          }
+        }
+      }
+    },
+    "Selected day" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اليوم المحدد"
+          }
+        }
+      }
+    },
+    "Send to your Mac" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إرسال إلى جهاز Mac"
+          }
+        }
+      }
+    },
+    "Series" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "السلسلة"
+          }
+        }
+      }
+    },
+    "Session reset notice" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تنبيه تجدد الجلسة"
+          }
+        }
+      }
+    },
+    "Settings" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الإعدادات"
+          }
+        }
+      }
+    },
+    "Share" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مشاركة"
+          }
+        }
+      }
+    },
+    "Show all" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "عرض الكل"
+          }
+        }
+      }
+    },
+    "Sign in to iCloud in Settings to sync from your Mac" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سجّل الدخول إلى iCloud من الإعدادات لمزامنة بيانات جهاز Mac"
+          }
+        }
+      }
+    },
+    "Signed in" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تم تسجيل الدخول"
+          }
+        }
+      }
+    },
+    "Some totals are incomplete" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "بعض الأرقام الإجمالية غير مكتملة"
+          }
+        }
+      }
+    },
+    "Some usage is unpriced" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "بعض الاستخدام غير معروف السعر"
+          }
+        }
+      }
+    },
+    "Status" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الحالة"
+          }
+        }
+      }
+    },
+    "Stored on this device only." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تُحفظ على هذا الجهاز فقط."
+          }
+        }
+      }
+    },
+    "TOP MODELS" : {
+      "comment" : "Share image heading",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أبرز النماذج"
+          }
+        }
+      }
+    },
+    "TRACKED TOKENS · %@" : {
+      "comment" : "Share image, followed by the period",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "التوكن المستخدم · %@"
+          }
+        }
+      }
+    },
+    "Temporarily unavailable" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "غير متاح مؤقتًا"
+          }
+        }
+      }
+    },
+    "Time" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الوقت"
+          }
+        }
+      }
+    },
+    "Tokens" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "التوكن"
+          }
+        }
+      }
+    },
+    "Tokens by type" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "التوكن حسب النوع"
+          }
+        }
+      }
+    },
+    "Tokens processed" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "التوكن المعالَج"
+          }
+        }
+      }
+    },
+    "Top driver" : {
+      "comment" : "The model that cost or used the most",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الأكثر استهلاكًا"
+          }
+        }
+      }
+    },
+    "Top model" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "النموذج الأعلى تكلفة"
+          }
+        }
+      }
+    },
+    "Try Again" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إعادة المحاولة"
+          }
+        }
+      }
+    },
+    "Try with sample data" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "استخدام بيانات تجريبية"
+          }
+        }
+      }
+    },
+    "Unknown" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "غير معروف"
+          }
+        }
+      }
+    },
+    "Until" : {
+      "comment" : "The time quiet hours end",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إلى"
+          }
+        }
+      }
+    },
+    "Updated %@" : {
+      "comment" : "Followed by how long ago",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "آخر تحديث %@"
+          }
+        }
+      }
+    },
+    "Updated %@ from %@" : {
+      "comment" : "Time since the update, such as 5 minutes ago, then the name of the Mac",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "آخر تحديث من %2$@ %1$@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Updated %1$@ from %2$@"
+          }
+        }
+      }
+    },
+    "Usage" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الاستخدام"
+          }
+        }
+      }
+    },
+    "Usage measure" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مقياس الاستخدام"
+          }
+        }
+      }
+    },
+    "Used" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نسبة الاستخدام"
+          }
+        }
+      }
+    },
+    "Version" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الإصدار"
+          }
+        }
+      }
+    },
+    "Waiting for new numbers from your Mac." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ننتظر أرقامًا جديدة من جهاز Mac."
+          }
+        }
+      }
+    },
+    "You can send the link with AirDrop." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يمكنك إرسال الرابط عبر AirDrop."
+          }
+        }
+      }
+    },
+    "Your Mac checks these every 5 minutes and alerts only while it is awake." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يتحقق جهاز Mac من هذه الخدمات كل 5 دقائق، ولا يرسل التنبيهات وهو في وضع السكون."
+          }
+        }
+      }
+    },
+    "alerts.section.session" : {
+      "comment" : "Heading above the session limit alerts",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الجلسة"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Session"
+          }
+        }
+      }
+    },
+    "alerts.section.weekly" : {
+      "comment" : "Heading above the weekly limit alerts",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الأسبوع"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Weekly"
+          }
+        }
+      }
+    },
+    "cost.activeDays" : {
+      "comment" : "Active days, then all days",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld من %2$lld"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld of %2$lld"
+          }
+        }
+      }
+    },
+    "cost.breakdown.day" : {
+      "comment" : "Shows the breakdown by day",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اليوم"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Day"
+          }
+        }
+      }
+    },
+    "cost.comparison.less" : {
+      "comment" : "Money spent today below yesterday, such as $2.00",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أقل من أمس بـ %@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "−%@ vs yesterday"
+          }
+        }
+      }
+    },
+    "cost.comparison.more" : {
+      "comment" : "Money spent today above yesterday, such as $2.00",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أكثر من أمس بـ %@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "+%@ vs yesterday"
+          }
+        }
+      }
+    },
+    "cost.measure.cost" : {
+      "comment" : "Shows money instead of tokens",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "التكلفة"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Cost"
+          }
+        }
+      }
+    },
+    "cost.period.days" : {
+      "comment" : "The period under the total",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "ar" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld أيام"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld يومًا"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "يوم واحد"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld يوم"
+                }
+              },
+              "two" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "يومان"
+                }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "أقل من يوم"
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%lld days"
+          }
+        }
+      }
+    },
+    "cost.period.today" : {
+      "comment" : "The period under the total",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اليوم"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Today"
+          }
+        }
+      }
+    },
+    "cost.title" : {
+      "comment" : "Tab and screen title",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "التكلفة"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Cost"
+          }
+        }
+      }
+    },
+    "cost.today" : {
+      "comment" : "Heading above the spend of today",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اليوم"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Today"
+          }
+        }
+      }
+    },
+    "cost.window.ago" : {
+      "comment" : "How many limit windows ago",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "ar" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "قبل %lld فترات"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "قبل %lld فترة"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "قبل فترة واحدة"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "قبل %lld فترة"
+                }
+              },
+              "two" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "قبل فترتين"
+                }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "الحالية"
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%lld ago"
+          }
+        }
+      }
+    },
+    "cost.window.current" : {
+      "comment" : "The limit window in use now",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الحالية"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Current"
+          }
+        }
+      }
+    },
+    "cost.window.previous" : {
+      "comment" : "The limit window before the current one",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "السابقة"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Previous"
+          }
+        }
+      }
+    },
+    "data through %@" : {
+      "comment" : "The last day in the data",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "البيانات حتى %@"
+          }
+        }
+      }
+    },
+    "est." : {
+      "comment" : "Short for estimated",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تقديري"
+          }
+        }
+      }
+    },
+    "iCloud" : {
+      "shouldTranslate" : false
+    },
+    "on track for %@" : {
+      "comment" : "Expected spend by the end of the month",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "المتوقع بنهاية الشهر %@"
+          }
+        }
+      }
+    },
+    "setup.spokenState.done" : {
+      "comment" : "VoiceOver, after the step name",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تم"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "done"
+          }
+        }
+      }
+    },
+    "setup.spokenState.inProgress" : {
+      "comment" : "VoiceOver, after the step name",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "قيد التنفيذ"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "in progress"
+          }
+        }
+      }
+    },
+    "setup.spokenState.notYet" : {
+      "comment" : "VoiceOver, after the step name",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ليس بعد"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "not yet"
+          }
+        }
+      }
+    },
+    "setup.state.done" : {
+      "comment" : "State of a setup step",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تم"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Done"
+          }
+        }
+      }
+    },
+    "setup.state.inProgress" : {
+      "comment" : "State of a setup step",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "قيد التنفيذ"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "In progress"
+          }
+        }
+      }
+    },
+    "setup.state.notYet" : {
+      "comment" : "State of a setup step",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ليس بعد"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Not yet"
+          }
+        }
+      }
+    },
+    "tokens.comparison.less" : {
+      "comment" : "Tokens used today below yesterday, such as 1.2M",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أقل من أمس بـ %@ توكن"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "−%@ tokens vs yesterday"
+          }
+        }
+      }
+    },
+    "tokens.comparison.more" : {
+      "comment" : "Tokens used today above yesterday, such as 1.2M",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أكثر من أمس بـ %@ توكن"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "+%@ tokens vs yesterday"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

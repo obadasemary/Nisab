@@ -1,0 +1,151 @@
+[
+  {
+    "provider": "claude",
+    "source": "web",
+    "rateWindowLabels": {
+      "primary": "Session",
+      "secondary": "Weekly"
+    },
+    "pace": {
+      "primary": {
+        "deltaPercent": 0,
+        "expectedUsedPercent": 20,
+        "stage": "onTrack",
+        "summary": "On pace | Expected 20% used | Lasts until reset",
+        "willLastToReset": true
+      }
+    },
+    "usage": {
+      "accountEmail": "user@example.com",
+      "identity": {
+        "accountEmail": "user@example.com",
+        "loginMethod": "Claude Max 5x",
+        "providerID": "claude"
+      },
+      "loginMethod": "Claude Max 5x",
+      "primary": {
+        "usedPercent": 20,
+        "windowMinutes": 300,
+        "resetsAt": "2026-12-24T04:00:00Z"
+      },
+      "secondary": {
+        "usedPercent": 20,
+        "windowMinutes": 10080,
+        "resetsAt": "2026-12-29T12:00:00Z"
+      },
+      "tertiary": null,
+      "extraRateWindows": [
+        {
+          "id": "claude-weekly-scoped-fable",
+          "title": "Fable only",
+          "window": {
+            "usedPercent": 10,
+            "windowMinutes": 10080,
+            "resetsAt": "2026-12-29T12:00:00Z"
+          }
+        }
+      ],
+      "details": [
+        {
+          "rows": [
+            {
+              "label": "Limit Reset Credits",
+              "value": "2 available",
+              "secondaryValue": "Expires tomorrow, 10:00 AM"
+            }
+          ]
+        },
+        {
+          "title": "Usage breakdown",
+          "rows": [
+            {
+              "id": "claude.product.claude_code",
+              "label": "Claude Code",
+              "value": "100%"
+            }
+          ]
+        },
+        {
+          "title": "Claude Duet credit",
+          "rows": [
+            {
+              "id": "claude-duet-credit",
+              "label": "Claude Duet credit",
+              "value": "$75.00 of $100.00 remaining",
+              "secondaryValue": "Resets 2026-12-29T12:00:00Z",
+              "usageValue": 75,
+              "progress": {
+                "total": 100,
+                "used": 25
+              }
+            }
+          ]
+        }
+      ],
+      "updatedAt": "2026-12-24T00:00:00Z"
+    }
+  },
+  {
+    "provider": "antigravity",
+    "source": "cli",
+    "rateWindowLabels": {
+      "primary": "Gemini Models",
+      "secondary": "Claude"
+    },
+    "usage": {
+      "identity": {
+        "providerID": "antigravity"
+      },
+      "primary": {
+        "usedPercent": 40.5,
+        "windowMinutes": 10080,
+        "resetsAt": "2026-12-29T12:00:00Z",
+        "resetDescription": "You have used some of your weekly limit, it will fully refresh in 5 days, 12 hours."
+      },
+      "secondary": {
+        "usedPercent": 0,
+        "windowMinutes": 300
+      },
+      "tertiary": null,
+      "extraRateWindows": [
+        {
+          "id": "antigravity-quota-summary-gemini-5h",
+          "title": "Gemini 5-hour",
+          "window": {
+            "usedPercent": 85.25,
+            "windowMinutes": 300,
+            "resetsAt": "2026-12-24T02:00:00Z",
+            "resetDescription": "You have used some of your 5-hour limit, it will fully refresh in 2 hours, 0 minutes."
+          }
+        },
+        {
+          "id": "antigravity-quota-summary-gemini-weekly",
+          "title": "Gemini weekly",
+          "window": {
+            "usedPercent": 40.5,
+            "windowMinutes": 10080,
+            "resetsAt": "2026-12-29T12:00:00Z",
+            "resetDescription": "You have used some of your weekly limit, it will fully refresh in 5 days, 12 hours."
+          }
+        },
+        {
+          "id": "antigravity-quota-summary-3p-5h",
+          "title": "Claude 5-hour",
+          "window": {
+            "usedPercent": 0,
+            "windowMinutes": 300
+          }
+        },
+        {
+          "id": "antigravity-quota-summary-3p-weekly",
+          "title": "Claude weekly",
+          "window": {
+            "usedPercent": 0,
+            "windowMinutes": 10080
+          }
+        }
+      ],
+      "updatedAt": "2026-12-24T00:00:00Z"
+    }
+  }
+]

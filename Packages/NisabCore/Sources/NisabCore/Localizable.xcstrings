@@ -1,0 +1,1700 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "%@ balance" : {
+      "comment" : "Money left",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الرصيد %@"
+          }
+        }
+      }
+    },
+    "%@ credits balance" : {
+      "comment" : "Credits left",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "المتبقي من الرصيد %@"
+          }
+        }
+      }
+    },
+    "%@ credits used" : {
+      "comment" : "Number of credits",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "استُخدم %@ من الرصيد"
+          }
+        }
+      }
+    },
+    "%@ of %@ credits used" : {
+      "comment" : "Credits used, then the credit limit",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "استُخدم %1$@ من رصيد قدره %2$@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ of %2$@ credits used"
+          }
+        }
+      }
+    },
+    "%@ of %@ used" : {
+      "comment" : "Two amounts of money",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "استُخدم %1$@ من %2$@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ of %2$@ used"
+          }
+        }
+      }
+    },
+    "%@ remaining" : {
+      "comment" : "Credits left",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "المتبقي %@"
+          }
+        }
+      }
+    },
+    "%@ reset credit expires" : {
+      "comment" : "Calendar event title",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "انتهاء صلاحية رصيد تجديد الحد لخدمة %@"
+          }
+        }
+      }
+    },
+    "%@ took too long to answer" : {
+      "comment" : "A provider, such as Claude",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "استغرقت خدمة %@ وقتًا طويلًا للرد"
+          }
+        }
+      }
+    },
+    "%@ used" : {
+      "comment" : "An amount of money",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "استُخدم %@"
+          }
+        }
+      }
+    },
+    "%@: Cost data from %@" : {
+      "comment" : "Provider names, then a time",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "آخر بيانات تكلفة %1$@: %2$@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@: Cost data from %2$@"
+          }
+        }
+      }
+    },
+    "%lld available" : {
+      "comment" : "Number of reset credits",
+      "localizations" : {
+        "ar" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld أرصدة متاحة"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld رصيدًا متاحًا"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "رصيد واحد متاح"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld رصيد متاح"
+                }
+              },
+              "two" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "رصيدان متاحان"
+                }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "لا رصيد متاح"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld subscriptions" : {
+      "comment" : "Number of AI plans in the image",
+      "localizations" : {
+        "ar" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld اشتراكات"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld اشتراكًا"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "اشتراك واحد"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld اشتراك"
+                }
+              },
+              "two" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "اشتراكان"
+                }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "لا اشتراكات"
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld subscription"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld subscriptions"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "AI usage · Since %@" : {
+      "comment" : "Title of the shared image",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "استخدام الذكاء الاصطناعي · منذ %@"
+          }
+        }
+      }
+    },
+    "AI usage · Today" : {
+      "comment" : "Title of the shared image",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "استخدام الذكاء الاصطناعي · اليوم"
+          }
+        }
+      }
+    },
+    "AI usage · last %lld days" : {
+      "comment" : "Title of the shared image",
+      "localizations" : {
+        "ar" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "استخدام الذكاء الاصطناعي · آخر %lld أيام"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "استخدام الذكاء الاصطناعي · آخر %lld يومًا"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "استخدام الذكاء الاصطناعي · آخر يوم"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "استخدام الذكاء الاصطناعي · آخر %lld يوم"
+                }
+              },
+              "two" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "استخدام الذكاء الاصطناعي · آخر يومين"
+                }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "استخدام الذكاء الاصطناعي"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Allow access for %@ on your Mac" : {
+      "comment" : "A provider, such as Claude",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اسمح بالوصول إلى %@ على جهاز Mac"
+          }
+        }
+      }
+    },
+    "Almost there. Waiting for the first reading." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اقتربنا. ننتظر أول قراءة."
+          }
+        }
+      }
+    },
+    "CodexBar %@: some data isn't readable yet." : {
+      "comment" : "The version of CodexBar",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا يمكن قراءة بعض بيانات CodexBar %@ حتى الآن."
+          }
+        }
+      }
+    },
+    "CodexBar returned no providers" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لم يُرسل CodexBar بيانات أي خدمة"
+          }
+        }
+      }
+    },
+    "Cost data from %@" : {
+      "comment" : "When the cost data was read, not where it came from",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "آخر بيانات تكلفة: %@"
+          }
+        }
+      }
+    },
+    "Could not load usage" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تعذّر تحميل الاستخدام"
+          }
+        }
+      }
+    },
+    "Couldn't read %@ on your Mac" : {
+      "comment" : "A provider, such as Claude",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تعذّرت قراءة بيانات %@ على جهاز Mac"
+          }
+        }
+      }
+    },
+    "Credits" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الرصيد"
+          }
+        }
+      }
+    },
+    "Expires %@" : {
+      "comment" : "The day a reset credit expires",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تنتهي الصلاحية في %@"
+          }
+        }
+      }
+    },
+    "Extra usage" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "استخدام إضافي"
+          }
+        }
+      }
+    },
+    "Install NisabBridge on your Mac. Use the same iCloud account on both devices." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ثبّت NisabBridge على جهاز Mac، واستخدم حساب iCloud نفسه على الجهازين."
+          }
+        }
+      }
+    },
+    "Limit Reset Credits" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أرصدة تجديد الحد"
+          }
+        }
+      }
+    },
+    "Model names hidden" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أسماء النماذج مخفية"
+          }
+        }
+      }
+    },
+    "No cost data" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا توجد بيانات تكلفة"
+          }
+        }
+      }
+    },
+    "No priced model usage in the last %lld days" : {
+      "localizations" : {
+        "ar" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "لا يوجد استخدام لنماذج معروفة السعر خلال آخر %lld أيام"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "لا يوجد استخدام لنماذج معروفة السعر خلال آخر %lld يومًا"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "لا يوجد استخدام لنماذج معروفة السعر خلال آخر يوم"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "لا يوجد استخدام لنماذج معروفة السعر خلال آخر %lld يوم"
+                }
+              },
+              "two" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "لا يوجد استخدام لنماذج معروفة السعر خلال آخر يومين"
+                }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "لا يوجد استخدام لنماذج معروفة السعر"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "No priced model usage since %@" : {
+      "comment" : "A day, such as Nov 3",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا يوجد استخدام لنماذج معروفة السعر منذ %@"
+          }
+        }
+      }
+    },
+    "No priced model usage today" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا يوجد استخدام لنماذج معروفة السعر اليوم"
+          }
+        }
+      }
+    },
+    "None priced" : {
+      "comment" : "No model has a known price",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا أسعار معروفة"
+          }
+        }
+      }
+    },
+    "Not in USD" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "بعملة غير الدولار"
+          }
+        }
+      }
+    },
+    "OK" : {
+      "comment" : "Status: this version of CodexBar works",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "متوافق"
+          }
+        }
+      }
+    },
+    "On your Mac, click Install CodexBar in NisabBridge." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "على جهاز Mac، انقر Install CodexBar في NisabBridge."
+          }
+        }
+      }
+    },
+    "Open Codex on your Mac and sign in." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "افتح Codex على جهاز Mac وسجّل الدخول."
+          }
+        }
+      }
+    },
+    "Partial" : {
+      "comment" : "Some model names are left out",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "قائمة غير كاملة"
+          }
+        }
+      }
+    },
+    "Reset credit expires on %@." : {
+      "comment" : "Calendar event notes",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تنتهي صلاحية رصيد تجديد الحد يوم %@."
+          }
+        }
+      }
+    },
+    "Resets %@" : {
+      "comment" : "The day a credit balance resets",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يتجدد في %@"
+          }
+        }
+      }
+    },
+    "Sign in to %@ on your Mac" : {
+      "comment" : "A provider, such as Claude",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سجّل الدخول إلى %@ على جهاز Mac"
+          }
+        }
+      }
+    },
+    "Since %@" : {
+      "comment" : "Period of the shared image",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "منذ %@"
+          }
+        }
+      }
+    },
+    "The cost data from the Mac could not be read." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تعذّرت قراءة بيانات التكلفة الواردة من جهاز Mac."
+          }
+        }
+      }
+    },
+    "The data from the Mac is missing %@." : {
+      "comment" : "The name of a data field, always in English",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "البيانات الواردة من جهاز Mac ينقصها %@."
+          }
+        }
+      }
+    },
+    "These times are in %@. Changing them switches to your current time zone." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "هذه الأوقات حسب %@. إذا غيّرتها، فستصبح حسب منطقتك الزمنية الحالية."
+          }
+        }
+      }
+    },
+    "Top %lld by spend" : {
+      "comment" : "Number of models listed, most expensive first",
+      "localizations" : {
+        "ar" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "أعلى %lld نماذج تكلفة"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "أعلى %lld نموذجًا تكلفة"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "النموذج الأعلى تكلفة"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "أعلى %lld نموذج تكلفة"
+                }
+              },
+              "two" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "أعلى نموذجين تكلفة"
+                }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "لا نماذج"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Unavailable" : {
+      "comment" : "A provider that is not in the latest reading",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "غير متاح"
+          }
+        }
+      }
+    },
+    "Unknown" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "غير معروف"
+          }
+        }
+      }
+    },
+    "Update Nisab on this device to read data from this Mac." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حدّث Nisab على هذا الجهاز لقراءة البيانات من جهاز Mac."
+          }
+        }
+      }
+    },
+    "Your Mac is connected. Waiting for CodexBar." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "جهاز Mac متصل. ننتظر CodexBar."
+          }
+        }
+      }
+    },
+    "alert.ahead" : {
+      "comment" : "Alert: use is faster than the limit allows",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "استخدامك أسرع من المعدل بـ %@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%@ ahead of pace"
+          }
+        }
+      }
+    },
+    "alert.aheadRunsOut" : {
+      "comment" : "Alert: use is faster than the limit allows",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "استخدامك أسرع من المعدل بـ %1$@، وينفد الحد بعد %2$@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ ahead of pace — runs out in %2$@"
+          }
+        }
+      }
+    },
+    "alert.resetAvailable" : {
+      "comment" : "Alert: the limit reset, with the time left",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تجدد الحد، وهو متاح لمدة %@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Reset — %@ available"
+          }
+        }
+      }
+    },
+    "alert.resetHours" : {
+      "comment" : "Alert: the limit reset, with the length of the new window",
+      "localizations" : {
+        "ar" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "تجدد الحد، وهو متاح لمدة %lld ساعات"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "تجدد الحد، وهو متاح لمدة %lld ساعة"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "تجدد الحد، وهو متاح لمدة ساعة"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "تجدد الحد، وهو متاح لمدة %lld ساعة"
+                }
+              },
+              "two" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "تجدد الحد، وهو متاح لمدة ساعتين"
+                }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "تجدد الحد، وهو متاح لمدة أقل من ساعة"
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Reset — %lld hour available"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Reset — %lld hours available"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "alert.resetNewWindow" : {
+      "comment" : "Alert: the limit reset",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تجدد الحد، وبدأت فترة جديدة"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Reset — a new window is available"
+          }
+        }
+      }
+    },
+    "alert.runsOutEarly" : {
+      "comment" : "Alert: the limit ends before it resets",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ينفد الحد قبل %@ من موعد التجدد"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Runs out %@ before the reset"
+          }
+        }
+      }
+    },
+    "alert.title.other" : {
+      "comment" : "Alert title: provider and a limit name from CodexBar",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حد %1$@: %2$@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ %2$@"
+          }
+        }
+      }
+    },
+    "alert.title.session" : {
+      "comment" : "Alert title: provider and its session limit",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حد جلسة %@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%@ session"
+          }
+        }
+      }
+    },
+    "alert.title.total" : {
+      "comment" : "Alert title: provider and its total limit",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الحد الإجمالي لخدمة %@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%@ total"
+          }
+        }
+      }
+    },
+    "alert.title.weekly" : {
+      "comment" : "Alert title: provider and its weekly limit",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حد %@ الأسبوعي"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%@ weekly"
+          }
+        }
+      }
+    },
+    "alert.used" : {
+      "comment" : "Alert: share of the session used",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "استُخدم %1$@، ويتجدد الحد بعد %2$@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ used — resets in %2$@"
+          }
+        }
+      }
+    },
+    "alert.usedResetting" : {
+      "comment" : "Alert: share of the session used, reset due now",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "استُخدم %@، والحد يتجدد الآن"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%@ used — resetting…"
+          }
+        }
+      }
+    },
+    "alert.usedUp" : {
+      "comment" : "Alert: nothing left until the reset",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نفد الحد، ويتجدد بعد %@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Used up — resets in %@"
+          }
+        }
+      }
+    },
+    "duration.days" : {
+      "comment" : "Days, always after a word such as 'in'",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "ar" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld أيام"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld يومًا"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "يوم"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld يوم"
+                }
+              },
+              "two" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "يومين"
+                }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "أقل من يوم"
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%lldd"
+          }
+        }
+      }
+    },
+    "duration.hours" : {
+      "comment" : "Hours, always after a word such as 'in'",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "ar" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld ساعات"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld ساعة"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "ساعة"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld ساعة"
+                }
+              },
+              "two" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "ساعتين"
+                }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "أقل من ساعة"
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%lldh"
+          }
+        }
+      }
+    },
+    "duration.minutes" : {
+      "comment" : "Minutes, always after a word such as 'in'",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "ar" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld دقائق"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld دقيقة"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "دقيقة"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld دقيقة"
+                }
+              },
+              "two" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "دقيقتين"
+                }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "أقل من دقيقة"
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%lldm"
+          }
+        }
+      }
+    },
+    "duration.pair" : {
+      "comment" : "Two durations together, such as 2d 3h",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ و%2$@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ %2$@"
+          }
+        }
+      }
+    },
+    "duration.short.days" : {
+      "comment" : "Days left, shown alone where space is tight",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lldي"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%lldd"
+          }
+        }
+      }
+    },
+    "duration.short.hours" : {
+      "comment" : "Hours left, shown alone where space is tight",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lldس"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%lldh"
+          }
+        }
+      }
+    },
+    "duration.short.minutes" : {
+      "comment" : "Minutes left, shown alone where space is tight",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lldد"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%lldm"
+          }
+        }
+      }
+    },
+    "duration.short.pair" : {
+      "comment" : "Two short durations shown alone, such as 2d 3h",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ %2$@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ %2$@"
+          }
+        }
+      }
+    },
+    "helper.codexBarMissing" : {
+      "comment" : "Sent by the Mac, shown on the iPhone",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تطبيق CodexBar غير مثبّت على جهاز Mac"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "CodexBar is not installed on this Mac"
+          }
+        }
+      }
+    },
+    "helper.timedOut" : {
+      "comment" : "CodexBar took too long to answer",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "استغرق CodexBar وقتًا طويلًا للرد"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "timedOut"
+          }
+        }
+      }
+    },
+    "helper.unknown" : {
+      "comment" : "An error from the Mac with no translation; the English text is shown under Details",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حدث خطأ ما على جهاز Mac"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Something went wrong on your Mac"
+          }
+        }
+      }
+    },
+    "lasts until reset" : {
+      "comment" : "The limit is enough until it resets",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يكفي حتى التجدد"
+          }
+        }
+      }
+    },
+    "next expires in %@" : {
+      "comment" : "The next reset credit to expire",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تنتهي صلاحية أقرب رصيد بعد %@"
+          }
+        }
+      }
+    },
+    "next expires in less than a minute" : {
+      "comment" : "The next reset credit expires within a minute",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تنتهي صلاحية أقرب رصيد خلال أقل من دقيقة"
+          }
+        }
+      }
+    },
+    "now" : {
+      "comment" : "Shown instead of the time left",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الآن"
+          }
+        }
+      }
+    },
+    "on pace" : {
+      "comment" : "Usage matches the time passed in the window",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ضمن المعدل"
+          }
+        }
+      }
+    },
+    "pace.deficit" : {
+      "comment" : "Using faster than the limit allows",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أسرع من المعدل بـ %@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%@ in deficit"
+          }
+        }
+      }
+    },
+    "pace.reserve" : {
+      "comment" : "Using slower than the limit allows",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أبطأ من المعدل بـ %@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%@ in reserve"
+          }
+        }
+      }
+    },
+    "range.days" : {
+      "comment" : "Choice of period",
+      "localizations" : {
+        "ar" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld أيام"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld يومًا"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "يوم واحد"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld يوم"
+                }
+              },
+              "two" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "يومان"
+                }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "أقل من يوم"
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld day"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld days"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "range.today" : {
+      "comment" : "Choice of period",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اليوم"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Today"
+          }
+        }
+      }
+    },
+    "resets in %@" : {
+      "comment" : "Time until the limit resets, such as 2d 3h",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يتجدد بعد %@"
+          }
+        }
+      }
+    },
+    "resetting…" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يتجدد الآن…"
+          }
+        }
+      }
+    },
+    "runs out in %@" : {
+      "comment" : "Time until the limit is used up, such as 2d 3h",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ينفد بعد %@"
+          }
+        }
+      }
+    },
+    "share.range.days" : {
+      "comment" : "Period of the shared image",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "ar" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld أيام"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld يومًا"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "يوم واحد"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld يوم"
+                }
+              },
+              "two" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "يومان"
+                }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "أقل من يوم"
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%lld days"
+          }
+        }
+      }
+    },
+    "share.range.today" : {
+      "comment" : "Period of the shared image",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اليوم"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Today"
+          }
+        }
+      }
+    },
+    "the next one has expired" : {
+      "comment" : "The next reset credit to expire has already expired",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "انتهت صلاحية أقرب رصيد"
+          }
+        }
+      }
+    },
+    "updated from %@ · %@" : {
+      "comment" : "CodexBar version, then how long ago",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حُدّث من الإصدار %1$@ · %2$@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "updated from %1$@ · %2$@"
+          }
+        }
+      }
+    },
+    "window.session" : {
+      "comment" : "Name of a limit",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الجلسة"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Session"
+          }
+        }
+      }
+    },
+    "window.total" : {
+      "comment" : "Name of a limit",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الإجمالي"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Total"
+          }
+        }
+      }
+    },
+    "window.weekly" : {
+      "comment" : "Name of a limit",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الأسبوع"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Weekly"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

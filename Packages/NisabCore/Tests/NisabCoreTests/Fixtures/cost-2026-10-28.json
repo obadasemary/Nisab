@@ -1,0 +1,5768 @@
+[
+  {
+    "coverage": {
+      "estimated": 0,
+      "priced": 25,
+      "unmetered": 0,
+      "unpriced": 0
+    },
+    "currencyCode": "USD",
+    "daily": [
+      {
+        "cacheCreationTokens": 20000,
+        "cacheReadTokens": 30000,
+        "date": "2026-09-29",
+        "inputTokens": 40000,
+        "modelBreakdowns": [
+          {
+            "cost": 1.25,
+            "modelName": "claude-opus-5-5",
+            "totalTokens": 60000
+          },
+          {
+            "cost": 1.75,
+            "modelName": "claude-opus-5",
+            "totalTokens": 80000
+          }
+        ],
+        "modelsUsed": [
+          "claude-opus-5",
+          "claude-opus-5-5"
+        ],
+        "outputTokens": 90000,
+        "totalCost": 3.0,
+        "totalTokens": 140000
+      },
+      {
+        "cacheCreationTokens": 30000,
+        "cacheReadTokens": 40000,
+        "date": "2026-09-30",
+        "inputTokens": 50000,
+        "modelBreakdowns": [
+          {
+            "cost": 1.0,
+            "modelName": "claude-opus-5-5",
+            "totalTokens": 70000
+          },
+          {
+            "cost": 1.5,
+            "modelName": "claude-opus-5",
+            "totalTokens": 90000
+          }
+        ],
+        "modelsUsed": [
+          "claude-opus-5",
+          "claude-opus-5-5"
+        ],
+        "outputTokens": 10000,
+        "totalCost": 2.5,
+        "totalTokens": 160000
+      },
+      {
+        "cacheCreationTokens": 40000,
+        "cacheReadTokens": 50000,
+        "date": "2026-10-01",
+        "inputTokens": 60000,
+        "modelBreakdowns": [
+          {
+            "cost": 0.75,
+            "modelName": "claude-opus-5-5",
+            "totalTokens": 80000
+          },
+          {
+            "cost": 1.25,
+            "modelName": "claude-sonnet-5-5",
+            "totalTokens": 10000
+          },
+          {
+            "cost": 1.75,
+            "modelName": "claude-haiku-4-5",
+            "totalTokens": 30000
+          }
+        ],
+        "modelsUsed": [
+          "claude-haiku-4-5",
+          "claude-opus-5-5",
+          "claude-sonnet-5-5"
+        ],
+        "outputTokens": 40000,
+        "totalCost": 3.75,
+        "totalTokens": 120000
+      },
+      {
+        "cacheCreationTokens": 70000,
+        "cacheReadTokens": 80000,
+        "date": "2026-10-02",
+        "inputTokens": 90000,
+        "modelBreakdowns": [
+          {
+            "cost": 1.0,
+            "modelName": "claude-opus-5-5",
+            "totalTokens": 20000
+          }
+        ],
+        "modelsUsed": [
+          "claude-opus-5-5"
+        ],
+        "outputTokens": 30000,
+        "totalCost": 1.0,
+        "totalTokens": 20000
+      },
+      {
+        "cacheCreationTokens": 60000,
+        "cacheReadTokens": 70000,
+        "date": "2026-10-03",
+        "inputTokens": 80000,
+        "modelBreakdowns": [
+          {
+            "cost": 0.25,
+            "modelName": "claude-opus-5-5",
+            "totalTokens": 10000
+          }
+        ],
+        "modelsUsed": [
+          "claude-opus-5-5"
+        ],
+        "outputTokens": 20000,
+        "totalCost": 0.25,
+        "totalTokens": 10000
+      },
+      {
+        "cacheCreationTokens": 50000,
+        "cacheReadTokens": 60000,
+        "date": "2026-10-04",
+        "inputTokens": 70000,
+        "modelBreakdowns": [
+          {
+            "cost": 2.25,
+            "modelName": "claude-opus-5-5",
+            "totalTokens": 90000
+          }
+        ],
+        "modelsUsed": [
+          "claude-opus-5-5"
+        ],
+        "outputTokens": 10000,
+        "totalCost": 2.25,
+        "totalTokens": 90000
+      },
+      {
+        "cacheCreationTokens": 40000,
+        "cacheReadTokens": 50000,
+        "date": "2026-10-05",
+        "inputTokens": 60000,
+        "modelBreakdowns": [
+          {
+            "cost": 1.5,
+            "modelName": "claude-opus-5-5",
+            "totalTokens": 80000
+          },
+          {
+            "cost": 2.0,
+            "modelName": "claude-sonnet-5-5",
+            "totalTokens": 10000
+          }
+        ],
+        "modelsUsed": [
+          "claude-opus-5-5",
+          "claude-sonnet-5-5"
+        ],
+        "outputTokens": 20000,
+        "totalCost": 3.5,
+        "totalTokens": 90000
+      },
+      {
+        "cacheCreationTokens": 50000,
+        "cacheReadTokens": 60000,
+        "date": "2026-10-06",
+        "inputTokens": 70000,
+        "modelBreakdowns": [
+          {
+            "cost": 1.25,
+            "modelName": "claude-opus-5-5",
+            "totalTokens": 90000
+          }
+        ],
+        "modelsUsed": [
+          "claude-opus-5-5"
+        ],
+        "outputTokens": 10000,
+        "totalCost": 1.25,
+        "totalTokens": 90000
+      },
+      {
+        "cacheCreationTokens": 40000,
+        "cacheReadTokens": 50000,
+        "date": "2026-10-07",
+        "inputTokens": 60000,
+        "modelBreakdowns": [
+          {
+            "cost": 0.5,
+            "modelName": "claude-opus-5-5",
+            "totalTokens": 80000
+          }
+        ],
+        "modelsUsed": [
+          "claude-opus-5-5"
+        ],
+        "outputTokens": 90000,
+        "totalCost": 0.5,
+        "totalTokens": 80000
+      },
+      {
+        "cacheCreationTokens": 30000,
+        "cacheReadTokens": 40000,
+        "date": "2026-10-08",
+        "inputTokens": 50000,
+        "modelBreakdowns": [
+          {
+            "cost": 2.5,
+            "modelName": "claude-opus-5-5",
+            "totalTokens": 70000
+          }
+        ],
+        "modelsUsed": [
+          "claude-opus-5-5"
+        ],
+        "outputTokens": 80000,
+        "totalCost": 2.5,
+        "totalTokens": 70000
+      },
+      {
+        "cacheCreationTokens": 20000,
+        "cacheReadTokens": 30000,
+        "date": "2026-10-09",
+        "inputTokens": 40000,
+        "modelBreakdowns": [
+          {
+            "cost": 1.75,
+            "modelName": "claude-opus-5-5",
+            "totalTokens": 60000
+          },
+          {
+            "cost": 2.25,
+            "modelName": "claude-sonnet-5-5",
+            "totalTokens": 80000
+          },
+          {
+            "cost": 2.75,
+            "modelName": "claude-haiku-5-5",
+            "totalTokens": 10000
+          }
+        ],
+        "modelsUsed": [
+          "claude-haiku-5-5",
+          "claude-opus-5-5",
+          "claude-sonnet-5-5"
+        ],
+        "outputTokens": 20000,
+        "totalCost": 6.75,
+        "totalTokens": 150000
+      },
+      {
+        "cacheCreationTokens": 50000,
+        "cacheReadTokens": 60000,
+        "date": "2026-10-12",
+        "inputTokens": 70000,
+        "modelBreakdowns": [
+          {
+            "cost": 2.0,
+            "modelName": "claude-opus-5-5",
+            "totalTokens": 90000
+          },
+          {
+            "cost": 2.5,
+            "modelName": "claude-sonnet-5-5",
+            "totalTokens": 20000
+          },
+          {
+            "cost": 0.25,
+            "modelName": "claude-haiku-5-5",
+            "totalTokens": 40000
+          }
+        ],
+        "modelsUsed": [
+          "claude-haiku-5-5",
+          "claude-opus-5-5",
+          "claude-sonnet-5-5"
+        ],
+        "outputTokens": 50000,
+        "totalCost": 4.75,
+        "totalTokens": 150000
+      },
+      {
+        "cacheCreationTokens": 80000,
+        "cacheReadTokens": 90000,
+        "date": "2026-10-13",
+        "inputTokens": 10000,
+        "modelBreakdowns": [
+          {
+            "cost": 2.25,
+            "modelName": "claude-opus-5-5",
+            "totalTokens": 30000
+          },
+          {
+            "cost": 2.75,
+            "modelName": "claude-fable-5-1",
+            "totalTokens": 50000
+          }
+        ],
+        "modelsUsed": [
+          "claude-fable-5-1",
+          "claude-opus-5-5"
+        ],
+        "outputTokens": 60000,
+        "totalCost": 5.0,
+        "totalTokens": 80000
+      },
+      {
+        "cacheCreationTokens": 90000,
+        "cacheReadTokens": 10000,
+        "date": "2026-10-14",
+        "inputTokens": 20000,
+        "modelBreakdowns": [
+          {
+            "cost": 2.0,
+            "modelName": "claude-opus-5-5",
+            "totalTokens": 40000
+          }
+        ],
+        "modelsUsed": [
+          "claude-opus-5-5"
+        ],
+        "outputTokens": 50000,
+        "totalCost": 2.0,
+        "totalTokens": 40000
+      },
+      {
+        "cacheCreationTokens": 80000,
+        "cacheReadTokens": 90000,
+        "date": "2026-10-15",
+        "inputTokens": 10000,
+        "modelBreakdowns": [
+          {
+            "cost": 1.25,
+            "modelName": "claude-opus-5-5",
+            "totalTokens": 30000
+          }
+        ],
+        "modelsUsed": [
+          "claude-opus-5-5"
+        ],
+        "outputTokens": 40000,
+        "totalCost": 1.25,
+        "totalTokens": 30000
+      },
+      {
+        "cacheCreationTokens": 70000,
+        "cacheReadTokens": 80000,
+        "date": "2026-10-19",
+        "inputTokens": 90000,
+        "modelBreakdowns": [
+          {
+            "cost": 0.5,
+            "modelName": "claude-opus-5-5",
+            "totalTokens": 20000
+          },
+          {
+            "cost": 1.0,
+            "modelName": "claude-opus-5",
+            "totalTokens": 40000
+          },
+          {
+            "cost": 1.5,
+            "modelName": "claude-sonnet-5-5",
+            "totalTokens": 60000
+          },
+          {
+            "cost": 2.0,
+            "modelName": "claude-haiku-5-5",
+            "totalTokens": 80000
+          }
+        ],
+        "modelsUsed": [
+          "claude-haiku-5-5",
+          "claude-opus-5",
+          "claude-opus-5-5",
+          "claude-sonnet-5-5"
+        ],
+        "outputTokens": 90000,
+        "totalCost": 5.0,
+        "totalTokens": 200000
+      },
+      {
+        "cacheCreationTokens": 30000,
+        "cacheReadTokens": 40000,
+        "date": "2026-10-20",
+        "inputTokens": 50000,
+        "modelBreakdowns": [
+          {
+            "cost": 1.25,
+            "modelName": "claude-opus-5-5",
+            "totalTokens": 70000
+          },
+          {
+            "cost": 1.75,
+            "modelName": "claude-opus-5",
+            "totalTokens": 90000
+          },
+          {
+            "cost": 2.25,
+            "modelName": "claude-sonnet-5-5",
+            "totalTokens": 20000
+          }
+        ],
+        "modelsUsed": [
+          "claude-opus-5",
+          "claude-opus-5-5",
+          "claude-sonnet-5-5"
+        ],
+        "outputTokens": 30000,
+        "totalCost": 5.25,
+        "totalTokens": 180000
+      },
+      {
+        "cacheCreationTokens": 60000,
+        "cacheReadTokens": 70000,
+        "date": "2026-10-21",
+        "inputTokens": 80000,
+        "modelBreakdowns": [
+          {
+            "cost": 1.5,
+            "modelName": "claude-opus-5-5",
+            "totalTokens": 10000
+          },
+          {
+            "cost": 2.0,
+            "modelName": "claude-fable-5-1",
+            "totalTokens": 30000
+          }
+        ],
+        "modelsUsed": [
+          "claude-fable-5-1",
+          "claude-opus-5-5"
+        ],
+        "outputTokens": 40000,
+        "totalCost": 3.5,
+        "totalTokens": 40000
+      },
+      {
+        "cacheCreationTokens": 70000,
+        "cacheReadTokens": 80000,
+        "date": "2026-10-22",
+        "inputTokens": 90000,
+        "modelBreakdowns": [
+          {
+            "cost": 1.25,
+            "modelName": "claude-opus-5-5",
+            "totalTokens": 20000
+          },
+          {
+            "cost": 1.75,
+            "modelName": "claude-fable-5-1",
+            "totalTokens": 40000
+          }
+        ],
+        "modelsUsed": [
+          "claude-fable-5-1",
+          "claude-opus-5-5"
+        ],
+        "outputTokens": 50000,
+        "totalCost": 3.0,
+        "totalTokens": 60000
+      },
+      {
+        "cacheCreationTokens": 80000,
+        "cacheReadTokens": 90000,
+        "date": "2026-10-23",
+        "inputTokens": 10000,
+        "modelBreakdowns": [
+          {
+            "cost": 1.0,
+            "modelName": "claude-opus-5-5",
+            "totalTokens": 30000
+          },
+          {
+            "cost": 1.5,
+            "modelName": "claude-fable-5-1",
+            "totalTokens": 50000
+          }
+        ],
+        "modelsUsed": [
+          "claude-fable-5-1",
+          "claude-opus-5-5"
+        ],
+        "outputTokens": 60000,
+        "totalCost": 2.5,
+        "totalTokens": 80000
+      },
+      {
+        "cacheCreationTokens": 90000,
+        "cacheReadTokens": 10000,
+        "date": "2026-10-24",
+        "inputTokens": 20000,
+        "modelBreakdowns": [
+          {
+            "cost": 0.75,
+            "modelName": "claude-opus-5-5",
+            "totalTokens": 40000
+          },
+          {
+            "cost": 1.25,
+            "modelName": "claude-fable-5-1",
+            "totalTokens": 60000
+          },
+          {
+            "cost": 1.75,
+            "modelName": "claude-sonnet-5-5",
+            "totalTokens": 80000
+          },
+          {
+            "cost": 2.25,
+            "modelName": "claude-haiku-5-5",
+            "totalTokens": 10000
+          }
+        ],
+        "modelsUsed": [
+          "claude-fable-5-1",
+          "claude-haiku-5-5",
+          "claude-opus-5-5",
+          "claude-sonnet-5-5"
+        ],
+        "outputTokens": 20000,
+        "totalCost": 6.0,
+        "totalTokens": 190000
+      },
+      {
+        "cacheCreationTokens": 50000,
+        "cacheReadTokens": 60000,
+        "date": "2026-10-25",
+        "inputTokens": 70000,
+        "modelBreakdowns": [
+          {
+            "cost": 1.5,
+            "modelName": "claude-opus-5-5",
+            "totalTokens": 90000
+          },
+          {
+            "cost": 2.0,
+            "modelName": "claude-sonnet-5-5",
+            "totalTokens": 20000
+          },
+          {
+            "cost": 2.5,
+            "modelName": "claude-fable-5-1",
+            "totalTokens": 40000
+          },
+          {
+            "cost": 0.25,
+            "modelName": "claude-haiku-5-5",
+            "totalTokens": 60000
+          }
+        ],
+        "modelsUsed": [
+          "claude-fable-5-1",
+          "claude-haiku-5-5",
+          "claude-opus-5-5",
+          "claude-sonnet-5-5"
+        ],
+        "outputTokens": 70000,
+        "totalCost": 6.25,
+        "totalTokens": 210000
+      },
+      {
+        "cacheCreationTokens": 10000,
+        "cacheReadTokens": 20000,
+        "date": "2026-10-26",
+        "inputTokens": 30000,
+        "modelBreakdowns": [
+          {
+            "cost": 2.25,
+            "modelName": "claude-opus-5-5",
+            "totalTokens": 50000
+          },
+          {
+            "cost": 2.75,
+            "modelName": "claude-sonnet-5-5",
+            "totalTokens": 70000
+          }
+        ],
+        "modelsUsed": [
+          "claude-opus-5-5",
+          "claude-sonnet-5-5"
+        ],
+        "outputTokens": 80000,
+        "totalCost": 5.0,
+        "totalTokens": 120000
+      },
+      {
+        "cacheCreationTokens": 20000,
+        "cacheReadTokens": 30000,
+        "date": "2026-10-27",
+        "inputTokens": 40000,
+        "modelBreakdowns": [
+          {
+            "cost": 2.0,
+            "modelName": "claude-opus-5-5",
+            "totalTokens": 60000
+          },
+          {
+            "cost": 2.5,
+            "modelName": "claude-fable-5-1",
+            "totalTokens": 80000
+          },
+          {
+            "cost": 0.25,
+            "modelName": "claude-sonnet-5-5",
+            "totalTokens": 10000
+          }
+        ],
+        "modelsUsed": [
+          "claude-fable-5-1",
+          "claude-opus-5-5",
+          "claude-sonnet-5-5"
+        ],
+        "outputTokens": 20000,
+        "totalCost": 4.75,
+        "totalTokens": 150000
+      },
+      {
+        "cacheCreationTokens": 50000,
+        "cacheReadTokens": 60000,
+        "date": "2026-10-28",
+        "inputTokens": 70000,
+        "modelBreakdowns": [
+          {
+            "cost": 2.25,
+            "modelName": "claude-opus-5-5",
+            "totalTokens": 90000
+          },
+          {
+            "cost": 2.75,
+            "modelName": "claude-fable-5-1",
+            "totalTokens": 20000
+          },
+          {
+            "cost": 0.5,
+            "modelName": "claude-sonnet-5-5",
+            "totalTokens": 40000
+          }
+        ],
+        "modelsUsed": [
+          "claude-fable-5-1",
+          "claude-opus-5-5",
+          "claude-sonnet-5-5"
+        ],
+        "outputTokens": 50000,
+        "totalCost": 5.5,
+        "totalTokens": 150000
+      }
+    ],
+    "historyCoverageIsEstablished": true,
+    "historyDays": 30,
+    "historyLabel": "Last 30 days",
+    "last30DaysCostUSD": 87.0,
+    "last30DaysTokens": 2700000,
+    "projects": [],
+    "provenance": "listPriceEstimate",
+    "provider": "claude",
+    "reportingPeriod": "rolling:30",
+    "sessionCostUSD": 5.5,
+    "sessionTokens": 150000,
+    "source": "local",
+    "totals": {
+      "cacheCreationTokens": 1280000,
+      "cacheReadTokens": 1350000,
+      "coverage": {
+        "estimated": 0,
+        "priced": 25,
+        "unmetered": 0,
+        "unpriced": 0
+      },
+      "inputTokens": 1330000,
+      "outputTokens": 1130000,
+      "provenance": "listPriceEstimate",
+      "totalCost": 87.0,
+      "totalTokens": 2700000
+    },
+    "updatedAt": "2026-10-28T18:38:41Z"
+  },
+  {
+    "coverage": {
+      "estimated": 0,
+      "priced": 9,
+      "unmetered": 0,
+      "unpriced": 0
+    },
+    "currencyCode": "USD",
+    "daily": [
+      {
+        "cacheReadTokens": 90000,
+        "date": "2026-10-06",
+        "inputTokens": 10000,
+        "modelBreakdowns": [
+          {
+            "cost": 2.0,
+            "modelName": "gpt-6.1-sol",
+            "totalTokens": 30000
+          }
+        ],
+        "modelsUsed": [
+          "gpt-6.1-sol"
+        ],
+        "outputTokens": 40000,
+        "reasoningTokens": 50000,
+        "totalCost": 2.0,
+        "totalTokens": 30000
+      },
+      {
+        "cacheReadTokens": 80000,
+        "date": "2026-10-21",
+        "inputTokens": 90000,
+        "modelBreakdowns": [
+          {
+            "cost": 1.25,
+            "modelName": "gpt-6.1-sol",
+            "totalTokens": 20000
+          }
+        ],
+        "modelsUsed": [
+          "gpt-6.1-sol"
+        ],
+        "outputTokens": 30000,
+        "reasoningTokens": 40000,
+        "totalCost": 1.25,
+        "totalTokens": 20000
+      },
+      {
+        "cacheReadTokens": 70000,
+        "date": "2026-10-22",
+        "inputTokens": 80000,
+        "modelBreakdowns": [
+          {
+            "cost": 0.5,
+            "modelName": "gpt-6.1-sol",
+            "totalTokens": 10000
+          }
+        ],
+        "modelsUsed": [
+          "gpt-6.1-sol"
+        ],
+        "outputTokens": 20000,
+        "reasoningTokens": 30000,
+        "totalCost": 0.5,
+        "totalTokens": 10000
+      },
+      {
+        "cacheReadTokens": 60000,
+        "date": "2026-10-23",
+        "inputTokens": 70000,
+        "modelBreakdowns": [
+          {
+            "cost": 2.5,
+            "modelName": "gpt-6.1-sol",
+            "totalTokens": 90000
+          }
+        ],
+        "modelsUsed": [
+          "gpt-6.1-sol"
+        ],
+        "outputTokens": 10000,
+        "reasoningTokens": 20000,
+        "totalCost": 2.5,
+        "totalTokens": 90000
+      },
+      {
+        "cacheReadTokens": 50000,
+        "date": "2026-10-24",
+        "inputTokens": 60000,
+        "modelBreakdowns": [
+          {
+            "cost": 1.75,
+            "modelName": "gpt-6.1-sol",
+            "totalTokens": 80000
+          }
+        ],
+        "modelsUsed": [
+          "gpt-6.1-sol"
+        ],
+        "outputTokens": 90000,
+        "reasoningTokens": 10000,
+        "totalCost": 1.75,
+        "totalTokens": 80000
+      },
+      {
+        "cacheReadTokens": 40000,
+        "date": "2026-10-25",
+        "inputTokens": 50000,
+        "modelBreakdowns": [
+          {
+            "cost": 1.0,
+            "modelName": "gpt-6.1-sol",
+            "totalTokens": 70000
+          }
+        ],
+        "modelsUsed": [
+          "gpt-6.1-sol"
+        ],
+        "outputTokens": 80000,
+        "reasoningTokens": 90000,
+        "totalCost": 1.0,
+        "totalTokens": 70000
+      },
+      {
+        "cacheReadTokens": 30000,
+        "date": "2026-10-26",
+        "inputTokens": 40000,
+        "modelBreakdowns": [
+          {
+            "cost": 0.25,
+            "modelName": "gpt-6.1-sol",
+            "totalTokens": 60000
+          }
+        ],
+        "modelsUsed": [
+          "gpt-6.1-sol"
+        ],
+        "outputTokens": 70000,
+        "reasoningTokens": 80000,
+        "totalCost": 0.25,
+        "totalTokens": 60000
+      },
+      {
+        "cacheReadTokens": 20000,
+        "date": "2026-10-27",
+        "inputTokens": 30000,
+        "modelBreakdowns": [
+          {
+            "cost": 2.25,
+            "modelName": "gpt-6.1-sol",
+            "totalTokens": 50000
+          }
+        ],
+        "modelsUsed": [
+          "gpt-6.1-sol"
+        ],
+        "outputTokens": 60000,
+        "reasoningTokens": 70000,
+        "totalCost": 2.25,
+        "totalTokens": 50000
+      },
+      {
+        "cacheReadTokens": 10000,
+        "date": "2026-10-28",
+        "inputTokens": 20000,
+        "modelBreakdowns": [
+          {
+            "cost": 1.5,
+            "modelName": "gpt-6.1-sol",
+            "totalTokens": 40000
+          },
+          {
+            "cost": 2.0,
+            "modelName": "codex-auto-review",
+            "totalTokens": 60000
+          }
+        ],
+        "modelsUsed": [
+          "codex-auto-review",
+          "gpt-6.1-sol"
+        ],
+        "outputTokens": 70000,
+        "reasoningTokens": 80000,
+        "totalCost": 3.5,
+        "totalTokens": 100000
+      }
+    ],
+    "historyCoverageIsEstablished": true,
+    "historyDays": 30,
+    "historyLabel": "Last 30 days",
+    "last30DaysCostUSD": 15.0,
+    "last30DaysTokens": 510000,
+    "projects": [
+      {
+        "daily": [
+          {
+            "cacheReadTokens": 40000,
+            "date": "2026-10-26",
+            "inputTokens": 50000,
+            "modelBreakdowns": [
+              {
+                "cost": 1.75,
+                "modelName": "gpt-6.1-sol",
+                "totalTokens": 70000
+              }
+            ],
+            "modelsUsed": [
+              "gpt-6.1-sol"
+            ],
+            "outputTokens": 80000,
+            "reasoningTokens": 90000,
+            "totalCost": 1.75,
+            "totalTokens": 70000
+          },
+          {
+            "cacheReadTokens": 30000,
+            "date": "2026-10-27",
+            "inputTokens": 40000,
+            "modelBreakdowns": [
+              {
+                "cost": 1.0,
+                "modelName": "gpt-6.1-sol",
+                "totalTokens": 60000
+              }
+            ],
+            "modelsUsed": [
+              "gpt-6.1-sol"
+            ],
+            "outputTokens": 70000,
+            "reasoningTokens": 80000,
+            "totalCost": 1.0,
+            "totalTokens": 60000
+          },
+          {
+            "cacheReadTokens": 20000,
+            "date": "2026-10-28",
+            "inputTokens": 30000,
+            "modelBreakdowns": [
+              {
+                "cost": 0.25,
+                "modelName": "gpt-6.1-sol",
+                "totalTokens": 50000
+              }
+            ],
+            "modelsUsed": [
+              "gpt-6.1-sol"
+            ],
+            "outputTokens": 60000,
+            "reasoningTokens": 70000,
+            "totalCost": 0.25,
+            "totalTokens": 50000
+          }
+        ],
+        "modelBreakdowns": [
+          {
+            "cost": 1.75,
+            "modelName": "gpt-6.1-sol",
+            "totalTokens": 20000
+          }
+        ],
+        "name": "Project 11",
+        "path": "/Users/example/projects/project-18",
+        "sources": [
+          {
+            "daily": [
+              {
+                "cacheReadTokens": 30000,
+                "date": "2026-10-26",
+                "inputTokens": 40000,
+                "modelBreakdowns": [
+                  {
+                    "cost": 2.75,
+                    "modelName": "gpt-6.1-sol",
+                    "totalTokens": 60000
+                  }
+                ],
+                "modelsUsed": [
+                  "gpt-6.1-sol"
+                ],
+                "outputTokens": 70000,
+                "reasoningTokens": 80000,
+                "totalCost": 2.75,
+                "totalTokens": 60000
+              },
+              {
+                "cacheReadTokens": 20000,
+                "date": "2026-10-27",
+                "inputTokens": 30000,
+                "modelBreakdowns": [
+                  {
+                    "cost": 2.0,
+                    "modelName": "gpt-6.1-sol",
+                    "totalTokens": 50000
+                  }
+                ],
+                "modelsUsed": [
+                  "gpt-6.1-sol"
+                ],
+                "outputTokens": 60000,
+                "reasoningTokens": 70000,
+                "totalCost": 2.0,
+                "totalTokens": 50000
+              },
+              {
+                "cacheReadTokens": 10000,
+                "date": "2026-10-28",
+                "inputTokens": 20000,
+                "modelBreakdowns": [
+                  {
+                    "cost": 1.25,
+                    "modelName": "gpt-6.1-sol",
+                    "totalTokens": 40000
+                  }
+                ],
+                "modelsUsed": [
+                  "gpt-6.1-sol"
+                ],
+                "outputTokens": 50000,
+                "reasoningTokens": 60000,
+                "totalCost": 1.25,
+                "totalTokens": 40000
+              }
+            ],
+            "modelBreakdowns": [
+              {
+                "cost": 2.75,
+                "modelName": "gpt-6.1-sol",
+                "totalTokens": 10000
+              }
+            ],
+            "name": "Project 10",
+            "path": "/Users/example/projects/project-26",
+            "totalCost": 2.75,
+            "totalTokens": 10000
+          },
+          {
+            "daily": [
+              {
+                "cacheReadTokens": 40000,
+                "date": "2026-10-27",
+                "inputTokens": 50000,
+                "modelBreakdowns": [
+                  {
+                    "cost": 1.5,
+                    "modelName": "gpt-6.1-sol",
+                    "totalTokens": 70000
+                  }
+                ],
+                "modelsUsed": [
+                  "gpt-6.1-sol"
+                ],
+                "outputTokens": 80000,
+                "reasoningTokens": 90000,
+                "totalCost": 1.5,
+                "totalTokens": 70000
+              },
+              {
+                "cacheReadTokens": 30000,
+                "date": "2026-10-28",
+                "inputTokens": 40000,
+                "modelBreakdowns": [
+                  {
+                    "cost": 0.75,
+                    "modelName": "gpt-6.1-sol",
+                    "totalTokens": 60000
+                  }
+                ],
+                "modelsUsed": [
+                  "gpt-6.1-sol"
+                ],
+                "outputTokens": 70000,
+                "reasoningTokens": 80000,
+                "totalCost": 0.75,
+                "totalTokens": 60000
+              }
+            ],
+            "modelBreakdowns": [
+              {
+                "cost": 2.25,
+                "modelName": "gpt-6.1-sol",
+                "totalTokens": 30000
+              }
+            ],
+            "name": "Project 53",
+            "path": "/Users/example/projects/project-20",
+            "totalCost": 2.25,
+            "totalTokens": 30000
+          },
+          {
+            "daily": [
+              {
+                "cacheReadTokens": 60000,
+                "date": "2026-10-26",
+                "inputTokens": 70000,
+                "modelBreakdowns": [
+                  {
+                    "cost": 1.0,
+                    "modelName": "gpt-6.1-sol",
+                    "totalTokens": 90000
+                  }
+                ],
+                "modelsUsed": [
+                  "gpt-6.1-sol"
+                ],
+                "outputTokens": 10000,
+                "reasoningTokens": 20000,
+                "totalCost": 1.0,
+                "totalTokens": 90000
+              }
+            ],
+            "modelBreakdowns": [
+              {
+                "cost": 2.5,
+                "modelName": "gpt-6.1-sol",
+                "totalTokens": 60000
+              }
+            ],
+            "name": "Project 11",
+            "path": "/Users/example/projects/project-18",
+            "totalCost": 2.5,
+            "totalTokens": 60000
+          },
+          {
+            "daily": [
+              {
+                "cacheReadTokens": 90000,
+                "date": "2026-10-27",
+                "inputTokens": 10000,
+                "modelBreakdowns": [
+                  {
+                    "cost": 1.25,
+                    "modelName": "gpt-6.1-sol",
+                    "totalTokens": 30000
+                  }
+                ],
+                "modelsUsed": [
+                  "gpt-6.1-sol"
+                ],
+                "outputTokens": 40000,
+                "reasoningTokens": 50000,
+                "totalCost": 1.25,
+                "totalTokens": 30000
+              }
+            ],
+            "modelBreakdowns": [
+              {
+                "cost": 2.75,
+                "modelName": "gpt-6.1-sol",
+                "totalTokens": 90000
+              }
+            ],
+            "name": "Project 55",
+            "path": "/Users/example/projects/project-22",
+            "totalCost": 2.75,
+            "totalTokens": 90000
+          },
+          {
+            "daily": [
+              {
+                "cacheReadTokens": 30000,
+                "date": "2026-10-28",
+                "inputTokens": 40000,
+                "modelBreakdowns": [
+                  {
+                    "cost": 1.5,
+                    "modelName": "gpt-6.1-sol",
+                    "totalTokens": 60000
+                  }
+                ],
+                "modelsUsed": [
+                  "gpt-6.1-sol"
+                ],
+                "outputTokens": 70000,
+                "reasoningTokens": 80000,
+                "totalCost": 1.5,
+                "totalTokens": 60000
+              }
+            ],
+            "modelBreakdowns": [
+              {
+                "cost": 0.25,
+                "modelName": "gpt-6.1-sol",
+                "totalTokens": 30000
+              }
+            ],
+            "name": "Project 28",
+            "path": "/Users/example/projects/project-67",
+            "totalCost": 0.25,
+            "totalTokens": 30000
+          },
+          {
+            "daily": [
+              {
+                "cacheReadTokens": 60000,
+                "date": "2026-10-28",
+                "inputTokens": 70000,
+                "modelBreakdowns": [
+                  {
+                    "cost": 1.75,
+                    "modelName": "gpt-6.1-sol",
+                    "totalTokens": 90000
+                  }
+                ],
+                "modelsUsed": [
+                  "gpt-6.1-sol"
+                ],
+                "outputTokens": 10000,
+                "reasoningTokens": 20000,
+                "totalCost": 1.75,
+                "totalTokens": 90000
+              }
+            ],
+            "modelBreakdowns": [
+              {
+                "cost": 0.5,
+                "modelName": "gpt-6.1-sol",
+                "totalTokens": 60000
+              }
+            ],
+            "name": "Project 61",
+            "path": "/Users/example/projects/project-23",
+            "totalCost": 0.5,
+            "totalTokens": 60000
+          },
+          {
+            "daily": [
+              {
+                "cacheReadTokens": 90000,
+                "date": "2026-10-28",
+                "inputTokens": 10000,
+                "modelBreakdowns": [
+                  {
+                    "cost": 2.0,
+                    "modelName": "gpt-6.1-sol",
+                    "totalTokens": 30000
+                  }
+                ],
+                "modelsUsed": [
+                  "gpt-6.1-sol"
+                ],
+                "outputTokens": 40000,
+                "reasoningTokens": 50000,
+                "totalCost": 2.0,
+                "totalTokens": 30000
+              }
+            ],
+            "modelBreakdowns": [
+              {
+                "cost": 0.75,
+                "modelName": "gpt-6.1-sol",
+                "totalTokens": 90000
+              }
+            ],
+            "name": "Project 54",
+            "path": "/Users/example/projects/project-21",
+            "totalCost": 0.75,
+            "totalTokens": 90000
+          },
+          {
+            "daily": [
+              {
+                "cacheReadTokens": 30000,
+                "date": "2026-10-28",
+                "inputTokens": 40000,
+                "modelBreakdowns": [
+                  {
+                    "cost": 2.25,
+                    "modelName": "gpt-6.1-sol",
+                    "totalTokens": 60000
+                  }
+                ],
+                "modelsUsed": [
+                  "gpt-6.1-sol"
+                ],
+                "outputTokens": 70000,
+                "reasoningTokens": 80000,
+                "totalCost": 2.25,
+                "totalTokens": 60000
+              }
+            ],
+            "modelBreakdowns": [
+              {
+                "cost": 1.0,
+                "modelName": "gpt-6.1-sol",
+                "totalTokens": 30000
+              }
+            ],
+            "name": "Project 30",
+            "path": "/Users/example/projects/project-72",
+            "totalCost": 1.0,
+            "totalTokens": 30000
+          },
+          {
+            "daily": [
+              {
+                "cacheReadTokens": 60000,
+                "date": "2026-10-28",
+                "inputTokens": 70000,
+                "modelBreakdowns": [
+                  {
+                    "cost": 2.5,
+                    "modelName": "gpt-6.1-sol",
+                    "totalTokens": 90000
+                  }
+                ],
+                "modelsUsed": [
+                  "gpt-6.1-sol"
+                ],
+                "outputTokens": 10000,
+                "reasoningTokens": 20000,
+                "totalCost": 2.5,
+                "totalTokens": 90000
+              }
+            ],
+            "modelBreakdowns": [
+              {
+                "cost": 1.25,
+                "modelName": "gpt-6.1-sol",
+                "totalTokens": 60000
+              }
+            ],
+            "name": "Project 20",
+            "path": "/Users/example/projects/project-19",
+            "totalCost": 1.25,
+            "totalTokens": 60000
+          }
+        ],
+        "totalCost": 1.75,
+        "totalTokens": 20000
+      },
+      {
+        "daily": [
+          {
+            "cacheReadTokens": 20000,
+            "date": "2026-10-06",
+            "inputTokens": 30000,
+            "modelBreakdowns": [
+              {
+                "cost": 0.5,
+                "modelName": "gpt-6.1-sol",
+                "totalTokens": 50000
+              }
+            ],
+            "modelsUsed": [
+              "gpt-6.1-sol"
+            ],
+            "outputTokens": 60000,
+            "reasoningTokens": 70000,
+            "totalCost": 0.5,
+            "totalTokens": 50000
+          },
+          {
+            "cacheReadTokens": 10000,
+            "date": "2026-10-26",
+            "inputTokens": 20000,
+            "modelBreakdowns": [
+              {
+                "cost": 2.5,
+                "modelName": "gpt-6.1-sol",
+                "totalTokens": 40000
+              }
+            ],
+            "modelsUsed": [
+              "gpt-6.1-sol"
+            ],
+            "outputTokens": 50000,
+            "reasoningTokens": 60000,
+            "totalCost": 2.5,
+            "totalTokens": 40000
+          },
+          {
+            "cacheReadTokens": 90000,
+            "date": "2026-10-27",
+            "inputTokens": 10000,
+            "modelBreakdowns": [
+              {
+                "cost": 1.75,
+                "modelName": "gpt-6.1-sol",
+                "totalTokens": 30000
+              }
+            ],
+            "modelsUsed": [
+              "gpt-6.1-sol"
+            ],
+            "outputTokens": 40000,
+            "reasoningTokens": 50000,
+            "totalCost": 1.75,
+            "totalTokens": 30000
+          },
+          {
+            "cacheReadTokens": 80000,
+            "date": "2026-10-28",
+            "inputTokens": 90000,
+            "modelBreakdowns": [
+              {
+                "cost": 1.0,
+                "modelName": "gpt-6.1-sol",
+                "totalTokens": 20000
+              },
+              {
+                "cost": 1.5,
+                "modelName": "codex-auto-review",
+                "totalTokens": 40000
+              }
+            ],
+            "modelsUsed": [
+              "codex-auto-review",
+              "gpt-6.1-sol"
+            ],
+            "outputTokens": 50000,
+            "reasoningTokens": 60000,
+            "totalCost": 2.5,
+            "totalTokens": 60000
+          }
+        ],
+        "modelBreakdowns": [
+          {
+            "cost": 0.25,
+            "modelName": "gpt-6.1-sol",
+            "totalTokens": 10000
+          },
+          {
+            "cost": 0.75,
+            "modelName": "codex-auto-review",
+            "totalTokens": 30000
+          }
+        ],
+        "name": "Project 12",
+        "path": "/Users/example/projects/project-24",
+        "sources": [
+          {
+            "daily": [
+              {
+                "cacheReadTokens": 40000,
+                "date": "2026-10-28",
+                "inputTokens": 50000,
+                "modelBreakdowns": [
+                  {
+                    "cost": 1.75,
+                    "modelName": "gpt-6.1-sol",
+                    "totalTokens": 70000
+                  },
+                  {
+                    "cost": 2.25,
+                    "modelName": "codex-auto-review",
+                    "totalTokens": 90000
+                  }
+                ],
+                "modelsUsed": [
+                  "codex-auto-review",
+                  "gpt-6.1-sol"
+                ],
+                "outputTokens": 10000,
+                "reasoningTokens": 20000,
+                "totalCost": 4.0,
+                "totalTokens": 160000
+              }
+            ],
+            "modelBreakdowns": [
+              {
+                "cost": 1.0,
+                "modelName": "gpt-6.1-sol",
+                "totalTokens": 60000
+              },
+              {
+                "cost": 1.5,
+                "modelName": "codex-auto-review",
+                "totalTokens": 80000
+              }
+            ],
+            "name": "Project 12",
+            "path": "/Users/example/projects/project-06",
+            "totalCost": 2.5,
+            "totalTokens": 140000
+          },
+          {
+            "daily": [
+              {
+                "cacheReadTokens": 20000,
+                "date": "2026-10-28",
+                "inputTokens": 30000,
+                "modelBreakdowns": [
+                  {
+                    "cost": 0.25,
+                    "modelName": "gpt-6.1-sol",
+                    "totalTokens": 50000
+                  }
+                ],
+                "modelsUsed": [
+                  "gpt-6.1-sol"
+                ],
+                "outputTokens": 60000,
+                "reasoningTokens": 70000,
+                "totalCost": 0.25,
+                "totalTokens": 50000
+              }
+            ],
+            "modelBreakdowns": [
+              {
+                "cost": 1.75,
+                "modelName": "gpt-6.1-sol",
+                "totalTokens": 20000
+              }
+            ],
+            "name": "Project 18",
+            "path": "/Users/example/projects/project-25",
+            "totalCost": 1.75,
+            "totalTokens": 20000
+          },
+          {
+            "daily": [
+              {
+                "cacheReadTokens": 50000,
+                "date": "2026-10-26",
+                "inputTokens": 60000,
+                "modelBreakdowns": [
+                  {
+                    "cost": 0.5,
+                    "modelName": "gpt-6.1-sol",
+                    "totalTokens": 80000
+                  }
+                ],
+                "modelsUsed": [
+                  "gpt-6.1-sol"
+                ],
+                "outputTokens": 90000,
+                "reasoningTokens": 10000,
+                "totalCost": 0.5,
+                "totalTokens": 80000
+              }
+            ],
+            "modelBreakdowns": [
+              {
+                "cost": 2.0,
+                "modelName": "gpt-6.1-sol",
+                "totalTokens": 50000
+              }
+            ],
+            "name": "Project 12",
+            "path": "/Users/example/projects/project-07",
+            "totalCost": 2.0,
+            "totalTokens": 50000
+          },
+          {
+            "daily": [
+              {
+                "cacheReadTokens": 80000,
+                "date": "2026-10-28",
+                "inputTokens": 90000,
+                "modelBreakdowns": [
+                  {
+                    "cost": 0.75,
+                    "modelName": "gpt-6.1-sol",
+                    "totalTokens": 20000
+                  },
+                  {
+                    "cost": 1.25,
+                    "modelName": "codex-auto-review",
+                    "totalTokens": 40000
+                  }
+                ],
+                "modelsUsed": [
+                  "codex-auto-review",
+                  "gpt-6.1-sol"
+                ],
+                "outputTokens": 50000,
+                "reasoningTokens": 60000,
+                "totalCost": 2.0,
+                "totalTokens": 60000
+              }
+            ],
+            "modelBreakdowns": [
+              {
+                "cost": 2.75,
+                "modelName": "gpt-6.1-sol",
+                "totalTokens": 10000
+              },
+              {
+                "cost": 0.5,
+                "modelName": "codex-auto-review",
+                "totalTokens": 30000
+              }
+            ],
+            "name": "Project 12",
+            "path": "/Users/example/projects/project-11",
+            "totalCost": 3.25,
+            "totalTokens": 40000
+          },
+          {
+            "daily": [
+              {
+                "cacheReadTokens": 60000,
+                "date": "2026-10-06",
+                "inputTokens": 70000,
+                "modelBreakdowns": [
+                  {
+                    "cost": 2.0,
+                    "modelName": "gpt-6.1-sol",
+                    "totalTokens": 90000
+                  }
+                ],
+                "modelsUsed": [
+                  "gpt-6.1-sol"
+                ],
+                "outputTokens": 10000,
+                "reasoningTokens": 20000,
+                "totalCost": 2.0,
+                "totalTokens": 90000
+              }
+            ],
+            "modelBreakdowns": [
+              {
+                "cost": 0.75,
+                "modelName": "gpt-6.1-sol",
+                "totalTokens": 60000
+              }
+            ],
+            "name": "Project 12",
+            "path": "/Users/example/projects/project-24",
+            "totalCost": 0.75,
+            "totalTokens": 60000
+          },
+          {
+            "daily": [
+              {
+                "cacheReadTokens": 90000,
+                "date": "2026-10-26",
+                "inputTokens": 10000,
+                "modelBreakdowns": [
+                  {
+                    "cost": 2.25,
+                    "modelName": "gpt-6.1-sol",
+                    "totalTokens": 30000
+                  }
+                ],
+                "modelsUsed": [
+                  "gpt-6.1-sol"
+                ],
+                "outputTokens": 40000,
+                "reasoningTokens": 50000,
+                "totalCost": 2.25,
+                "totalTokens": 30000
+              }
+            ],
+            "modelBreakdowns": [
+              {
+                "cost": 1.0,
+                "modelName": "gpt-6.1-sol",
+                "totalTokens": 90000
+              }
+            ],
+            "name": "Project 12",
+            "path": "/Users/example/projects/project-03",
+            "totalCost": 1.0,
+            "totalTokens": 90000
+          },
+          {
+            "daily": [
+              {
+                "cacheReadTokens": 30000,
+                "date": "2026-10-28",
+                "inputTokens": 40000,
+                "modelBreakdowns": [
+                  {
+                    "cost": 2.5,
+                    "modelName": "gpt-6.1-sol",
+                    "totalTokens": 60000
+                  },
+                  {
+                    "cost": 0.25,
+                    "modelName": "codex-auto-review",
+                    "totalTokens": 80000
+                  }
+                ],
+                "modelsUsed": [
+                  "codex-auto-review",
+                  "gpt-6.1-sol"
+                ],
+                "outputTokens": 90000,
+                "reasoningTokens": 10000,
+                "totalCost": 2.75,
+                "totalTokens": 140000
+              }
+            ],
+            "modelBreakdowns": [
+              {
+                "cost": 1.75,
+                "modelName": "gpt-6.1-sol",
+                "totalTokens": 50000
+              },
+              {
+                "cost": 2.25,
+                "modelName": "codex-auto-review",
+                "totalTokens": 70000
+              }
+            ],
+            "name": "Project 12",
+            "path": "/Users/example/projects/project-10",
+            "totalCost": 4.0,
+            "totalTokens": 120000
+          },
+          {
+            "daily": [
+              {
+                "cacheReadTokens": 10000,
+                "date": "2026-10-26",
+                "inputTokens": 20000,
+                "modelBreakdowns": [
+                  {
+                    "cost": 1.0,
+                    "modelName": "gpt-6.1-sol",
+                    "totalTokens": 40000
+                  }
+                ],
+                "modelsUsed": [
+                  "gpt-6.1-sol"
+                ],
+                "outputTokens": 50000,
+                "reasoningTokens": 60000,
+                "totalCost": 1.0,
+                "totalTokens": 40000
+              }
+            ],
+            "modelBreakdowns": [
+              {
+                "cost": 2.5,
+                "modelName": "gpt-6.1-sol",
+                "totalTokens": 10000
+              }
+            ],
+            "name": "Project 12",
+            "path": "/Users/example/projects/project-09",
+            "totalCost": 2.5,
+            "totalTokens": 10000
+          },
+          {
+            "daily": [
+              {
+                "cacheReadTokens": 40000,
+                "date": "2026-10-26",
+                "inputTokens": 50000,
+                "modelBreakdowns": [
+                  {
+                    "cost": 1.25,
+                    "modelName": "gpt-6.1-sol",
+                    "totalTokens": 70000
+                  }
+                ],
+                "modelsUsed": [
+                  "gpt-6.1-sol"
+                ],
+                "outputTokens": 80000,
+                "reasoningTokens": 90000,
+                "totalCost": 1.25,
+                "totalTokens": 70000
+              }
+            ],
+            "modelBreakdowns": [
+              {
+                "cost": 2.75,
+                "modelName": "gpt-6.1-sol",
+                "totalTokens": 40000
+              }
+            ],
+            "name": "Project 12",
+            "path": "/Users/example/projects/project-01",
+            "totalCost": 2.75,
+            "totalTokens": 40000
+          },
+          {
+            "daily": [
+              {
+                "cacheReadTokens": 70000,
+                "date": "2026-10-27",
+                "inputTokens": 80000,
+                "modelBreakdowns": [
+                  {
+                    "cost": 1.5,
+                    "modelName": "gpt-6.1-sol",
+                    "totalTokens": 10000
+                  }
+                ],
+                "modelsUsed": [
+                  "gpt-6.1-sol"
+                ],
+                "outputTokens": 20000,
+                "reasoningTokens": 30000,
+                "totalCost": 1.5,
+                "totalTokens": 10000
+              }
+            ],
+            "modelBreakdowns": [
+              {
+                "cost": 0.25,
+                "modelName": "gpt-6.1-sol",
+                "totalTokens": 70000
+              }
+            ],
+            "name": "Project 12",
+            "path": "/Users/example/projects/project-12",
+            "totalCost": 0.25,
+            "totalTokens": 70000
+          },
+          {
+            "daily": [
+              {
+                "cacheReadTokens": 10000,
+                "date": "2026-10-27",
+                "inputTokens": 20000,
+                "modelBreakdowns": [
+                  {
+                    "cost": 1.75,
+                    "modelName": "gpt-6.1-sol",
+                    "totalTokens": 40000
+                  }
+                ],
+                "modelsUsed": [
+                  "gpt-6.1-sol"
+                ],
+                "outputTokens": 50000,
+                "reasoningTokens": 60000,
+                "totalCost": 1.75,
+                "totalTokens": 40000
+              }
+            ],
+            "modelBreakdowns": [
+              {
+                "cost": 0.5,
+                "modelName": "gpt-6.1-sol",
+                "totalTokens": 10000
+              }
+            ],
+            "name": "Project 12",
+            "path": "/Users/example/projects/project-05",
+            "totalCost": 0.5,
+            "totalTokens": 10000
+          },
+          {
+            "daily": [
+              {
+                "cacheReadTokens": 40000,
+                "date": "2026-10-27",
+                "inputTokens": 50000,
+                "modelBreakdowns": [
+                  {
+                    "cost": 2.0,
+                    "modelName": "gpt-6.1-sol",
+                    "totalTokens": 70000
+                  }
+                ],
+                "modelsUsed": [
+                  "gpt-6.1-sol"
+                ],
+                "outputTokens": 80000,
+                "reasoningTokens": 90000,
+                "totalCost": 2.0,
+                "totalTokens": 70000
+              }
+            ],
+            "modelBreakdowns": [
+              {
+                "cost": 0.75,
+                "modelName": "gpt-6.1-sol",
+                "totalTokens": 40000
+              }
+            ],
+            "name": "Project 12",
+            "path": "/Users/example/projects/project-08",
+            "totalCost": 0.75,
+            "totalTokens": 40000
+          },
+          {
+            "daily": [
+              {
+                "cacheReadTokens": 70000,
+                "date": "2026-10-28",
+                "inputTokens": 80000,
+                "modelBreakdowns": [
+                  {
+                    "cost": 2.25,
+                    "modelName": "gpt-6.1-sol",
+                    "totalTokens": 10000
+                  }
+                ],
+                "modelsUsed": [
+                  "gpt-6.1-sol"
+                ],
+                "outputTokens": 20000,
+                "reasoningTokens": 30000,
+                "totalCost": 2.25,
+                "totalTokens": 10000
+              }
+            ],
+            "modelBreakdowns": [
+              {
+                "cost": 1.0,
+                "modelName": "gpt-6.1-sol",
+                "totalTokens": 70000
+              }
+            ],
+            "name": "Project 12",
+            "path": "/Users/example/projects/project-04",
+            "totalCost": 1.0,
+            "totalTokens": 70000
+          },
+          {
+            "daily": [
+              {
+                "cacheReadTokens": 10000,
+                "date": "2026-10-27",
+                "inputTokens": 20000,
+                "modelBreakdowns": [
+                  {
+                    "cost": 2.5,
+                    "modelName": "gpt-6.1-sol",
+                    "totalTokens": 40000
+                  }
+                ],
+                "modelsUsed": [
+                  "gpt-6.1-sol"
+                ],
+                "outputTokens": 50000,
+                "reasoningTokens": 60000,
+                "totalCost": 2.5,
+                "totalTokens": 40000
+              }
+            ],
+            "modelBreakdowns": [
+              {
+                "cost": 1.25,
+                "modelName": "gpt-6.1-sol",
+                "totalTokens": 10000
+              }
+            ],
+            "name": "Project 12",
+            "path": "/Users/example/projects/project-02",
+            "totalCost": 1.25,
+            "totalTokens": 10000
+          }
+        ],
+        "totalCost": 1.0,
+        "totalTokens": 40000
+      },
+      {
+        "daily": [
+          {
+            "cacheReadTokens": 60000,
+            "date": "2026-10-23",
+            "inputTokens": 70000,
+            "modelBreakdowns": [
+              {
+                "cost": 0.5,
+                "modelName": "gpt-6.1-sol",
+                "totalTokens": 90000
+              }
+            ],
+            "modelsUsed": [
+              "gpt-6.1-sol"
+            ],
+            "outputTokens": 10000,
+            "reasoningTokens": 20000,
+            "totalCost": 0.5,
+            "totalTokens": 90000
+          },
+          {
+            "cacheReadTokens": 50000,
+            "date": "2026-10-24",
+            "inputTokens": 60000,
+            "modelBreakdowns": [
+              {
+                "cost": 2.5,
+                "modelName": "gpt-6.1-sol",
+                "totalTokens": 80000
+              }
+            ],
+            "modelsUsed": [
+              "gpt-6.1-sol"
+            ],
+            "outputTokens": 90000,
+            "reasoningTokens": 10000,
+            "totalCost": 2.5,
+            "totalTokens": 80000
+          }
+        ],
+        "modelBreakdowns": [
+          {
+            "cost": 1.25,
+            "modelName": "gpt-6.1-sol",
+            "totalTokens": 50000
+          }
+        ],
+        "name": "Project 04",
+        "path": "/Users/example/projects/project-13",
+        "sources": [
+          {
+            "daily": [
+              {
+                "cacheReadTokens": 60000,
+                "date": "2026-10-24",
+                "inputTokens": 70000,
+                "modelBreakdowns": [
+                  {
+                    "cost": 2.25,
+                    "modelName": "gpt-6.1-sol",
+                    "totalTokens": 90000
+                  }
+                ],
+                "modelsUsed": [
+                  "gpt-6.1-sol"
+                ],
+                "outputTokens": 10000,
+                "reasoningTokens": 20000,
+                "totalCost": 2.25,
+                "totalTokens": 90000
+              }
+            ],
+            "modelBreakdowns": [
+              {
+                "cost": 1.0,
+                "modelName": "gpt-6.1-sol",
+                "totalTokens": 60000
+              }
+            ],
+            "name": "Project 23",
+            "path": "/Users/example/projects/project-15",
+            "totalCost": 1.0,
+            "totalTokens": 60000
+          },
+          {
+            "daily": [
+              {
+                "cacheReadTokens": 90000,
+                "date": "2026-10-24",
+                "inputTokens": 10000,
+                "modelBreakdowns": [
+                  {
+                    "cost": 2.5,
+                    "modelName": "gpt-6.1-sol",
+                    "totalTokens": 30000
+                  }
+                ],
+                "modelsUsed": [
+                  "gpt-6.1-sol"
+                ],
+                "outputTokens": 40000,
+                "reasoningTokens": 50000,
+                "totalCost": 2.5,
+                "totalTokens": 30000
+              }
+            ],
+            "modelBreakdowns": [
+              {
+                "cost": 1.25,
+                "modelName": "gpt-6.1-sol",
+                "totalTokens": 90000
+              }
+            ],
+            "name": "Project 24",
+            "path": "/Users/example/projects/project-16",
+            "totalCost": 1.25,
+            "totalTokens": 90000
+          },
+          {
+            "daily": [
+              {
+                "cacheReadTokens": 30000,
+                "date": "2026-10-23",
+                "inputTokens": 40000,
+                "modelBreakdowns": [
+                  {
+                    "cost": 2.75,
+                    "modelName": "gpt-6.1-sol",
+                    "totalTokens": 60000
+                  }
+                ],
+                "modelsUsed": [
+                  "gpt-6.1-sol"
+                ],
+                "outputTokens": 70000,
+                "reasoningTokens": 80000,
+                "totalCost": 2.75,
+                "totalTokens": 60000
+              }
+            ],
+            "modelBreakdowns": [
+              {
+                "cost": 1.5,
+                "modelName": "gpt-6.1-sol",
+                "totalTokens": 30000
+              }
+            ],
+            "name": "Project 04",
+            "path": "/Users/example/projects/project-13",
+            "totalCost": 1.5,
+            "totalTokens": 30000
+          }
+        ],
+        "totalCost": 1.25,
+        "totalTokens": 50000
+      },
+      {
+        "daily": [
+          {
+            "cacheReadTokens": 80000,
+            "date": "2026-10-25",
+            "inputTokens": 90000,
+            "modelBreakdowns": [
+              {
+                "cost": 0.75,
+                "modelName": "gpt-6.1-sol",
+                "totalTokens": 20000
+              }
+            ],
+            "modelsUsed": [
+              "gpt-6.1-sol"
+            ],
+            "outputTokens": 30000,
+            "reasoningTokens": 40000,
+            "totalCost": 0.75,
+            "totalTokens": 20000
+          }
+        ],
+        "modelBreakdowns": [
+          {
+            "cost": 2.25,
+            "modelName": "gpt-6.1-sol",
+            "totalTokens": 80000
+          }
+        ],
+        "name": "Project 13",
+        "path": "/Users/example/projects/project-33",
+        "sources": [
+          {
+            "daily": [
+              {
+                "cacheReadTokens": 90000,
+                "date": "2026-10-25",
+                "inputTokens": 10000,
+                "modelBreakdowns": [
+                  {
+                    "cost": 0.5,
+                    "modelName": "gpt-6.1-sol",
+                    "totalTokens": 30000
+                  }
+                ],
+                "modelsUsed": [
+                  "gpt-6.1-sol"
+                ],
+                "outputTokens": 40000,
+                "reasoningTokens": 50000,
+                "totalCost": 0.5,
+                "totalTokens": 30000
+              }
+            ],
+            "modelBreakdowns": [
+              {
+                "cost": 2.0,
+                "modelName": "gpt-6.1-sol",
+                "totalTokens": 90000
+              }
+            ],
+            "name": "Project 52",
+            "path": "/Users/example/projects/project-33",
+            "totalCost": 2.0,
+            "totalTokens": 90000
+          }
+        ],
+        "totalCost": 2.25,
+        "totalTokens": 80000
+      },
+      {
+        "daily": [
+          {
+            "cacheReadTokens": 50000,
+            "date": "2026-10-25",
+            "inputTokens": 60000,
+            "modelBreakdowns": [
+              {
+                "cost": 1.25,
+                "modelName": "gpt-6.1-sol",
+                "totalTokens": 80000
+              }
+            ],
+            "modelsUsed": [
+              "gpt-6.1-sol"
+            ],
+            "outputTokens": 90000,
+            "reasoningTokens": 10000,
+            "totalCost": 1.25,
+            "totalTokens": 80000
+          }
+        ],
+        "modelBreakdowns": [
+          {
+            "cost": 2.75,
+            "modelName": "gpt-6.1-sol",
+            "totalTokens": 50000
+          }
+        ],
+        "name": "Project 19",
+        "path": "/Users/example/projects/project-14",
+        "sources": [
+          {
+            "daily": [
+              {
+                "cacheReadTokens": 60000,
+                "date": "2026-10-25",
+                "inputTokens": 70000,
+                "modelBreakdowns": [
+                  {
+                    "cost": 1.0,
+                    "modelName": "gpt-6.1-sol",
+                    "totalTokens": 90000
+                  }
+                ],
+                "modelsUsed": [
+                  "gpt-6.1-sol"
+                ],
+                "outputTokens": 10000,
+                "reasoningTokens": 20000,
+                "totalCost": 1.0,
+                "totalTokens": 90000
+              }
+            ],
+            "modelBreakdowns": [
+              {
+                "cost": 2.5,
+                "modelName": "gpt-6.1-sol",
+                "totalTokens": 60000
+              }
+            ],
+            "name": "Project 19",
+            "path": "/Users/example/projects/project-14",
+            "totalCost": 2.5,
+            "totalTokens": 60000
+          }
+        ],
+        "totalCost": 2.75,
+        "totalTokens": 50000
+      },
+      {
+        "daily": [
+          {
+            "cacheReadTokens": 20000,
+            "date": "2026-10-25",
+            "inputTokens": 30000,
+            "modelBreakdowns": [
+              {
+                "cost": 1.75,
+                "modelName": "gpt-6.1-sol",
+                "totalTokens": 50000
+              }
+            ],
+            "modelsUsed": [
+              "gpt-6.1-sol"
+            ],
+            "outputTokens": 60000,
+            "reasoningTokens": 70000,
+            "totalCost": 1.75,
+            "totalTokens": 50000
+          },
+          {
+            "cacheReadTokens": 10000,
+            "date": "2026-10-26",
+            "inputTokens": 20000,
+            "modelBreakdowns": [
+              {
+                "cost": 1.0,
+                "modelName": "gpt-6.1-sol",
+                "totalTokens": 40000
+              }
+            ],
+            "modelsUsed": [
+              "gpt-6.1-sol"
+            ],
+            "outputTokens": 50000,
+            "reasoningTokens": 60000,
+            "totalCost": 1.0,
+            "totalTokens": 40000
+          }
+        ],
+        "modelBreakdowns": [
+          {
+            "cost": 2.5,
+            "modelName": "gpt-6.1-sol",
+            "totalTokens": 10000
+          }
+        ],
+        "name": "Project 50",
+        "path": "/Users/example/projects/project-52",
+        "sources": [
+          {
+            "daily": [
+              {
+                "cacheReadTokens": 20000,
+                "date": "2026-10-25",
+                "inputTokens": 30000,
+                "modelBreakdowns": [
+                  {
+                    "cost": 0.75,
+                    "modelName": "gpt-6.1-sol",
+                    "totalTokens": 50000
+                  }
+                ],
+                "modelsUsed": [
+                  "gpt-6.1-sol"
+                ],
+                "outputTokens": 60000,
+                "reasoningTokens": 70000,
+                "totalCost": 0.75,
+                "totalTokens": 50000
+              },
+              {
+                "cacheReadTokens": 10000,
+                "date": "2026-10-26",
+                "inputTokens": 20000,
+                "modelBreakdowns": [
+                  {
+                    "cost": 2.75,
+                    "modelName": "gpt-6.1-sol",
+                    "totalTokens": 40000
+                  }
+                ],
+                "modelsUsed": [
+                  "gpt-6.1-sol"
+                ],
+                "outputTokens": 50000,
+                "reasoningTokens": 60000,
+                "totalCost": 2.75,
+                "totalTokens": 40000
+              }
+            ],
+            "modelBreakdowns": [
+              {
+                "cost": 1.5,
+                "modelName": "gpt-6.1-sol",
+                "totalTokens": 10000
+              }
+            ],
+            "name": "Project 50",
+            "path": "/Users/example/projects/project-52",
+            "totalCost": 1.5,
+            "totalTokens": 10000
+          }
+        ],
+        "totalCost": 2.5,
+        "totalTokens": 10000
+      },
+      {
+        "daily": [
+          {
+            "cacheReadTokens": 60000,
+            "date": "2026-10-28",
+            "inputTokens": 70000,
+            "modelBreakdowns": [
+              {
+                "cost": 0.75,
+                "modelName": "gpt-6.1-sol",
+                "totalTokens": 90000
+              }
+            ],
+            "modelsUsed": [
+              "gpt-6.1-sol"
+            ],
+            "outputTokens": 10000,
+            "reasoningTokens": 20000,
+            "totalCost": 0.75,
+            "totalTokens": 90000
+          }
+        ],
+        "modelBreakdowns": [
+          {
+            "cost": 2.25,
+            "modelName": "gpt-6.1-sol",
+            "totalTokens": 60000
+          }
+        ],
+        "name": "Project 60",
+        "path": "/Users/example/projects/project-71",
+        "sources": [
+          {
+            "daily": [
+              {
+                "cacheReadTokens": 70000,
+                "date": "2026-10-28",
+                "inputTokens": 80000,
+                "modelBreakdowns": [
+                  {
+                    "cost": 0.5,
+                    "modelName": "gpt-6.1-sol",
+                    "totalTokens": 10000
+                  }
+                ],
+                "modelsUsed": [
+                  "gpt-6.1-sol"
+                ],
+                "outputTokens": 20000,
+                "reasoningTokens": 30000,
+                "totalCost": 0.5,
+                "totalTokens": 10000
+              }
+            ],
+            "modelBreakdowns": [
+              {
+                "cost": 2.0,
+                "modelName": "gpt-6.1-sol",
+                "totalTokens": 70000
+              }
+            ],
+            "name": "Project 60",
+            "path": "/Users/example/projects/project-71",
+            "totalCost": 2.0,
+            "totalTokens": 70000
+          }
+        ],
+        "totalCost": 2.25,
+        "totalTokens": 60000
+      },
+      {
+        "daily": [
+          {
+            "cacheReadTokens": 30000,
+            "date": "2026-10-24",
+            "inputTokens": 40000,
+            "modelBreakdowns": [
+              {
+                "cost": 1.25,
+                "modelName": "gpt-6.1-sol",
+                "totalTokens": 60000
+              }
+            ],
+            "modelsUsed": [
+              "gpt-6.1-sol"
+            ],
+            "outputTokens": 70000,
+            "reasoningTokens": 80000,
+            "totalCost": 1.25,
+            "totalTokens": 60000
+          }
+        ],
+        "modelBreakdowns": [
+          {
+            "cost": 2.75,
+            "modelName": "gpt-6.1-sol",
+            "totalTokens": 30000
+          }
+        ],
+        "name": "Project 43",
+        "path": "/Users/example/projects/project-45",
+        "sources": [
+          {
+            "daily": [
+              {
+                "cacheReadTokens": 40000,
+                "date": "2026-10-24",
+                "inputTokens": 50000,
+                "modelBreakdowns": [
+                  {
+                    "cost": 1.0,
+                    "modelName": "gpt-6.1-sol",
+                    "totalTokens": 70000
+                  }
+                ],
+                "modelsUsed": [
+                  "gpt-6.1-sol"
+                ],
+                "outputTokens": 80000,
+                "reasoningTokens": 90000,
+                "totalCost": 1.0,
+                "totalTokens": 70000
+              }
+            ],
+            "modelBreakdowns": [
+              {
+                "cost": 2.5,
+                "modelName": "gpt-6.1-sol",
+                "totalTokens": 40000
+              }
+            ],
+            "name": "Project 43",
+            "path": "/Users/example/projects/project-45",
+            "totalCost": 2.5,
+            "totalTokens": 40000
+          }
+        ],
+        "totalCost": 2.75,
+        "totalTokens": 30000
+      },
+      {
+        "daily": [
+          {
+            "cacheReadTokens": 90000,
+            "date": "2026-10-26",
+            "inputTokens": 10000,
+            "modelBreakdowns": [
+              {
+                "cost": 1.75,
+                "modelName": "gpt-6.1-sol",
+                "totalTokens": 30000
+              }
+            ],
+            "modelsUsed": [
+              "gpt-6.1-sol"
+            ],
+            "outputTokens": 40000,
+            "reasoningTokens": 50000,
+            "totalCost": 1.75,
+            "totalTokens": 30000
+          }
+        ],
+        "modelBreakdowns": [
+          {
+            "cost": 0.5,
+            "modelName": "gpt-6.1-sol",
+            "totalTokens": 90000
+          }
+        ],
+        "name": "Project 27",
+        "path": "/Users/example/projects/project-56",
+        "sources": [
+          {
+            "daily": [
+              {
+                "cacheReadTokens": 10000,
+                "date": "2026-10-26",
+                "inputTokens": 20000,
+                "modelBreakdowns": [
+                  {
+                    "cost": 1.5,
+                    "modelName": "gpt-6.1-sol",
+                    "totalTokens": 40000
+                  }
+                ],
+                "modelsUsed": [
+                  "gpt-6.1-sol"
+                ],
+                "outputTokens": 50000,
+                "reasoningTokens": 60000,
+                "totalCost": 1.5,
+                "totalTokens": 40000
+              }
+            ],
+            "modelBreakdowns": [
+              {
+                "cost": 0.25,
+                "modelName": "gpt-6.1-sol",
+                "totalTokens": 10000
+              }
+            ],
+            "name": "Project 27",
+            "path": "/Users/example/projects/project-56",
+            "totalCost": 0.25,
+            "totalTokens": 10000
+          }
+        ],
+        "totalCost": 0.5,
+        "totalTokens": 90000
+      },
+      {
+        "daily": [
+          {
+            "cacheReadTokens": 60000,
+            "date": "2026-10-28",
+            "inputTokens": 70000,
+            "modelBreakdowns": [
+              {
+                "cost": 2.25,
+                "modelName": "gpt-6.1-sol",
+                "totalTokens": 90000
+              }
+            ],
+            "modelsUsed": [
+              "gpt-6.1-sol"
+            ],
+            "outputTokens": 10000,
+            "reasoningTokens": 20000,
+            "totalCost": 2.25,
+            "totalTokens": 90000
+          }
+        ],
+        "modelBreakdowns": [
+          {
+            "cost": 1.0,
+            "modelName": "gpt-6.1-sol",
+            "totalTokens": 60000
+          }
+        ],
+        "name": "Project 32",
+        "path": "/Users/example/projects/project-55",
+        "sources": [
+          {
+            "daily": [
+              {
+                "cacheReadTokens": 70000,
+                "date": "2026-10-28",
+                "inputTokens": 80000,
+                "modelBreakdowns": [
+                  {
+                    "cost": 2.0,
+                    "modelName": "gpt-6.1-sol",
+                    "totalTokens": 10000
+                  }
+                ],
+                "modelsUsed": [
+                  "gpt-6.1-sol"
+                ],
+                "outputTokens": 20000,
+                "reasoningTokens": 30000,
+                "totalCost": 2.0,
+                "totalTokens": 10000
+              }
+            ],
+            "modelBreakdowns": [
+              {
+                "cost": 0.75,
+                "modelName": "gpt-6.1-sol",
+                "totalTokens": 70000
+              }
+            ],
+            "name": "Project 32",
+            "path": "/Users/example/projects/project-55",
+            "totalCost": 0.75,
+            "totalTokens": 70000
+          }
+        ],
+        "totalCost": 1.0,
+        "totalTokens": 60000
+      },
+      {
+        "daily": [
+          {
+            "cacheReadTokens": 30000,
+            "date": "2026-10-23",
+            "inputTokens": 40000,
+            "modelBreakdowns": [
+              {
+                "cost": 2.75,
+                "modelName": "gpt-6.1-sol",
+                "totalTokens": 60000
+              }
+            ],
+            "modelsUsed": [
+              "gpt-6.1-sol"
+            ],
+            "outputTokens": 70000,
+            "reasoningTokens": 80000,
+            "totalCost": 2.75,
+            "totalTokens": 60000
+          }
+        ],
+        "modelBreakdowns": [
+          {
+            "cost": 1.5,
+            "modelName": "gpt-6.1-sol",
+            "totalTokens": 30000
+          }
+        ],
+        "name": "Project 42",
+        "path": "/Users/example/projects/project-44",
+        "sources": [
+          {
+            "daily": [
+              {
+                "cacheReadTokens": 40000,
+                "date": "2026-10-23",
+                "inputTokens": 50000,
+                "modelBreakdowns": [
+                  {
+                    "cost": 2.5,
+                    "modelName": "gpt-6.1-sol",
+                    "totalTokens": 70000
+                  }
+                ],
+                "modelsUsed": [
+                  "gpt-6.1-sol"
+                ],
+                "outputTokens": 80000,
+                "reasoningTokens": 90000,
+                "totalCost": 2.5,
+                "totalTokens": 70000
+              }
+            ],
+            "modelBreakdowns": [
+              {
+                "cost": 1.25,
+                "modelName": "gpt-6.1-sol",
+                "totalTokens": 40000
+              }
+            ],
+            "name": "Project 42",
+            "path": "/Users/example/projects/project-44",
+            "totalCost": 1.25,
+            "totalTokens": 40000
+          }
+        ],
+        "totalCost": 1.5,
+        "totalTokens": 30000
+      },
+      {
+        "daily": [
+          {
+            "cacheReadTokens": 90000,
+            "date": "2026-10-24",
+            "inputTokens": 10000,
+            "modelBreakdowns": [
+              {
+                "cost": 0.5,
+                "modelName": "gpt-6.1-sol",
+                "totalTokens": 30000
+              }
+            ],
+            "modelsUsed": [
+              "gpt-6.1-sol"
+            ],
+            "outputTokens": 40000,
+            "reasoningTokens": 50000,
+            "totalCost": 0.5,
+            "totalTokens": 30000
+          }
+        ],
+        "modelBreakdowns": [
+          {
+            "cost": 2.0,
+            "modelName": "gpt-6.1-sol",
+            "totalTokens": 90000
+          }
+        ],
+        "name": "Project 44",
+        "path": "/Users/example/projects/project-46",
+        "sources": [
+          {
+            "daily": [
+              {
+                "cacheReadTokens": 10000,
+                "date": "2026-10-24",
+                "inputTokens": 20000,
+                "modelBreakdowns": [
+                  {
+                    "cost": 0.25,
+                    "modelName": "gpt-6.1-sol",
+                    "totalTokens": 40000
+                  }
+                ],
+                "modelsUsed": [
+                  "gpt-6.1-sol"
+                ],
+                "outputTokens": 50000,
+                "reasoningTokens": 60000,
+                "totalCost": 0.25,
+                "totalTokens": 40000
+              }
+            ],
+            "modelBreakdowns": [
+              {
+                "cost": 1.75,
+                "modelName": "gpt-6.1-sol",
+                "totalTokens": 10000
+              }
+            ],
+            "name": "Project 44",
+            "path": "/Users/example/projects/project-46",
+            "totalCost": 1.75,
+            "totalTokens": 10000
+          }
+        ],
+        "totalCost": 2.0,
+        "totalTokens": 90000
+      },
+      {
+        "daily": [
+          {
+            "cacheReadTokens": 60000,
+            "date": "2026-10-23",
+            "inputTokens": 70000,
+            "modelBreakdowns": [
+              {
+                "cost": 1.0,
+                "modelName": "gpt-6.1-sol",
+                "totalTokens": 90000
+              }
+            ],
+            "modelsUsed": [
+              "gpt-6.1-sol"
+            ],
+            "outputTokens": 10000,
+            "reasoningTokens": 20000,
+            "totalCost": 1.0,
+            "totalTokens": 90000
+          }
+        ],
+        "modelBreakdowns": [
+          {
+            "cost": 2.5,
+            "modelName": "gpt-6.1-sol",
+            "totalTokens": 60000
+          }
+        ],
+        "name": "Project 40",
+        "path": "/Users/example/projects/project-42",
+        "sources": [
+          {
+            "daily": [
+              {
+                "cacheReadTokens": 70000,
+                "date": "2026-10-23",
+                "inputTokens": 80000,
+                "modelBreakdowns": [
+                  {
+                    "cost": 0.75,
+                    "modelName": "gpt-6.1-sol",
+                    "totalTokens": 10000
+                  }
+                ],
+                "modelsUsed": [
+                  "gpt-6.1-sol"
+                ],
+                "outputTokens": 20000,
+                "reasoningTokens": 30000,
+                "totalCost": 0.75,
+                "totalTokens": 10000
+              }
+            ],
+            "modelBreakdowns": [
+              {
+                "cost": 2.25,
+                "modelName": "gpt-6.1-sol",
+                "totalTokens": 70000
+              }
+            ],
+            "name": "Project 40",
+            "path": "/Users/example/projects/project-42",
+            "totalCost": 2.25,
+            "totalTokens": 70000
+          }
+        ],
+        "totalCost": 2.5,
+        "totalTokens": 60000
+      },
+      {
+        "daily": [
+          {
+            "cacheReadTokens": 30000,
+            "date": "2026-10-23",
+            "inputTokens": 40000,
+            "modelBreakdowns": [
+              {
+                "cost": 1.5,
+                "modelName": "gpt-6.1-sol",
+                "totalTokens": 60000
+              }
+            ],
+            "modelsUsed": [
+              "gpt-6.1-sol"
+            ],
+            "outputTokens": 70000,
+            "reasoningTokens": 80000,
+            "totalCost": 1.5,
+            "totalTokens": 60000
+          }
+        ],
+        "modelBreakdowns": [
+          {
+            "cost": 0.25,
+            "modelName": "gpt-6.1-sol",
+            "totalTokens": 30000
+          }
+        ],
+        "name": "Project 39",
+        "path": "/Users/example/projects/project-41",
+        "sources": [
+          {
+            "daily": [
+              {
+                "cacheReadTokens": 40000,
+                "date": "2026-10-23",
+                "inputTokens": 50000,
+                "modelBreakdowns": [
+                  {
+                    "cost": 1.25,
+                    "modelName": "gpt-6.1-sol",
+                    "totalTokens": 70000
+                  }
+                ],
+                "modelsUsed": [
+                  "gpt-6.1-sol"
+                ],
+                "outputTokens": 80000,
+                "reasoningTokens": 90000,
+                "totalCost": 1.25,
+                "totalTokens": 70000
+              }
+            ],
+            "modelBreakdowns": [
+              {
+                "cost": 2.75,
+                "modelName": "gpt-6.1-sol",
+                "totalTokens": 40000
+              }
+            ],
+            "name": "Project 39",
+            "path": "/Users/example/projects/project-41",
+            "totalCost": 2.75,
+            "totalTokens": 40000
+          }
+        ],
+        "totalCost": 0.25,
+        "totalTokens": 30000
+      },
+      {
+        "daily": [
+          {
+            "cacheReadTokens": 90000,
+            "date": "2026-10-24",
+            "inputTokens": 10000,
+            "modelBreakdowns": [
+              {
+                "cost": 2.0,
+                "modelName": "gpt-6.1-sol",
+                "totalTokens": 30000
+              }
+            ],
+            "modelsUsed": [
+              "gpt-6.1-sol"
+            ],
+            "outputTokens": 40000,
+            "reasoningTokens": 50000,
+            "totalCost": 2.0,
+            "totalTokens": 30000
+          }
+        ],
+        "modelBreakdowns": [
+          {
+            "cost": 0.75,
+            "modelName": "gpt-6.1-sol",
+            "totalTokens": 90000
+          }
+        ],
+        "name": "Project 29",
+        "path": "/Users/example/projects/project-36",
+        "sources": [
+          {
+            "daily": [
+              {
+                "cacheReadTokens": 10000,
+                "date": "2026-10-24",
+                "inputTokens": 20000,
+                "modelBreakdowns": [
+                  {
+                    "cost": 1.75,
+                    "modelName": "gpt-6.1-sol",
+                    "totalTokens": 40000
+                  }
+                ],
+                "modelsUsed": [
+                  "gpt-6.1-sol"
+                ],
+                "outputTokens": 50000,
+                "reasoningTokens": 60000,
+                "totalCost": 1.75,
+                "totalTokens": 40000
+              }
+            ],
+            "modelBreakdowns": [
+              {
+                "cost": 0.5,
+                "modelName": "gpt-6.1-sol",
+                "totalTokens": 10000
+              }
+            ],
+            "name": "Project 29",
+            "path": "/Users/example/projects/project-36",
+            "totalCost": 0.5,
+            "totalTokens": 10000
+          }
+        ],
+        "totalCost": 0.75,
+        "totalTokens": 90000
+      },
+      {
+        "daily": [
+          {
+            "cacheReadTokens": 60000,
+            "date": "2026-10-22",
+            "inputTokens": 70000,
+            "modelBreakdowns": [
+              {
+                "cost": 2.5,
+                "modelName": "gpt-6.1-sol",
+                "totalTokens": 90000
+              }
+            ],
+            "modelsUsed": [
+              "gpt-6.1-sol"
+            ],
+            "outputTokens": 10000,
+            "reasoningTokens": 20000,
+            "totalCost": 2.5,
+            "totalTokens": 90000
+          }
+        ],
+        "modelBreakdowns": [
+          {
+            "cost": 1.25,
+            "modelName": "gpt-6.1-sol",
+            "totalTokens": 60000
+          }
+        ],
+        "name": "Project 34",
+        "path": "/Users/example/projects/project-58",
+        "sources": [
+          {
+            "daily": [
+              {
+                "cacheReadTokens": 70000,
+                "date": "2026-10-22",
+                "inputTokens": 80000,
+                "modelBreakdowns": [
+                  {
+                    "cost": 2.25,
+                    "modelName": "gpt-6.1-sol",
+                    "totalTokens": 10000
+                  }
+                ],
+                "modelsUsed": [
+                  "gpt-6.1-sol"
+                ],
+                "outputTokens": 20000,
+                "reasoningTokens": 30000,
+                "totalCost": 2.25,
+                "totalTokens": 10000
+              }
+            ],
+            "modelBreakdowns": [
+              {
+                "cost": 1.0,
+                "modelName": "gpt-6.1-sol",
+                "totalTokens": 70000
+              }
+            ],
+            "name": "Project 34",
+            "path": "/Users/example/projects/project-58",
+            "totalCost": 1.0,
+            "totalTokens": 70000
+          }
+        ],
+        "totalCost": 1.25,
+        "totalTokens": 60000
+      },
+      {
+        "daily": [
+          {
+            "cacheReadTokens": 30000,
+            "date": "2026-10-23",
+            "inputTokens": 40000,
+            "modelBreakdowns": [
+              {
+                "cost": 0.25,
+                "modelName": "gpt-6.1-sol",
+                "totalTokens": 60000
+              }
+            ],
+            "modelsUsed": [
+              "gpt-6.1-sol"
+            ],
+            "outputTokens": 70000,
+            "reasoningTokens": 80000,
+            "totalCost": 0.25,
+            "totalTokens": 60000
+          }
+        ],
+        "modelBreakdowns": [
+          {
+            "cost": 1.75,
+            "modelName": "gpt-6.1-sol",
+            "totalTokens": 30000
+          }
+        ],
+        "name": "Project 41",
+        "path": "/Users/example/projects/project-43",
+        "sources": [
+          {
+            "daily": [
+              {
+                "cacheReadTokens": 40000,
+                "date": "2026-10-23",
+                "inputTokens": 50000,
+                "modelBreakdowns": [
+                  {
+                    "cost": 2.75,
+                    "modelName": "gpt-6.1-sol",
+                    "totalTokens": 70000
+                  }
+                ],
+                "modelsUsed": [
+                  "gpt-6.1-sol"
+                ],
+                "outputTokens": 80000,
+                "reasoningTokens": 90000,
+                "totalCost": 2.75,
+                "totalTokens": 70000
+              }
+            ],
+            "modelBreakdowns": [
+              {
+                "cost": 1.5,
+                "modelName": "gpt-6.1-sol",
+                "totalTokens": 40000
+              }
+            ],
+            "name": "Project 41",
+            "path": "/Users/example/projects/project-43",
+            "totalCost": 1.5,
+            "totalTokens": 40000
+          }
+        ],
+        "totalCost": 1.75,
+        "totalTokens": 30000
+      },
+      {
+        "daily": [
+          {
+            "cacheReadTokens": 90000,
+            "date": "2026-10-26",
+            "inputTokens": 10000,
+            "modelBreakdowns": [
+              {
+                "cost": 0.75,
+                "modelName": "gpt-6.1-sol",
+                "totalTokens": 30000
+              }
+            ],
+            "modelsUsed": [
+              "gpt-6.1-sol"
+            ],
+            "outputTokens": 40000,
+            "reasoningTokens": 50000,
+            "totalCost": 0.75,
+            "totalTokens": 30000
+          }
+        ],
+        "modelBreakdowns": [
+          {
+            "cost": 2.25,
+            "modelName": "gpt-6.1-sol",
+            "totalTokens": 90000
+          }
+        ],
+        "name": "Project 22",
+        "path": "/Users/example/projects/project-64",
+        "sources": [
+          {
+            "daily": [
+              {
+                "cacheReadTokens": 10000,
+                "date": "2026-10-26",
+                "inputTokens": 20000,
+                "modelBreakdowns": [
+                  {
+                    "cost": 0.5,
+                    "modelName": "gpt-6.1-sol",
+                    "totalTokens": 40000
+                  }
+                ],
+                "modelsUsed": [
+                  "gpt-6.1-sol"
+                ],
+                "outputTokens": 50000,
+                "reasoningTokens": 60000,
+                "totalCost": 0.5,
+                "totalTokens": 40000
+              }
+            ],
+            "modelBreakdowns": [
+              {
+                "cost": 2.0,
+                "modelName": "gpt-6.1-sol",
+                "totalTokens": 10000
+              }
+            ],
+            "name": "Project 22",
+            "path": "/Users/example/projects/project-64",
+            "totalCost": 2.0,
+            "totalTokens": 10000
+          }
+        ],
+        "totalCost": 2.25,
+        "totalTokens": 90000
+      },
+      {
+        "daily": [
+          {
+            "cacheReadTokens": 60000,
+            "date": "2026-10-28",
+            "inputTokens": 70000,
+            "modelBreakdowns": [
+              {
+                "cost": 1.25,
+                "modelName": "gpt-6.1-sol",
+                "totalTokens": 90000
+              }
+            ],
+            "modelsUsed": [
+              "gpt-6.1-sol"
+            ],
+            "outputTokens": 10000,
+            "reasoningTokens": 20000,
+            "totalCost": 1.25,
+            "totalTokens": 90000
+          }
+        ],
+        "modelBreakdowns": [
+          {
+            "cost": 2.75,
+            "modelName": "gpt-6.1-sol",
+            "totalTokens": 60000
+          }
+        ],
+        "name": "Project 16",
+        "path": "/Users/example/projects/project-69",
+        "sources": [
+          {
+            "daily": [
+              {
+                "cacheReadTokens": 70000,
+                "date": "2026-10-28",
+                "inputTokens": 80000,
+                "modelBreakdowns": [
+                  {
+                    "cost": 1.0,
+                    "modelName": "gpt-6.1-sol",
+                    "totalTokens": 10000
+                  }
+                ],
+                "modelsUsed": [
+                  "gpt-6.1-sol"
+                ],
+                "outputTokens": 20000,
+                "reasoningTokens": 30000,
+                "totalCost": 1.0,
+                "totalTokens": 10000
+              }
+            ],
+            "modelBreakdowns": [
+              {
+                "cost": 2.5,
+                "modelName": "gpt-6.1-sol",
+                "totalTokens": 70000
+              }
+            ],
+            "name": "Project 16",
+            "path": "/Users/example/projects/project-69",
+            "totalCost": 2.5,
+            "totalTokens": 70000
+          }
+        ],
+        "totalCost": 2.75,
+        "totalTokens": 60000
+      },
+      {
+        "daily": [
+          {
+            "cacheReadTokens": 30000,
+            "date": "2026-10-26",
+            "inputTokens": 40000,
+            "modelBreakdowns": [
+              {
+                "cost": 1.75,
+                "modelName": "gpt-6.1-sol",
+                "totalTokens": 60000
+              }
+            ],
+            "modelsUsed": [
+              "gpt-6.1-sol"
+            ],
+            "outputTokens": 70000,
+            "reasoningTokens": 80000,
+            "totalCost": 1.75,
+            "totalTokens": 60000
+          }
+        ],
+        "modelBreakdowns": [
+          {
+            "cost": 0.5,
+            "modelName": "gpt-6.1-sol",
+            "totalTokens": 30000
+          }
+        ],
+        "name": "Project 28",
+        "path": "/Users/example/projects/project-53",
+        "sources": [
+          {
+            "daily": [
+              {
+                "cacheReadTokens": 40000,
+                "date": "2026-10-26",
+                "inputTokens": 50000,
+                "modelBreakdowns": [
+                  {
+                    "cost": 1.5,
+                    "modelName": "gpt-6.1-sol",
+                    "totalTokens": 70000
+                  }
+                ],
+                "modelsUsed": [
+                  "gpt-6.1-sol"
+                ],
+                "outputTokens": 80000,
+                "reasoningTokens": 90000,
+                "totalCost": 1.5,
+                "totalTokens": 70000
+              }
+            ],
+            "modelBreakdowns": [
+              {
+                "cost": 0.25,
+                "modelName": "gpt-6.1-sol",
+                "totalTokens": 40000
+              }
+            ],
+            "name": "Project 28",
+            "path": "/Users/example/projects/project-53",
+            "totalCost": 0.25,
+            "totalTokens": 40000
+          }
+        ],
+        "totalCost": 0.5,
+        "totalTokens": 30000
+      },
+      {
+        "daily": [
+          {
+            "cacheReadTokens": 90000,
+            "date": "2026-10-25",
+            "inputTokens": 10000,
+            "modelBreakdowns": [
+              {
+                "cost": 2.25,
+                "modelName": "gpt-6.1-sol",
+                "totalTokens": 30000
+              }
+            ],
+            "modelsUsed": [
+              "gpt-6.1-sol"
+            ],
+            "outputTokens": 40000,
+            "reasoningTokens": 50000,
+            "totalCost": 2.25,
+            "totalTokens": 30000
+          }
+        ],
+        "modelBreakdowns": [
+          {
+            "cost": 1.0,
+            "modelName": "gpt-6.1-sol",
+            "totalTokens": 90000
+          }
+        ],
+        "name": "Project 49",
+        "path": "/Users/example/projects/project-51",
+        "sources": [
+          {
+            "daily": [
+              {
+                "cacheReadTokens": 10000,
+                "date": "2026-10-25",
+                "inputTokens": 20000,
+                "modelBreakdowns": [
+                  {
+                    "cost": 2.0,
+                    "modelName": "gpt-6.1-sol",
+                    "totalTokens": 40000
+                  }
+                ],
+                "modelsUsed": [
+                  "gpt-6.1-sol"
+                ],
+                "outputTokens": 50000,
+                "reasoningTokens": 60000,
+                "totalCost": 2.0,
+                "totalTokens": 40000
+              }
+            ],
+            "modelBreakdowns": [
+              {
+                "cost": 0.75,
+                "modelName": "gpt-6.1-sol",
+                "totalTokens": 10000
+              }
+            ],
+            "name": "Project 49",
+            "path": "/Users/example/projects/project-51",
+            "totalCost": 0.75,
+            "totalTokens": 10000
+          }
+        ],
+        "totalCost": 1.0,
+        "totalTokens": 90000
+      },
+      {
+        "daily": [
+          {
+            "cacheReadTokens": 60000,
+            "date": "2026-10-23",
+            "inputTokens": 70000,
+            "modelBreakdowns": [
+              {
+                "cost": 2.75,
+                "modelName": "gpt-6.1-sol",
+                "totalTokens": 90000
+              }
+            ],
+            "modelsUsed": [
+              "gpt-6.1-sol"
+            ],
+            "outputTokens": 10000,
+            "reasoningTokens": 20000,
+            "totalCost": 2.75,
+            "totalTokens": 90000
+          }
+        ],
+        "modelBreakdowns": [
+          {
+            "cost": 1.5,
+            "modelName": "gpt-6.1-sol",
+            "totalTokens": 60000
+          }
+        ],
+        "name": "Project 37",
+        "path": "/Users/example/projects/project-39",
+        "sources": [
+          {
+            "daily": [
+              {
+                "cacheReadTokens": 70000,
+                "date": "2026-10-23",
+                "inputTokens": 80000,
+                "modelBreakdowns": [
+                  {
+                    "cost": 2.5,
+                    "modelName": "gpt-6.1-sol",
+                    "totalTokens": 10000
+                  }
+                ],
+                "modelsUsed": [
+                  "gpt-6.1-sol"
+                ],
+                "outputTokens": 20000,
+                "reasoningTokens": 30000,
+                "totalCost": 2.5,
+                "totalTokens": 10000
+              }
+            ],
+            "modelBreakdowns": [
+              {
+                "cost": 1.25,
+                "modelName": "gpt-6.1-sol",
+                "totalTokens": 70000
+              }
+            ],
+            "name": "Project 37",
+            "path": "/Users/example/projects/project-39",
+            "totalCost": 1.25,
+            "totalTokens": 70000
+          }
+        ],
+        "totalCost": 1.5,
+        "totalTokens": 60000
+      },
+      {
+        "daily": [
+          {
+            "cacheReadTokens": 30000,
+            "date": "2026-10-26",
+            "inputTokens": 40000,
+            "modelBreakdowns": [
+              {
+                "cost": 0.5,
+                "modelName": "gpt-6.1-sol",
+                "totalTokens": 60000
+              }
+            ],
+            "modelsUsed": [
+              "gpt-6.1-sol"
+            ],
+            "outputTokens": 70000,
+            "reasoningTokens": 80000,
+            "totalCost": 0.5,
+            "totalTokens": 60000
+          }
+        ],
+        "modelBreakdowns": [
+          {
+            "cost": 2.0,
+            "modelName": "gpt-6.1-sol",
+            "totalTokens": 30000
+          }
+        ],
+        "name": "Project 15",
+        "path": "/Users/example/projects/project-59",
+        "sources": [
+          {
+            "daily": [
+              {
+                "cacheReadTokens": 40000,
+                "date": "2026-10-26",
+                "inputTokens": 50000,
+                "modelBreakdowns": [
+                  {
+                    "cost": 0.25,
+                    "modelName": "gpt-6.1-sol",
+                    "totalTokens": 70000
+                  }
+                ],
+                "modelsUsed": [
+                  "gpt-6.1-sol"
+                ],
+                "outputTokens": 80000,
+                "reasoningTokens": 90000,
+                "totalCost": 0.25,
+                "totalTokens": 70000
+              }
+            ],
+            "modelBreakdowns": [
+              {
+                "cost": 1.75,
+                "modelName": "gpt-6.1-sol",
+                "totalTokens": 40000
+              }
+            ],
+            "name": "Project 15",
+            "path": "/Users/example/projects/project-59",
+            "totalCost": 1.75,
+            "totalTokens": 40000
+          }
+        ],
+        "totalCost": 2.0,
+        "totalTokens": 30000
+      },
+      {
+        "daily": [
+          {
+            "cacheReadTokens": 90000,
+            "date": "2026-10-23",
+            "inputTokens": 10000,
+            "modelBreakdowns": [
+              {
+                "cost": 1.0,
+                "modelName": "gpt-6.1-sol",
+                "totalTokens": 30000
+              }
+            ],
+            "modelsUsed": [
+              "gpt-6.1-sol"
+            ],
+            "outputTokens": 40000,
+            "reasoningTokens": 50000,
+            "totalCost": 1.0,
+            "totalTokens": 30000
+          }
+        ],
+        "modelBreakdowns": [
+          {
+            "cost": 2.5,
+            "modelName": "gpt-6.1-sol",
+            "totalTokens": 90000
+          }
+        ],
+        "name": "Project 35",
+        "path": "/Users/example/projects/project-37",
+        "sources": [
+          {
+            "daily": [
+              {
+                "cacheReadTokens": 10000,
+                "date": "2026-10-23",
+                "inputTokens": 20000,
+                "modelBreakdowns": [
+                  {
+                    "cost": 0.75,
+                    "modelName": "gpt-6.1-sol",
+                    "totalTokens": 40000
+                  }
+                ],
+                "modelsUsed": [
+                  "gpt-6.1-sol"
+                ],
+                "outputTokens": 50000,
+                "reasoningTokens": 60000,
+                "totalCost": 0.75,
+                "totalTokens": 40000
+              }
+            ],
+            "modelBreakdowns": [
+              {
+                "cost": 2.25,
+                "modelName": "gpt-6.1-sol",
+                "totalTokens": 10000
+              }
+            ],
+            "name": "Project 35",
+            "path": "/Users/example/projects/project-37",
+            "totalCost": 2.25,
+            "totalTokens": 10000
+          }
+        ],
+        "totalCost": 2.5,
+        "totalTokens": 90000
+      },
+      {
+        "daily": [
+          {
+            "cacheReadTokens": 60000,
+            "date": "2026-10-23",
+            "inputTokens": 70000,
+            "modelBreakdowns": [
+              {
+                "cost": 1.5,
+                "modelName": "gpt-6.1-sol",
+                "totalTokens": 90000
+              }
+            ],
+            "modelsUsed": [
+              "gpt-6.1-sol"
+            ],
+            "outputTokens": 10000,
+            "reasoningTokens": 20000,
+            "totalCost": 1.5,
+            "totalTokens": 90000
+          }
+        ],
+        "modelBreakdowns": [
+          {
+            "cost": 0.25,
+            "modelName": "gpt-6.1-sol",
+            "totalTokens": 60000
+          }
+        ],
+        "name": "Project 38",
+        "path": "/Users/example/projects/project-40",
+        "sources": [
+          {
+            "daily": [
+              {
+                "cacheReadTokens": 70000,
+                "date": "2026-10-23",
+                "inputTokens": 80000,
+                "modelBreakdowns": [
+                  {
+                    "cost": 1.25,
+                    "modelName": "gpt-6.1-sol",
+                    "totalTokens": 10000
+                  }
+                ],
+                "modelsUsed": [
+                  "gpt-6.1-sol"
+                ],
+                "outputTokens": 20000,
+                "reasoningTokens": 30000,
+                "totalCost": 1.25,
+                "totalTokens": 10000
+              }
+            ],
+            "modelBreakdowns": [
+              {
+                "cost": 2.75,
+                "modelName": "gpt-6.1-sol",
+                "totalTokens": 70000
+              }
+            ],
+            "name": "Project 38",
+            "path": "/Users/example/projects/project-40",
+            "totalCost": 2.75,
+            "totalTokens": 70000
+          }
+        ],
+        "totalCost": 0.25,
+        "totalTokens": 60000
+      },
+      {
+        "daily": [
+          {
+            "cacheReadTokens": 30000,
+            "date": "2026-10-26",
+            "inputTokens": 40000,
+            "modelBreakdowns": [
+              {
+                "cost": 2.0,
+                "modelName": "gpt-6.1-sol",
+                "totalTokens": 60000
+              }
+            ],
+            "modelsUsed": [
+              "gpt-6.1-sol"
+            ],
+            "outputTokens": 70000,
+            "reasoningTokens": 80000,
+            "totalCost": 2.0,
+            "totalTokens": 60000
+          }
+        ],
+        "modelBreakdowns": [
+          {
+            "cost": 0.75,
+            "modelName": "gpt-6.1-sol",
+            "totalTokens": 30000
+          }
+        ],
+        "name": "Project 22",
+        "path": "/Users/example/projects/project-62",
+        "sources": [
+          {
+            "daily": [
+              {
+                "cacheReadTokens": 40000,
+                "date": "2026-10-26",
+                "inputTokens": 50000,
+                "modelBreakdowns": [
+                  {
+                    "cost": 1.75,
+                    "modelName": "gpt-6.1-sol",
+                    "totalTokens": 70000
+                  }
+                ],
+                "modelsUsed": [
+                  "gpt-6.1-sol"
+                ],
+                "outputTokens": 80000,
+                "reasoningTokens": 90000,
+                "totalCost": 1.75,
+                "totalTokens": 70000
+              }
+            ],
+            "modelBreakdowns": [
+              {
+                "cost": 0.5,
+                "modelName": "gpt-6.1-sol",
+                "totalTokens": 40000
+              }
+            ],
+            "name": "Project 22",
+            "path": "/Users/example/projects/project-62",
+            "totalCost": 0.5,
+            "totalTokens": 40000
+          }
+        ],
+        "totalCost": 0.75,
+        "totalTokens": 30000
+      },
+      {
+        "daily": [
+          {
+            "cacheReadTokens": 90000,
+            "date": "2026-10-27",
+            "inputTokens": 10000,
+            "modelBreakdowns": [
+              {
+                "cost": 2.5,
+                "modelName": "gpt-6.1-sol",
+                "totalTokens": 30000
+              }
+            ],
+            "modelsUsed": [
+              "gpt-6.1-sol"
+            ],
+            "outputTokens": 40000,
+            "reasoningTokens": 50000,
+            "totalCost": 2.5,
+            "totalTokens": 30000
+          }
+        ],
+        "modelBreakdowns": [
+          {
+            "cost": 1.25,
+            "modelName": "gpt-6.1-sol",
+            "totalTokens": 90000
+          }
+        ],
+        "name": "Project 22",
+        "path": "/Users/example/projects/project-76",
+        "sources": [
+          {
+            "daily": [
+              {
+                "cacheReadTokens": 10000,
+                "date": "2026-10-27",
+                "inputTokens": 20000,
+                "modelBreakdowns": [
+                  {
+                    "cost": 2.25,
+                    "modelName": "gpt-6.1-sol",
+                    "totalTokens": 40000
+                  }
+                ],
+                "modelsUsed": [
+                  "gpt-6.1-sol"
+                ],
+                "outputTokens": 50000,
+                "reasoningTokens": 60000,
+                "totalCost": 2.25,
+                "totalTokens": 40000
+              }
+            ],
+            "modelBreakdowns": [
+              {
+                "cost": 1.0,
+                "modelName": "gpt-6.1-sol",
+                "totalTokens": 10000
+              }
+            ],
+            "name": "Project 22",
+            "path": "/Users/example/projects/project-76",
+            "totalCost": 1.0,
+            "totalTokens": 10000
+          }
+        ],
+        "totalCost": 1.25,
+        "totalTokens": 90000
+      },
+      {
+        "daily": [
+          {
+            "cacheReadTokens": 60000,
+            "date": "2026-10-23",
+            "inputTokens": 70000,
+            "modelBreakdowns": [
+              {
+                "cost": 0.25,
+                "modelName": "gpt-6.1-sol",
+                "totalTokens": 90000
+              }
+            ],
+            "modelsUsed": [
+              "gpt-6.1-sol"
+            ],
+            "outputTokens": 10000,
+            "reasoningTokens": 20000,
+            "totalCost": 0.25,
+            "totalTokens": 90000
+          }
+        ],
+        "modelBreakdowns": [
+          {
+            "cost": 1.75,
+            "modelName": "gpt-6.1-sol",
+            "totalTokens": 60000
+          }
+        ],
+        "name": "Project 36",
+        "path": "/Users/example/projects/project-38",
+        "sources": [
+          {
+            "daily": [
+              {
+                "cacheReadTokens": 70000,
+                "date": "2026-10-23",
+                "inputTokens": 80000,
+                "modelBreakdowns": [
+                  {
+                    "cost": 2.75,
+                    "modelName": "gpt-6.1-sol",
+                    "totalTokens": 10000
+                  }
+                ],
+                "modelsUsed": [
+                  "gpt-6.1-sol"
+                ],
+                "outputTokens": 20000,
+                "reasoningTokens": 30000,
+                "totalCost": 2.75,
+                "totalTokens": 10000
+              }
+            ],
+            "modelBreakdowns": [
+              {
+                "cost": 1.5,
+                "modelName": "gpt-6.1-sol",
+                "totalTokens": 70000
+              }
+            ],
+            "name": "Project 36",
+            "path": "/Users/example/projects/project-38",
+            "totalCost": 1.5,
+            "totalTokens": 70000
+          }
+        ],
+        "totalCost": 1.75,
+        "totalTokens": 60000
+      },
+      {
+        "daily": [
+          {
+            "cacheReadTokens": 30000,
+            "date": "2026-10-25",
+            "inputTokens": 40000,
+            "modelBreakdowns": [
+              {
+                "cost": 0.75,
+                "modelName": "gpt-6.1-sol",
+                "totalTokens": 60000
+              }
+            ],
+            "modelsUsed": [
+              "gpt-6.1-sol"
+            ],
+            "outputTokens": 70000,
+            "reasoningTokens": 80000,
+            "totalCost": 0.75,
+            "totalTokens": 60000
+          }
+        ],
+        "modelBreakdowns": [
+          {
+            "cost": 2.25,
+            "modelName": "gpt-6.1-sol",
+            "totalTokens": 30000
+          }
+        ],
+        "name": "Project 22",
+        "path": "/Users/example/projects/project-65",
+        "sources": [
+          {
+            "daily": [
+              {
+                "cacheReadTokens": 40000,
+                "date": "2026-10-25",
+                "inputTokens": 50000,
+                "modelBreakdowns": [
+                  {
+                    "cost": 0.5,
+                    "modelName": "gpt-6.1-sol",
+                    "totalTokens": 70000
+                  }
+                ],
+                "modelsUsed": [
+                  "gpt-6.1-sol"
+                ],
+                "outputTokens": 80000,
+                "reasoningTokens": 90000,
+                "totalCost": 0.5,
+                "totalTokens": 70000
+              }
+            ],
+            "modelBreakdowns": [
+              {
+                "cost": 2.0,
+                "modelName": "gpt-6.1-sol",
+                "totalTokens": 40000
+              }
+            ],
+            "name": "Project 22",
+            "path": "/Users/example/projects/project-65",
+            "totalCost": 2.0,
+            "totalTokens": 40000
+          }
+        ],
+        "totalCost": 2.25,
+        "totalTokens": 30000
+      },
+      {
+        "daily": [
+          {
+            "cacheReadTokens": 90000,
+            "date": "2026-10-28",
+            "inputTokens": 10000,
+            "modelBreakdowns": [
+              {
+                "cost": 1.25,
+                "modelName": "gpt-6.1-sol",
+                "totalTokens": 30000
+              }
+            ],
+            "modelsUsed": [
+              "gpt-6.1-sol"
+            ],
+            "outputTokens": 40000,
+            "reasoningTokens": 50000,
+            "totalCost": 1.25,
+            "totalTokens": 30000
+          }
+        ],
+        "modelBreakdowns": [
+          {
+            "cost": 2.75,
+            "modelName": "gpt-6.1-sol",
+            "totalTokens": 90000
+          }
+        ],
+        "name": "Project 59",
+        "path": "/Users/example/projects/project-70",
+        "sources": [
+          {
+            "daily": [
+              {
+                "cacheReadTokens": 10000,
+                "date": "2026-10-28",
+                "inputTokens": 20000,
+                "modelBreakdowns": [
+                  {
+                    "cost": 1.0,
+                    "modelName": "gpt-6.1-sol",
+                    "totalTokens": 40000
+                  }
+                ],
+                "modelsUsed": [
+                  "gpt-6.1-sol"
+                ],
+                "outputTokens": 50000,
+                "reasoningTokens": 60000,
+                "totalCost": 1.0,
+                "totalTokens": 40000
+              }
+            ],
+            "modelBreakdowns": [
+              {
+                "cost": 2.5,
+                "modelName": "gpt-6.1-sol",
+                "totalTokens": 10000
+              }
+            ],
+            "name": "Project 59",
+            "path": "/Users/example/projects/project-70",
+            "totalCost": 2.5,
+            "totalTokens": 10000
+          }
+        ],
+        "totalCost": 2.75,
+        "totalTokens": 90000
+      },
+      {
+        "daily": [
+          {
+            "cacheReadTokens": 60000,
+            "date": "2026-10-27",
+            "inputTokens": 70000,
+            "modelBreakdowns": [
+              {
+                "cost": 1.75,
+                "modelName": "gpt-6.1-sol",
+                "totalTokens": 90000
+              }
+            ],
+            "modelsUsed": [
+              "gpt-6.1-sol"
+            ],
+            "outputTokens": 10000,
+            "reasoningTokens": 20000,
+            "totalCost": 1.75,
+            "totalTokens": 90000
+          }
+        ],
+        "modelBreakdowns": [
+          {
+            "cost": 0.5,
+            "modelName": "gpt-6.1-sol",
+            "totalTokens": 60000
+          }
+        ],
+        "name": "Project 15",
+        "path": "/Users/example/projects/project-73",
+        "sources": [
+          {
+            "daily": [
+              {
+                "cacheReadTokens": 70000,
+                "date": "2026-10-27",
+                "inputTokens": 80000,
+                "modelBreakdowns": [
+                  {
+                    "cost": 1.5,
+                    "modelName": "gpt-6.1-sol",
+                    "totalTokens": 10000
+                  }
+                ],
+                "modelsUsed": [
+                  "gpt-6.1-sol"
+                ],
+                "outputTokens": 20000,
+                "reasoningTokens": 30000,
+                "totalCost": 1.5,
+                "totalTokens": 10000
+              }
+            ],
+            "modelBreakdowns": [
+              {
+                "cost": 0.25,
+                "modelName": "gpt-6.1-sol",
+                "totalTokens": 70000
+              }
+            ],
+            "name": "Project 15",
+            "path": "/Users/example/projects/project-73",
+            "totalCost": 0.25,
+            "totalTokens": 70000
+          }
+        ],
+        "totalCost": 0.5,
+        "totalTokens": 60000
+      },
+      {
+        "daily": [
+          {
+            "cacheReadTokens": 30000,
+            "date": "2026-10-22",
+            "inputTokens": 40000,
+            "modelBreakdowns": [
+              {
+                "cost": 2.25,
+                "modelName": "gpt-6.1-sol",
+                "totalTokens": 60000
+              }
+            ],
+            "modelsUsed": [
+              "gpt-6.1-sol"
+            ],
+            "outputTokens": 70000,
+            "reasoningTokens": 80000,
+            "totalCost": 2.25,
+            "totalTokens": 60000
+          }
+        ],
+        "modelBreakdowns": [
+          {
+            "cost": 1.0,
+            "modelName": "gpt-6.1-sol",
+            "totalTokens": 30000
+          }
+        ],
+        "name": "Project 09",
+        "path": "/Users/example/projects/project-31",
+        "sources": [
+          {
+            "daily": [
+              {
+                "cacheReadTokens": 40000,
+                "date": "2026-10-22",
+                "inputTokens": 50000,
+                "modelBreakdowns": [
+                  {
+                    "cost": 2.0,
+                    "modelName": "gpt-6.1-sol",
+                    "totalTokens": 70000
+                  }
+                ],
+                "modelsUsed": [
+                  "gpt-6.1-sol"
+                ],
+                "outputTokens": 80000,
+                "reasoningTokens": 90000,
+                "totalCost": 2.0,
+                "totalTokens": 70000
+              }
+            ],
+            "modelBreakdowns": [
+              {
+                "cost": 0.75,
+                "modelName": "gpt-6.1-sol",
+                "totalTokens": 40000
+              }
+            ],
+            "name": "Project 56",
+            "path": "/Users/example/projects/project-31",
+            "totalCost": 0.75,
+            "totalTokens": 40000
+          }
+        ],
+        "totalCost": 1.0,
+        "totalTokens": 30000
+      },
+      {
+        "daily": [
+          {
+            "cacheReadTokens": 90000,
+            "date": "2026-10-25",
+            "inputTokens": 10000,
+            "modelBreakdowns": [
+              {
+                "cost": 2.75,
+                "modelName": "gpt-6.1-sol",
+                "totalTokens": 30000
+              }
+            ],
+            "modelsUsed": [
+              "gpt-6.1-sol"
+            ],
+            "outputTokens": 40000,
+            "reasoningTokens": 50000,
+            "totalCost": 2.75,
+            "totalTokens": 30000
+          }
+        ],
+        "modelBreakdowns": [
+          {
+            "cost": 1.5,
+            "modelName": "gpt-6.1-sol",
+            "totalTokens": 90000
+          }
+        ],
+        "name": "Project 22",
+        "path": "/Users/example/projects/project-66",
+        "sources": [
+          {
+            "daily": [
+              {
+                "cacheReadTokens": 10000,
+                "date": "2026-10-25",
+                "inputTokens": 20000,
+                "modelBreakdowns": [
+                  {
+                    "cost": 2.5,
+                    "modelName": "gpt-6.1-sol",
+                    "totalTokens": 40000
+                  }
+                ],
+                "modelsUsed": [
+                  "gpt-6.1-sol"
+                ],
+                "outputTokens": 50000,
+                "reasoningTokens": 60000,
+                "totalCost": 2.5,
+                "totalTokens": 40000
+              }
+            ],
+            "modelBreakdowns": [
+              {
+                "cost": 1.25,
+                "modelName": "gpt-6.1-sol",
+                "totalTokens": 10000
+              }
+            ],
+            "name": "Project 22",
+            "path": "/Users/example/projects/project-66",
+            "totalCost": 1.25,
+            "totalTokens": 10000
+          }
+        ],
+        "totalCost": 1.5,
+        "totalTokens": 90000
+      },
+      {
+        "daily": [
+          {
+            "cacheReadTokens": 60000,
+            "date": "2026-10-21",
+            "inputTokens": 70000,
+            "modelBreakdowns": [
+              {
+                "cost": 0.5,
+                "modelName": "gpt-6.1-sol",
+                "totalTokens": 90000
+              }
+            ],
+            "modelsUsed": [
+              "gpt-6.1-sol"
+            ],
+            "outputTokens": 10000,
+            "reasoningTokens": 20000,
+            "totalCost": 0.5,
+            "totalTokens": 90000
+          }
+        ],
+        "modelBreakdowns": [
+          {
+            "cost": 2.0,
+            "modelName": "gpt-6.1-sol",
+            "totalTokens": 60000
+          }
+        ],
+        "name": "Project 06",
+        "path": "/Users/example/projects/project-28",
+        "sources": [
+          {
+            "daily": [
+              {
+                "cacheReadTokens": 70000,
+                "date": "2026-10-21",
+                "inputTokens": 80000,
+                "modelBreakdowns": [
+                  {
+                    "cost": 0.25,
+                    "modelName": "gpt-6.1-sol",
+                    "totalTokens": 10000
+                  }
+                ],
+                "modelsUsed": [
+                  "gpt-6.1-sol"
+                ],
+                "outputTokens": 20000,
+                "reasoningTokens": 30000,
+                "totalCost": 0.25,
+                "totalTokens": 10000
+              }
+            ],
+            "modelBreakdowns": [
+              {
+                "cost": 1.75,
+                "modelName": "gpt-6.1-sol",
+                "totalTokens": 70000
+              }
+            ],
+            "name": "Project 56",
+            "path": "/Users/example/projects/project-28",
+            "totalCost": 1.75,
+            "totalTokens": 70000
+          }
+        ],
+        "totalCost": 2.0,
+        "totalTokens": 60000
+      },
+      {
+        "daily": [
+          {
+            "cacheReadTokens": 30000,
+            "date": "2026-10-25",
+            "inputTokens": 40000,
+            "modelBreakdowns": [
+              {
+                "cost": 1.0,
+                "modelName": "gpt-6.1-sol",
+                "totalTokens": 60000
+              }
+            ],
+            "modelsUsed": [
+              "gpt-6.1-sol"
+            ],
+            "outputTokens": 70000,
+            "reasoningTokens": 80000,
+            "totalCost": 1.0,
+            "totalTokens": 60000
+          }
+        ],
+        "modelBreakdowns": [
+          {
+            "cost": 2.5,
+            "modelName": "gpt-6.1-sol",
+            "totalTokens": 30000
+          }
+        ],
+        "name": "Project 62",
+        "path": "/Users/example/projects/project-17",
+        "sources": [
+          {
+            "daily": [
+              {
+                "cacheReadTokens": 40000,
+                "date": "2026-10-25",
+                "inputTokens": 50000,
+                "modelBreakdowns": [
+                  {
+                    "cost": 0.75,
+                    "modelName": "gpt-6.1-sol",
+                    "totalTokens": 70000
+                  }
+                ],
+                "modelsUsed": [
+                  "gpt-6.1-sol"
+                ],
+                "outputTokens": 80000,
+                "reasoningTokens": 90000,
+                "totalCost": 0.75,
+                "totalTokens": 70000
+              }
+            ],
+            "modelBreakdowns": [
+              {
+                "cost": 2.25,
+                "modelName": "gpt-6.1-sol",
+                "totalTokens": 40000
+              }
+            ],
+            "name": "Project 62",
+            "path": "/Users/example/projects/project-17",
+            "totalCost": 2.25,
+            "totalTokens": 40000
+          }
+        ],
+        "totalCost": 2.5,
+        "totalTokens": 30000
+      },
+      {
+        "daily": [
+          {
+            "cacheReadTokens": 90000,
+            "date": "2026-10-24",
+            "inputTokens": 10000,
+            "modelBreakdowns": [
+              {
+                "cost": 1.5,
+                "modelName": "gpt-6.1-sol",
+                "totalTokens": 30000
+              }
+            ],
+            "modelsUsed": [
+              "gpt-6.1-sol"
+            ],
+            "outputTokens": 40000,
+            "reasoningTokens": 50000,
+            "totalCost": 1.5,
+            "totalTokens": 30000
+          }
+        ],
+        "modelBreakdowns": [
+          {
+            "cost": 0.25,
+            "modelName": "gpt-6.1-sol",
+            "totalTokens": 90000
+          }
+        ],
+        "name": "Project 48",
+        "path": "/Users/example/projects/project-50",
+        "sources": [
+          {
+            "daily": [
+              {
+                "cacheReadTokens": 10000,
+                "date": "2026-10-24",
+                "inputTokens": 20000,
+                "modelBreakdowns": [
+                  {
+                    "cost": 1.25,
+                    "modelName": "gpt-6.1-sol",
+                    "totalTokens": 40000
+                  }
+                ],
+                "modelsUsed": [
+                  "gpt-6.1-sol"
+                ],
+                "outputTokens": 50000,
+                "reasoningTokens": 60000,
+                "totalCost": 1.25,
+                "totalTokens": 40000
+              }
+            ],
+            "modelBreakdowns": [
+              {
+                "cost": 2.75,
+                "modelName": "gpt-6.1-sol",
+                "totalTokens": 10000
+              }
+            ],
+            "name": "Project 48",
+            "path": "/Users/example/projects/project-50",
+            "totalCost": 2.75,
+            "totalTokens": 10000
+          }
+        ],
+        "totalCost": 0.25,
+        "totalTokens": 90000
+      },
+      {
+        "daily": [
+          {
+            "cacheReadTokens": 60000,
+            "date": "2026-10-26",
+            "inputTokens": 70000,
+            "modelBreakdowns": [
+              {
+                "cost": 2.0,
+                "modelName": "gpt-6.1-sol",
+                "totalTokens": 90000
+              }
+            ],
+            "modelsUsed": [
+              "gpt-6.1-sol"
+            ],
+            "outputTokens": 10000,
+            "reasoningTokens": 20000,
+            "totalCost": 2.0,
+            "totalTokens": 90000
+          }
+        ],
+        "modelBreakdowns": [
+          {
+            "cost": 0.75,
+            "modelName": "gpt-6.1-sol",
+            "totalTokens": 60000
+          }
+        ],
+        "name": "Project 51",
+        "path": "/Users/example/projects/project-61",
+        "sources": [
+          {
+            "daily": [
+              {
+                "cacheReadTokens": 70000,
+                "date": "2026-10-26",
+                "inputTokens": 80000,
+                "modelBreakdowns": [
+                  {
+                    "cost": 1.75,
+                    "modelName": "gpt-6.1-sol",
+                    "totalTokens": 10000
+                  }
+                ],
+                "modelsUsed": [
+                  "gpt-6.1-sol"
+                ],
+                "outputTokens": 20000,
+                "reasoningTokens": 30000,
+                "totalCost": 1.75,
+                "totalTokens": 10000
+              }
+            ],
+            "modelBreakdowns": [
+              {
+                "cost": 0.5,
+                "modelName": "gpt-6.1-sol",
+                "totalTokens": 70000
+              }
+            ],
+            "name": "Project 51",
+            "path": "/Users/example/projects/project-61",
+            "totalCost": 0.5,
+            "totalTokens": 70000
+          }
+        ],
+        "totalCost": 0.75,
+        "totalTokens": 60000
+      },
+      {
+        "daily": [
+          {
+            "cacheReadTokens": 30000,
+            "date": "2026-10-28",
+            "inputTokens": 40000,
+            "modelBreakdowns": [
+              {
+                "cost": 2.5,
+                "modelName": "gpt-6.1-sol",
+                "totalTokens": 60000
+              }
+            ],
+            "modelsUsed": [
+              "gpt-6.1-sol"
+            ],
+            "outputTokens": 70000,
+            "reasoningTokens": 80000,
+            "totalCost": 2.5,
+            "totalTokens": 60000
+          }
+        ],
+        "modelBreakdowns": [
+          {
+            "cost": 1.25,
+            "modelName": "gpt-6.1-sol",
+            "totalTokens": 30000
+          }
+        ],
+        "name": "Project 31",
+        "path": "/Users/example/projects/project-54",
+        "sources": [
+          {
+            "daily": [
+              {
+                "cacheReadTokens": 40000,
+                "date": "2026-10-28",
+                "inputTokens": 50000,
+                "modelBreakdowns": [
+                  {
+                    "cost": 2.25,
+                    "modelName": "gpt-6.1-sol",
+                    "totalTokens": 70000
+                  }
+                ],
+                "modelsUsed": [
+                  "gpt-6.1-sol"
+                ],
+                "outputTokens": 80000,
+                "reasoningTokens": 90000,
+                "totalCost": 2.25,
+                "totalTokens": 70000
+              }
+            ],
+            "modelBreakdowns": [
+              {
+                "cost": 1.0,
+                "modelName": "gpt-6.1-sol",
+                "totalTokens": 40000
+              }
+            ],
+            "name": "Project 31",
+            "path": "/Users/example/projects/project-54",
+            "totalCost": 1.0,
+            "totalTokens": 40000
+          }
+        ],
+        "totalCost": 1.25,
+        "totalTokens": 30000
+      },
+      {
+        "daily": [
+          {
+            "cacheReadTokens": 90000,
+            "date": "2026-10-24",
+            "inputTokens": 10000,
+            "modelBreakdowns": [
+              {
+                "cost": 0.25,
+                "modelName": "gpt-6.1-sol",
+                "totalTokens": 30000
+              }
+            ],
+            "modelsUsed": [
+              "gpt-6.1-sol"
+            ],
+            "outputTokens": 40000,
+            "reasoningTokens": 50000,
+            "totalCost": 0.25,
+            "totalTokens": 30000
+          }
+        ],
+        "modelBreakdowns": [
+          {
+            "cost": 1.75,
+            "modelName": "gpt-6.1-sol",
+            "totalTokens": 90000
+          }
+        ],
+        "name": "Project 45",
+        "path": "/Users/example/projects/project-47",
+        "sources": [
+          {
+            "daily": [
+              {
+                "cacheReadTokens": 10000,
+                "date": "2026-10-24",
+                "inputTokens": 20000,
+                "modelBreakdowns": [
+                  {
+                    "cost": 2.75,
+                    "modelName": "gpt-6.1-sol",
+                    "totalTokens": 40000
+                  }
+                ],
+                "modelsUsed": [
+                  "gpt-6.1-sol"
+                ],
+                "outputTokens": 50000,
+                "reasoningTokens": 60000,
+                "totalCost": 2.75,
+                "totalTokens": 40000
+              }
+            ],
+            "modelBreakdowns": [
+              {
+                "cost": 1.5,
+                "modelName": "gpt-6.1-sol",
+                "totalTokens": 10000
+              }
+            ],
+            "name": "Project 45",
+            "path": "/Users/example/projects/project-47",
+            "totalCost": 1.5,
+            "totalTokens": 10000
+          }
+        ],
+        "totalCost": 1.75,
+        "totalTokens": 90000
+      },
+      {
+        "daily": [
+          {
+            "cacheReadTokens": 60000,
+            "date": "2026-10-28",
+            "inputTokens": 70000,
+            "modelBreakdowns": [
+              {
+                "cost": 0.75,
+                "modelName": "gpt-6.1-sol",
+                "totalTokens": 90000
+              }
+            ],
+            "modelsUsed": [
+              "gpt-6.1-sol"
+            ],
+            "outputTokens": 10000,
+            "reasoningTokens": 20000,
+            "totalCost": 0.75,
+            "totalTokens": 90000
+          }
+        ],
+        "modelBreakdowns": [
+          {
+            "cost": 2.25,
+            "modelName": "gpt-6.1-sol",
+            "totalTokens": 60000
+          }
+        ],
+        "name": "Project 14",
+        "path": "/Users/example/projects/project-68",
+        "sources": [
+          {
+            "daily": [
+              {
+                "cacheReadTokens": 70000,
+                "date": "2026-10-28",
+                "inputTokens": 80000,
+                "modelBreakdowns": [
+                  {
+                    "cost": 0.5,
+                    "modelName": "gpt-6.1-sol",
+                    "totalTokens": 10000
+                  }
+                ],
+                "modelsUsed": [
+                  "gpt-6.1-sol"
+                ],
+                "outputTokens": 20000,
+                "reasoningTokens": 30000,
+                "totalCost": 0.5,
+                "totalTokens": 10000
+              }
+            ],
+            "modelBreakdowns": [
+              {
+                "cost": 2.0,
+                "modelName": "gpt-6.1-sol",
+                "totalTokens": 70000
+              }
+            ],
+            "name": "Project 14",
+            "path": "/Users/example/projects/project-68",
+            "totalCost": 2.0,
+            "totalTokens": 70000
+          }
+        ],
+        "totalCost": 2.25,
+        "totalTokens": 60000
+      },
+      {
+        "daily": [
+          {
+            "cacheReadTokens": 30000,
+            "date": "2026-10-27",
+            "inputTokens": 40000,
+            "modelBreakdowns": [
+              {
+                "cost": 1.25,
+                "modelName": "gpt-6.1-sol",
+                "totalTokens": 60000
+              }
+            ],
+            "modelsUsed": [
+              "gpt-6.1-sol"
+            ],
+            "outputTokens": 70000,
+            "reasoningTokens": 80000,
+            "totalCost": 1.25,
+            "totalTokens": 60000
+          }
+        ],
+        "modelBreakdowns": [
+          {
+            "cost": 2.75,
+            "modelName": "gpt-6.1-sol",
+            "totalTokens": 30000
+          }
+        ],
+        "name": "Project 51",
+        "path": "/Users/example/projects/project-75",
+        "sources": [
+          {
+            "daily": [
+              {
+                "cacheReadTokens": 40000,
+                "date": "2026-10-27",
+                "inputTokens": 50000,
+                "modelBreakdowns": [
+                  {
+                    "cost": 1.0,
+                    "modelName": "gpt-6.1-sol",
+                    "totalTokens": 70000
+                  }
+                ],
+                "modelsUsed": [
+                  "gpt-6.1-sol"
+                ],
+                "outputTokens": 80000,
+                "reasoningTokens": 90000,
+                "totalCost": 1.0,
+                "totalTokens": 70000
+              }
+            ],
+            "modelBreakdowns": [
+              {
+                "cost": 2.5,
+                "modelName": "gpt-6.1-sol",
+                "totalTokens": 40000
+              }
+            ],
+            "name": "Project 51",
+            "path": "/Users/example/projects/project-75",
+            "totalCost": 2.5,
+            "totalTokens": 40000
+          }
+        ],
+        "totalCost": 2.75,
+        "totalTokens": 30000
+      },
+      {
+        "daily": [
+          {
+            "cacheReadTokens": 90000,
+            "date": "2026-10-24",
+            "inputTokens": 10000,
+            "modelBreakdowns": [
+              {
+                "cost": 1.75,
+                "modelName": "gpt-6.1-sol",
+                "totalTokens": 30000
+              }
+            ],
+            "modelsUsed": [
+              "gpt-6.1-sol"
+            ],
+            "outputTokens": 40000,
+            "reasoningTokens": 50000,
+            "totalCost": 1.75,
+            "totalTokens": 30000
+          }
+        ],
+        "modelBreakdowns": [
+          {
+            "cost": 0.5,
+            "modelName": "gpt-6.1-sol",
+            "totalTokens": 90000
+          }
+        ],
+        "name": "Project 46",
+        "path": "/Users/example/projects/project-48",
+        "sources": [
+          {
+            "daily": [
+              {
+                "cacheReadTokens": 10000,
+                "date": "2026-10-24",
+                "inputTokens": 20000,
+                "modelBreakdowns": [
+                  {
+                    "cost": 1.5,
+                    "modelName": "gpt-6.1-sol",
+                    "totalTokens": 40000
+                  }
+                ],
+                "modelsUsed": [
+                  "gpt-6.1-sol"
+                ],
+                "outputTokens": 50000,
+                "reasoningTokens": 60000,
+                "totalCost": 1.5,
+                "totalTokens": 40000
+              }
+            ],
+            "modelBreakdowns": [
+              {
+                "cost": 0.25,
+                "modelName": "gpt-6.1-sol",
+                "totalTokens": 10000
+              }
+            ],
+            "name": "Project 46",
+            "path": "/Users/example/projects/project-48",
+            "totalCost": 0.25,
+            "totalTokens": 10000
+          }
+        ],
+        "totalCost": 0.5,
+        "totalTokens": 90000
+      },
+      {
+        "daily": [
+          {
+            "cacheReadTokens": 60000,
+            "date": "2026-10-26",
+            "inputTokens": 70000,
+            "modelBreakdowns": [
+              {
+                "cost": 2.25,
+                "modelName": "gpt-6.1-sol",
+                "totalTokens": 90000
+              }
+            ],
+            "modelsUsed": [
+              "gpt-6.1-sol"
+            ],
+            "outputTokens": 10000,
+            "reasoningTokens": 20000,
+            "totalCost": 2.25,
+            "totalTokens": 90000
+          }
+        ],
+        "modelBreakdowns": [
+          {
+            "cost": 1.0,
+            "modelName": "gpt-6.1-sol",
+            "totalTokens": 60000
+          }
+        ],
+        "name": "Project 22",
+        "path": "/Users/example/projects/project-63",
+        "sources": [
+          {
+            "daily": [
+              {
+                "cacheReadTokens": 70000,
+                "date": "2026-10-26",
+                "inputTokens": 80000,
+                "modelBreakdowns": [
+                  {
+                    "cost": 2.0,
+                    "modelName": "gpt-6.1-sol",
+                    "totalTokens": 10000
+                  }
+                ],
+                "modelsUsed": [
+                  "gpt-6.1-sol"
+                ],
+                "outputTokens": 20000,
+                "reasoningTokens": 30000,
+                "totalCost": 2.0,
+                "totalTokens": 10000
+              }
+            ],
+            "modelBreakdowns": [
+              {
+                "cost": 0.75,
+                "modelName": "gpt-6.1-sol",
+                "totalTokens": 70000
+              }
+            ],
+            "name": "Project 22",
+            "path": "/Users/example/projects/project-63",
+            "totalCost": 0.75,
+            "totalTokens": 70000
+          }
+        ],
+        "totalCost": 1.0,
+        "totalTokens": 60000
+      },
+      {
+        "daily": [
+          {
+            "cacheReadTokens": 30000,
+            "date": "2026-10-24",
+            "inputTokens": 40000,
+            "modelBreakdowns": [
+              {
+                "cost": 2.75,
+                "modelName": "gpt-6.1-sol",
+                "totalTokens": 60000
+              }
+            ],
+            "modelsUsed": [
+              "gpt-6.1-sol"
+            ],
+            "outputTokens": 70000,
+            "reasoningTokens": 80000,
+            "totalCost": 2.75,
+            "totalTokens": 60000
+          }
+        ],
+        "modelBreakdowns": [
+          {
+            "cost": 1.5,
+            "modelName": "gpt-6.1-sol",
+            "totalTokens": 30000
+          }
+        ],
+        "name": "Project 47",
+        "path": "/Users/example/projects/project-49",
+        "sources": [
+          {
+            "daily": [
+              {
+                "cacheReadTokens": 40000,
+                "date": "2026-10-24",
+                "inputTokens": 50000,
+                "modelBreakdowns": [
+                  {
+                    "cost": 2.5,
+                    "modelName": "gpt-6.1-sol",
+                    "totalTokens": 70000
+                  }
+                ],
+                "modelsUsed": [
+                  "gpt-6.1-sol"
+                ],
+                "outputTokens": 80000,
+                "reasoningTokens": 90000,
+                "totalCost": 2.5,
+                "totalTokens": 70000
+              }
+            ],
+            "modelBreakdowns": [
+              {
+                "cost": 1.25,
+                "modelName": "gpt-6.1-sol",
+                "totalTokens": 40000
+              }
+            ],
+            "name": "Project 47",
+            "path": "/Users/example/projects/project-49",
+            "totalCost": 1.25,
+            "totalTokens": 40000
+          }
+        ],
+        "totalCost": 1.5,
+        "totalTokens": 30000
+      },
+      {
+        "daily": [
+          {
+            "cacheReadTokens": 90000,
+            "date": "2026-10-25",
+            "inputTokens": 10000,
+            "modelBreakdowns": [
+              {
+                "cost": 0.5,
+                "modelName": "gpt-6.1-sol",
+                "totalTokens": 30000
+              }
+            ],
+            "modelsUsed": [
+              "gpt-6.1-sol"
+            ],
+            "outputTokens": 40000,
+            "reasoningTokens": 50000,
+            "totalCost": 0.5,
+            "totalTokens": 30000
+          }
+        ],
+        "modelBreakdowns": [
+          {
+            "cost": 2.0,
+            "modelName": "gpt-6.1-sol",
+            "totalTokens": 90000
+          }
+        ],
+        "name": "Project 05",
+        "path": "/Users/example/projects/project-34",
+        "sources": [
+          {
+            "daily": [
+              {
+                "cacheReadTokens": 10000,
+                "date": "2026-10-25",
+                "inputTokens": 20000,
+                "modelBreakdowns": [
+                  {
+                    "cost": 0.25,
+                    "modelName": "gpt-6.1-sol",
+                    "totalTokens": 40000
+                  }
+                ],
+                "modelsUsed": [
+                  "gpt-6.1-sol"
+                ],
+                "outputTokens": 50000,
+                "reasoningTokens": 60000,
+                "totalCost": 0.25,
+                "totalTokens": 40000
+              }
+            ],
+            "modelBreakdowns": [
+              {
+                "cost": 1.75,
+                "modelName": "gpt-6.1-sol",
+                "totalTokens": 10000
+              }
+            ],
+            "name": "Project 56",
+            "path": "/Users/example/projects/project-34",
+            "totalCost": 1.75,
+            "totalTokens": 10000
+          }
+        ],
+        "totalCost": 2.0,
+        "totalTokens": 90000
+      },
+      {
+        "daily": [
+          {
+            "cacheReadTokens": 60000,
+            "date": "2026-10-22",
+            "inputTokens": 70000,
+            "modelBreakdowns": [
+              {
+                "cost": 1.0,
+                "modelName": "gpt-6.1-sol",
+                "totalTokens": 90000
+              }
+            ],
+            "modelsUsed": [
+              "gpt-6.1-sol"
+            ],
+            "outputTokens": 10000,
+            "reasoningTokens": 20000,
+            "totalCost": 1.0,
+            "totalTokens": 90000
+          }
+        ],
+        "modelBreakdowns": [
+          {
+            "cost": 2.5,
+            "modelName": "gpt-6.1-sol",
+            "totalTokens": 60000
+          }
+        ],
+        "name": "Project 33",
+        "path": "/Users/example/projects/project-57",
+        "sources": [
+          {
+            "daily": [
+              {
+                "cacheReadTokens": 70000,
+                "date": "2026-10-22",
+                "inputTokens": 80000,
+                "modelBreakdowns": [
+                  {
+                    "cost": 0.75,
+                    "modelName": "gpt-6.1-sol",
+                    "totalTokens": 10000
+                  }
+                ],
+                "modelsUsed": [
+                  "gpt-6.1-sol"
+                ],
+                "outputTokens": 20000,
+                "reasoningTokens": 30000,
+                "totalCost": 0.75,
+                "totalTokens": 10000
+              }
+            ],
+            "modelBreakdowns": [
+              {
+                "cost": 2.25,
+                "modelName": "gpt-6.1-sol",
+                "totalTokens": 70000
+              }
+            ],
+            "name": "Project 33",
+            "path": "/Users/example/projects/project-57",
+            "totalCost": 2.25,
+            "totalTokens": 70000
+          }
+        ],
+        "totalCost": 2.5,
+        "totalTokens": 60000
+      },
+      {
+        "daily": [
+          {
+            "cacheReadTokens": 30000,
+            "date": "2026-10-26",
+            "inputTokens": 40000,
+            "modelBreakdowns": [
+              {
+                "cost": 1.5,
+                "modelName": "gpt-6.1-sol",
+                "totalTokens": 60000
+              }
+            ],
+            "modelsUsed": [
+              "gpt-6.1-sol"
+            ],
+            "outputTokens": 70000,
+            "reasoningTokens": 80000,
+            "totalCost": 1.5,
+            "totalTokens": 60000
+          }
+        ],
+        "modelBreakdowns": [
+          {
+            "cost": 0.25,
+            "modelName": "gpt-6.1-sol",
+            "totalTokens": 30000
+          }
+        ],
+        "name": "Project 02",
+        "path": "/Users/example/projects/project-35",
+        "sources": [
+          {
+            "daily": [
+              {
+                "cacheReadTokens": 40000,
+                "date": "2026-10-26",
+                "inputTokens": 50000,
+                "modelBreakdowns": [
+                  {
+                    "cost": 1.25,
+                    "modelName": "gpt-6.1-sol",
+                    "totalTokens": 70000
+                  }
+                ],
+                "modelsUsed": [
+                  "gpt-6.1-sol"
+                ],
+                "outputTokens": 80000,
+                "reasoningTokens": 90000,
+                "totalCost": 1.25,
+                "totalTokens": 70000
+              }
+            ],
+            "modelBreakdowns": [
+              {
+                "cost": 2.75,
+                "modelName": "gpt-6.1-sol",
+                "totalTokens": 40000
+              }
+            ],
+            "name": "Project 26",
+            "path": "/Users/example/projects/project-35",
+            "totalCost": 2.75,
+            "totalTokens": 40000
+          }
+        ],
+        "totalCost": 0.25,
+        "totalTokens": 30000
+      },
+      {
+        "daily": [
+          {
+            "cacheReadTokens": 90000,
+            "date": "2026-10-24",
+            "inputTokens": 10000,
+            "modelBreakdowns": [
+              {
+                "cost": 2.0,
+                "modelName": "gpt-6.1-sol",
+                "totalTokens": 30000
+              }
+            ],
+            "modelsUsed": [
+              "gpt-6.1-sol"
+            ],
+            "outputTokens": 40000,
+            "reasoningTokens": 50000,
+            "totalCost": 2.0,
+            "totalTokens": 30000
+          }
+        ],
+        "modelBreakdowns": [
+          {
+            "cost": 0.75,
+            "modelName": "gpt-6.1-sol",
+            "totalTokens": 90000
+          }
+        ],
+        "name": "Project 03",
+        "path": "/Users/example/projects/project-32",
+        "sources": [
+          {
+            "daily": [
+              {
+                "cacheReadTokens": 10000,
+                "date": "2026-10-24",
+                "inputTokens": 20000,
+                "modelBreakdowns": [
+                  {
+                    "cost": 1.75,
+                    "modelName": "gpt-6.1-sol",
+                    "totalTokens": 40000
+                  }
+                ],
+                "modelsUsed": [
+                  "gpt-6.1-sol"
+                ],
+                "outputTokens": 50000,
+                "reasoningTokens": 60000,
+                "totalCost": 1.75,
+                "totalTokens": 40000
+              }
+            ],
+            "modelBreakdowns": [
+              {
+                "cost": 0.5,
+                "modelName": "gpt-6.1-sol",
+                "totalTokens": 10000
+              }
+            ],
+            "name": "Project 26",
+            "path": "/Users/example/projects/project-32",
+            "totalCost": 0.5,
+            "totalTokens": 10000
+          }
+        ],
+        "totalCost": 0.75,
+        "totalTokens": 90000
+      },
+      {
+        "daily": [
+          {
+            "cacheReadTokens": 60000,
+            "date": "2026-10-26",
+            "inputTokens": 70000,
+            "modelBreakdowns": [
+              {
+                "cost": 2.5,
+                "modelName": "gpt-6.1-sol",
+                "totalTokens": 90000
+              }
+            ],
+            "modelsUsed": [
+              "gpt-6.1-sol"
+            ],
+            "outputTokens": 10000,
+            "reasoningTokens": 20000,
+            "totalCost": 2.5,
+            "totalTokens": 90000
+          }
+        ],
+        "modelBreakdowns": [
+          {
+            "cost": 1.25,
+            "modelName": "gpt-6.1-sol",
+            "totalTokens": 60000
+          }
+        ],
+        "name": "Project 17",
+        "path": "/Users/example/projects/project-60",
+        "sources": [
+          {
+            "daily": [
+              {
+                "cacheReadTokens": 70000,
+                "date": "2026-10-26",
+                "inputTokens": 80000,
+                "modelBreakdowns": [
+                  {
+                    "cost": 2.25,
+                    "modelName": "gpt-6.1-sol",
+                    "totalTokens": 10000
+                  }
+                ],
+                "modelsUsed": [
+                  "gpt-6.1-sol"
+                ],
+                "outputTokens": 20000,
+                "reasoningTokens": 30000,
+                "totalCost": 2.25,
+                "totalTokens": 10000
+              }
+            ],
+            "modelBreakdowns": [
+              {
+                "cost": 1.0,
+                "modelName": "gpt-6.1-sol",
+                "totalTokens": 70000
+              }
+            ],
+            "name": "Project 17",
+            "path": "/Users/example/projects/project-60",
+            "totalCost": 1.0,
+            "totalTokens": 70000
+          }
+        ],
+        "totalCost": 1.25,
+        "totalTokens": 60000
+      },
+      {
+        "daily": [
+          {
+            "cacheReadTokens": 30000,
+            "date": "2026-10-27",
+            "inputTokens": 40000,
+            "modelBreakdowns": [
+              {
+                "cost": 0.25,
+                "modelName": "gpt-6.1-sol",
+                "totalTokens": 60000
+              }
+            ],
+            "modelsUsed": [
+              "gpt-6.1-sol"
+            ],
+            "outputTokens": 70000,
+            "reasoningTokens": 80000,
+            "totalCost": 0.25,
+            "totalTokens": 60000
+          }
+        ],
+        "modelBreakdowns": [
+          {
+            "cost": 1.75,
+            "modelName": "gpt-6.1-sol",
+            "totalTokens": 30000
+          }
+        ],
+        "name": "Project 21",
+        "path": "/Users/example/projects/project-74",
+        "sources": [
+          {
+            "daily": [
+              {
+                "cacheReadTokens": 40000,
+                "date": "2026-10-27",
+                "inputTokens": 50000,
+                "modelBreakdowns": [
+                  {
+                    "cost": 2.75,
+                    "modelName": "gpt-6.1-sol",
+                    "totalTokens": 70000
+                  }
+                ],
+                "modelsUsed": [
+                  "gpt-6.1-sol"
+                ],
+                "outputTokens": 80000,
+                "reasoningTokens": 90000,
+                "totalCost": 2.75,
+                "totalTokens": 70000
+              }
+            ],
+            "modelBreakdowns": [
+              {
+                "cost": 1.5,
+                "modelName": "gpt-6.1-sol",
+                "totalTokens": 40000
+              }
+            ],
+            "name": "Project 21",
+            "path": "/Users/example/projects/project-74",
+            "totalCost": 1.5,
+            "totalTokens": 40000
+          }
+        ],
+        "totalCost": 1.75,
+        "totalTokens": 30000
+      },
+      {
+        "daily": [
+          {
+            "cacheReadTokens": 90000,
+            "date": "2026-10-21",
+            "inputTokens": 10000,
+            "modelBreakdowns": [
+              {
+                "cost": 0.75,
+                "modelName": "gpt-6.1-sol",
+                "totalTokens": 30000
+              }
+            ],
+            "modelsUsed": [
+              "gpt-6.1-sol"
+            ],
+            "outputTokens": 40000,
+            "reasoningTokens": 50000,
+            "totalCost": 0.75,
+            "totalTokens": 30000
+          }
+        ],
+        "modelBreakdowns": [
+          {
+            "cost": 2.25,
+            "modelName": "gpt-6.1-sol",
+            "totalTokens": 90000
+          }
+        ],
+        "name": "Project 01",
+        "path": "/Users/example/projects/project-27",
+        "sources": [
+          {
+            "daily": [
+              {
+                "cacheReadTokens": 10000,
+                "date": "2026-10-21",
+                "inputTokens": 20000,
+                "modelBreakdowns": [
+                  {
+                    "cost": 0.5,
+                    "modelName": "gpt-6.1-sol",
+                    "totalTokens": 40000
+                  }
+                ],
+                "modelsUsed": [
+                  "gpt-6.1-sol"
+                ],
+                "outputTokens": 50000,
+                "reasoningTokens": 60000,
+                "totalCost": 0.5,
+                "totalTokens": 40000
+              }
+            ],
+            "modelBreakdowns": [
+              {
+                "cost": 2.0,
+                "modelName": "gpt-6.1-sol",
+                "totalTokens": 10000
+              }
+            ],
+            "name": "Project 25",
+            "path": "/Users/example/projects/project-27",
+            "totalCost": 2.0,
+            "totalTokens": 10000
+          }
+        ],
+        "totalCost": 2.25,
+        "totalTokens": 90000
+      },
+      {
+        "daily": [
+          {
+            "cacheReadTokens": 60000,
+            "date": "2026-10-21",
+            "inputTokens": 70000,
+            "modelBreakdowns": [
+              {
+                "cost": 1.25,
+                "modelName": "gpt-6.1-sol",
+                "totalTokens": 90000
+              }
+            ],
+            "modelsUsed": [
+              "gpt-6.1-sol"
+            ],
+            "outputTokens": 10000,
+            "reasoningTokens": 20000,
+            "totalCost": 1.25,
+            "totalTokens": 90000
+          }
+        ],
+        "modelBreakdowns": [
+          {
+            "cost": 2.75,
+            "modelName": "gpt-6.1-sol",
+            "totalTokens": 60000
+          }
+        ],
+        "name": "Project 07",
+        "path": "/Users/example/projects/project-29",
+        "sources": [
+          {
+            "daily": [
+              {
+                "cacheReadTokens": 70000,
+                "date": "2026-10-21",
+                "inputTokens": 80000,
+                "modelBreakdowns": [
+                  {
+                    "cost": 1.0,
+                    "modelName": "gpt-6.1-sol",
+                    "totalTokens": 10000
+                  }
+                ],
+                "modelsUsed": [
+                  "gpt-6.1-sol"
+                ],
+                "outputTokens": 20000,
+                "reasoningTokens": 30000,
+                "totalCost": 1.0,
+                "totalTokens": 10000
+              }
+            ],
+            "modelBreakdowns": [
+              {
+                "cost": 2.5,
+                "modelName": "gpt-6.1-sol",
+                "totalTokens": 70000
+              }
+            ],
+            "name": "Project 57",
+            "path": "/Users/example/projects/project-29",
+            "totalCost": 2.5,
+            "totalTokens": 70000
+          }
+        ],
+        "totalCost": 2.75,
+        "totalTokens": 60000
+      },
+      {
+        "daily": [
+          {
+            "cacheReadTokens": 30000,
+            "date": "2026-10-21",
+            "inputTokens": 40000,
+            "modelBreakdowns": [
+              {
+                "cost": 1.75,
+                "modelName": "gpt-6.1-sol",
+                "totalTokens": 60000
+              }
+            ],
+            "modelsUsed": [
+              "gpt-6.1-sol"
+            ],
+            "outputTokens": 70000,
+            "reasoningTokens": 80000,
+            "totalCost": 1.75,
+            "totalTokens": 60000
+          }
+        ],
+        "modelBreakdowns": [
+          {
+            "cost": 0.5,
+            "modelName": "gpt-6.1-sol",
+            "totalTokens": 30000
+          }
+        ],
+        "name": "Project 08",
+        "path": "/Users/example/projects/project-30",
+        "sources": [
+          {
+            "daily": [
+              {
+                "cacheReadTokens": 40000,
+                "date": "2026-10-21",
+                "inputTokens": 50000,
+                "modelBreakdowns": [
+                  {
+                    "cost": 1.5,
+                    "modelName": "gpt-6.1-sol",
+                    "totalTokens": 70000
+                  }
+                ],
+                "modelsUsed": [
+                  "gpt-6.1-sol"
+                ],
+                "outputTokens": 80000,
+                "reasoningTokens": 90000,
+                "totalCost": 1.5,
+                "totalTokens": 70000
+              }
+            ],
+            "modelBreakdowns": [
+              {
+                "cost": 0.25,
+                "modelName": "gpt-6.1-sol",
+                "totalTokens": 40000
+              }
+            ],
+            "name": "Project 58",
+            "path": "/Users/example/projects/project-30",
+            "totalCost": 0.25,
+            "totalTokens": 40000
+          }
+        ],
+        "totalCost": 0.5,
+        "totalTokens": 30000
+      }
+    ],
+    "provenance": "listPriceEstimate",
+    "provider": "codex",
+    "reportingPeriod": "rolling:30",
+    "sessionCostUSD": 3.5,
+    "sessionTokens": 100000,
+    "source": "local",
+    "totals": {
+      "cacheReadTokens": 450000,
+      "coverage": {
+        "estimated": 0,
+        "priced": 9,
+        "unmetered": 0,
+        "unpriced": 0
+      },
+      "inputTokens": 450000,
+      "outputTokens": 470000,
+      "provenance": "listPriceEstimate",
+      "reasoningTokens": 470000,
+      "totalCost": 15.0,
+      "totalTokens": 510000
+    },
+    "updatedAt": "2026-10-28T18:38:41Z"
+  },
+  {
+    "coverage": {
+      "estimated": 0,
+      "priced": 7,
+      "unmetered": 0,
+      "unpriced": 0
+    },
+    "currencyCode": "USD",
+    "daily": [
+      {
+        "cacheCreationTokens": 80000,
+        "cacheReadTokens": 90000,
+        "date": "2026-10-01",
+        "inputTokens": 10000,
+        "modelBreakdowns": [
+          {
+            "cost": 1.75,
+            "modelName": "default",
+            "totalTokens": 30000
+          }
+        ],
+        "modelsUsed": [
+          "default"
+        ],
+        "outputTokens": 40000,
+        "totalCost": 1.75,
+        "totalTokens": 30000
+      },
+      {
+        "cacheCreationTokens": 70000,
+        "cacheReadTokens": 80000,
+        "date": "2026-10-05",
+        "inputTokens": 90000,
+        "modelBreakdowns": [
+          {
+            "cost": 1.0,
+            "modelName": "gemini-3.1-pro",
+            "totalTokens": 20000
+          }
+        ],
+        "modelsUsed": [
+          "gemini-3.1-pro"
+        ],
+        "outputTokens": 30000,
+        "totalCost": 1.0,
+        "totalTokens": 20000
+      },
+      {
+        "cacheCreationTokens": 60000,
+        "cacheReadTokens": 70000,
+        "date": "2026-10-06",
+        "inputTokens": 80000,
+        "modelBreakdowns": [
+          {
+            "cost": 0.25,
+            "modelName": "gemini-3.1-pro",
+            "totalTokens": 10000
+          }
+        ],
+        "modelsUsed": [
+          "gemini-3.1-pro"
+        ],
+        "outputTokens": 20000,
+        "totalCost": 0.25,
+        "totalTokens": 10000
+      },
+      {
+        "cacheCreationTokens": 50000,
+        "cacheReadTokens": 60000,
+        "date": "2026-10-07",
+        "inputTokens": 70000,
+        "modelBreakdowns": [
+          {
+            "cost": 2.25,
+            "modelName": "gemini-3.1-pro",
+            "totalTokens": 90000
+          }
+        ],
+        "modelsUsed": [
+          "gemini-3.1-pro"
+        ],
+        "outputTokens": 10000,
+        "totalCost": 2.25,
+        "totalTokens": 90000
+      }
+    ],
+    "historyCoverageIsEstablished": true,
+    "historyDays": 30,
+    "historyLabel": "Last 30 days",
+    "last30DaysCostUSD": 5.25,
+    "last30DaysTokens": 150000,
+    "meteredCostUSD": 5.25,
+    "projects": [],
+    "provenance": "mixed",
+    "provider": "cursor",
+    "reportingPeriod": "rolling:30",
+    "sessionCostUSD": 2.25,
+    "sessionTokens": 90000,
+    "source": "web",
+    "totals": {
+      "cacheCreationTokens": 260000,
+      "cacheReadTokens": 300000,
+      "coverage": {
+        "estimated": 0,
+        "priced": 7,
+        "unmetered": 0,
+        "unpriced": 0
+      },
+      "inputTokens": 250000,
+      "outputTokens": 100000,
+      "provenance": "mixed",
+      "totalCost": 5.25,
+      "totalTokens": 150000
+    },
+    "updatedAt": "2026-10-28T18:38:41Z"
+  }
+]

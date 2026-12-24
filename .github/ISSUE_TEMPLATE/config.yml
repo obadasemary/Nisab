@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: A problem in CodexBar
+    url: https://github.com/steipete/CodexBar/issues
+    about: Sign-in, missing providers and wrong numbers inside CodexBar belong in its own project.
+  - name: A security problem
+    url: https://github.com/obadasemary/Nisab/security
+    about: Report it privately, not in a public issue.

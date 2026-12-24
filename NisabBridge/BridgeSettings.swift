@@ -1,0 +1,76 @@
+import AppKit
+import SwiftUI
+
+struct BridgeSettings: View {
+    @AppStorage(NisabBridgeApp.openAtLoginKey) private var openAtLogin = true
+    let model: BridgeModel
+    let updates: BridgeUpdates
+    @Binding var showMenuBarItem: Bool
+    let showSetup: () -> Void
+
+    var body: some View {
+        Form {
+            Section {
+                Toggle("Open at login", isOn: loginPreference)
+                    .toggleStyle(.switch)
+                if let error = model.loginItemError {
+                    Text(error).foregroundStyle(.red).textSelection(.enabled)
+                } else if openAtLogin, model.loginItemStatus == .needsApproval {
+                    Text(model.loginItemStatus.text).foregroundStyle(.secondary)
+                }
+                Toggle("Show in menu bar", isOn: $showMenuBarItem)
+                    .toggleStyle(.switch)
+            }
+            Section {
+                LabeledContent("Full Disk Access") {
+                    Button("Open Settings") {
+                        let pane = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_AllFiles")!
+                        NSWorkspace.shared.open(pane)
+                    }
+                }
+                LabeledContent("Setup steps") {
+                    Button("Show", action: showSetup)
+                }
+                LabeledContent("Last sync") {
+                    HStack {
+                        Text(model.lastPush.map(Self.syncTime) ?? "Not synced yet")
+                            .foregroundStyle(.secondary)
+                        Button("Sync Now") { model.syncNow() }
+                    }
+                }
+                LabeledContent("Version") {
+                    HStack {
+                        Text("\(BridgeVersion.current) (\(BridgeVersion.build))")
+                            .foregroundStyle(.secondary)
+                        Button(updates.isChecking ? "Checking…" : "Check for Updates", action: updates.check)
+                            .disabled(updates.isChecking)
+                    }
+                }
+            }
+            DisclosureGroup("Details") {
+                StatusView(model: model)
+            }
+        }
+        .formStyle(.grouped)
+        .frame(minWidth: 480, minHeight: 355)
+    }
+
+    private var loginPreference: Binding<Bool> {
+        Binding(get: { openAtLogin }, set: { enabled in
+            openAtLogin = enabled
+            NisabBridgeApp.updateLoginItem(enabled, model: model)
+        })
+    }
+
+    static func syncTime(_ date: Date) -> String {
+        date.formatted(.verbatim(
+            "\(hour: .twoDigits(clock: .twentyFourHour, hourCycle: .zeroBased)):\(minute: .twoDigits)",
+            timeZone: .current, calendar: .current
+        ))
+    }
+}
+
+enum BridgeVersion {
+    static let current = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "unknown"
+    static let build = Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "unknown"
+}

@@ -1,0 +1,221 @@
+import CloudKit
+import Foundation
+import NisabCore
+import Observation
+import SwiftData
+
+@Observable @MainActor
+final class SnapshotRepository {
+    enum State: Equatable {
+        case empty
+        case loaded
+        case error(String)
+    }
+
+    static let notAuthenticatedMessage = String(localized: "Sign in to iCloud in Settings to sync from your Mac", locale: DisplayLocale.current)
+
+    private(set) var snapshot: UsageSnapshot?
+    private(set) var heartbeat: Heartbeat?
+    private(set) var state: State
+    private(set) var lastFetchAt: Date?
+    private(set) var lastHealthyReadings: [String: ProviderReading] = [:]
+
+    @ObservationIgnored private let store: any CloudStore
+    @ObservationIgnored private let context: ModelContext
+    @ObservationIgnored let widgetPublisher: WidgetSnapshotPublisher?
+    @ObservationIgnored private let now: @Sendable () -> Date
+    @ObservationIgnored private var lastRequest = 0
+    @ObservationIgnored private var oldestAcceptedRequest = 0
+
+    init(
+        store: any CloudStore,
+        context: ModelContext,
+        now: @escaping @Sendable () -> Date = Date.init,
+        widgetPublisher: WidgetSnapshotPublisher? = nil
+    ) {
+        self.widgetPublisher = widgetPublisher
+        self.store = store
+        self.context = context
+        self.now = now
+        let cachedSnapshot = (try? context.fetch(FetchDescriptor<CachedSnapshot>()))?.first.flatMap { try? $0.usageSnapshot() }
+        snapshot = cachedSnapshot
+        heartbeat = (try? context.fetch(FetchDescriptor<CachedHeartbeat>()))?.first?.heartbeat
+        state = cachedSnapshot == nil ? .empty : .loaded
+        for row in (try? context.fetch(FetchDescriptor<CachedProviderReading>())) ?? [] {
+            lastHealthyReadings[row.provider] = try? row.reading()
+        }
+        if let cachedSnapshot { try? saveReadings(from: cachedSnapshot) }
+    }
+
+    var isStale: Bool {
+        guard let snapshot else { return false }
+        return Freshness.isStale(generatedAt: snapshot.generatedAt, now: now())
+    }
+
+    var staleMessage: String? {
+        guard let snapshot else { return nil }
+        let currentDate = now()
+        guard Freshness.isStale(generatedAt: snapshot.generatedAt, now: currentDate) else { return nil }
+        let timestamp = ReadingTimestamp(snapshot.generatedAt, now: currentDate)
+        if let day = timestamp.day {
+            return String(localized: "Last data from the Mac on \(day) at \(timestamp.time)", locale: DisplayLocale.current, comment: "A date, then a time")
+        }
+        return String(localized: "Last data from the Mac at \(timestamp.time)", locale: DisplayLocale.current, comment: "A time today")
+    }
+
+    func loadWidgetReading() async -> UsageSnapshot? {
+        await widgetPublisher?.savedReading()
+    }
+
+    func useWidgetReading(_ reading: UsageSnapshot) {
+        guard snapshot.map({ $0.generatedAt < reading.generatedAt }) ?? true else { return }
+        try? saveReadings(from: reading)
+        snapshot = reading
+        state = .loaded
+    }
+
+    func refresh() async {
+        lastRequest += 1
+        let request = lastRequest
+        do {
+            async let snapshotFetch = store.fetch(recordName: CloudRecords.Snapshot.recordName)
+            async let heartbeatFetch = store.fetch(recordName: CloudRecords.Heartbeat.recordName)
+            let snapshotRecord = try await snapshotFetch
+            guard accept(request) else { return }
+            if snapshotRecord == nil { widgetPublisher?.remove() }
+            let heartbeatRecord = try await heartbeatFetch
+            guard accept(request) else { return }
+            lastFetchAt = now()
+            try apply(snapshotRecord: snapshotRecord, heartbeatRecord: heartbeatRecord)
+        } catch {
+            guard request >= oldestAcceptedRequest else { return }
+            handleFailure(error, request: request)
+        }
+    }
+
+    private func accept(_ request: Int) -> Bool {
+        guard request >= oldestAcceptedRequest else { return false }
+        oldestAcceptedRequest = request
+        return true
+    }
+
+    private func apply(snapshotRecord: CKRecord?, heartbeatRecord: CKRecord?) throws {
+        let snapshotResult = snapshotRecord.map { record in Result { try CloudRecords.snapshot(from: record) } }
+        let heartbeatResult = heartbeatRecord.map { record in Result { try CloudRecords.heartbeat(from: record) } }
+        let fetchedSnapshot = try? snapshotResult?.get()
+        let fetchedHeartbeat = try? heartbeatResult?.get()
+        var readings: [String: ProviderReading] = [:]
+        if let fetchedSnapshot {
+            readings = try upsertReadings(from: fetchedSnapshot)
+            try upsert(fetchedSnapshot)
+        }
+        if let fetchedHeartbeat {
+            try upsert(fetchedHeartbeat)
+        }
+        try context.save()
+        lastHealthyReadings.merge(readings) { _, newer in newer }
+        if let fetchedSnapshot { snapshot = fetchedSnapshot }
+        if let fetchedHeartbeat { heartbeat = fetchedHeartbeat }
+        if let fetchedSnapshot { widgetPublisher?.save(fetchedSnapshot) }
+        if case .failure(let error) = heartbeatResult {
+            state = .error(error.localizedDescription)
+            return
+        }
+        if case .failure(let mappingError) = snapshotResult {
+            state = .error(mappingError.localizedDescription)
+        } else {
+            state = snapshot == nil ? .empty : .loaded
+        }
+    }
+
+    private func handleFailure(_ error: any Error, request: Int) {
+        if error is CancellationError || (error as? CKError)?.code == .operationCancelled { return }
+        if let error = error as? CKError, error.code == .notAuthenticated {
+            oldestAcceptedRequest = request
+            widgetPublisher?.remove()
+            state = .error(Self.notAuthenticatedMessage)
+        } else {
+            state = .error(error.localizedDescription)
+        }
+    }
+
+    func clearCache() async {
+        do {
+            try context.delete(model: CachedSnapshot.self)
+            try context.delete(model: CachedHeartbeat.self)
+            try context.delete(model: CachedProviderReading.self)
+            try context.save()
+        } catch {
+            state = .error(error.localizedDescription)
+            return
+        }
+        oldestAcceptedRequest = lastRequest + 1
+        snapshot = nil
+        heartbeat = nil
+        lastHealthyReadings = [:]
+        state = .empty
+        widgetPublisher?.remove()
+        await refresh()
+    }
+
+    private func upsert(_ fetched: UsageSnapshot) throws {
+        if let row = try context.fetch(FetchDescriptor<CachedSnapshot>()).first {
+            row.update(from: fetched)
+        } else {
+            context.insert(CachedSnapshot(fetched))
+        }
+    }
+
+    private func upsert(_ fetched: Heartbeat) throws {
+        if let row = try context.fetch(FetchDescriptor<CachedHeartbeat>()).first {
+            row.update(from: fetched)
+        } else {
+            context.insert(CachedHeartbeat(fetched))
+        }
+    }
+
+    private func saveReadings(from snapshot: UsageSnapshot) throws {
+        let readings = try upsertReadings(from: snapshot)
+        guard !readings.isEmpty else { return }
+        try context.save()
+        lastHealthyReadings.merge(readings) { _, newer in newer }
+    }
+
+    private func upsertReadings(from snapshot: UsageSnapshot) throws -> [String: ProviderReading] {
+        let stored = try context.fetch(FetchDescriptor<CachedProviderReading>())
+        let rows = Dictionary(uniqueKeysWithValues: stored.map { ($0.provider, $0) })
+        var readings: [String: ProviderReading] = [:]
+        for usage in snapshot.providers where usage.error == nil && readings[usage.provider] == nil {
+            if let row = rows[usage.provider], row.observedAt >= snapshot.generatedAt { continue }
+            readings[usage.provider] = ProviderReading(usage: usage, observedAt: snapshot.generatedAt)
+        }
+        for row in try readings.values.map(CachedProviderReading.init) {
+            if let existing = rows[row.provider] {
+                existing.usageJSON = row.usageJSON
+                existing.observedAt = row.observedAt
+            } else {
+                context.insert(row)
+            }
+        }
+        return readings
+    }
+}
+
+struct ReadingTimestamp {
+    let time: String
+    let day: String?
+
+    init(_ date: Date, now: Date, locale: Locale = DisplayLocale.current) {
+        time = date.formatted(.display(locale: locale).hour().minute())
+        let calendar = locale.displayCalendar()
+        guard !calendar.isDate(date, inSameDayAs: now) else {
+            day = nil
+            return
+        }
+        var dateStyle = Date.FormatStyle.display(locale: locale).month(.abbreviated).day()
+        if calendar.component(.year, from: date) != calendar.component(.year, from: now) {
+            dateStyle = dateStyle.year()
+        }
+        day = date.formatted(dateStyle)
+    }
+}

@@ -1,0 +1,93 @@
+[
+  {
+    "pace": {
+      "primary": {
+        "deltaPercent": -15,
+        "expectedUsedPercent": 45,
+        "stage": "farBehind",
+        "summary": "15% in reserve | Expected 45% used | Lasts until reset",
+        "willLastToReset": true
+      },
+      "secondary": {
+        "deltaPercent": 4,
+        "etaSeconds": 302400,
+        "expectedUsedPercent": 18,
+        "stage": "slightlyAhead",
+        "summary": "4% in deficit | Expected 18% used | Runs out in 3d 12h",
+        "willLastToReset": false
+      }
+    },
+    "provider": "claude",
+    "rateWindowLabels": {
+      "primary": "Session",
+      "secondary": "Weekly"
+    },
+    "source": "web",
+    "usage": {
+      "accountEmail": "user@example.com",
+      "identity": {
+        "accountEmail": "user@example.com",
+        "loginMethod": "Claude Max 5x",
+        "providerID": "claude"
+      },
+      "loginMethod": "Claude Max 5x",
+      "primary": {
+        "resetDescription": "Nov 10 at 4:10PM",
+        "resetsAt": "2026-11-10T13:10:00Z",
+        "usedPercent": 30,
+        "windowMinutes": 300
+      },
+      "secondary": {
+        "resetsAt": "2026-11-14T10:00:00Z",
+        "usedPercent": 22,
+        "windowMinutes": 10080
+      },
+      "tertiary": null,
+      "updatedAt": "2026-11-10T10:24:41Z"
+    }
+  },
+  {
+    "error": {
+      "code": 1,
+      "kind": "provider",
+      "message": "Codex session expired. Run codex login to sign in again."
+    },
+    "provider": "codex",
+    "source": "oauth"
+  },
+  {
+    "pace": {
+      "primary": {
+        "deltaPercent": -31,
+        "expectedUsedPercent": 31,
+        "stage": "farBehind",
+        "summary": "31% in reserve | Expected 31% used | Lasts until reset",
+        "willLastToReset": true
+      }
+    },
+    "provider": "cursor",
+    "rateWindowLabels": {
+      "primary": "Total"
+    },
+    "source": "web",
+    "usage": {
+      "accountEmail": "user@example.com",
+      "identity": {
+        "accountEmail": "user@example.com",
+        "accountID": "acct-0000-example",
+        "loginMethod": "Cursor Pro",
+        "providerID": "cursor"
+      },
+      "loginMethod": "Cursor Pro",
+      "primary": {
+        "resetDescription": "Resets Dec 1 at 3:00AM",
+        "resetsAt": "2026-12-01T00:00:00Z",
+        "usedPercent": 12.5,
+        "windowMinutes": 43200
+      },
+      "secondary": null,
+      "tertiary": null,
+      "updatedAt": "2026-11-10T10:24:49Z"
+    }
+  }
+]

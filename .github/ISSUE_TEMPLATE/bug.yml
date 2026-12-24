@@ -1,0 +1,37 @@
+name: Something isn't working
+description: Tell us what went wrong
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "This page is public. Please remove email addresses and account names from your text and screenshots."
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened?
+      description: Say what you did, what you expected and what you saw instead.
+    validations:
+      required: true
+  - type: dropdown
+    id: part
+    attributes:
+      label: Where did it happen?
+      options:
+        - iPhone or iPad app
+        - iPhone or iPad widget
+        - NisabBridge on the Mac
+        - Setup or installation
+        - I'm not sure
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: "Nisab: Settings tab, under About. NisabBridge: its Settings window. iOS, iPadOS and macOS: Settings, General, About."
+      placeholder: "Nisab 0.1 (11), iOS 26.3, macOS 26.2"
+  - type: textarea
+    id: details
+    attributes:
+      label: Error text or screenshots
+      description: In NisabBridge, open Settings and then Details to see the last error.

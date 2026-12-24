@@ -1,0 +1,933 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		B71A0000000000000000B001 /* NisabCore in Frameworks */ = {isa = PBXBuildFile; productRef = B71A0000000000000000B002 /* NisabCore */; };
+		B71A0000000000000000B006 /* NisabCore in Embed Frameworks */ = {isa = PBXBuildFile; productRef = B71A0000000000000000B002 /* NisabCore */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
+		B71A0000000000000000B010 /* NisabCore in Frameworks */ = {isa = PBXBuildFile; productRef = B71A0000000000000000B012 /* NisabCore */; };
+		B71A0000000000000000B011 /* NisabCore in Embed Frameworks */ = {isa = PBXBuildFile; productRef = B71A0000000000000000B012 /* NisabCore */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
+		B71A0000000000000000B013 /* NisabCore in Frameworks */ = {isa = PBXBuildFile; productRef = B71A0000000000000000B014 /* NisabCore */; };
+		B71A0000000000000000B015 /* NisabCore in Frameworks */ = {isa = PBXBuildFile; productRef = B71A0000000000000000B016 /* NisabCore */; };
+		B71A0000000000000000B017 /* NisabCore in Frameworks */ = {isa = PBXBuildFile; productRef = B71A0000000000000000B018 /* NisabCore */; };
+		B71A0000000000000000A07C /* NisabWidgets.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = B71A0000000000000000A071 /* NisabWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		B71A0000000000000000A08C /* NisabNotificationService.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = B71A0000000000000000A081 /* NisabNotificationService.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		B71A0000000000000000A069 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = B71A0000000000000000A000 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = B71A0000000000000000A040;
+			remoteInfo = Nisab;
+		};
+		B71A0000000000000000A079 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = B71A0000000000000000A000 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = B71A0000000000000000A070;
+			remoteInfo = NisabWidgets;
+		};
+		B71A0000000000000000A089 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = B71A0000000000000000A000 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = B71A0000000000000000A080;
+			remoteInfo = NisabNotificationService;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		B71A0000000000000000A019 /* Embed Frameworks */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 10;
+			files = (
+				B71A0000000000000000B006 /* NisabCore in Embed Frameworks */,
+			);
+			name = "Embed Frameworks";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B71A0000000000000000A049 /* Embed Frameworks */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 10;
+			files = (
+				B71A0000000000000000B011 /* NisabCore in Embed Frameworks */,
+			);
+			name = "Embed Frameworks";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B71A0000000000000000A07B /* Embed App Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				B71A0000000000000000A07C /* NisabWidgets.appex in Embed App Extensions */,
+				B71A0000000000000000A08C /* NisabNotificationService.appex in Embed App Extensions */,
+			);
+			name = "Embed App Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		B71A0000000000000000A011 /* NisabBridge.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = NisabBridge.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		B71A0000000000000000A030 /* NisabCore */ = {isa = PBXFileReference; lastKnownFileType = wrapper; name = NisabCore; path = Packages/NisabCore; sourceTree = "<group>"; };
+		B71A0000000000000000A041 /* Nisab.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Nisab.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		B71A0000000000000000A061 /* NisabTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = NisabTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		B71A0000000000000000A071 /* NisabWidgets.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = NisabWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		B71A0000000000000000A081 /* NisabNotificationService.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = NisabNotificationService.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		B71A0000000000000000A033 /* Exceptions for "NisabBridge" folder in "NisabBridge" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = B71A0000000000000000A010 /* NisabBridge */;
+		};
+		B71A0000000000000000A04A /* Exceptions for "Nisab" folder in "Nisab" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = B71A0000000000000000A040 /* Nisab */;
+		};
+		B71A0000000000000000A07D /* Exceptions for "NisabWidgets" folder in "NisabWidgets" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = B71A0000000000000000A070 /* NisabWidgets */;
+		};
+		B71A0000000000000000A08D /* Exceptions for "NisabNotificationService" folder in "NisabNotificationService" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = B71A0000000000000000A080 /* NisabNotificationService */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		B71A0000000000000000A012 /* NisabBridge */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				B71A0000000000000000A033 /* Exceptions for "NisabBridge" folder in "NisabBridge" target */,
+			);
+			path = NisabBridge;
+			sourceTree = "<group>";
+		};
+		B71A0000000000000000A042 /* Nisab */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				B71A0000000000000000A04A /* Exceptions for "Nisab" folder in "Nisab" target */,
+			);
+			path = Nisab;
+			sourceTree = "<group>";
+		};
+		B71A0000000000000000A062 /* NisabTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = NisabTests;
+			sourceTree = "<group>";
+		};
+		B71A0000000000000000A072 /* NisabWidgets */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				B71A0000000000000000A07D /* Exceptions for "NisabWidgets" folder in "NisabWidgets" target */,
+			);
+			path = NisabWidgets;
+			sourceTree = "<group>";
+		};
+		B71A0000000000000000A082 /* NisabNotificationService */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				B71A0000000000000000A08D /* Exceptions for "NisabNotificationService" folder in "NisabNotificationService" target */,
+			);
+			path = NisabNotificationService;
+			sourceTree = "<group>";
+		};
+		B71A0000000000000000A07E /* Shared */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Shared;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		B71A0000000000000000A013 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B71A0000000000000000B001 /* NisabCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B71A0000000000000000A043 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B71A0000000000000000B010 /* NisabCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B71A0000000000000000A063 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B71A0000000000000000B013 /* NisabCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B71A0000000000000000A073 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B71A0000000000000000B015 /* NisabCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B71A0000000000000000A083 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B71A0000000000000000B017 /* NisabCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		B71A0000000000000000A001 = {
+			isa = PBXGroup;
+			children = (
+				B71A0000000000000000A030 /* NisabCore */,
+				B71A0000000000000000A012 /* NisabBridge */,
+				B71A0000000000000000A042 /* Nisab */,
+				B71A0000000000000000A062 /* NisabTests */,
+				B71A0000000000000000A072 /* NisabWidgets */,
+				B71A0000000000000000A082 /* NisabNotificationService */,
+				B71A0000000000000000A07E /* Shared */,
+				B71A0000000000000000A002 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		B71A0000000000000000A002 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				B71A0000000000000000A011 /* NisabBridge.app */,
+				B71A0000000000000000A041 /* Nisab.app */,
+				B71A0000000000000000A061 /* NisabTests.xctest */,
+				B71A0000000000000000A071 /* NisabWidgets.appex */,
+				B71A0000000000000000A081 /* NisabNotificationService.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		B71A0000000000000000A010 /* NisabBridge */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B71A0000000000000000A014 /* Build configuration list for PBXNativeTarget "NisabBridge" */;
+			buildPhases = (
+				B71A0000000000000000A015 /* Sources */,
+				B71A0000000000000000A013 /* Frameworks */,
+				B71A0000000000000000A016 /* Resources */,
+				B71A0000000000000000A019 /* Embed Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				B71A0000000000000000A012 /* NisabBridge */,
+			);
+			name = NisabBridge;
+			packageProductDependencies = (
+				B71A0000000000000000B002 /* NisabCore */,
+			);
+			productName = NisabBridge;
+			productReference = B71A0000000000000000A011 /* NisabBridge.app */;
+			productType = "com.apple.product-type.application";
+		};
+		B71A0000000000000000A040 /* Nisab */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B71A0000000000000000A044 /* Build configuration list for PBXNativeTarget "Nisab" */;
+			buildPhases = (
+				B71A0000000000000000A045 /* Sources */,
+				B71A0000000000000000A043 /* Frameworks */,
+				B71A0000000000000000A046 /* Resources */,
+				B71A0000000000000000A049 /* Embed Frameworks */,
+				B71A0000000000000000A07B /* Embed App Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				B71A0000000000000000A07A /* PBXTargetDependency */,
+				B71A0000000000000000A08A /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				B71A0000000000000000A042 /* Nisab */,
+				B71A0000000000000000A07E /* Shared */,
+			);
+			name = Nisab;
+			packageProductDependencies = (
+				B71A0000000000000000B012 /* NisabCore */,
+			);
+			productName = Nisab;
+			productReference = B71A0000000000000000A041 /* Nisab.app */;
+			productType = "com.apple.product-type.application";
+		};
+		B71A0000000000000000A060 /* NisabTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B71A0000000000000000A064 /* Build configuration list for PBXNativeTarget "NisabTests" */;
+			buildPhases = (
+				B71A0000000000000000A065 /* Sources */,
+				B71A0000000000000000A063 /* Frameworks */,
+				B71A0000000000000000A066 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				B71A0000000000000000A06A /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				B71A0000000000000000A062 /* NisabTests */,
+			);
+			name = NisabTests;
+			packageProductDependencies = (
+				B71A0000000000000000B014 /* NisabCore */,
+			);
+			productName = NisabTests;
+			productReference = B71A0000000000000000A061 /* NisabTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		B71A0000000000000000A070 /* NisabWidgets */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B71A0000000000000000A074 /* Build configuration list for PBXNativeTarget "NisabWidgets" */;
+			buildPhases = (
+				B71A0000000000000000A075 /* Sources */,
+				B71A0000000000000000A073 /* Frameworks */,
+				B71A0000000000000000A076 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				B71A0000000000000000A072 /* NisabWidgets */,
+				B71A0000000000000000A07E /* Shared */,
+			);
+			name = NisabWidgets;
+			packageProductDependencies = (
+				B71A0000000000000000B016 /* NisabCore */,
+			);
+			productName = NisabWidgets;
+			productReference = B71A0000000000000000A071 /* NisabWidgets.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		B71A0000000000000000A080 /* NisabNotificationService */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B71A0000000000000000A084 /* Build configuration list for PBXNativeTarget "NisabNotificationService" */;
+			buildPhases = (
+				B71A0000000000000000A085 /* Sources */,
+				B71A0000000000000000A083 /* Frameworks */,
+				B71A0000000000000000A086 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				B71A0000000000000000A082 /* NisabNotificationService */,
+			);
+			name = NisabNotificationService;
+			packageProductDependencies = (
+				B71A0000000000000000B018 /* NisabCore */,
+			);
+			productName = NisabNotificationService;
+			productReference = B71A0000000000000000A081 /* NisabNotificationService.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		B71A0000000000000000A000 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2630;
+				LastUpgradeCheck = 2630;
+				TargetAttributes = {
+					B71A0000000000000000A010 = {
+						CreatedOnToolsVersion = 26.3;
+					};
+					B71A0000000000000000A040 = {
+						CreatedOnToolsVersion = 26.3;
+					};
+					B71A0000000000000000A070 = {
+						CreatedOnToolsVersion = 26.3;
+					};
+					B71A0000000000000000A080 = {
+						CreatedOnToolsVersion = 26.3;
+					};
+					B71A0000000000000000A060 = {
+						CreatedOnToolsVersion = 26.3;
+						TestTargetID = B71A0000000000000000A040;
+					};
+				};
+			};
+			buildConfigurationList = B71A0000000000000000A003 /* Build configuration list for PBXProject "Nisab" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+				ar,
+			);
+			mainGroup = B71A0000000000000000A001;
+			packageReferences = (
+				B71A0000000000000000B004 /* XCLocalSwiftPackageReference "Packages/NisabCore" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = B71A0000000000000000A002 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				B71A0000000000000000A010 /* NisabBridge */,
+				B71A0000000000000000A040 /* Nisab */,
+				B71A0000000000000000A060 /* NisabTests */,
+				B71A0000000000000000A070 /* NisabWidgets */,
+				B71A0000000000000000A080 /* NisabNotificationService */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		B71A0000000000000000A016 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B71A0000000000000000A046 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B71A0000000000000000A066 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B71A0000000000000000A076 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B71A0000000000000000A086 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		B71A0000000000000000A015 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B71A0000000000000000A045 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B71A0000000000000000A065 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B71A0000000000000000A075 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B71A0000000000000000A085 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		B71A0000000000000000A06A /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = B71A0000000000000000A040 /* Nisab */;
+			targetProxy = B71A0000000000000000A069 /* PBXContainerItemProxy */;
+		};
+		B71A0000000000000000A07A /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = B71A0000000000000000A070 /* NisabWidgets */;
+			targetProxy = B71A0000000000000000A079 /* PBXContainerItemProxy */;
+		};
+		B71A0000000000000000A08A /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = B71A0000000000000000A080 /* NisabNotificationService */;
+			targetProxy = B71A0000000000000000A089 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		B71A0000000000000000A004 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 11;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				MARKETING_VERSION = 0.1;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_DEFAULT_ACTOR_ISOLATION = nonisolated;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		B71A0000000000000000A005 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 11;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				MARKETING_VERSION = 0.1;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = nonisolated;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		B71A0000000000000000A017 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = NisabBridge/NisabBridge.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 11;
+				DEVELOPMENT_TEAM = KM569NM77P;
+				ENABLE_APP_SANDBOX = NO;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				ICLOUD_ENVIRONMENT = Development;
+				INFOPLIST_FILE = NisabBridge/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				MARKETING_VERSION = 0.1.11;
+				PRODUCT_BUNDLE_IDENTIFIER = com.SamuraiStudios.NisabBridge;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		B71A0000000000000000A018 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = NisabBridge/NisabBridge.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 11;
+				DEVELOPMENT_TEAM = KM569NM77P;
+				ENABLE_APP_SANDBOX = NO;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				ICLOUD_ENVIRONMENT = Production;
+				INFOPLIST_FILE = NisabBridge/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				MARKETING_VERSION = 0.1.11;
+				PRODUCT_BUNDLE_IDENTIFIER = com.SamuraiStudios.NisabBridge;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		B71A0000000000000000A047 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Nisab/Nisab.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = KM569NM77P;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				ICLOUD_ENVIRONMENT = Development;
+				INFOPLIST_FILE = Nisab/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.SamuraiStudios.Nisab;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				SDKROOT = iphoneos;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		B71A0000000000000000A048 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Nisab/Nisab.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = KM569NM77P;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				ICLOUD_ENVIRONMENT = Production;
+				INFOPLIST_FILE = Nisab/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.SamuraiStudios.Nisab;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				SDKROOT = iphoneos;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		B71A0000000000000000A067 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = KM569NM77P;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.SamuraiStudios.Nisab.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Nisab.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Nisab";
+			};
+			name = Debug;
+		};
+		B71A0000000000000000A068 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = KM569NM77P;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.SamuraiStudios.Nisab.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Nisab.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Nisab";
+			};
+			name = Release;
+		};
+		B71A0000000000000000A077 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = NisabWidgets/NisabWidgets.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = KM569NM77P;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				ICLOUD_ENVIRONMENT = Development;
+				INFOPLIST_FILE = NisabWidgets/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.SamuraiStudios.Nisab.Widgets;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		B71A0000000000000000A078 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = NisabWidgets/NisabWidgets.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = KM569NM77P;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				ICLOUD_ENVIRONMENT = Production;
+				INFOPLIST_FILE = NisabWidgets/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.SamuraiStudios.Nisab.Widgets;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		B71A0000000000000000A087 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = NisabNotificationService/NisabNotificationService.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = KM569NM77P;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = NisabNotificationService/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.SamuraiStudios.Nisab.NotificationService;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		B71A0000000000000000A088 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = NisabNotificationService/NisabNotificationService.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = KM569NM77P;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = NisabNotificationService/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.SamuraiStudios.Nisab.NotificationService;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		B71A0000000000000000A003 /* Build configuration list for PBXProject "Nisab" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B71A0000000000000000A004 /* Debug */,
+				B71A0000000000000000A005 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		B71A0000000000000000A014 /* Build configuration list for PBXNativeTarget "NisabBridge" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B71A0000000000000000A017 /* Debug */,
+				B71A0000000000000000A018 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		B71A0000000000000000A044 /* Build configuration list for PBXNativeTarget "Nisab" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B71A0000000000000000A047 /* Debug */,
+				B71A0000000000000000A048 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		B71A0000000000000000A064 /* Build configuration list for PBXNativeTarget "NisabTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B71A0000000000000000A067 /* Debug */,
+				B71A0000000000000000A068 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		B71A0000000000000000A074 /* Build configuration list for PBXNativeTarget "NisabWidgets" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B71A0000000000000000A077 /* Debug */,
+				B71A0000000000000000A078 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		B71A0000000000000000A084 /* Build configuration list for PBXNativeTarget "NisabNotificationService" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B71A0000000000000000A087 /* Debug */,
+				B71A0000000000000000A088 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		B71A0000000000000000B004 /* XCLocalSwiftPackageReference "Packages/NisabCore" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/NisabCore;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		B71A0000000000000000B002 /* NisabCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = NisabCore;
+		};
+		B71A0000000000000000B012 /* NisabCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = NisabCore;
+		};
+		B71A0000000000000000B014 /* NisabCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = NisabCore;
+		};
+		B71A0000000000000000B016 /* NisabCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = NisabCore;
+		};
+		B71A0000000000000000B018 /* NisabCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = NisabCore;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = B71A0000000000000000A000 /* Project object */;
+}

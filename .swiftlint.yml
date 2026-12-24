@@ -1,0 +1,20 @@
+excluded:
+  - Packages/NisabCore/.build
+  - build
+
+disabled_rules:
+  - identifier_name
+  - trailing_comma
+
+line_length:
+  warning: 185
+  ignores_comments: true
+
+function_body_length:
+  warning: 60
+
+function_parameter_count:
+  warning: 8
+
+large_tuple:
+  warning: 3

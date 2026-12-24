@@ -1,0 +1,108 @@
+# Contributing to Nisab
+
+Thanks for helping. For a bug or a small fix, open a pull request. For a larger change, open an issue first so we can agree on the approach.
+
+## Set up
+
+You need Xcode 26.3 or later and [SwiftLint](https://github.com/realm/SwiftLint). None of the commands in this section needs an Apple Developer account.
+
+Most of the logic lives in the `NisabCore` package:
+
+```sh
+(cd Packages/NisabCore && xcodebuild test -scheme NisabCore -destination 'platform=macOS' -quiet)
+swiftlint lint --strict
+```
+
+Use `xcodebuild` for these tests. Plain `swift test` does not compile the string catalog, so one test stops it.
+
+Visible text lives in string catalogs (`.xcstrings`). After you change it, run `Scripts/sync_strings.sh`. Then commit the catalogs with your change.
+
+New text also needs Arabic. Write it in the catalog and mark it `needs_review`. Counts need all six Arabic plural forms. Then check it:
+
+```sh
+python3 Scripts/translations.py check --allow-unreviewed
+```
+
+On GitHub the same check stays red until the maintainer has read the new Arabic and approved it.
+
+Run the app's tests in the Simulator:
+
+```sh
+xcodebuild test -project Nisab.xcodeproj -scheme Nisab \
+  -destination 'platform=iOS Simulator,name=iPhone 17 Pro' \
+  CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY=- DEVELOPMENT_TEAM=
+```
+
+The app's Arabic tests are skipped in that run. Run them with the app in Arabic:
+
+```sh
+xcodebuild test -project Nisab.xcodeproj -scheme Nisab \
+  -destination 'platform=iOS Simulator,name=iPhone 17 Pro' \
+  -testLanguage ar -testRegion EG -only-testing:NisabTests/ArabicAppTests \
+  CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY=- DEVELOPMENT_TEAM=
+```
+
+Nisab runs on iPad too. If you change a screen, run the same tests on an iPad Simulator, for example with `name=iPad mini (A17 Pro)`.
+
+Use any iOS 26 Simulator you have. Keep the three signing settings: they sign the app for this Mac only. With `CODE_SIGNING_ALLOWED=NO` the app builds, but it crashes when it opens because it has no iCloud entitlement.
+
+The same build runs in the Simulator. Tap **Try with sample data** to see every screen without a Mac or an iCloud account.
+
+Compile the Mac helper:
+
+```sh
+xcodebuild build -project Nisab.xcodeproj -scheme NisabBridge \
+  -destination 'platform=macOS' CODE_SIGNING_ALLOWED=NO
+```
+
+This only checks that it compiles. To run the helper, sign it with your own team as described below.
+
+## Running the apps with your own team
+
+Real syncing between a Mac and an iPhone or iPad uses CloudKit and push notifications, which need a paid Apple Developer account. The IDs in this repository belong to the maintainer's team, so replace them with your own:
+
+1. In `Nisab.xcodeproj`, change the team and the `com.SamuraiStudios` bundle IDs of all targets. The IDs of the widgets and the notification extension have to start with the app's ID.
+2. Change the iCloud container in `Nisab/Nisab.entitlements`, `NisabWidgets/NisabWidgets.entitlements` and `NisabBridge/NisabBridge.entitlements`, and the app group in the first two and in `NisabNotificationService/NisabNotificationService.entitlements`.
+3. Use the same container in `Packages/NisabCore/Sources/NisabCore/Sync/CloudRecords.swift` and the same app group in `Packages/NisabCore/Sources/NisabCore/Presentation/SavedLanguage.swift`.
+4. Import the schema into your container. See [CloudKit/README.md](CloudKit/README.md).
+5. To export builds with `Scripts/`, change the team in `Scripts/ExportOptions.plist` and `Scripts/ExportOptionsMac.plist`.
+
+Run both apps as Debug builds, so both use the Development environment. Some tests expect the original IDs and fail after this change.
+
+Leave these changes out of your pull request. If you cannot test something on a real iPhone or iPad, say so in the pull request and the maintainer will.
+
+## Pull requests
+
+- Add or update tests for any change in behaviour.
+- Keep the tests passing and SwiftLint clean. GitHub runs the package tests, SwiftLint and the translation check on every pull request; run the app tests yourself.
+- Write a commit message that says what changed and why.
+- Say in the pull request if you change the CloudKit schema. It has to be deployed before a release.
+- Nisab reads the official CodexBar. Please do not add a fork of it or a copy of its binary.
+
+## Releasing the iPhone app
+
+For the maintainer. Pushing a build tag archives the iPhone app and uploads it to TestFlight through `.github/workflows/release.yml`. The Mac helper is still built locally with `Scripts/build_bridge.sh`, and its releases use `bridge-v` tags. The download link in the app opens the latest GitHub release, so only a helper release may be marked as latest.
+
+1. In a pull request, raise `CURRENT_PROJECT_VERSION` and add the build's section to `CHANGELOG.md`.
+2. After the merge, tag that commit on `main` and push the tag. For version 0.1, build 10:
+
+   ```sh
+   git tag -a v0.1.10 -m "Nisab 0.1 (10)" <commit>
+   Scripts/check_release_tag.sh v0.1.10
+   git push origin v0.1.10
+   ```
+
+The workflow stops before archiving if the tag is lightweight, is not on `main`, does not match the version and build of the `Nisab` target, has no section in `CHANGELOG.md`, or holds Arabic text that is missing or not approved yet. To retry a tag, re-run the failed job, or run **Release** from the Actions tab with the tag. App Store Connect rejects a build number it already has.
+
+The workflow needs these repository secrets. Without them, as in a fork, it stops at its first step:
+
+| Secret | Value |
+| --- | --- |
+| `ASC_KEY_ID`, `ASC_ISSUER_ID` | The IDs of an App Store Connect team API key with the Admin role, which cloud signing needs |
+| `ASC_KEY_P8` | The full text of that key's `AuthKey_<id>.p8` file |
+| `DEV_CERT_P12_BASE64` | An Apple Development certificate with its private key, exported as a password-protected `.p12` and encoded with `base64` |
+| `DEV_CERT_PASSWORD` | The password of that `.p12` |
+
+## Test data
+
+Never commit real account data. Fixtures use `user@example.com`, `/Users/example/` and made-up numbers. If you capture CodexBar output, replace emails, account IDs, project names, paths, costs and token counts first.

@@ -1,0 +1,75 @@
+# Changelog
+
+All notable changes to Nisab are documented in this file. Each section is a TestFlight build, newest first. A heading is `<version>.<build>`: `## 0.1.1` is version 0.1, build 1. Builds made before this repository was public have no tag here.
+
+## 0.1.11
+- An extra large iPad widget shows up to six providers, with more of each provider's limits and its pace.
+
+## 0.1.10
+- Nisab and its widgets are available in Arabic.
+- Nisab runs on iPad, with your providers beside their details and a two-column Cost tab. The widgets work there too.
+- Alerts arrive in Arabic when Nisab is in Arabic.
+- A limit reset credit no longer shows as expired in its last minute.
+
+## 0.1.9
+- Alerts follow the length of each limit. Limits of a day or less, such as the 5-hour ones in Antigravity, alert when you pass a threshold and when they reset. Longer limits alert about pace.
+- Antigravity shows each limit once, in its own colour. Its widget shows the Gemini 5-hour and weekly limits.
+- The Credits card shows a readable date when a credit balance resets.
+
+## 0.1.8
+- Nisab asks to send notifications once your first reading arrives, not only when you open the Alerts tab.
+- The Alerts tab says when alerts can't reach the iPhone, with a button to try again.
+
+## 0.1.7
+- When the Mac can't read a provider, its card keeps the last good numbers, marked with when they were read, and a short message says what to fix on the Mac. Details shows the full error.
+- The Cost tab has a Today range: today's spend or tokens, compared with yesterday.
+- Sync Now on the Mac helper reads cost too, so a fixed cost error clears right away.
+
+## 0.1.6
+- The Cost tab offers 180 days when more than 90 days of history are synced.
+- The share image covers the range you picked in the Cost tab and says which one, or the first day of data when there is less.
+
+## 0.1.5
+- The Cost tab shows 7, 30 or 90 days, in money or in tokens, and remembers your choice. Touch the chart to see one day.
+- The Cost tab shows tokens by type, and a breakdown by model or by day.
+- A large home screen widget shows up to six providers.
+- The Credits card can add a calendar reminder before an unused limit reset credit expires.
+
+## 0.1.4
+- Widgets for the home screen and the Lock Screen show your session and weekly limits. Tap a provider to open it in the app.
+- Demo mode: try the app with sample data before you connect a Mac. It never touches your own data.
+- A new setup checklist shows live progress while the iPhone waits for the Mac, with a button that sends the download link to your Mac. The link works from the first public release of the helper.
+- The out-of-date message shows the date when the last reading is from an earlier day.
+- The widget clears the old numbers when you sign out of iCloud or switch accounts.
+- Clearing the local cache can no longer be undone by a refresh that was already running.
+
+## 0.1.3
+- New Cost tab: 30-day total, today's spend, top driver and hourly cost history, published by the Mac about once an hour.
+- New Alerts tab: weekly pace, runs-out-before-reset and session threshold alerts arrive as notifications from the Mac, with a history grouped by day and thresholds you set on the iPhone.
+- Settings shows the Mac's CodexBar version and whether Nisab can read it; Limits shows a banner when a CodexBar update breaks part of the data.
+- Share button on the Limits and Cost screens makes a usage snapshot image with no account details.
+- Provider detail shows a pace chart for each limit window against an even pace, and a Credits card with reset credits and balances.
+- Monthly budget: set an amount in Settings and the Cost tab shows progress and projected spend.
+- Token heatmap of daily activity over the past year.
+- Quiet hours for alerts, with start and end times you set on the iPhone.
+- The iPhone reminds you of a session reset itself when the Mac is asleep and can't send the alert.
+
+## 0.1.2
+- One provider failing in CodexBar, such as an expired sign-in, no longer stops the others from updating; the failed provider shows its error on its card.
+- CodexBar errors reported as structured messages now show their text instead of "No usage data".
+- Limits without a reset time or window length now show without a countdown instead of failing to load.
+- The Mac reports an error when CodexBar returns no providers, instead of publishing an empty list.
+- Error cards no longer write empty history points that hid the hour's real usage.
+- The Mac's sync error status is shortened to 200 characters and has email addresses removed before it reaches the Mac status record or the Mac's log.
+- Old history is pruned in batches of 400 so large clean-ups no longer fail.
+- The provider detail screen shows the out-of-date banner, and out-of-date cards and details are dimmed.
+- The Limits screen refreshes every minute while it is open.
+- A provider card shows the session pace when the weekly pace is missing, so Claude's card shows its pace again.
+- When the Mac runs a newer Nisab Bridge, the iPhone asks you to update Nisab and still shows when the Mac was last seen.
+- The Mac syncs every five minutes measured from the start of each sync, instead of drifting later by the length of each sync.
+
+## 0.1.1
+- Added the Nisab Bridge Mac helper, which reads your CodexBar usage and publishes it to iCloud every five minutes.
+- Added the Limits screen, showing each provider's session and weekly limits with pace, and a banner when the Mac's data is out of date.
+- Added the provider detail screen, with swiping between providers.
+- Added the Settings tab, showing iCloud and Mac status, with a button to clear the local cache.

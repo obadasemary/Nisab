@@ -1,0 +1,85 @@
+import NisabCore
+import SwiftUI
+
+struct AlertRowModel: Equatable {
+    let title: String
+    let body: String
+    let time: String
+    let provider: String
+    let isNavigable: Bool
+
+    init(_ event: AlertEvent, providers: Set<String>, timeZone: TimeZone, locale: Locale = DisplayLocale.current) {
+        let message = AlertMessage(provider: event.provider, title: event.title, body: event.body)
+        title = message?.title(locale: locale) ?? DisplayText.isolated(event.title, locale: locale)
+        body = message?.body(locale: locale) ?? DisplayText.isolated(event.body, locale: locale)
+        provider = event.provider
+        isNavigable = providers.contains(event.provider)
+        time = event.firedAt.formatted(.display(locale: locale, timeZone: timeZone).hour().minute())
+    }
+}
+
+struct AlertHistorySection: View {
+    let days: [AlertDay]
+    let providers: Set<String>
+    var onSelect: ((String) -> Void)?
+
+    static func dayTitle(_ day: Date, timeZone: TimeZone, locale: Locale) -> String {
+        day.formatted(.display(locale: locale, timeZone: timeZone).weekday(.wide).month().day())
+    }
+
+    var body: some View {
+        if days.isEmpty {
+            Section("History") {
+                Text("No alerts yet")
+                    .foregroundStyle(.secondary)
+            }
+        } else {
+            ForEach(days) { day in
+                Section(Self.dayTitle(day.day, timeZone: .current, locale: DisplayLocale.current)) {
+                    ForEach(day.events) { event in
+                        row(AlertRowModel(event, providers: providers, timeZone: .current))
+                    }
+                }
+            }
+        }
+    }
+
+    @ViewBuilder
+    private func row(_ model: AlertRowModel) -> some View {
+        if model.isNavigable, let onSelect {
+            Button { onSelect(model.provider) } label: {
+                HStack(spacing: 8) {
+                    content(model)
+                    Image(systemName: "chevron.forward")
+                        .font(.footnote.weight(.semibold))
+                        .foregroundStyle(.tertiary)
+                        .accessibilityHidden(true)
+                }
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+        } else if model.isNavigable {
+            NavigationLink(value: model.provider) { content(model) }
+        } else {
+            content(model)
+        }
+    }
+
+    private func content(_ model: AlertRowModel) -> some View {
+        HStack(alignment: .top, spacing: 12) {
+            Circle()
+                .fill(ProviderStyle.accent(model.provider))
+                .frame(width: 10, height: 10)
+                .padding(.top, 5)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(model.title).font(.headline)
+                Text(model.body).font(.subheadline).foregroundStyle(.secondary)
+            }
+            Spacer(minLength: 8)
+            Text(model.time)
+                .font(.caption)
+                .foregroundStyle(.secondary)
+        }
+        .accessibilityElement(children: .combine)
+    }
+}

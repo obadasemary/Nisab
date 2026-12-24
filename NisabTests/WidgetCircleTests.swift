@@ -1,0 +1,89 @@
+import CoreGraphics
+import Foundation
+import NisabCore
+import SwiftUI
+import Testing
+@testable import Nisab
+
+@Suite @MainActor
+struct WidgetCircleTests {
+    @Test(arguments: ["en", "ar"])
+    func ringStartsAtTheTopAndRunsClockwise(language: String) throws {
+        let image = try render(Self.content(usage: #"{"primary":{"usedPercent":25}}"#), language: language)
+        let half = CGFloat(image.width / 2)
+        let gap: CGFloat = 6
+        let size = half - gap
+        let topRight = CGRect(x: half + gap, y: 0, width: size, height: size)
+        let others = [
+            CGRect(x: 0, y: 0, width: size, height: size),
+            CGRect(x: 0, y: half + gap, width: size, height: size),
+            CGRect(x: half + gap, y: half + gap, width: size, height: size)
+        ]
+        #expect(try ShareImageFixture.brandMarkPixelCount(image, in: topRight) > 500)
+        for quarter in others {
+            #expect(try ShareImageFixture.brandMarkPixelCount(image, in: quarter) == 0)
+        }
+    }
+
+    @Test(arguments: [Sample.noUsage, .unavailable, .noData, .oldReading])
+    func arabicTextStaysClearOfTheRing(sample: Sample) throws {
+        let image = try render(sample.content(), language: "ar")
+        let whole = CGRect(x: 0, y: 0, width: image.width, height: image.height)
+        #expect(try ShareImageFixture.markedPixelCount(image, in: whole) > 100)
+        #expect(try ShareImageFixture.markedPixelCount(try coveringTheInside(of: image), in: whole) == 0)
+    }
+
+    @Test func oldReadingDateIsShortInArabicOnly() {
+        let date = WidgetTestData.now
+        let english = Locale(identifier: "en_US")
+        let arabic = DisplayLocale.make(language: "ar", base: english)
+        let components = english.displayCalendar().dateComponents([.day, .month], from: date)
+        #expect(WidgetReadingDate.day(date, locale: arabic) == "\(components.day ?? 0)/\(components.month ?? 0)")
+        #expect(WidgetReadingDate.day(date, locale: english) == date.formatted(.display(locale: english).month(.abbreviated).day()))
+    }
+
+    enum Sample {
+        case noUsage, unavailable, noData, oldReading
+
+        @MainActor func content() throws -> WidgetContent {
+            let now = WidgetTestData.now
+            return switch self {
+            case .noUsage: try WidgetCircleTests.content(usage: "{}")
+            case .unavailable: try WidgetCircleTests.content(usage: "{}", selected: ["gemini"])
+            case .noData: WidgetContent(snapshot: nil, now: now)
+            case .oldReading: try WidgetCircleTests.content(usage: #"{"primary":{"usedPercent":0}}"#, at: now.addingTimeInterval(-86_400))
+            }
+        }
+    }
+
+    private static func content(usage: String, at date: Date = WidgetTestData.now, selected: [String] = []) throws -> WidgetContent {
+        let json = Data(#"[{"provider":"claude","usage":\#(usage)}]"#.utf8)
+        let snapshot = try UsageSnapshot(generatedAt: date, cliVersion: "test", macName: "Example", usageJSON: json)
+        return WidgetContent(snapshot: snapshot, providerIdentifiers: selected, maximumProviderCount: 1, now: WidgetTestData.now)
+    }
+
+    private func coveringTheInside(of image: CGImage) throws -> CGImage {
+        let whole = CGRect(x: 0, y: 0, width: image.width, height: image.height)
+        let context = try #require(CGContext(
+            data: nil, width: image.width, height: image.height, bitsPerComponent: 8, bytesPerRow: 0,
+            space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue
+        ))
+        let ring: CGFloat = 5 * 3
+        context.draw(image, in: whole)
+        context.setFillColor(gray: 1, alpha: 1)
+        context.fillEllipse(in: whole.insetBy(dx: ring, dy: ring))
+        return try #require(context.makeImage())
+    }
+
+    private func render(_ content: WidgetContent, language: String) throws -> CGImage {
+        let locale = DisplayLocale.make(language: language, base: Locale(identifier: "en_US"))
+        let face = WidgetFace(entry: WidgetReadingEntry(date: WidgetTestData.now, content: content), family: .accessoryCircular)
+            .frame(width: 76, height: 76)
+            .background(.white)
+            .displayEnvironment(locale: locale)
+            .environment(\.colorScheme, .light)
+        let renderer = ImageRenderer(content: face)
+        renderer.scale = 3
+        return try #require(renderer.cgImage)
+    }
+}

@@ -1,0 +1,162 @@
+import NisabCore
+import os
+import UIKit
+import UserNotifications
+
+final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDelegate {
+    private static let logger = Logger(subsystem: "com.SamuraiStudios.Nisab", category: "push")
+
+    @MainActor var onOpenProvider: ((String) -> Void)? {
+        didSet { deliverPendingProvider() }
+    }
+
+    @MainActor var onAlertPush: (@MainActor (AlertPush) async -> Void)? {
+        didSet { deliverPendingPushes() }
+    }
+
+    @MainActor var onAlertReceived: (@MainActor () async -> Void)?
+
+    @MainActor var onRemoteRegistration: ((_ succeeded: Bool) -> Void)?
+
+    @MainActor var settingsDefaults = UserDefaults(suiteName: NisabApp.appGroup) ?? .standard
+    @MainActor lazy var scheduler = ResetFallbackScheduler(center: SystemFallbackCenter(), defaults: settingsDefaults)
+    @MainActor var refreshDeadline: Duration = .seconds(25)
+
+    @MainActor private var pendingProvider: String?
+    @MainActor private var pendingPushes: [AlertPush] = []
+
+    func application(
+        _ application: UIApplication,
+        didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil
+    ) -> Bool {
+        UNUserNotificationCenter.current().delegate = self
+        return true
+    }
+
+    func application(_ application: UIApplication, didRegisterForRemoteNotificationsWithDeviceToken deviceToken: Data) {
+        onRemoteRegistration?(true)
+    }
+
+    func application(_ application: UIApplication, didFailToRegisterForRemoteNotificationsWithError error: any Error) {
+        Self.logger.error("Could not register for remote notifications: \(error.localizedDescription, privacy: .public)")
+        onRemoteRegistration?(false)
+    }
+
+    nonisolated func application(
+        _ application: UIApplication,
+        didReceiveRemoteNotification userInfo: [AnyHashable: Any],
+        fetchCompletionHandler completionHandler: @escaping (UIBackgroundFetchResult) -> Void
+    ) {
+        let push = AlertNotification.push(from: userInfo)
+        nonisolated(unsafe) let completion = completionHandler
+        Task { @MainActor in
+            completion(await self.receiveRemoteNotification(push))
+        }
+    }
+
+    nonisolated func userNotificationCenter(
+        _ center: UNUserNotificationCenter,
+        willPresent notification: UNNotification,
+        withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void
+    ) {
+        let push = AlertNotification.push(from: notification.request.content.userInfo)
+        nonisolated(unsafe) let completion = completionHandler
+        Task { @MainActor in
+            await self.present(push)
+            completion([.banner, .list, .sound])
+        }
+    }
+
+    nonisolated func userNotificationCenter(
+        _ center: UNUserNotificationCenter,
+        didReceive response: UNNotificationResponse,
+        withCompletionHandler completionHandler: @escaping () -> Void
+    ) {
+        let userInfo = response.notification.request.content.userInfo
+        let push = AlertNotification.push(from: userInfo)
+        let provider = AlertNotification.provider(from: userInfo)
+        nonisolated(unsafe) let completion = completionHandler
+        Task { @MainActor in
+            await self.respond(to: push, provider: provider)
+            completion()
+        }
+    }
+
+    @MainActor func open(_ provider: String) {
+        if let onOpenProvider {
+            onOpenProvider(provider)
+        } else {
+            pendingProvider = provider
+        }
+    }
+
+    @MainActor @discardableResult func receive(_ push: AlertPush) async -> Bool {
+        if let onAlertPush {
+            await onAlertPush(push)
+            return true
+        }
+        pendingPushes.append(push)
+        switch push.kind {
+        case .sessionReset:
+            await scheduler.handle(push, settings: .defaults, primaryLabel: nil)
+            return true
+        case .sessionThreshold:
+            guard let settings = AlertSettingsMirror.read(from: settingsDefaults) else { return false }
+            await scheduler.handle(push, settings: settings, primaryLabel: nil)
+            return true
+        default:
+            return false
+        }
+    }
+
+    @MainActor func present(_ push: AlertPush?) async {
+        if let push { await receive(push) }
+        if let onAlertReceived {
+            Task { await onAlertReceived() }
+        }
+    }
+
+    @MainActor func respond(to push: AlertPush?, provider: String?) async {
+        if let provider { open(provider) }
+        if let push { await receive(push) }
+    }
+
+    @MainActor private func receiveRemoteNotification(_ push: AlertPush?) async -> UIBackgroundFetchResult {
+        if let push, await !receive(push) { return .noData }
+        guard let onAlertReceived else { return push == nil ? .noData : .newData }
+        await Self.run(onAlertReceived, deadline: refreshDeadline)
+        return .newData
+    }
+
+    @MainActor private static func run(_ work: @escaping @MainActor () async -> Void, deadline: Duration) async {
+        let (finished, continuation) = AsyncStream.makeStream(of: Void.self)
+        let timer = Task {
+            try? await Task.sleep(for: deadline)
+            continuation.yield()
+        }
+        Task { @MainActor in
+            await work()
+            continuation.yield()
+        }
+        for await _ in finished { break }
+        timer.cancel()
+        continuation.finish()
+    }
+
+    @MainActor private func deliverPendingPushes() {
+        guard let onAlertPush, !pendingPushes.isEmpty else { return }
+        let pushes = pendingPushes
+        pendingPushes = []
+        Task { @MainActor in
+            for push in pushes {
+                await onAlertPush(push)
+            }
+        }
+    }
+
+    @MainActor private func deliverPendingProvider() {
+        guard let provider = pendingProvider, let onOpenProvider else { return }
+        pendingProvider = nil
+        onOpenProvider(provider)
+    }
+}

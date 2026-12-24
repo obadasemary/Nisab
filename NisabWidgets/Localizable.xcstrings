@@ -1,0 +1,46 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "Leave empty to pick providers automatically." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اترك هذا الحقل فارغًا لاختيار الخدمات تلقائيًا."
+          }
+        }
+      }
+    },
+    "Providers" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الخدمات"
+          }
+        }
+      }
+    },
+    "See session and weekly limits from your Mac." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تابع حدود الجلسة والأسبوع من جهاز Mac."
+          }
+        }
+      }
+    },
+    "Usage Limits" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حدود الاستخدام"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

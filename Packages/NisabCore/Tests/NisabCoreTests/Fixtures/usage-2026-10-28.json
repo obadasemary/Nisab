@@ -1,0 +1,219 @@
+[
+  {
+    "pace": {
+      "primary": {
+        "deltaPercent": -54,
+        "expectedUsedPercent": 90,
+        "stage": "farBehind",
+        "summary": "54% in reserve | Expected 90% used | Lasts until reset",
+        "willLastToReset": true
+      },
+      "secondary": {
+        "deltaPercent": 13,
+        "etaSeconds": 249731,
+        "expectedUsedPercent": 19,
+        "stage": "farAhead",
+        "summary": "13% in deficit | Expected 19% used | Runs out in 2d 21h",
+        "willLastToReset": false
+      }
+    },
+    "provider": "claude",
+    "rateWindowLabels": {
+      "primary": "Session",
+      "secondary": "Weekly"
+    },
+    "source": "web",
+    "usage": {
+      "accountEmail": "user@example.com",
+      "accountOrganization": "user@example.com's Organization",
+      "details": [
+        {
+          "rows": [
+            {
+              "id": "claude-cloud-credits",
+              "label": "Cloud credits",
+              "progress": {
+                "total": 250,
+                "used": 0
+              },
+              "secondaryValue": "Expires 2026-11-05T07:59:00Z",
+              "usageValue": 250,
+              "value": "$250.00 of $250.00 remaining"
+            }
+          ],
+          "title": "Cloud credits"
+        }
+      ],
+      "extraRateWindows": [
+        {
+          "id": "claude-weekly-scoped-fable",
+          "title": "Fable only",
+          "window": {
+            "resetsAt": "2026-11-03T09:59:59Z",
+            "usedPercent": 15,
+            "windowMinutes": 10080
+          }
+        }
+      ],
+      "identity": {
+        "accountEmail": "user@example.com",
+        "accountOrganization": "user@example.com's Organization",
+        "loginMethod": "Claude Max 5x",
+        "providerID": "claude"
+      },
+      "loginMethod": "Claude Max 5x",
+      "primary": {
+        "resetDescription": "Oct 28 at 10:10PM",
+        "resetsAt": "2026-10-28T19:10:00Z",
+        "usedPercent": 36,
+        "windowMinutes": 300
+      },
+      "providerCost": {
+        "balance": 0,
+        "currencyCode": "USD",
+        "limit": 0,
+        "period": "Extra usage",
+        "updatedAt": "2026-10-28T18:38:38Z",
+        "used": 0
+      },
+      "secondary": {
+        "resetDescription": "Nov 3 at 1:00PM",
+        "resetsAt": "2026-11-03T10:00:00Z",
+        "usedPercent": 32,
+        "windowMinutes": 10080
+      },
+      "subscriptionRenewsAt": "2026-11-15T00:00:00Z",
+      "tertiary": null,
+      "updatedAt": "2026-10-28T18:38:39Z"
+    }
+  },
+  {
+    "credits": {
+      "balanceIsWorkspace": false,
+      "balanceReadSucceeded": true,
+      "creditsAvailable": false,
+      "events": [],
+      "remaining": 0,
+      "updatedAt": "2026-10-28T18:38:40Z"
+    },
+    "pace": {
+      "primary": {
+        "deltaPercent": -8,
+        "expectedUsedPercent": 13,
+        "stage": "behind",
+        "summary": "8% in reserve | Expected 13% used | Lasts until reset",
+        "willLastToReset": true
+      },
+      "secondary": {
+        "deltaPercent": 4,
+        "etaSeconds": 319392,
+        "expectedUsedPercent": 7,
+        "stage": "slightlyAhead",
+        "summary": "4% in deficit | Expected 7% used | Runs out in 3d 16h",
+        "willLastToReset": false
+      }
+    },
+    "provider": "codex",
+    "rateWindowLabels": {
+      "primary": "Session",
+      "secondary": "Weekly"
+    },
+    "resetCredits": {
+      "available": 2,
+      "nextExpiresAt": "2026-10-29T18:33:02Z"
+    },
+    "source": "oauth",
+    "usage": {
+      "accountEmail": "user@example.com",
+      "codexResetCredits": {
+        "availableCount": 2,
+        "credits": [
+          {
+            "description": "Thanks for using Codex! You've been granted one free rate limit reset.",
+            "expires_at": "2026-10-29T18:33:02Z",
+            "granted_at": "2026-09-29T18:33:02Z",
+            "id": "codex-reset-credit-v1-0000000000000000000000000000000000000000000000000000000000000001",
+            "reset_type": "codex_rate_limits",
+            "status": "available",
+            "title": "Full reset (Weekly + 5 hr)"
+          },
+          {
+            "description": "Thanks for using Codex! You've been granted one free rate limit reset.",
+            "expires_at": "2026-11-06T22:52:58Z",
+            "granted_at": "2026-10-07T22:52:58Z",
+            "id": "codex-reset-credit-v1-0000000000000000000000000000000000000000000000000000000000000002",
+            "reset_type": "codex_rate_limits",
+            "status": "available",
+            "title": "Full reset (Weekly + 5 hr)"
+          }
+        ],
+        "updatedAt": "2026-10-28T18:38:40Z"
+      },
+      "dataConfidence": "exact",
+      "identity": {
+        "accountEmail": "user@example.com",
+        "loginMethod": "plus",
+        "providerID": "codex"
+      },
+      "loginMethod": "plus",
+      "primary": {
+        "resetDescription": "tomorrow, 1:58\u202fAM",
+        "resetsAt": "2026-10-28T22:58:41Z",
+        "usedPercent": 5,
+        "windowMinutes": 300
+      },
+      "providerCost": {
+        "balanceUpdatedAt": "2026-10-28T18:38:40Z",
+        "currencyCode": "Credits",
+        "limit": 0,
+        "period": "Extra usage",
+        "updatedAt": "2026-10-28T18:38:40Z",
+        "used": 0
+      },
+      "secondary": {
+        "resetDescription": "Nov 4 at 10:40\u202fAM",
+        "resetsAt": "2026-11-04T07:40:45Z",
+        "usedPercent": 11,
+        "windowMinutes": 10080
+      },
+      "tertiary": null,
+      "updatedAt": "2026-10-28T18:38:40Z"
+    },
+    "version": "0.159.3"
+  },
+  {
+    "pace": {
+      "primary": {
+        "deltaPercent": -86,
+        "expectedUsedPercent": 90,
+        "stage": "farBehind",
+        "summary": "86% in reserve | Expected 90% used | Lasts until reset",
+        "willLastToReset": true
+      }
+    },
+    "provider": "cursor",
+    "rateWindowLabels": {
+      "primary": "Total"
+    },
+    "source": "web",
+    "usage": {
+      "accountEmail": "user@example.com",
+      "identity": {
+        "accountEmail": "user@example.com",
+        "accountID": "user_00000000000000000000000001",
+        "loginMethod": "Cursor Pro",
+        "providerID": "cursor"
+      },
+      "loginMethod": "Cursor Pro",
+      "primary": {
+        "resetDescription": "Resets Nov 1 at 3:00AM",
+        "resetsAt": "2026-11-01T00:00:00Z",
+        "usedPercent": 3.8,
+        "windowMinutes": 44640
+      },
+      "secondary": null,
+      "tertiary": null,
+      "updatedAt": "2026-10-28T18:38:41Z"
+    }
+  }
+]

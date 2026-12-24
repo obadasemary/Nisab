@@ -1,0 +1,20 @@
+import Foundation
+
+public enum DisplayText {
+    public enum Separator: Sendable {
+        case dot, comma
+    }
+
+    public static func joined(_ parts: [String], _ separator: Separator, locale: Locale = DisplayLocale.current) -> String {
+        let between = switch separator {
+        case .dot: " · "
+        case .comma: locale.isArabic ? "، " : ", "
+        }
+        let direction = locale.isArabic && parts.count > 1 ? "\u{200F}" : ""
+        return direction + parts.map { isolated($0, locale: locale) }.joined(separator: between)
+    }
+
+    public static func isolated(_ text: String, locale: Locale = DisplayLocale.current) -> String {
+        locale.isArabic ? "\u{2068}\(text)\u{2069}" : text
+    }
+}

@@ -1,0 +1,95 @@
+import NisabCore
+import SwiftUI
+import WidgetKit
+
+struct WidgetCircle: View {
+    @Environment(\.locale) private var locale
+    @Environment(\.widgetRenderingMode) private var renderingMode
+    @Environment(\.redactionReasons) private var redactionReasons
+    let provider: WidgetContent.ProviderEntry?
+    let readingDate: Date?
+    let date: Date
+
+    var body: some View {
+        ZStack {
+            AccessoryWidgetBackground()
+            Circle().strokeBorder(.primary.opacity(0.18), lineWidth: 3)
+            if let provider, let window = provider.windows.first {
+                gauge(provider, window: window)
+                    .accessibilityLabel(provider.title)
+                    .accessibilityValue(accessibilityReading(window))
+            } else if let provider {
+                let isUnavailable = provider.error == .unavailable
+                let reason = provider.error?.message(locale: locale) ?? String(localized: LocalizedStringResource("No limits reported", table: "Shared", locale: locale))
+                (isUnavailable ? Text("Unavailable", tableName: "Shared") : Text("No usage", tableName: "Shared"))
+                    .font(.caption2)
+                    .padding(.horizontal, locale.isArabic ? 10 : 0)
+                    .accessibilityLabel(Text(verbatim: DisplayText.joined([provider.title, reason], .comma, locale: locale)))
+            } else {
+                Text("Open Nisab", tableName: "Shared")
+                    .font(.caption2.weight(.medium))
+                    .accessibilityLabel(Text("Open Nisab to connect your Mac", tableName: "Shared"))
+            }
+        }
+        .multilineTextAlignment(.center)
+        .padding(2)
+    }
+
+    private func gauge(_ provider: WidgetContent.ProviderEntry, window: WidgetContent.WindowEntry) -> some View {
+        ZStack {
+            Circle()
+                .inset(by: 1.5)
+                .trim(from: 0, to: window.fraction)
+                .stroke(renderingMode == .fullColor ? ProviderStyle.accent(provider.identifier) : Color.primary, lineWidth: 3)
+                .rotationEffect(.degrees(-90))
+                .environment(\.layoutDirection, .leftToRight)
+                .opacity(redactionReasons.contains(.privacy) ? 0 : 1)
+                .widgetAccentable()
+                .privacySensitive()
+            VStack(spacing: 0) {
+                caption(provider)
+                Text(window.widgetPercent(locale: locale))
+                    .font(.headline.monospacedDigit())
+                    .lineLimit(1)
+                    .privacySensitive()
+                footer(window)
+            }
+            .padding(.horizontal, 6)
+        }
+        .accessibilityElement(children: .ignore)
+    }
+
+    private func caption(_ provider: WidgetContent.ProviderEntry) -> some View {
+        Group {
+            if let readingDate, !locale.displayCalendar().isDate(readingDate, inSameDayAs: date) {
+                Text(WidgetReadingDate.day(readingDate, locale: locale))
+                    .foregroundStyle(.secondary)
+            } else {
+                Text(provider.title)
+            }
+        }
+        .font(.caption2.weight(.medium))
+        .lineLimit(1)
+    }
+
+    private func footer(_ window: WidgetContent.WindowEntry) -> some View {
+        Group {
+            if let readingDate {
+                Text(readingDate.formatted(.display(locale: locale).hour().minute()))
+            } else if let reset = window.resetsAt, reset.timeIntervalSince(date) > 60 {
+                Text(CountdownFormatter.short(reset, now: date, locale: locale))
+            }
+        }
+        .font(.caption2)
+        .foregroundStyle(.secondary)
+        .lineLimit(1)
+    }
+
+    private func accessibilityReading(_ window: WidgetContent.WindowEntry) -> Text {
+        let usage = redactionReasons.contains(.privacy) ? String(localized: LocalizedStringResource("Usage hidden", table: "Shared", locale: locale)) : window.usageText(locale: locale)
+        let reading = window.countdown.map { DisplayText.joined([usage, $0], .comma, locale: locale) } ?? usage
+        guard let readingDate else { return Text(reading) }
+        let formatted = WidgetReadingDate.formatted(readingDate, relativeTo: date, locale: locale)
+        return Text("\(reading), last reading \(formatted)", tableName: "Shared", comment: "Read by VoiceOver: a provider or its usage, then the time of the reading")
+    }
+}

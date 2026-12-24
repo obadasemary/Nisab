@@ -1,0 +1,25 @@
+# Xcode
+xcuserdata/
+*.xcuserstate
+DerivedData/
+build/
+*.xcscmblueprint
+*.xccheckout
+.swiftpm/xcode/
+
+# SwiftPM
+.build/
+
+# macOS
+.DS_Store
+
+# Brainstorm companion
+.superpowers/
+
+# Runtime and scripts
+*.corrupt
+Scripts/out/
+__pycache__/
+
+# graphify knowledge graph output
+graphify-out/
