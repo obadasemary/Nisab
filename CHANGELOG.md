@@ -2,6 +2,9 @@
 
 All notable changes to Nisab are documented in this file. Each section is a TestFlight build, newest first. A heading is `<version>.<build>`: `## 0.1.1` is version 0.1, build 1. Builds made before this repository was public have no tag here.
 
+## 0.1.12
+- The first build made from the public repository. The app works the same as in build 11.
+
 ## 0.1.11
 - An extra large iPad widget shows up to six providers, with more of each provider's limits and its pace.
 
