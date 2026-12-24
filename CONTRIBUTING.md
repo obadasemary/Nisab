@@ -91,10 +91,11 @@ For the maintainer. Pushing a build tag archives the iPhone app and uploads it t
    Scripts/check_release_tag.sh v0.1.10
    git push origin v0.1.10
    ```
+3. Approve the waiting **Release** run in the Actions tab. The upload doesn't start before that.
 
-The workflow stops before archiving if the tag is lightweight, is not on `main`, does not match the version and build of the `Nisab` target, has no section in `CHANGELOG.md`, or holds Arabic text that is missing or not approved yet. To retry a tag, re-run the failed job, or run **Release** from the Actions tab with the tag. App Store Connect rejects a build number it already has.
+The workflow stops before archiving if the tag is lightweight, is not on `main`, does not match the version and build of the `Nisab` target, has no section in `CHANGELOG.md`, or holds Arabic text that is missing or not approved yet. To retry a tag, re-run the failed job, or start a new run from the tag itself, because the environment refuses runs that start from a branch: `gh workflow run release.yml --ref v0.1.10 -f tag=v0.1.10`. App Store Connect rejects a build number it already has.
 
-The workflow needs these repository secrets. Without them, as in a fork, it stops at its first step:
+The workflow runs in the `testflight` environment, which accepts only `v*` tags and needs the maintainer's approval for each run. These secrets are stored in that environment, not in the repository. Without them, as in a fork, the workflow stops at its first step:
 
 | Secret | Value |
 | --- | --- |

@@ -24,6 +24,7 @@ defaults:
 jobs:
   testflight:
     name: Archive and upload to TestFlight
+    environment: testflight
     runs-on: macos-26
     timeout-minutes: 60
     env:
@@ -41,7 +42,7 @@ jobs:
           missing=0
           for name in ASC_KEY_ID ASC_ISSUER_ID ASC_KEY_P8 DEV_CERT_P12_BASE64 DEV_CERT_PASSWORD; do
             if [[ "${!name}" != true ]]; then
-              echo "::error::Repository secret $name is not set"
+              echo "::error::Secret $name is not set in the testflight environment"
               missing=1
             fi
           done
