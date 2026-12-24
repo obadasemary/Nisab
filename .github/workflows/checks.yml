@@ -32,7 +32,13 @@ jobs:
         run: '"$RUNNER_TEMP/swiftlint/swiftlint" lint --strict'
       - name: Package tests
         working-directory: Packages/NisabCore
-        run: xcodebuild test -scheme NisabCore -destination 'platform=macOS' -quiet
+        run: xcodebuild test -scheme NisabCore -destination 'platform=macOS' -resultBundlePath "$RUNNER_TEMP/tests.xcresult" -quiet
+      - name: Show the failed tests
+        if: failure()
+        run: |
+          if [[ -d "$RUNNER_TEMP/tests.xcresult" ]]; then
+            xcrun xcresulttool get test-results summary --path "$RUNNER_TEMP/tests.xcresult"
+          fi
 
   translations:
     name: Translations
