@@ -12,7 +12,7 @@ import Testing
 
 @Test func sleepTimesOut() async {
     await #expect(throws: CLIRunnerError.timedOut) {
-        try await CLIRunner(executable: URL(filePath: "/bin/sleep")).run(arguments: ["5"], timeout: 0.5)
+        try await CLIRunner(executable: URL(filePath: "/bin/sleep")).run(arguments: ["600"], timeout: 0.5)
     }
 }
 
