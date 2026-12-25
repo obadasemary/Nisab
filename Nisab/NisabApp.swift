@@ -58,7 +58,10 @@ struct NisabApp: App {
                 guard scenePhase == .active else { return }
                 await live.alerts.refresh()
             }
-            .task(id: scenePhase == .active && !demoMode.isOn) {
+            .onChange(of: live.deletion?.state) { _, state in
+                if state == .deleted { setupProgress.reset() }
+            }
+            .task(id: RegistrationKey(isActive: scenePhase == .active && !demoMode.isOn, hasHeartbeat: live.repository.heartbeat != nil)) {
                 guard scenePhase == .active, !demoMode.isOn else { return }
                 await live.remote.registerDevice(.current(now: .now))
             }
@@ -159,6 +162,11 @@ struct NisabApp: App {
             fatalError("Could not open the local store: \(error)")
         }
     }
+}
+
+private struct RegistrationKey: Equatable {
+    let isActive: Bool
+    let hasHeartbeat: Bool
 }
 
 private struct PermissionKey: Equatable {

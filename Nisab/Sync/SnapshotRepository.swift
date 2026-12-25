@@ -156,21 +156,25 @@ final class SnapshotRepository {
 
     func clearCache() async {
         do {
-            try context.delete(model: CachedSnapshot.self)
-            try context.delete(model: CachedHeartbeat.self)
-            try context.delete(model: CachedProviderReading.self)
-            try context.save()
+            try forget()
         } catch {
             state = .error(error.localizedDescription)
             return
         }
+        await refresh()
+    }
+
+    func forget() throws {
+        try context.delete(model: CachedSnapshot.self)
+        try context.delete(model: CachedHeartbeat.self)
+        try context.delete(model: CachedProviderReading.self)
+        try context.save()
         oldestAcceptedRequest = lastRequest + 1
         snapshot = nil
         heartbeat = nil
         lastHealthyReadings = [:]
         state = .empty
         widgetPublisher?.remove()
-        await refresh()
     }
 
     private func upsert(_ fetched: UsageSnapshot) throws {

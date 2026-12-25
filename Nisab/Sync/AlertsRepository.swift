@@ -25,6 +25,8 @@ final class AlertsRepository {
     @ObservationIgnored private let now: @Sendable () -> Date
     @ObservationIgnored private let defaults: UserDefaults?
     @ObservationIgnored private var revision = 0
+    @ObservationIgnored private var generation = 0
+    @ObservationIgnored private var isPaused = false
     @ObservationIgnored private var saveDeadline: ContinuousClock.Instant?
     @ObservationIgnored private var saveTask: Task<Void, Never>?
     @ObservationIgnored private var delayTask: Task<Void, Never>?
@@ -56,6 +58,8 @@ final class AlertsRepository {
     }
 
     func refresh() async {
+        guard !isPaused else { return }
+        let startGeneration = generation
         let startRevision = revision
         let startedDirty = hasUnsavedChanges
         if startedDirty {
@@ -68,6 +72,7 @@ final class AlertsRepository {
         var uploadCachedSettings = false
         do {
             let record = try await settingsRecord
+            guard generation == startGeneration else { return }
             canEdit = true
             if !startedDirty, revision == startRevision, !hasUnsavedChanges {
                 if let record {
@@ -81,11 +86,11 @@ final class AlertsRepository {
             failure = error
         }
         do {
-            try mirror(await alertRecords)
-            try context.save()
+            try mirror(await alertRecords, from: startGeneration)
         } catch {
             failure = failure ?? error
         }
+        guard generation == startGeneration else { return }
         days = Self.cachedDays(in: context, after: cutoff)
         if let failure {
             refreshError = Self.message(for: failure) ?? refreshError
@@ -99,7 +104,7 @@ final class AlertsRepository {
     }
 
     func update(_ change: (inout AlertSettings) -> Void) {
-        guard canEdit else { return }
+        guard canEdit, !isPaused else { return }
         var edited = settings
         change(&edited)
         edited = edited.clamped()
@@ -125,6 +130,7 @@ final class AlertsRepository {
     }
 
     func clearHistoryCache() async {
+        let startGeneration = generation
         do {
             for row in try context.fetch(FetchDescriptor<CachedAlert>()) {
                 context.delete(row)
@@ -136,8 +142,7 @@ final class AlertsRepository {
         }
         days = []
         do {
-            try mirror(await store.fetchAlerts(firedAfter: cutoff))
-            try context.save()
+            try mirror(await store.fetchAlerts(firedAfter: cutoff), from: startGeneration)
             refreshError = nil
         } catch {
             refreshError = Self.message(for: error) ?? refreshError
@@ -149,7 +154,8 @@ final class AlertsRepository {
         now().addingTimeInterval(-Self.retention)
     }
 
-    private func mirror(_ records: [CKRecord]) throws {
+    private func mirror(_ records: [CKRecord], from startGeneration: Int) throws {
+        guard generation == startGeneration else { return }
         let events = records.compactMap { try? CloudRecords.alertEvent(from: $0) }
         let rows = try context.fetch(FetchDescriptor<CachedAlert>())
         var byKey = Dictionary(rows.map { ($0.key, $0) }) { first, _ in first }
@@ -166,6 +172,7 @@ final class AlertsRepository {
         for row in byKey.values where row.firedAt < cutoff {
             context.delete(row)
         }
+        try context.save()
     }
 
     private func adoptIfNewer(_ cloud: AlertSettings) throws {
@@ -195,6 +202,7 @@ final class AlertsRepository {
     }
 
     private func saveNow() {
+        guard !isPaused else { return }
         cancelRetry()
         saveDeadline = ContinuousClock.now
         delayTask?.cancel()
@@ -207,6 +215,7 @@ final class AlertsRepository {
     }
 
     private func scheduleRetry() {
+        guard !isPaused else { return }
         cancelRetry()
         let delay = retryDelay
         retryTask = Task { [weak self] in
@@ -255,6 +264,42 @@ final class AlertsRepository {
             saveError = Self.message(for: error) ?? saveError
             if saveDeadline == nil { scheduleRetry() }
         }
+    }
+}
+
+extension AlertsRepository {
+    func pauseUploads() async {
+        isPaused = true
+        cancelRetry()
+        saveDeadline = nil
+        delayTask?.cancel()
+        await waitForSaves()
+    }
+
+    func resumeUploads() {
+        isPaused = false
+        if hasUnsavedChanges { saveNow() }
+    }
+
+    func forgetSettings() throws {
+        try context.delete(model: CachedAlertSettings.self)
+        try context.save()
+        AlertSettingsMirror.remove(from: defaults)
+        generation += 1
+        revision += 1
+        settings = .defaults
+        hasUnsavedChanges = false
+        canEdit = false
+        saveError = nil
+    }
+
+    func forgetHistory() throws {
+        try context.delete(model: CachedAlert.self)
+        try context.save()
+        generation += 1
+        days = []
+        refreshError = nil
+        canEdit = true
     }
 
     private static func message(for error: any Error) -> String? {

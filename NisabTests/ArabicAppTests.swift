@@ -56,6 +56,14 @@ struct ArabicAppTests {
         #expect(message.contains("نوفمبر الساعة "))
     }
 
+    @Test func deletionTexts() {
+        #expect(CloudDeletionSection.message(for: .idle) == nil)
+        #expect(CloudDeletionSection.message(for: .deleted) == "حُذفت بيانات Nisab من iCloud، ومُسحت النسخة الموجودة على هذا الجهاز.")
+        #expect(CloudDeletionSection.message(for: .failed(.notStarted))?.hasPrefix("لم يُحذف أي شيء.") == true)
+        #expect(CloudDeletionSection.message(for: .failed(.unfinished))?.hasPrefix("لم يكتمل الحذف.") == true)
+        #expect(CloudDeletionSection.message(for: .failed(.recordsLeft))?.hasPrefix("ما زالت بعض البيانات في iCloud.") == true)
+    }
+
     @Test func syncNowTexts() throws {
         func message(_ status: RemoteRepository.Status) throws -> String {
             try #require(SyncNowModel(availability: .on, status: status, isSample: false).message)

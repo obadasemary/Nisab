@@ -1,0 +1,68 @@
+import CloudKit
+import NisabCore
+import Synchronization
+
+final class FakeEraseStore: CloudEraseStore {
+    private struct State {
+        var names: Set<String>
+        var listCount = 0
+        var deleted: [String] = []
+        var listFailure: (any Error)?
+        var deleteFailure: (any Error)?
+        var republishes = false
+        var held = false
+        var waiting: [CheckedContinuation<Void, Never>] = []
+    }
+
+    private let state: Mutex<State>
+
+    init(_ names: Set<String> = [CloudRecords.Snapshot.recordName, CloudRecords.AlertSettings.recordName]) {
+        state = Mutex(State(names: names))
+    }
+
+    var names: Set<String> { state.withLock { $0.names } }
+    var listCount: Int { state.withLock { $0.listCount } }
+    var deleted: [String] { state.withLock { $0.deleted } }
+    var isHolding: Bool { state.withLock { !$0.waiting.isEmpty } }
+
+    func failLists(with error: (any Error)?) { state.withLock { $0.listFailure = error } }
+    func failDeletes(with error: (any Error)?) { state.withLock { $0.deleteFailure = error } }
+    func keepRepublishing() { state.withLock { $0.republishes = true } }
+    func holdDeletes() { state.withLock { $0.held = true } }
+
+    func releaseDeletes() {
+        let waiting = state.withLock { s in
+            s.held = false
+            defer { s.waiting = [] }
+            return s.waiting
+        }
+        waiting.forEach { $0.resume() }
+    }
+
+    func recordNames(ofType type: String) async throws -> [String] {
+        try state.withLock { s in
+            s.listCount += 1
+            if let error = s.listFailure { throw error }
+            return s.names.sorted()
+        }
+    }
+
+    func existingRecordNames(among names: [String]) async throws -> Set<String> {
+        state.withLock { $0.names.intersection(names) }
+    }
+
+    func delete(_ names: [String]) async throws {
+        await withCheckedContinuation { continuation in
+            let held = state.withLock { s in
+                if s.held { s.waiting.append(continuation) }
+                return s.held
+            }
+            if !held { continuation.resume() }
+        }
+        try state.withLock { s in
+            if let error = s.deleteFailure { throw error }
+            s.deleted += names
+            if !s.republishes { s.names.subtract(names) }
+        }
+    }
+}

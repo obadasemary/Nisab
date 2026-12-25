@@ -10,6 +10,20 @@ actor FakeRemoteStore: RemoteStore {
     private var saveFailure: (any Error)?
     private var queryFailure: (any Error)?
     private var stalls = false
+    private var holdsSaves = false
+    private var heldSaves: [CheckedContinuation<Void, Never>] = []
+
+    var isHolding: Bool { !heldSaves.isEmpty }
+
+    func holdSaves() {
+        holdsSaves = true
+    }
+
+    func releaseSaves() {
+        holdsSaves = false
+        heldSaves.forEach { $0.resume() }
+        heldSaves = []
+    }
 
     func seed(_ record: CKRecord) {
         records[record.recordID.recordName] = record
@@ -46,6 +60,7 @@ actor FakeRemoteStore: RemoteStore {
     }
 
     func save(_ record: CKRecord) async throws {
+        if holdsSaves { await withCheckedContinuation { heldSaves.append($0) } }
         if let saveFailure { throw saveFailure }
         saved.append(record)
         records[record.recordID.recordName] = record
