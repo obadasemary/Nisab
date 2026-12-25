@@ -22,44 +22,75 @@ public struct CloudEraser: Sendable {
         CloudRecords.AlertSettings.recordName, CloudRecords.RemoteRequest.syncRecordName,
     ]
     private static let passes = 3
+    private static let batchSize = 100
+    private static let attempts = 5
+    private static let longestWait = 30.0
 
     private let store: any CloudEraseStore
+    private let knownNames: Set<String>
 
-    public init(store: any CloudEraseStore) {
+    private let sleep: @Sendable (Duration) async throws -> Void
+
+    public init(
+        store: any CloudEraseStore, knownNames: Set<String> = [],
+        sleep: @escaping @Sendable (Duration) async throws -> Void = { try await Task.sleep(for: $0) }
+    ) {
         self.store = store
+        self.knownNames = knownNames.union(Self.fixedNames)
+        self.sleep = sleep
     }
 
     /// Queries can lag behind saves and deletions, so every name is confirmed by ID.
     public func recordNames() async throws -> [String] {
-        var names = Self.fixedNames
+        try await existing(andAlso: [])
+    }
+
+    private func existing(andAlso others: [String]) async throws -> [String] {
+        var names = knownNames.union(others)
         for type in Self.recordTypes {
             do {
-                names.formUnion(try await store.recordNames(ofType: type))
+                names.formUnion(try await retrying { try await store.recordNames(ofType: type) })
             } catch let error as CKError where error.code == .unknownItem {
                 continue
             }
         }
-        return try await store.existingRecordNames(among: names.sorted()).sorted()
+        let candidates = names.sorted()
+        return try await retrying { try await store.existingRecordNames(among: candidates) }.sorted()
     }
 
     /// Returns only after a check finds no record left.
-    public func erase(_ names: [String]) async throws {
+    public func erase(_ names: [String], progress: @Sendable (Double) async -> Void = { _ in }) async throws {
         var remaining = names
         var failure: (any Error)?
+        var deleted = 0
         for _ in 0..<Self.passes {
             failure = nil
-            for batch in CloudKitStore.batches(remaining, size: CloudKitStore.deleteBatchSize) {
+            for batch in CloudKitStore.batches(remaining, size: Self.batchSize) {
                 do {
-                    try await store.delete(batch)
+                    try await retrying { try await store.delete(batch) }
+                    deleted += batch.count
+                    await progress(min(1, Double(deleted) / Double(names.count)))
                 } catch {
                     if Self.stopsEverything(error) { throw error }
                     failure = error
                 }
             }
-            remaining = try await recordNames()
+            remaining = try await existing(andAlso: names)
             if remaining.isEmpty { return }
         }
         throw failure ?? CloudEraseError.recordsLeft
+    }
+
+    private func retrying<Value: Sendable>(_ work: () async throws -> Value) async throws -> Value {
+        for _ in 1..<Self.attempts {
+            do {
+                return try await work()
+            } catch let error as CKError {
+                guard let wait = error.retryAfterSeconds else { throw error }
+                try await sleep(.seconds(min(wait, Self.longestWait)))
+            }
+        }
+        return try await work()
     }
 
     private static func stopsEverything(_ error: any Error) -> Bool {

@@ -2,6 +2,7 @@ import Foundation
 import NisabCore
 import Observation
 import os
+import UIKit
 
 @Observable @MainActor
 final class CloudDataDeletion {
@@ -35,8 +36,12 @@ final class CloudDataDeletion {
     private static let logger = Logger(subsystem: "com.SamuraiStudios.Nisab", category: "deletion")
 
     private(set) var state: State
+    private(set) var progress = 0.0
+    @ObservationIgnored var forgetOthers: (() async -> Void)?
 
-    @ObservationIgnored private let eraser: CloudEraser
+    @ObservationIgnored private let store: any CloudEraseStore
+    @ObservationIgnored private let uploadLimit: Duration
+    @ObservationIgnored private let keepAwake: (Bool) -> Void
     @ObservationIgnored private let snapshots: SnapshotRepository
     @ObservationIgnored private let costs: CostRepository
     @ObservationIgnored private let history: HistoryRepository
@@ -46,9 +51,12 @@ final class CloudDataDeletion {
 
     init(
         store: any CloudEraseStore, snapshots: SnapshotRepository, costs: CostRepository, history: HistoryRepository,
-        alerts: AlertsRepository, remote: RemoteRepository, defaults: UserDefaults
+        alerts: AlertsRepository, remote: RemoteRepository, defaults: UserDefaults, uploadLimit: Duration = .seconds(30),
+        keepAwake: @escaping (Bool) -> Void = { UIApplication.shared.isIdleTimerDisabled = $0 }
     ) {
-        eraser = CloudEraser(store: store)
+        self.store = store
+        self.uploadLimit = uploadLimit
+        self.keepAwake = keepAwake
         self.snapshots = snapshots
         self.costs = costs
         self.history = history
@@ -60,20 +68,28 @@ final class CloudDataDeletion {
 
     func run() async {
         guard state != .deleting else { return }
+        progress = 0
         state = .deleting
-        await alerts.pauseUploads()
-        await remote.pauseUploads()
+        keepAwake(true)
+        alerts.pauseUploads()
+        remote.pauseUploads()
         state = await delete()
+        keepAwake(false)
         alerts.resumeUploads()
         remote.resumeUploads()
     }
 
     private func delete() async -> State {
         do {
+            try await firstAnswer(within: uploadLimit) { [alerts, remote] in
+                await alerts.finishUploads()
+                await remote.finishUploads()
+            }
+            let eraser = CloudEraser(store: store, knownNames: knownNames())
             let names = try await eraser.recordNames()
             try alerts.forgetSettings()
             Mark.started.save(in: defaults)
-            try await eraser.erase(names)
+            try await eraser.erase(names) { [weak self] in await self?.show($0) }
             try await forgetCopies()
             Mark.finished.save(in: defaults)
             return .deleted
@@ -86,6 +102,18 @@ final class CloudDataDeletion {
         }
     }
 
+    private func show(_ progress: Double) {
+        self.progress = progress
+    }
+
+    private func knownNames() -> Set<String> {
+        let devices = [DeviceRegistration(defaults: defaults)?.id, UIDevice.current.identifierForVendor?.uuidString].compactMap(\.self)
+        let alertKeys = alerts.days.flatMap(\.events).map(\.key)
+        return Set(devices.map { CloudRecords.RemoteDevice.prefix + $0 })
+            .union(costs.histories.keys.map { CloudRecords.CostHistory.recordName(provider: $0) })
+            .union(alertKeys.flatMap { [CloudRecords.Alert.prefix + $0, CloudRecords.AlertState.prefix + $0] })
+    }
+
     private func forgetCopies() async throws {
         try snapshots.forget()
         try costs.forget()
@@ -93,5 +121,6 @@ final class CloudDataDeletion {
         try alerts.forgetHistory()
         remote.forget()
         await snapshots.widgetPublisher?.finishPendingWork()
+        await forgetOthers?()
     }
 }

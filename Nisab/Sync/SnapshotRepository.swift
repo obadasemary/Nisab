@@ -31,6 +31,7 @@ final class SnapshotRepository {
     @ObservationIgnored let widgetPublisher: WidgetSnapshotPublisher?
     @ObservationIgnored private let now: @Sendable () -> Date
     @ObservationIgnored private var lastRequest = 0
+    @ObservationIgnored private var generation = 0
     @ObservationIgnored private var oldestAcceptedRequest = 0
     @ObservationIgnored private var lastAnsweredRequest = 0
 
@@ -71,7 +72,9 @@ final class SnapshotRepository {
     }
 
     func loadWidgetReading() async -> UsageSnapshot? {
-        await widgetPublisher?.savedReading()
+        let startGeneration = generation
+        let reading = await widgetPublisher?.savedReading()
+        return generation == startGeneration ? reading : nil
     }
 
     func useWidgetReading(_ reading: UsageSnapshot) {
@@ -170,6 +173,7 @@ final class SnapshotRepository {
         try context.delete(model: CachedProviderReading.self)
         try context.save()
         oldestAcceptedRequest = lastRequest + 1
+        generation += 1
         snapshot = nil
         heartbeat = nil
         lastHealthyReadings = [:]

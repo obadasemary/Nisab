@@ -39,13 +39,10 @@ struct CloudDeletionSection: View {
     @ViewBuilder
     private var status: some View {
         if deletion.state == .deleting {
-            HStack(spacing: 8) {
-                ProgressView()
-                    .accessibilityHidden(true)
-                Text("Deleting…")
+            ProgressView(value: deletion.progress) {
+                Text("Deleting… Keep Nisab open until it finishes.")
+                    .font(.footnote)
             }
-            .foregroundStyle(.secondary)
-            .accessibilityElement(children: .combine)
         } else if let message = Self.message(for: deletion.state) {
             Label(message, systemImage: deletion.state == .deleted ? "checkmark.circle" : "exclamationmark.triangle")
                 .font(.footnote)

@@ -184,6 +184,7 @@ final class AlertsRepository {
     }
 
     private func markCleanCacheDirty() throws -> Bool {
+        guard defaults.flatMap(CloudDataDeletion.Mark.init(defaults:)) == nil else { return false }
         guard let row = try CachedAlertSettings.current(in: context), !row.isDirty, row.settings != nil else { return false }
         row.isDirty = true
         try context.save()
@@ -268,11 +269,14 @@ final class AlertsRepository {
 }
 
 extension AlertsRepository {
-    func pauseUploads() async {
+    func pauseUploads() {
         isPaused = true
         cancelRetry()
         saveDeadline = nil
         delayTask?.cancel()
+    }
+
+    func finishUploads() async {
         await waitForSaves()
     }
 

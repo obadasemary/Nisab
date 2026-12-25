@@ -58,9 +58,6 @@ struct NisabApp: App {
                 guard scenePhase == .active else { return }
                 await live.alerts.refresh()
             }
-            .onChange(of: live.deletion?.state) { _, state in
-                if state == .deleted { setupProgress.reset() }
-            }
             .task(id: RegistrationKey(isActive: scenePhase == .active && !demoMode.isOn, hasHeartbeat: live.repository.heartbeat != nil)) {
                 guard scenePhase == .active, !demoMode.isOn else { return }
                 await live.remote.registerDevice(.current(now: .now))
@@ -129,6 +126,10 @@ struct NisabApp: App {
         let scheduler = appDelegate.scheduler
         let permission = demoMode.live.permission
         appDelegate.onRemoteRegistration = { permission.remoteRegistrationFailed = !$0 }
+        demoMode.live.deletion?.forgetOthers = { [setupProgress] in
+            await scheduler.forget()
+            setupProgress.reset()
+        }
         appDelegate.onAlertReceived = {
             async let snapshotRefresh = repository.refresh()
             async let alertsRefresh: Void = alerts.refresh()

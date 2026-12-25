@@ -121,8 +121,11 @@ final class RemoteRepository {
         }
     }
 
-    func pauseUploads() async {
+    func pauseUploads() {
         isPaused = true
+    }
+
+    func finishUploads() async {
         for upload in uploads.values {
             _ = await upload.result
         }

@@ -4,9 +4,11 @@ import Synchronization
 import Testing
 @testable import NisabCore
 
+@Suite(.timeLimit(.minutes(1)))
 struct CloudEraserTests {
     private let store = FakeEraseStore()
-    private var eraser: CloudEraser { CloudEraser(store: store) }
+    private let waits = Log<Duration>()
+    private var eraser: CloudEraser { CloudEraser(store: store) { [waits] in waits.add($0) } }
 
     @Test func coversEveryTypeInTheSchema() throws {
         let schema = URL(filePath: #filePath).deletingLastPathComponent().appending(path: "../../../../CloudKit/nisab.ckdb").standardized
@@ -27,10 +29,10 @@ struct CloudEraserTests {
     }
 
     @Test func deletesMoreThanOneBatch() async throws {
-        store.seed(CloudRecords.History.type, (0..<901).map { "h\($0)" })
+        store.seed(CloudRecords.History.type, (0..<201).map { "h\($0)" })
         try await eraser.erase(eraser.recordNames())
         #expect(store.names.isEmpty)
-        #expect(store.deleteCalls.map(\.count) == [400, 400, 101])
+        #expect(store.deleteCalls.map(\.count) == [100, 100, 1])
     }
 
     @Test func aTypeTheContainerDoesNotKnowIsEmpty() async throws {
@@ -48,11 +50,11 @@ struct CloudEraserTests {
     }
 
     @Test func oneFailedBatchDoesNotStopTheOthersAndIsTriedAgain() async throws {
-        store.seed(CloudRecords.History.type, (0..<500).map { "h\($0)" })
-        store.failDeletes([CKError(.serviceUnavailable)])
+        store.seed(CloudRecords.History.type, (0..<150).map { "h\($0)" })
+        store.failDeletes([CKError(.serverRejectedRequest)])
         try await eraser.erase(eraser.recordNames())
         #expect(store.names.isEmpty)
-        #expect(store.deleteCalls.map(\.count) == [400, 100, 400])
+        #expect(store.deleteCalls.map(\.count) == [100, 50, 100])
     }
 
     @Test func aRecordThatNeverGoesIsReported() async throws {
@@ -69,10 +71,38 @@ struct CloudEraserTests {
         let names = try await eraser.recordNames()
         await #expect(throws: CKError.self) { try await eraser.erase(names) }
         #expect(store.deleteCalls.count == 2)
-        #expect(store.names.count == 500)
+        #expect(store.names.count == 800)
 
         try await eraser.erase(eraser.recordNames())
         #expect(store.names.isEmpty)
+    }
+
+    @Test func waitsWhenICloudIsBusyAndCarriesOn() async throws {
+        store.seed(CloudRecords.Alert.type, ["alert-1"])
+        store.failListsOnce(with: Self.busy(2))
+        store.failDeletes([Self.busy(3), Self.busy(120)])
+        try await eraser.erase(eraser.recordNames())
+        #expect(store.names.isEmpty)
+        #expect(waits.all == [.seconds(2), .seconds(3), .seconds(30)])
+    }
+
+    @Test func givesUpWhenICloudStaysBusy() async throws {
+        store.seed(CloudRecords.Alert.type, ["alert-1"])
+        let names = try await eraser.recordNames()
+        store.failDeletes(Array(repeating: Self.busy(1), count: 100))
+        await #expect(throws: CKError.self) { try await eraser.erase(names) }
+        #expect(waits.all.count <= 15)
+    }
+
+    @Test func reportsProgress() async throws {
+        store.seed(CloudRecords.History.type, (0..<250).map { "h\($0)" })
+        let steps = Log<Double>()
+        try await eraser.erase(eraser.recordNames()) { steps.add($0) }
+        #expect(steps.all == [0.4, 0.8, 1])
+    }
+
+    private static func busy(_ seconds: Double) -> CKError {
+        CKError(.zoneBusy, userInfo: [CKErrorRetryAfterKey: seconds])
     }
 
     @Test func aFailedCheckIsNotASuccess() async throws {
@@ -107,6 +137,22 @@ struct CloudEraserTests {
         #expect(store.names.isEmpty)
     }
 
+    @Test func aKnownRecordNotYetInTheIndexIsFound() async throws {
+        store.seed(CloudRecords.RemoteDevice.type, ["remote-device-A"])
+        store.hideFromListing(["remote-device-A"])
+        let eraser = CloudEraser(store: store, knownNames: ["remote-device-A"])
+        try await eraser.erase(eraser.recordNames())
+        #expect(store.names.isEmpty)
+    }
+
+    @Test func aRecordThatLeavesTheIndexButNotICloudIsStillChecked() async throws {
+        store.seed(CloudRecords.Alert.type, ["alert-1"])
+        let names = try await eraser.recordNames()
+        store.hideFromListing(["alert-1"])
+        store.refuse(["alert-1"])
+        await #expect(throws: CKError.self) { try await eraser.erase(names) }
+    }
+
     @Test func nothingToDeleteIsASuccess() async throws {
         let names = try await eraser.recordNames()
         #expect(names.isEmpty)
@@ -136,11 +182,20 @@ struct RecordNamePagesTests {
     }
 }
 
+private final class Log<Value: Sendable>: Sendable {
+    private let values = Mutex<[Value]>([])
+
+    var all: [Value] { values.withLock { $0 } }
+
+    func add(_ value: Value) { values.withLock { $0.append(value) } }
+}
+
 private final class FakeEraseStore: CloudEraseStore {
     private struct State {
         var records: [String: String] = [:]
         var deleted: [String: String] = [:]
         var deleteCalls: [[String]] = []
+        var nextListFailure: (any Error)?
         var listingFailures: [String: any Error] = [:]
         var deleteFailures: [(any Error)?] = []
         var refused: Set<String> = []
@@ -159,6 +214,7 @@ private final class FakeEraseStore: CloudEraseStore {
     }
 
     func failListing(_ type: String, with error: any Error) { state.withLock { $0.listingFailures[type] = error } }
+    func failListsOnce(with error: any Error) { state.withLock { $0.nextListFailure = error } }
     func failDeletes(_ errors: [(any Error)?]) { state.withLock { $0.deleteFailures = errors } }
     func refuse(_ names: Set<String>) { state.withLock { $0.refused = names } }
     func hideFromListing(_ names: Set<String>) { state.withLock { $0.hidden = names } }
@@ -167,6 +223,10 @@ private final class FakeEraseStore: CloudEraseStore {
 
     func recordNames(ofType type: String) async throws -> [String] {
         try state.withLock { s in
+            if let error = s.nextListFailure {
+                s.nextListFailure = nil
+                throw error
+            }
             if let error = s.listingFailures[type] { throw error }
             let listed = s.listsDeleted ? s.records.merging(s.deleted) { first, _ in first } : s.records
             return listed.filter { $0.value == type && !s.hidden.contains($0.key) }.map(\.key).sorted()

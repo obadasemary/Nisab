@@ -3,32 +3,41 @@ import Foundation
 
 public final class CloudKitEraseStore: CloudEraseStore {
     private let database: CKDatabase
-    private let lookup: CloudKitAlertStore
 
     public init(containerIdentifier: String = CloudRecords.container) {
         database = CKContainer(identifier: containerIdentifier).privateCloudDatabase
-        lookup = CloudKitAlertStore(containerIdentifier: containerIdentifier)
+    }
+
+    private func bounded<Value: Sendable>(_ work: (CKDatabase) async throws -> Value) async throws -> Value {
+        let configuration = CKOperation.Configuration()
+        configuration.timeoutIntervalForRequest = 60
+        configuration.timeoutIntervalForResource = 120
+        return try await database.configuredWith(configuration: configuration, body: work)
     }
 
     public func recordNames(ofType type: String) async throws -> [String] {
-        let query = CKQuery(recordType: type, predicate: NSPredicate(value: true))
-        return try await Self.collect {
-            let page = try await database.records(matching: query, desiredKeys: [])
-            return (page.matchResults.map(\.0.recordName), page.queryCursor)
-        } next: { cursor in
-            let page = try await database.records(continuingMatchFrom: cursor, desiredKeys: [])
-            return (page.matchResults.map(\.0.recordName), page.queryCursor)
+        try await bounded { database in
+            let query = CKQuery(recordType: type, predicate: NSPredicate(value: true))
+            return try await Self.collect {
+                let page = try await database.records(matching: query, desiredKeys: [])
+                return (page.matchResults.map(\.0.recordName), page.queryCursor)
+            } next: { cursor in
+                let page = try await database.records(continuingMatchFrom: cursor, desiredKeys: [])
+                return (page.matchResults.map(\.0.recordName), page.queryCursor)
+            }
         }
     }
 
     public func existingRecordNames(among names: [String]) async throws -> Set<String> {
-        try await lookup.existingRecordNames(among: names)
+        try await bounded { try await CloudKitAlertStore(database: $0).existingRecordNames(among: names) }
     }
 
     public func delete(_ names: [String]) async throws {
         let ids = names.map { CKRecord.ID(recordName: $0) }
-        let (_, results) = try await database.modifyRecords(saving: [], deleting: ids, savePolicy: .allKeys, atomically: false)
-        try Self.check(results, for: ids)
+        try await bounded { database in
+            let (_, results) = try await database.modifyRecords(saving: [], deleting: ids, savePolicy: .allKeys, atomically: false)
+            try Self.check(results, for: ids)
+        }
     }
 
     static func collect<Cursor>(

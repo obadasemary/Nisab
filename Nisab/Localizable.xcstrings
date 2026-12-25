@@ -848,12 +848,12 @@
         }
       }
     },
-    "Deleting…" : {
+    "Deleting… Keep Nisab open until it finishes." : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "جارٍ الحذف…"
+            "value" : "جارٍ الحذف… اترك Nisab مفتوحًا حتى ينتهي."
           }
         }
       }

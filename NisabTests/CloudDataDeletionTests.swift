@@ -1,16 +1,15 @@
 import CloudKit
 import Foundation
 import NisabCore
-import SwiftData
 import Testing
 @testable import Nisab
 
 private let t0 = Date(timeIntervalSince1970: 1_798_000_000)
 
-@MainActor
+@MainActor @Suite(.timeLimit(.minutes(1)))
 struct CloudDataDeletionTests {
     @Test func clearsICloudAndEveryCopyOnThisDevice() async throws {
-        let rig = try Rig()
+        let rig = try DeletionRig()
         #expect(try rig.cachedRows() == 7)
 
         await rig.app.deletion.run()
@@ -32,7 +31,7 @@ struct CloudDataDeletionTests {
     }
 
     @Test func nothingUploadsAgainUntilAMacPublishes() async throws {
-        let rig = try Rig()
+        let rig = try DeletionRig()
         await rig.app.deletion.run()
 
         await rig.open(rig.app, at: 7_200)
@@ -49,13 +48,13 @@ struct CloudDataDeletionTests {
     }
 
     @Test func setsUpAgainLikeANewInstall() async throws {
-        let rig = try Rig()
+        let rig = try DeletionRig()
         await rig.app.deletion.run()
         let app = rig.makeApp()
         await rig.open(app, at: 60)
 
-        rig.cloud.seed(CloudRecords.record(try Rig.snapshot(at: t0 + 100)))
-        rig.cloud.seed(CloudRecords.record(Rig.heartbeat(at: t0 + 100)))
+        rig.cloud.seed(CloudRecords.record(try DeletionRig.snapshot(at: t0 + 100)))
+        rig.cloud.seed(CloudRecords.record(DeletionRig.heartbeat(at: t0 + 100)))
         await rig.open(app, at: 120)
         await rig.open(app, at: 180)
 
@@ -72,7 +71,7 @@ struct CloudDataDeletionTests {
     }
 
     @Test func waitsForSettingsAlreadyOnTheirWay() async throws {
-        let rig = try Rig()
+        let rig = try DeletionRig()
         rig.alertStore.suspendSaves()
         rig.app.alerts.update { $0.weeklyDeficitPoints = 9 }
         await rig.alertStore.waitUntilSaveSuspended()
@@ -90,9 +89,9 @@ struct CloudDataDeletionTests {
     }
 
     @Test func waitsForADeviceRecordAlreadyOnItsWay() async throws {
-        let rig = try Rig()
+        let rig = try DeletionRig()
         await rig.remoteStore.holdSaves()
-        let registering = Task { await rig.app.remote.registerDevice(Rig.device(at: 7_200)) }
+        let registering = Task { await rig.app.remote.registerDevice(DeletionRig.device(at: 7_200)) }
         while await !rig.remoteStore.isHolding { await Task.yield() }
 
         let run = Task { await rig.app.deletion.run() }
@@ -107,8 +106,79 @@ struct CloudDataDeletionTests {
         #expect(rig.defaults.dictionary(forKey: DeviceRegistration.key) == nil)
     }
 
+    @Test func anUploadThatNeverEndsDeletesNothing() async throws {
+        let rig = try DeletionRig(uploadLimit: .milliseconds(50))
+        rig.alertStore.suspendSaves()
+        rig.app.alerts.update { $0.weeklyDeficitPoints = 9 }
+        await rig.alertStore.waitUntilSaveSuspended()
+        await rig.app.deletion.run()
+        #expect(rig.app.deletion.state == .failed(.notStarted))
+        #expect(rig.erase.listCount == 0)
+        #expect(try rig.cachedRows() == 7)
+        rig.alertStore.resumeSaves()
+        await rig.app.alerts.flushPendingSave()
+    }
+
+    @Test func recordsThisDeviceKnowsAreCheckedByID() async throws {
+        let device = CloudRecords.RemoteDevice.prefix + "A"
+        let cost = CloudRecords.CostHistory.recordName(provider: "codex")
+        let alert = CloudRecords.Alert.prefix + DeletionRig.alert.key
+        let rig = try DeletionRig(names: [device, cost, alert])
+        rig.erase.hideFromLists()
+        await rig.app.deletion.run()
+        #expect(rig.app.deletion.state == .deleted)
+        #expect(Set(rig.erase.deleted) == [device, cost, alert])
+        #expect(rig.erase.names.isEmpty)
+    }
+
+    @Test func otherLocalCopiesGoBeforeItReportsSuccess() async throws {
+        let rig = try DeletionRig()
+        var stateThen: CloudDataDeletion.State?
+        var markThen: CloudDataDeletion.Mark?
+        rig.app.deletion.forgetOthers = {
+            stateThen = rig.app.deletion.state
+            markThen = CloudDataDeletion.Mark(defaults: rig.defaults)
+        }
+        await rig.app.deletion.run()
+        #expect(stateThen == .deleting)
+        #expect(markThen == .started)
+    }
+
+    @Test func keepsTheScreenOnOnlyWhileDeleting() async throws {
+        let rig = try DeletionRig()
+        rig.erase.holdDeletes()
+        let run = Task { await rig.app.deletion.run() }
+        while !rig.erase.isHolding { await Task.yield() }
+        #expect(rig.awake.value)
+        rig.erase.releaseDeletes()
+        await run.value
+        #expect(!rig.awake.value)
+        #expect(rig.app.deletion.progress == 1)
+    }
+
+    @Test func anUnfinishedDeletionNeverUploadsTheSettingsAgain() async throws {
+        let rig = try DeletionRig()
+        rig.erase.failDeletes(with: CKError(.networkFailure))
+        await rig.app.deletion.run()
+        rig.alertStore.settingsRecordToReturn = CloudRecords.record(AlertSettings(weeklyDeficitPoints: 20, updatedAt: t0 + 10))
+        await rig.app.alerts.refresh()
+        #expect(rig.app.alerts.settings.weeklyDeficitPoints == 20)
+        rig.alertStore.settingsRecordToReturn = nil
+        await rig.app.alerts.refresh()
+        await rig.makeApp().alerts.refresh()
+        #expect(rig.alertStore.saveAttempts == 0)
+    }
+
+    @Test func aWidgetReadingLoadedBeforeTheDeletionIsDropped() async throws {
+        let rig = try DeletionRig()
+        let load = Task { await rig.app.snapshots.loadWidgetReading() }
+        await Task.yield()
+        try rig.app.snapshots.forget()
+        #expect(await load.value == nil)
+    }
+
     @Test func anEditWaitingToBeSavedIsNotUploaded() async throws {
-        let rig = try Rig(saveDelay: .milliseconds(50))
+        let rig = try DeletionRig(saveDelay: .milliseconds(50))
         rig.app.alerts.update { $0.weeklyDeficitPoints = 9 }
         await rig.app.deletion.run()
         try await Task.sleep(for: .milliseconds(120))
@@ -117,17 +187,17 @@ struct CloudDataDeletionTests {
     }
 
     @Test func aRefreshAlreadyRunningBringsNothingBack() async throws {
-        let rig = try Rig()
+        let rig = try DeletionRig()
         rig.alertStore.settingsRecordToReturn = CloudRecords.record(AlertSettings(weeklyDeficitPoints: 20, updatedAt: t0 + 10))
-        rig.alertStore.seed(Rig.alert)
+        rig.alertStore.seed(DeletionRig.alert)
         rig.alertStore.suspendFetches()
         let refresh = Task { await rig.app.alerts.refresh() }
         await rig.alertStore.waitUntilFetchSuspended()
 
         await rig.app.deletion.run()
-        rig.alertStore.settingsRecordToReturn = nil
         rig.alertStore.resumeFetches()
         await refresh.value
+        rig.alertStore.settingsRecordToReturn = nil
 
         #expect(try rig.cachedRows() == 0)
         #expect(rig.app.alerts.settings == .defaults)
@@ -136,7 +206,7 @@ struct CloudDataDeletionTests {
     }
 
     @Test func blocksEditsAndRequestsWhileDeleting() async throws {
-        let rig = try Rig()
+        let rig = try DeletionRig()
         rig.erase.holdDeletes()
         let run = Task { await rig.app.deletion.run() }
         while !rig.erase.isHolding { await Task.yield() }
@@ -145,7 +215,7 @@ struct CloudDataDeletionTests {
         rig.app.alerts.update { $0.weeklyDeficitPoints = 9 }
         await rig.app.alerts.flushPendingSave()
         await rig.app.remote.syncNow()
-        await rig.app.remote.registerDevice(Rig.device(at: 7_200))
+        await rig.app.remote.registerDevice(DeletionRig.device(at: 7_200))
         await rig.app.deletion.run()
         #expect(rig.app.deletion.state == .deleting)
 
@@ -157,7 +227,7 @@ struct CloudDataDeletionTests {
     }
 
     @Test func offlineChangesNothing() async throws {
-        let rig = try Rig(saveDelay: .seconds(60))
+        let rig = try DeletionRig(saveDelay: .seconds(60))
         rig.app.alerts.update { $0.weeklyDeficitPoints = 9 }
         rig.erase.failLists(with: CKError(.networkUnavailable))
         await rig.app.deletion.run()
@@ -167,12 +237,12 @@ struct CloudDataDeletionTests {
         #expect(try rig.cachedRows() == 7)
         await rig.app.alerts.flushPendingSave()
         #expect(rig.alertStore.savedSettings.map(\.weeklyDeficitPoints) == [9])
-        await rig.app.remote.registerDevice(Rig.device(at: 7_200))
+        await rig.app.remote.registerDevice(DeletionRig.device(at: 7_200))
         #expect(await rig.remoteStore.saved.count == 1)
     }
 
     @Test func aPartialDeletionSaysSoAndCanBeFinished() async throws {
-        let rig = try Rig()
+        let rig = try DeletionRig()
         rig.erase.failDeletes(with: CKError(.networkFailure))
         await rig.app.deletion.run()
         #expect(rig.app.deletion.state == .failed(.unfinished))
@@ -196,7 +266,7 @@ struct CloudDataDeletionTests {
     }
 
     @Test func aMacStillPublishingIsNotASuccess() async throws {
-        let rig = try Rig()
+        let rig = try DeletionRig()
         rig.erase.keepRepublishing()
         await rig.app.deletion.run()
         #expect(rig.app.deletion.state == .failed(.recordsLeft))
@@ -215,106 +285,5 @@ struct CloudDataDeletionTests {
         #expect(!SetupProgress(defaults: defaults).setupCompleted)
         progress.recordCompletion(if: true)
         #expect(progress.setupCompleted)
-    }
-}
-
-@MainActor
-private struct Rig {
-    struct App {
-        let snapshots: SnapshotRepository
-        let costs: CostRepository
-        let history: HistoryRepository
-        let alerts: AlertsRepository
-        let remote: RemoteRepository
-        let deletion: CloudDataDeletion
-    }
-
-    let erase = FakeEraseStore()
-    let cloud = FakeCloudStore()
-    let alertStore = FakeAlertStore()
-    let remoteStore = FakeRemoteStore()
-    let defaults: UserDefaults
-    let widgetFile: SnapshotFileStore
-    let app: App
-    private let container: ModelContainer
-    private let saveDelay: Duration
-
-    init(saveDelay: Duration = .zero) throws {
-        self.saveDelay = saveDelay
-        defaults = try #require(UserDefaults(suiteName: "CloudDataDeletionTests-\(UUID())"))
-        let configuration = ModelConfiguration(schema: NisabApp.schema, isStoredInMemoryOnly: true, cloudKitDatabase: .none)
-        container = try ModelContainer(for: NisabApp.schema, configurations: configuration)
-        let folder = FileManager.default.temporaryDirectory.appending(path: "CloudDataDeletionTests-\(UUID())")
-        widgetFile = SnapshotFileStore(url: folder.appending(path: "snapshot.json"))
-
-        let context = container.mainContext
-        let snapshot = try Self.snapshot(at: t0)
-        context.insert(CachedSnapshot(snapshot))
-        context.insert(CachedHeartbeat(Self.heartbeat(at: t0)))
-        context.insert(try CachedCostHistory(CostHistory(cost: ProviderCost(provider: "codex", daily: []), capturedAt: t0, timeZone: .gmt)))
-        context.insert(try CachedHistory(provider: "codex", coveredFrom: t0, points: []))
-        context.insert(CachedAlert(Self.alert))
-        context.insert(CachedAlertSettings(AlertSettings(weeklyDeficitPoints: 12, updatedAt: t0), isDirty: false))
-        try context.save()
-        try widgetFile.save(snapshot)
-        DeviceRegistration(Self.device(at: 0)).save(in: defaults)
-        app = Self.makeApp(erase, cloud, alertStore, remoteStore, context, defaults, widgetFile, saveDelay)
-    }
-
-    func makeApp() -> App {
-        Self.makeApp(erase, cloud, alertStore, remoteStore, container.mainContext, defaults, widgetFile, saveDelay)
-    }
-
-    private static func makeApp(
-        _ erase: FakeEraseStore, _ cloud: FakeCloudStore, _ alertStore: FakeAlertStore, _ remoteStore: FakeRemoteStore,
-        _ context: ModelContext, _ defaults: UserDefaults, _ widgetFile: SnapshotFileStore, _ saveDelay: Duration
-    ) -> App {
-        let publisher = WidgetSnapshotPublisher(store: widgetFile, reload: {})
-        let snapshots = SnapshotRepository(store: cloud, context: context, now: { t0 }, widgetPublisher: publisher)
-        let costs = CostRepository(store: cloud, context: context, now: { t0 })
-        let history = HistoryRepository(store: cloud, context: context, now: { t0 })
-        let alerts = AlertsRepository(store: alertStore, context: context, saveDelay: saveDelay, defaults: defaults) { t0 }
-        let remote = RemoteRepository(store: remoteStore, snapshots: snapshots, defaults: defaults)
-        let deletion = CloudDataDeletion(
-            store: erase, snapshots: snapshots, costs: costs, history: history, alerts: alerts, remote: remote, defaults: defaults
-        )
-        return App(snapshots: snapshots, costs: costs, history: history, alerts: alerts, remote: remote, deletion: deletion)
-    }
-
-    func open(_ app: App, at seconds: TimeInterval) async {
-        await app.remote.registerDevice(Self.device(at: seconds))
-        await receivePush(app)
-        await app.remote.refresh()
-    }
-
-    func receivePush(_ app: App) async {
-        await app.snapshots.refresh()
-        await app.alerts.refresh()
-        await app.alerts.flushPendingSave()
-    }
-
-    func cachedRows() throws -> Int {
-        let context = container.mainContext
-        return try context.fetchCount(FetchDescriptor<CachedSnapshot>()) + context.fetchCount(FetchDescriptor<CachedHeartbeat>())
-            + context.fetchCount(FetchDescriptor<CachedProviderReading>()) + context.fetchCount(FetchDescriptor<CachedCostHistory>())
-            + context.fetchCount(FetchDescriptor<CachedHistory>()) + context.fetchCount(FetchDescriptor<CachedAlert>())
-            + context.fetchCount(FetchDescriptor<CachedAlertSettings>())
-    }
-
-    static let alert = AlertEvent(
-        key: "codex", firedAt: t0 - 60, provider: "codex", kind: .sessionReset, threshold: 0, title: "Codex", body: "Reset", windowResetsAt: nil
-    )
-
-    static func device(at seconds: TimeInterval) -> RemoteDevice {
-        RemoteDevice(id: "A", name: "iPhone", model: "iPhone", system: "iOS 26.3", appVersion: "0.1 (13)", updatedAt: t0 + seconds)
-    }
-
-    static func snapshot(at date: Date) throws -> UsageSnapshot {
-        let usage = Data(#"[{"provider":"codex","usage":{"primary":{"usedPercent":10}}}]"#.utf8)
-        return try UsageSnapshot(generatedAt: date, cliVersion: "0.14.0", macName: "Studio", usageJSON: usage)
-    }
-
-    static func heartbeat(at date: Date) -> Heartbeat {
-        Heartbeat(lastSeenAt: date, macName: "Studio", helperVersion: "0.1.13", lastError: nil)
     }
 }

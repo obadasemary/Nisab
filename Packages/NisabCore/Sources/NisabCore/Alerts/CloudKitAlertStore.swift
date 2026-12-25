@@ -11,6 +11,10 @@ public final class CloudKitAlertStore: AlertStore {
         database = CKContainer(identifier: containerIdentifier).privateCloudDatabase
     }
 
+    init(database: CKDatabase) {
+        self.database = database
+    }
+
     public func fetch(recordName: String) async throws -> CKRecord? {
         do {
             return try await database.record(for: CKRecord.ID(recordName: recordName))

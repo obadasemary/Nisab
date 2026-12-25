@@ -99,6 +99,14 @@ final class ResetFallbackScheduler {
         }
     }
 
+    func forget() async {
+        await serialized { scheduler in
+            await scheduler.center.remove(identifiers: await scheduler.center.pendingReminders().map(\.identifier))
+            scheduler.evidence = FallbackEvidence()
+            scheduler.defaults?.removeObject(forKey: Self.evidenceKey)
+        }
+    }
+
     private static func alertKey(_ push: AlertPush) -> String? {
         let prefix = CloudRecords.Alert.prefix
         guard push.recordName.hasPrefix(prefix) else { return nil }

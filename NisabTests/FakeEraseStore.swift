@@ -10,6 +10,7 @@ final class FakeEraseStore: CloudEraseStore {
         var listFailure: (any Error)?
         var deleteFailure: (any Error)?
         var republishes = false
+        var hidesFromLists = false
         var held = false
         var waiting: [CheckedContinuation<Void, Never>] = []
     }
@@ -27,6 +28,7 @@ final class FakeEraseStore: CloudEraseStore {
 
     func failLists(with error: (any Error)?) { state.withLock { $0.listFailure = error } }
     func failDeletes(with error: (any Error)?) { state.withLock { $0.deleteFailure = error } }
+    func hideFromLists() { state.withLock { $0.hidesFromLists = true } }
     func keepRepublishing() { state.withLock { $0.republishes = true } }
     func holdDeletes() { state.withLock { $0.held = true } }
 
@@ -43,7 +45,7 @@ final class FakeEraseStore: CloudEraseStore {
         try state.withLock { s in
             s.listCount += 1
             if let error = s.listFailure { throw error }
-            return s.names.sorted()
+            return s.hidesFromLists ? [] : s.names.sorted()
         }
     }
 
