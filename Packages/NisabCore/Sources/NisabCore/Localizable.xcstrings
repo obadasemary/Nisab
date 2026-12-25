@@ -21,6 +21,12 @@
             "state" : "translated",
             "value" : "Solde : %@"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bakiye: %@"
+          }
         }
       }
     },
@@ -44,6 +50,12 @@
             "state" : "translated",
             "value" : "Solde : %@ crédits"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bakiye: %@ kredi"
+          }
         }
       }
     },
@@ -66,6 +78,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ crédits utilisés"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ kredi kullanıldı"
           }
         }
       }
@@ -96,6 +114,12 @@
             "state" : "translated",
             "value" : "%1$@ crédits utilisés sur %2$@"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ / %2$@ kredi kullanıldı"
+          }
         }
       }
     },
@@ -125,6 +149,12 @@
             "state" : "translated",
             "value" : "%1$@ utilisés sur %2$@"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ / %2$@ kullanıldı"
+          }
         }
       }
     },
@@ -147,6 +177,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Solde : %@"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kalan: %@"
           }
         }
       }
@@ -171,6 +207,12 @@
             "state" : "translated",
             "value" : "%@ : expiration du crédit de réinitialisation"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@: sıfırlama kredisinin süresi doluyor"
+          }
         }
       }
     },
@@ -194,6 +236,12 @@
             "state" : "translated",
             "value" : "%@ a mis trop de temps à répondre"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ çok geç yanıt verdi"
+          }
         }
       }
     },
@@ -216,6 +264,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ utilisés"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ kullanıldı"
           }
         }
       }
@@ -245,6 +299,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$@, dernier relevé des dépenses : %2$@"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@, son harcama verisi: %2$@"
           }
         }
       }
@@ -337,6 +397,24 @@
                 "stringUnit" : {
                   "state" : "translated",
                   "value" : "%lld disponibles"
+                }
+              }
+            }
+          }
+        },
+        "tr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld kredi kullanılabilir"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld kredi kullanılabilir"
                 }
               }
             }
@@ -454,6 +532,24 @@
               }
             }
           }
+        },
+        "tr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld abonelik"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld abonelik"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -477,6 +573,12 @@
             "state" : "translated",
             "value" : "Utilisation de l’IA · Depuis le %@"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yapay zekâ kullanımı · Başlangıç: %@"
+          }
         }
       }
     },
@@ -499,6 +601,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Utilisation de l’IA · Aujourd’hui"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yapay zekâ kullanımı · Bugün"
           }
         }
       }
@@ -595,6 +703,24 @@
               }
             }
           }
+        },
+        "tr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Yapay zekâ kullanımı · son %lld gün"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Yapay zekâ kullanımı · son %lld gün"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -618,6 +744,12 @@
             "state" : "translated",
             "value" : "Autorisez l’accès à %@ sur votre Mac"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mac’inizde %@ için erişime izin verin"
+          }
         }
       }
     },
@@ -640,6 +772,12 @@
             "state" : "translated",
             "value" : "C’est presque terminé. En attente du premier relevé."
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neredeyse tamam. İlk okuma bekleniyor."
+          }
         }
       }
     },
@@ -661,6 +799,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Un élément nommé NisabBridge existe déjà dans Applications"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uygulamalar klasöründe NisabBridge adlı bir öğe zaten var"
           }
         }
       }
@@ -685,6 +829,12 @@
             "state" : "translated",
             "value" : "Applications"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uygulamalar"
+          }
         }
       }
     },
@@ -707,6 +857,12 @@
             "state" : "translated",
             "value" : "Vérifier de nouveau"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yeniden denetle"
+          }
         }
       }
     },
@@ -728,6 +884,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vérifiez votre connexion Internet et réessayez"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "İnternet bağlantınızı denetleyip yeniden deneyin"
           }
         }
       }
@@ -752,6 +914,12 @@
             "state" : "translated",
             "value" : "Vérification"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Denetleniyor"
+          }
         }
       }
     },
@@ -773,6 +941,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Fermez l’ancienne version de Nisab Bridge, puis réessayez"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eski Nisab Bridge’i kapatıp yeniden deneyin"
           }
         }
       }
@@ -797,6 +971,12 @@
             "state" : "translated",
             "value" : "CodexBar %@ : certaines données ne sont pas encore lisibles."
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CodexBar %@: bazı veriler henüz okunamıyor."
+          }
         }
       }
     },
@@ -818,6 +998,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "CodexBar est déjà en cours d’installation"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CodexBar zaten yükleniyor"
           }
         }
       }
@@ -841,6 +1027,12 @@
             "state" : "translated",
             "value" : "CodexBar est déjà installé"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CodexBar zaten yüklü"
+          }
         }
       }
     },
@@ -863,6 +1055,12 @@
             "state" : "translated",
             "value" : "CodexBar n’a renvoyé aucun fournisseur"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CodexBar hiçbir sağlayıcı döndürmedi"
+          }
         }
       }
     },
@@ -884,6 +1082,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Impossible de lire la page de téléchargement de CodexBar. Réessayez plus tard"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CodexBar’ın indirme sayfası okunamadı. Daha sonra yeniden deneyin"
           }
         }
       }
@@ -908,6 +1112,12 @@
             "state" : "translated",
             "value" : "Dernier relevé des dépenses : %@"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Son harcama verisi: %@"
+          }
         }
       }
     },
@@ -929,6 +1139,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Impossible de charger l’utilisation"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kullanım verileri yüklenemedi"
           }
         }
       }
@@ -953,6 +1169,12 @@
             "state" : "translated",
             "value" : "Impossible de lire %@ sur votre Mac"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mac’inizde %@ verileri okunamadı"
+          }
         }
       }
     },
@@ -975,6 +1197,12 @@
             "state" : "translated",
             "value" : "Crédits"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Krediler"
+          }
         }
       }
     },
@@ -996,6 +1224,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Détails"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ayrıntılar"
           }
         }
       }
@@ -1020,6 +1254,12 @@
             "state" : "translated",
             "value" : "Désactivée dans Réglages Système"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sistem Ayarları’nda etkisizleştirildi"
+          }
         }
       }
     },
@@ -1042,6 +1282,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Terminé"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tamamlandı"
           }
         }
       }
@@ -1066,6 +1312,12 @@
             "state" : "translated",
             "value" : "Activée"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Etkin"
+          }
         }
       }
     },
@@ -1089,6 +1341,12 @@
             "state" : "translated",
             "value" : "Expire le %@"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Son kullanma tarihi: %@"
+          }
         }
       }
     },
@@ -1110,6 +1368,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Utilisation supplémentaire"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ek kullanım"
           }
         }
       }
@@ -1134,6 +1398,12 @@
             "state" : "translated",
             "value" : "Échec de la synchronisation"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eşzamanlanamadı"
+          }
         }
       }
     },
@@ -1157,6 +1427,12 @@
             "state" : "translated",
             "value" : "GitHub a renvoyé le code HTTP %@."
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GitHub, HTTP %@ kodunu döndürdü."
+          }
         }
       }
     },
@@ -1178,6 +1454,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Installer CodexBar"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CodexBar’ı Yükle"
           }
         }
       }
@@ -1201,6 +1483,12 @@
             "state" : "translated",
             "value" : "Installez Nisab Bridge sur votre Mac. Utilisez le même compte iCloud sur les deux appareils."
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mac’inize Nisab Bridge’i yükleyin. İki aygıtta da aynı iCloud hesabını kullanın."
+          }
         }
       }
     },
@@ -1222,6 +1510,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Crédits de réinitialisation"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Limit Sıfırlama Kredileri"
           }
         }
       }
@@ -1245,6 +1539,12 @@
             "state" : "translated",
             "value" : "Noms des modèles masqués"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Model adları gizli"
+          }
         }
       }
     },
@@ -1267,6 +1567,12 @@
             "state" : "translated",
             "value" : "Placez Nisab Bridge dans votre dossier Applications"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nisab Bridge’i Uygulamalar klasörünüze taşıyın"
+          }
         }
       }
     },
@@ -1288,6 +1594,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Déplacer et rouvrir"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Taşı ve yeniden aç"
           }
         }
       }
@@ -1312,6 +1624,12 @@
             "state" : "translated",
             "value" : "Déplacement"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Taşınıyor"
+          }
         }
       }
     },
@@ -1333,6 +1651,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nisab n’a pas pu enregistrer CodexBar dans Applications"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nisab, CodexBar’ı Uygulamalar klasörüne kaydedemedi"
           }
         }
       }
@@ -1356,6 +1680,12 @@
             "state" : "translated",
             "value" : "Nisab n’a pas pu installer CodexBar. Réessayez."
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nisab, CodexBar’ı yükleyemedi. Yeniden deneyin."
+          }
         }
       }
     },
@@ -1377,6 +1707,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Impossible de déplacer Nisab vers Applications"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nisab, Uygulamalar klasörüne taşınamadı"
           }
         }
       }
@@ -1400,6 +1736,12 @@
             "state" : "translated",
             "value" : "Nisab n’a pas pu restaurer l’ancienne copie. Réessayez pour installer celle-ci."
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nisab eski kopyayı geri koyamadı. Bu kopyayı yüklemek için yeniden deneyin."
+          }
         }
       }
     },
@@ -1421,6 +1763,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nisab n’a pas encore pu lire vos limites Codex"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nisab henüz Codex limitlerinizi okuyamadı"
           }
         }
       }
@@ -1444,6 +1792,12 @@
             "state" : "translated",
             "value" : "Nisab lit vos limites depuis CodexBar, une app gratuite"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nisab, limitlerinizi ücretsiz bir uygulama olan CodexBar’dan okur"
+          }
         }
       }
     },
@@ -1465,6 +1819,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aucune donnée de dépenses"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Harcama verisi yok"
           }
         }
       }
@@ -1560,6 +1920,24 @@
               }
             }
           }
+        },
+        "tr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Son %lld günde fiyatı bilinen model kullanımı yok"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Son %lld günde fiyatı bilinen model kullanımı yok"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -1583,6 +1961,12 @@
             "state" : "translated",
             "value" : "Aucune utilisation de modèle au prix connu depuis le %@"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fiyatı bilinen model kullanımı yok · Başlangıç: %@"
+          }
         }
       }
     },
@@ -1604,6 +1988,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aucune utilisation de modèle au prix connu aujourd’hui"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bugün fiyatı bilinen model kullanımı yok"
           }
         }
       }
@@ -1628,6 +2018,12 @@
             "state" : "translated",
             "value" : "Aucun prix connu"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fiyatı bilinen yok"
+          }
         }
       }
     },
@@ -1651,6 +2047,12 @@
             "state" : "translated",
             "value" : "Introuvable"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bulunamadı"
+          }
         }
       }
     },
@@ -1672,6 +2074,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pas en USD"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "USD değil"
           }
         }
       }
@@ -1696,6 +2104,12 @@
             "state" : "translated",
             "value" : "Non enregistrée"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kayıtlı değil"
+          }
         }
       }
     },
@@ -1718,6 +2132,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Les versions Debug ne l’enregistrent pas"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Debug sürümleri kaydetmez"
           }
         }
       }
@@ -1742,6 +2162,12 @@
             "state" : "translated",
             "value" : "Compatible"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uyumlu"
+          }
         }
       }
     },
@@ -1763,6 +2189,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sur votre Mac, cliquez sur « Installer CodexBar » dans Nisab Bridge."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mac’inizde, Nisab Bridge’de “CodexBar’ı Yükle” düğmesini tıklayın."
           }
         }
       }
@@ -1786,6 +2218,12 @@
             "state" : "translated",
             "value" : "Ouvrez Codex sur ce Mac et connectez-vous"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu Mac’te Codex’i açıp giriş yapın"
+          }
         }
       }
     },
@@ -1807,6 +2245,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ouvrez Codex sur votre Mac et connectez-vous."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mac’inizde Codex’i açıp giriş yapın."
           }
         }
       }
@@ -1830,6 +2274,12 @@
             "state" : "translated",
             "value" : "Ouvrir Réglages Système"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sistem Ayarları’nı Aç"
+          }
         }
       }
     },
@@ -1851,6 +2301,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ouvrez la copie de CodexBar déjà présente sur ce Mac, puis vérifiez de nouveau"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu Mac’te bulunan CodexBar kopyasını açıp yeniden denetleyin"
           }
         }
       }
@@ -1875,6 +2331,12 @@
             "state" : "translated",
             "value" : "Partiel"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eksik"
+          }
         }
       }
     },
@@ -1897,6 +2359,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Envoyé à iCloud"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iCloud’a gönderildi"
           }
         }
       }
@@ -1921,6 +2389,12 @@
             "state" : "translated",
             "value" : "Le crédit de réinitialisation expire le %@."
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sıfırlama kredisinin son kullanma tarihi: %@."
+          }
         }
       }
     },
@@ -1944,6 +2418,12 @@
             "state" : "translated",
             "value" : "Réinitialisation le %@"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sıfırlanma tarihi: %@"
+          }
         }
       }
     },
@@ -1966,6 +2446,12 @@
             "state" : "translated",
             "value" : "Configurer Nisab Bridge"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nisab Bridge’i ayarlayın"
+          }
         }
       }
     },
@@ -1987,6 +2473,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Configuration terminée"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ayarlama tamamlandı"
           }
         }
       }
@@ -2011,6 +2503,12 @@
             "state" : "translated",
             "value" : "Connectez-vous à %@ sur votre Mac"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mac’inizde %@ hesabınıza giriş yapın"
+          }
         }
       }
     },
@@ -2032,6 +2530,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Connectez-vous à iCloud sur ce Mac avec le même compte que sur votre iPhone"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu Mac’te, iPhone’unuzdaki hesapla iCloud’a giriş yapın"
           }
         }
       }
@@ -2056,6 +2560,12 @@
             "state" : "translated",
             "value" : "Depuis le %@"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Başlangıç: %@"
+          }
         }
       }
     },
@@ -2078,6 +2588,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ignorée : la synchronisation précédente est toujours en cours"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Atlandı, önceki eşzamanlama hâlâ sürüyor"
           }
         }
       }
@@ -2102,6 +2618,12 @@
             "state" : "translated",
             "value" : "Démarrage"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Başlatılıyor"
+          }
         }
       }
     },
@@ -2124,6 +2646,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Échec de la synchronisation"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eşzamanlanamadı"
           }
         }
       }
@@ -2148,6 +2676,12 @@
             "state" : "translated",
             "value" : "Synchronisation"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eşzamanlanıyor"
+          }
         }
       }
     },
@@ -2171,6 +2705,12 @@
             "state" : "translated",
             "value" : "Synchronisation…"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eşzamanlanıyor…"
+          }
         }
       }
     },
@@ -2193,6 +2733,12 @@
             "state" : "translated",
             "value" : "La réponse de GitHub a dépassé 2 Mo."
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GitHub yanıtı 2 MB sınırını aştı."
+          }
         }
       }
     },
@@ -2214,6 +2760,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Impossible de lire les données de dépenses de votre Mac."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mac’inizden gelen harcama verileri okunamadı."
           }
         }
       }
@@ -2238,6 +2790,12 @@
             "state" : "translated",
             "value" : "Il manque %@ dans les données de votre Mac."
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mac’inizden gelen verilerde eksik alan: %@."
+          }
         }
       }
     },
@@ -2259,6 +2817,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Le téléchargement n’a pas pu être vérifié, rien n’a donc été installé"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "İndirilen dosya doğrulanamadığı için hiçbir şey yüklenmedi"
           }
         }
       }
@@ -2282,6 +2846,12 @@
             "state" : "translated",
             "value" : "Impossible de lire la version installée."
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yüklü sürüm okunamadı."
+          }
         }
       }
     },
@@ -2304,6 +2874,12 @@
             "state" : "translated",
             "value" : "La page de la version n’est pas une URL GitHub valide."
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sürüm sayfası geçerli bir GitHub URL’si değil."
+          }
         }
       }
     },
@@ -2325,6 +2901,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Fuseau horaire utilisé : %@. Si vous modifiez ces heures, votre fuseau horaire actuel sera utilisé."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu saatlerin saat dilimi: %@. Saatleri değiştirirseniz geçerli saat diliminiz kullanılır."
           }
         }
       }
@@ -2403,6 +2985,12 @@
             "state" : "translated",
             "value" : "Top %lld des dépenses"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Harcamada ilk %lld"
+          }
         }
       }
     },
@@ -2424,6 +3012,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Réessayer"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yeniden dene"
           }
         }
       }
@@ -2448,6 +3042,12 @@
             "state" : "translated",
             "value" : "Non disponible"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mevcut değil"
+          }
         }
       }
     },
@@ -2469,6 +3069,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Inconnu"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bilinmiyor"
           }
         }
       }
@@ -2493,6 +3099,12 @@
             "state" : "translated",
             "value" : "À jour"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Güncel"
+          }
         }
       }
     },
@@ -2514,6 +3126,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mettez à jour Nisab sur cet appareil pour lire les données de votre Mac."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mac’inizden gelen verileri okumak için bu aygıtta Nisab’ı güncelleyin."
           }
         }
       }
@@ -2538,6 +3156,12 @@
             "state" : "translated",
             "value" : "En attente"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bekliyor"
+          }
         }
       }
     },
@@ -2559,6 +3183,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Votre Mac est connecté. En attente de CodexBar."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mac’iniz bağlandı. CodexBar bekleniyor."
           }
         }
       }
@@ -2590,6 +3220,12 @@
             "state" : "translated",
             "value" : "Utilisation %@ au-dessus du rythme"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kullanım temponun %@ üzerinde"
+          }
         }
       }
     },
@@ -2620,6 +3256,12 @@
             "state" : "translated",
             "value" : "Utilisation %1$@ au-dessus du rythme. Limite atteinte dans %2$@"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kullanım temponun %1$@ üzerinde. Limit %2$@ sonra dolacak"
+          }
         }
       }
     },
@@ -2649,6 +3291,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Limite réinitialisée. Disponible pendant %@"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Limit sıfırlandı. %@ boyunca kullanılabilir"
           }
         }
       }
@@ -2763,6 +3411,24 @@
               }
             }
           }
+        },
+        "tr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Limit sıfırlandı. %lld saat boyunca kullanılabilir"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Limit sıfırlandı. %lld saat boyunca kullanılabilir"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -2792,6 +3458,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Limite réinitialisée. Une nouvelle période commence"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Limit sıfırlandı. Yeni bir dönem başladı"
           }
         }
       }
@@ -2823,6 +3495,12 @@
             "state" : "translated",
             "value" : "La limite sera atteinte %@ avant la réinitialisation"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Limit, sıfırlamadan %@ önce dolacak"
+          }
         }
       }
     },
@@ -2852,6 +3530,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$@ : limite %2$@"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@: %2$@ limiti"
           }
         }
       }
@@ -2883,6 +3567,12 @@
             "state" : "translated",
             "value" : "%@ : limite de session"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@: oturum limiti"
+          }
         }
       }
     },
@@ -2912,6 +3602,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ : limite totale"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@: toplam limit"
           }
         }
       }
@@ -2943,6 +3639,12 @@
             "state" : "translated",
             "value" : "%@ : limite hebdomadaire"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@: haftalık limit"
+          }
         }
       }
     },
@@ -2972,6 +3674,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$@ utilisé. Réinitialisation dans %2$@"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ kullanıldı. Limit %2$@ sonra sıfırlanacak"
           }
         }
       }
@@ -3003,6 +3711,12 @@
             "state" : "translated",
             "value" : "%@ utilisé. Réinitialisation en cours"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ kullanıldı. Limit sıfırlanıyor…"
+          }
         }
       }
     },
@@ -3032,6 +3746,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Limite atteinte. Réinitialisation dans %@"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Limit doldu. %@ sonra sıfırlanacak"
           }
         }
       }
@@ -3099,6 +3819,12 @@
             "state" : "translated",
             "value" : "%lld j"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld g"
+          }
         }
       }
     },
@@ -3164,6 +3890,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld h"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld sa"
           }
         }
       }
@@ -3231,6 +3963,12 @@
             "state" : "translated",
             "value" : "%lld min"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld dk"
+          }
         }
       }
     },
@@ -3260,6 +3998,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$@ %2$@"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ %2$@"
           }
         }
       }
@@ -3291,6 +4035,12 @@
             "state" : "translated",
             "value" : "%lldj"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lldg"
+          }
         }
       }
     },
@@ -3320,6 +4070,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lldh"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lldsa"
           }
         }
       }
@@ -3351,6 +4107,12 @@
             "state" : "translated",
             "value" : "%lldm"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%llddk"
+          }
         }
       }
     },
@@ -3377,6 +4139,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ %2$@"
+          }
+        },
+        "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$@ %2$@"
@@ -3411,6 +4179,12 @@
             "state" : "translated",
             "value" : "CodexBar n’est pas installé sur votre Mac"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CodexBar, Mac’inizde yüklü değil"
+          }
         }
       }
     },
@@ -3440,6 +4214,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "CodexBar a mis trop de temps à répondre"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CodexBar çok geç yanıt verdi"
           }
         }
       }
@@ -3471,6 +4251,12 @@
             "state" : "translated",
             "value" : "Un problème est survenu sur votre Mac"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mac’inizde bir sorun oluştu"
+          }
         }
       }
     },
@@ -3492,6 +4278,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Impossible de vérifier iCloud. Vérifiez votre connexion Internet"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iCloud denetlenemedi. İnternet bağlantınızı denetleyin"
           }
         }
       }
@@ -3516,6 +4308,12 @@
             "state" : "translated",
             "value" : "tient jusqu’à la réinitialisation"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "limit sıfırlamaya kadar yeter"
+          }
         }
       }
     },
@@ -3538,6 +4336,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "le prochain expire dans %@"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "sıradaki kredinin süresi %@ sonra dolacak"
           }
         }
       }
@@ -3562,6 +4366,12 @@
             "state" : "translated",
             "value" : "le prochain expire dans moins d’une minute"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "sıradaki kredinin süresi bir dakikadan kısa süre içinde dolacak"
+          }
         }
       }
     },
@@ -3585,6 +4395,12 @@
             "state" : "translated",
             "value" : "maintenant"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "şimdi"
+          }
         }
       }
     },
@@ -3607,6 +4423,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "au rythme prévu"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "tempoya uygun"
           }
         }
       }
@@ -3638,6 +4460,12 @@
             "state" : "translated",
             "value" : "%@ au-dessus du rythme"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Temponun %@ üzerinde"
+          }
         }
       }
     },
@@ -3667,6 +4495,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ en dessous du rythme"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Temponun %@ altında"
           }
         }
       }
@@ -3781,6 +4615,24 @@
               }
             }
           }
+        },
+        "tr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld gün"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld gün"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -3811,6 +4663,12 @@
             "state" : "translated",
             "value" : "Aujourd’hui"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bugün"
+          }
         }
       }
     },
@@ -3834,6 +4692,12 @@
             "state" : "translated",
             "value" : "réinitialisation dans %@"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ sonra sıfırlanacak"
+          }
         }
       }
     },
@@ -3855,6 +4719,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "réinitialisation…"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "sıfırlanıyor…"
           }
         }
       }
@@ -3878,6 +4748,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "limite atteinte dans %@"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "limit %@ sonra dolacak"
           }
         }
       }
@@ -3981,6 +4857,24 @@
               }
             }
           }
+        },
+        "tr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld gün"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld gün"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -4011,6 +4905,12 @@
             "state" : "translated",
             "value" : "Aujourd’hui"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bugün"
+          }
         }
       }
     },
@@ -4033,6 +4933,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "le prochain a déjà expiré"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "sıradaki kredinin süresi doldu"
           }
         }
       }
@@ -4062,6 +4968,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "mis à jour depuis la version %1$@ · %2$@"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "önceki sürüm: %1$@ · %2$@ güncellendi"
           }
         }
       }
@@ -4093,6 +5005,12 @@
             "state" : "translated",
             "value" : "Session"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oturum"
+          }
         }
       }
     },
@@ -4123,6 +5041,12 @@
             "state" : "translated",
             "value" : "Total"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toplam"
+          }
         }
       }
     },
@@ -4152,6 +5076,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Hebdomadaire"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Haftalık"
           }
         }
       }

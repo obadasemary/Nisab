@@ -163,7 +163,7 @@ struct TranslatedTextTests {
     static let compactGroup = "The same in a small widget"
 
     @Test func findsTheLanguagesOfTheCatalog() {
-        #expect(Set(TranslatedLanguage.codes).isSuperset(of: ["ar", "es", "fr"]))
+        #expect(Set(TranslatedLanguage.codes).isSuperset(of: ["ar", "es", "fr", "tr"]))
     }
 
     @Test(arguments: TranslatedLanguage.codes)
@@ -181,6 +181,7 @@ struct TranslatedTextTests {
     @Test(arguments: [
         ("es", 0, "0 días"), ("es", 1, "1 día"), ("es", 2, "2 días"), ("es", 100, "100 días"),
         ("fr", 0, "0 jour"), ("fr", 1, "1 jour"), ("fr", 2, "2 jours"), ("fr", 100, "100 jours"),
+        ("tr", 0, "0 gün"), ("tr", 1, "1 gün"), ("tr", 2, "2 gün"), ("tr", 100, "100 gün"),
     ])
     func countsUseTheFormsOfTheLanguage(_ code: String, _ days: Int, _ text: String) {
         #expect(ShareRange.days(days).text(locale: TranslatedLanguage.locale(code)) == text)
@@ -193,6 +194,7 @@ struct TranslatedTextTests {
 
     @Test(arguments: [
         ("es", "es_ES"), ("es", "es_MX"), ("es", "es_US"), ("fr", "fr_FR"), ("fr", "fr_CA"), ("fr", "fr_CH"),
+        ("tr", "tr_TR"), ("tr", "tr_CY"), ("tr", "en_US"),
     ])
     func moneyAndPercentagesAreTheSameInEveryRegion(_ language: String, _ identifier: String) {
         let locale = DisplayLocale.make(language: language, base: Locale(identifier: identifier))
@@ -201,7 +203,18 @@ struct TranslatedTextTests {
         let line = CreditsCard.lines(details: [], credits: credits, now: .now, timeZone: .gmt, locale: locale).first
         #expect(line?.value.contains("$1,234.50") == true)
         #expect(line?.value.contains("$2,000.00") == true)
-        #expect(DisplayText.percent(42, locale: locale) == "42%")
+        #expect(DisplayText.percent(42, locale: locale) == (language == "tr" ? "%42" : "42%"))
+    }
+
+    @Test func turkishPutsThePercentSignFirst() {
+        let locale = TranslatedLanguage.locale("tr")
+        let alert = AlertMessage(provider: "codex", windowName: "session", fact: .used(percent: 80, resetsIn: .hours(1, minutes: 20)))
+        let pace = Pace(deltaPercent: 7, expectedUsedPercent: 40, etaSeconds: nil, willLastToReset: false, stage: .unknown, summary: "")
+        #expect(alert.body(locale: locale) == "%80 kullanıldı. Limit 1 sa 20 dk sonra sıfırlanacak")
+        #expect(alert.wireBody == "80% used — resets in 1h 20m")
+        #expect(PaceTextBuilder.text(for: pace, now: .now, locale: locale)?.headline == "Temponun %7 üzerinde")
+        #expect(CostFormatter.share(0.8234, locale: locale) == "%82")
+        #expect(DisplayText.percent("62,5", locale: locale) == "%62,5")
     }
 
     @Test(.enabled(if: ProcessInfo.processInfo.environment["NISAB_SENTENCES_DIR"] != nil), arguments: TranslatedLanguage.codes)

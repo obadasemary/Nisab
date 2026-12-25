@@ -21,7 +21,7 @@ struct BudgetSectionModel: Equatable {
             let excess = CostFormatter.currency(spend.spent - budget)
             parts.append(String(localized: "\(excess) over budget", locale: DisplayLocale.current, comment: "Money spent above the monthly budget"))
         } else {
-            let percent = "\(Int((status.fraction * 100).rounded()))%"
+            let percent = DisplayText.percent(String(Int((status.fraction * 100).rounded())))
             parts.append(String(localized: "\(percent) used", locale: DisplayLocale.current, comment: "A percentage, such as 42%"))
             if let projected = spend.projected {
                 parts.append(String(localized: "on track for \(CostFormatter.currency(projected))", locale: DisplayLocale.current, comment: "Expected spend by the end of the month"))

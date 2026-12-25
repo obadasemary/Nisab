@@ -45,6 +45,13 @@ LANGUAGES = {
         single_form_keys=SINGLE_FORM_KEYS | DURATION_KEYS,
         note="The form for 1 is also used for 0, the form for 1000000 for whole millions, and the form for 2 for every other number.",
     ),
+    "tr": Language(
+        name="Turkish",
+        forms={"one": 1, "other": 2},
+        forms_without_number=set(),
+        single_form_keys=SINGLE_FORM_KEYS | DURATION_KEYS,
+        note="The noun stays singular after a number, so both forms usually read the same.",
+    ),
 }
 PROJECT = "Nisab.xcodeproj/project.pbxproj"
 ALERT_EXTENSION = "NisabNotificationService/Info.plist"

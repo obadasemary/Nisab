@@ -20,7 +20,7 @@ def plural(**forms):
     return {"variations": {"plural": {form: unit(value) for form, value in forms.items()}}}
 
 
-def entry(arabic=None, english=None, spanish=None, french=None, **fields):
+def entry(arabic=None, english=None, spanish=None, french=None, turkish=None, **fields):
     localizations = {}
     if arabic is not None:
         localizations["ar"] = arabic
@@ -28,6 +28,8 @@ def entry(arabic=None, english=None, spanish=None, french=None, **fields):
         localizations["es"] = spanish
     if french is not None:
         localizations["fr"] = french
+    if turkish is not None:
+        localizations["tr"] = turkish
     if english is not None:
         localizations["en"] = unit(english)
     return {**fields, "localizations": localizations}
@@ -36,6 +38,7 @@ def entry(arabic=None, english=None, spanish=None, french=None, **fields):
 DAYS = dict(zero="لا أيام", one="يوم", two="يومان", few="%lld أيام", many="%lld يومًا", other="%lld يوم")
 SPANISH_DAYS = dict(one="%lld día", many="%lld de días", other="%lld días")
 FRENCH_DAYS = dict(one="%lld jour", many="%lld de jours", other="%lld jours")
+TURKISH_DAYS = dict(one="%lld gün", other="%lld gün")
 
 
 class KeyProblemsTests(unittest.TestCase):
@@ -175,6 +178,39 @@ class FrenchTests(unittest.TestCase):
             for key, item in translations.load(name)["strings"].items():
                 for value in translations.units(item.get("localizations", {}).get("fr", {})).values():
                     self.assertNotRegex(translations.PLACEHOLDER.sub("A", value["value"]), wrong, key)
+
+
+class TurkishTests(unittest.TestCase):
+    def turkish_texts(self):
+        for name in translations.catalog_paths():
+            for key, item in translations.load(name)["strings"].items():
+                for value in translations.units(item.get("localizations", {}).get("tr", {})).values():
+                    yield key, value["value"]
+
+    def test_good_text_passes(self):
+        self.assertEqual(key_problems("Done", entry(turkish=unit("Bitti")), "tr"), [])
+        self.assertEqual(key_problems("%lld days", entry(turkish=plural(**TURKISH_DAYS)), "tr"), [])
+
+    def test_only_one_and_other_exist_and_keep_the_number(self):
+        for forms, text in [
+            (dict(other="%lld gün"), "missing plural forms: one"),
+            (dict(TURKISH_DAYS, many="%lld gün"), "does not have: many"),
+            (dict(TURKISH_DAYS, one="gün"), "one: placeholders"),
+        ]:
+            problems = key_problems("%lld days", entry(turkish=plural(**forms)), "tr")
+            self.assertEqual(len(problems), 1, problems)
+            self.assertIn(text, problems[0])
+
+    def test_no_suffix_hangs_on_a_value(self):
+        hanging = re.compile(rf"(?:{translations.PLACEHOLDER.pattern})['’]")
+        self.assertRegex("%1$@’den", hanging)
+        for key, text in self.turkish_texts():
+            self.assertNotRegex(text, hanging, key)
+            self.assertNotIn("'", text, key)
+
+    def test_the_percent_sign_never_follows_a_value(self):
+        for key, text in self.turkish_texts():
+            self.assertNotIn("%%", text, key)
 
 
 class LanguageListTests(unittest.TestCase):

@@ -38,8 +38,8 @@ private struct QuotaPaceChart: View {
     private var caption: String {
         let latest = series.latest
         let label = WindowLabel.text(series.label)
-        let used = "\(Int(latest.usedPercent.rounded()))%"
-        let expected = "\(Int(series.expectedPercent(at: latest.date).rounded()))%"
+        let used = DisplayText.percent(String(Int(latest.usedPercent.rounded())))
+        let expected = DisplayText.percent(String(Int(series.expectedPercent(at: latest.date).rounded())))
         return String(localized: "\(label): \(used) used, \(expected) expected", locale: DisplayLocale.current, comment: "The limit, then two percentages")
     }
 
@@ -73,7 +73,7 @@ private struct QuotaPaceChart: View {
                     AxisGridLine()
                     AxisValueLabel {
                         if let percent = value.as(Double.self) {
-                            Text(verbatim: "\(Int(percent))%")
+                            Text(verbatim: DisplayText.percent(String(Int(percent)), locale: locale))
                         }
                     }
                 }

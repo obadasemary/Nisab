@@ -15,7 +15,11 @@ public enum DisplayText {
     }
 
     public static func percent(_ value: Double, locale: Locale = DisplayLocale.current) -> String {
-        value.formatted(.number.precision(.fractionLength(0)).locale(locale)) + "%"
+        percent(value.formatted(.number.precision(.fractionLength(0)).locale(locale)), locale: locale)
+    }
+
+    public static func percent(_ number: String, locale: Locale = DisplayLocale.current) -> String {
+        locale.language.languageCode == .turkish ? "%" + number : number + "%"
     }
 
     public static func isolated(_ text: String, locale: Locale = DisplayLocale.current) -> String {

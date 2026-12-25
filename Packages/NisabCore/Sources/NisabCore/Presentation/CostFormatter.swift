@@ -19,7 +19,7 @@ public enum CostFormatter {
         return String(format: "%.1f%@", locale: Locale(identifier: "en_US_POSIX"), rounded(index), units[index].suffix)
     }
 
-    public static func share(_ value: Double) -> String {
-        String(format: "%.0f%%", locale: Locale(identifier: "en_US_POSIX"), value * 100)
+    public static func share(_ value: Double, locale: Locale = DisplayLocale.current) -> String {
+        DisplayText.percent(String(format: "%.0f", locale: Locale(identifier: "en_US_POSIX"), value * 100), locale: locale)
     }
 }

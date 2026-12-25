@@ -31,13 +31,13 @@ private extension AlertMessage.Fact {
     func text(locale: Locale) -> String {
         switch self {
         case let .aheadOfPace(percent, runsOutIn):
-            Self.ahead("\(percent)%", runsOutIn.map { DisplayDuration.text($0, locale: locale) }, locale)
+            Self.ahead(DisplayText.percent(String(percent), locale: locale), runsOutIn.map { DisplayDuration.text($0, locale: locale) }, locale)
         case let .runsOutEarly(duration):
             Self.runsOutEarly(DisplayDuration.text(duration, locale: locale), locale)
         case let .usedUp(duration):
             Self.usedUp(DisplayDuration.text(duration, locale: locale), locale)
         case let .used(percent, resetsIn):
-            Self.used("\(percent)%", resetsIn.map { DisplayDuration.text($0, locale: locale) }, locale)
+            Self.used(DisplayText.percent(String(percent), locale: locale), resetsIn.map { DisplayDuration.text($0, locale: locale) }, locale)
         case .resetNewWindow:
             String(localized: LocalizedStringResource(
                 "alert.resetNewWindow", defaultValue: "Reset — a new window is available", locale: locale, bundle: .core, comment: "Alert: the limit reset"

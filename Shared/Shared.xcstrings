@@ -27,6 +27,12 @@
             "state" : "translated",
             "value" : "%1$@ : %2$@ utilisé"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@: %2$@ kullanıldı"
+          }
         }
       }
     },
@@ -56,6 +62,12 @@
             "state" : "translated",
             "value" : "%1$@, dernier relevé : %2$@"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@, son okuma: %2$@"
+          }
         }
       }
     },
@@ -77,6 +89,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aucune donnée de limite"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Limit verisi yok"
           }
         }
       }
@@ -100,6 +118,12 @@
             "state" : "translated",
             "value" : "Aucun fournisseur"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sağlayıcı yok"
+          }
         }
       }
     },
@@ -121,6 +145,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aucun fournisseur disponible"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kullanılabilir sağlayıcı yok"
           }
         }
       }
@@ -144,6 +174,12 @@
             "state" : "translated",
             "value" : "Aucune donnée"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Veri yok"
+          }
         }
       }
     },
@@ -165,6 +201,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ouvrez\nNisab"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nisab’ı\naçın"
           }
         }
       }
@@ -188,6 +230,12 @@
             "state" : "translated",
             "value" : "Connectez votre Mac dans Nisab"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bağlamak için Nisab’ı açın"
+          }
         }
       }
     },
@@ -209,6 +257,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ouvrez Nisab pour connecter votre Mac"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mac’inizi bağlamak için Nisab’ı açın"
           }
         }
       }
@@ -232,6 +286,12 @@
             "state" : "translated",
             "value" : "Fournisseur"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sağlayıcı"
+          }
         }
       }
     },
@@ -254,6 +314,12 @@
             "state" : "translated",
             "value" : "Non disponible"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mevcut değil"
+          }
         }
       }
     },
@@ -275,6 +341,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Utilisation masquée"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kullanım gizli"
           }
         }
       }

@@ -219,6 +219,12 @@ private struct StressProvider {
         #expect(image.size == CGSize(width: 1200, height: 630))
     }
 
+    @Test(arguments: [("tr", "SON 30 GÜN, ILIK EKİM"), ("en", "SON 30 GÜN, ILIK EKIM")])
+    func capitalsFollowTheLanguage(_ language: String, _ expected: String) {
+        let locale = DisplayLocale.make(language: language, base: Locale(identifier: "en_US"))
+        #expect(ShareCardView.capitals("Son 30 gün, ılık Ekim", locale: locale) == expected)
+    }
+
     @Test func missingImageThrows() {
         #expect(throws: ShareImageError.renderFailed) { try ShareImage.pngData(from: nil) }
     }
