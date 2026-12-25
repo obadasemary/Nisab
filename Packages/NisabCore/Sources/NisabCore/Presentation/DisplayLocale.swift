@@ -5,8 +5,10 @@ public extension Locale {
 }
 
 public enum DisplayLocale {
+    @TaskLocal static var testOverride: Locale?
+
     public static var current: Locale {
-        make(language: Bundle.main.preferredLocalizations.first ?? "en", base: .current)
+        testOverride ?? make(language: Bundle.main.preferredLocalizations.first ?? "en", base: .current)
     }
 
     public static func make(language: String, base: Locale) -> Locale {

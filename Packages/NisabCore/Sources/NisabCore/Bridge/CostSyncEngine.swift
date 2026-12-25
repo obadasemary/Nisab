@@ -123,7 +123,7 @@ public actor CostSyncEngine {
         case let failure as CycleFailure: failure
         case CLIRunnerError.timedOut: CycleFailure(kind: .timedOut, message: HelperError.timedOut.wireText)
         case CLIRunnerError.notFound: CycleFailure(kind: .notFound, message: HelperError.codexBarMissing.wireText)
-        default: CycleFailure(kind: .other, message: String(describing: error))
+        default: CycleFailure(kind: .other, message: ErrorText.describe(error))
         }
     }
 }

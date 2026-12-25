@@ -1,7 +1,11 @@
 import Foundation
 
-enum CoreStrings {
+public enum CoreStrings {
     static let bundle = Bundle.module
+
+    public static func load() {
+        _ = bundle
+    }
 }
 
 extension LocalizedStringResource.BundleDescription {

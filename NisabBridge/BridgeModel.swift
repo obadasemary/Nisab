@@ -13,7 +13,7 @@ final class BridgeModel {
     private(set) var lastError: String?
     private(set) var lastCostPush: Date?
     private(set) var lastCostError: String?
-    private(set) var lastAlert: String?
+    private(set) var lastAlert: AlertEvent?
     private(set) var lastAlertError: String?
     var loginItemStatus = LoginItemStatus.unknown
     var loginItemError: String?
@@ -212,7 +212,9 @@ final class BridgeModel {
         case .published(let providers):
             lastCostPush = Date()
             let skipped = await skippedCosts()
-            lastCostError = skipped.isEmpty ? nil : "Skipped: \(skipped)"
+            lastCostError = skipped.isEmpty ? nil : String(
+                localized: "Skipped: \(skipped)", locale: DisplayLocale.current, comment: "Providers whose cost could not be read, each with the reason"
+            )
             logger.notice("Cost cycle published \(providers.count, privacy: .public) providers")
             if !skipped.isEmpty {
                 logger.notice("Cost cycle skipped providers: \(skipped, privacy: .public)")
@@ -245,7 +247,7 @@ final class BridgeModel {
             let providers = fired.map(\.provider).joined(separator: ",")
             logger.notice("Alerts fired \(fired.count, privacy: .public) \(rules, privacy: .public) \(providers, privacy: .public)")
             if let last = fired.last {
-                lastAlert = "\(last.title): \(last.body)"
+                lastAlert = last
                 logger.notice("Last alert \(last.title, privacy: .private): \(last.body, privacy: .private)")
             }
         case .skippedBusy:

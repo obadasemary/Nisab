@@ -331,6 +331,68 @@
         }
       }
     },
+    "An item named NisabBridge already exists in Applications" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يوجد عنصر آخر باسم NisabBridge في مجلد التطبيقات"
+          }
+        }
+      }
+    },
+    "Applications" : {
+      "comment" : "Setup step: the app is in the Applications folder",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "التطبيقات"
+          }
+        }
+      }
+    },
+    "Check again" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إعادة التحقق"
+          }
+        }
+      }
+    },
+    "Check your internet connection and try again" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تحقق من اتصالك بالإنترنت، ثم أعد المحاولة"
+          }
+        }
+      }
+    },
+    "Checking" : {
+      "comment" : "State of a setup step",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "جارٍ التحقق"
+          }
+        }
+      }
+    },
+    "Close the older Nisab Bridge, then try again" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أغلق نسخة Nisab Bridge الأقدم، ثم أعد المحاولة"
+          }
+        }
+      }
+    },
     "CodexBar %@: some data isn't readable yet." : {
       "comment" : "The version of CodexBar",
       "localizations" : {
@@ -342,12 +404,42 @@
         }
       }
     },
+    "CodexBar is already being installed" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يجري تثبيت CodexBar بالفعل"
+          }
+        }
+      }
+    },
+    "CodexBar is already installed" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تطبيق CodexBar مثبّت بالفعل"
+          }
+        }
+      }
+    },
     "CodexBar returned no providers" : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "لم يُرسل CodexBar بيانات أي خدمة"
+          }
+        }
+      }
+    },
+    "CodexBar's download page could not be read. Try again later" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تعذّرت قراءة صفحة تنزيل CodexBar. أعد المحاولة لاحقًا"
           }
         }
       }
@@ -394,6 +486,49 @@
         }
       }
     },
+    "Details" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "التفاصيل"
+          }
+        }
+      }
+    },
+    "Disabled in System Settings" : {
+      "comment" : "Opening the Mac helper at login",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "متوقف من إعدادات النظام"
+          }
+        }
+      }
+    },
+    "Done" : {
+      "comment" : "State of a setup step",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تم"
+          }
+        }
+      }
+    },
+    "Enabled" : {
+      "comment" : "Opening the Mac helper at login",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مفعّل"
+          }
+        }
+      }
+    },
     "Expires %@" : {
       "comment" : "The day a reset credit expires",
       "localizations" : {
@@ -411,6 +546,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "استخدام إضافي"
+          }
+        }
+      }
+    },
+    "Failed" : {
+      "comment" : "State of the Mac helper: the last sync failed",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تعذّرت المزامنة"
+          }
+        }
+      }
+    },
+    "GitHub returned HTTP %@." : {
+      "comment" : "An error code such as 503",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أعاد GitHub الرمز HTTP %@."
+          }
+        }
+      }
+    },
+    "Install CodexBar" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تثبيت CodexBar"
           }
         }
       }
@@ -441,6 +608,97 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "أسماء النماذج مخفية"
+          }
+        }
+      }
+    },
+    "Move Nisab Bridge to your Applications folder" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "انقل Nisab Bridge إلى مجلد التطبيقات"
+          }
+        }
+      }
+    },
+    "Move and reopen" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نقل وإعادة فتح"
+          }
+        }
+      }
+    },
+    "Moving" : {
+      "comment" : "State of a setup step: the app is moving to Applications",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "جارٍ النقل"
+          }
+        }
+      }
+    },
+    "Nisab could not save CodexBar in Applications" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تعذّر على Nisab حفظ CodexBar في مجلد التطبيقات"
+          }
+        }
+      }
+    },
+    "Nisab couldn’t install CodexBar. Try again." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تعذّر على Nisab تثبيت CodexBar. أعد المحاولة."
+          }
+        }
+      }
+    },
+    "Nisab couldn’t move to Applications" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تعذّر نقل Nisab إلى مجلد التطبيقات"
+          }
+        }
+      }
+    },
+    "Nisab couldn’t put the older copy back. Try again to install this one." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تعذّرت استعادة النسخة الأقدم. أعد المحاولة لتثبيت هذه النسخة."
+          }
+        }
+      }
+    },
+    "Nisab couldn’t read your Codex limits yet" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لم يتمكن Nisab من قراءة حدود Codex بعد"
+          }
+        }
+      }
+    },
+    "Nisab reads your limits from CodexBar, a free app" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يقرأ Nisab حدودك من CodexBar، وهو تطبيق مجاني"
           }
         }
       }
@@ -533,12 +791,45 @@
         }
       }
     },
+    "Not found" : {
+      "comment" : "Opening the Mac helper at login",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "غير موجود"
+          }
+        }
+      }
+    },
     "Not in USD" : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "بعملة غير الدولار"
+          }
+        }
+      }
+    },
+    "Not registered" : {
+      "comment" : "Opening the Mac helper at login",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "غير مسجّل"
+          }
+        }
+      }
+    },
+    "Not registered by Debug builds" : {
+      "comment" : "Opening the Mac helper at login",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا تسجّله نسخ Debug"
           }
         }
       }
@@ -559,7 +850,17 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "على جهاز Mac، انقر Install CodexBar في NisabBridge."
+            "value" : "على جهاز Mac، انقر زر تثبيت CodexBar في NisabBridge."
+          }
+        }
+      }
+    },
+    "Open Codex on this Mac and sign in" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "افتح Codex على جهاز Mac هذا وسجّل الدخول"
           }
         }
       }
@@ -574,6 +875,26 @@
         }
       }
     },
+    "Open System Settings" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "فتح إعدادات النظام"
+          }
+        }
+      }
+    },
+    "Open the copy of CodexBar already on this Mac, then check again" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "افتح نسخة CodexBar الموجودة على جهاز Mac هذا، ثم أعد التحقق"
+          }
+        }
+      }
+    },
     "Partial" : {
       "comment" : "Some model names are left out",
       "localizations" : {
@@ -581,6 +902,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "قائمة غير كاملة"
+          }
+        }
+      }
+    },
+    "Published" : {
+      "comment" : "State of the Mac helper: the last reading is in iCloud",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تم الإرسال إلى iCloud"
           }
         }
       }
@@ -607,6 +939,26 @@
         }
       }
     },
+    "Set up Nisab Bridge" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إعداد Nisab Bridge"
+          }
+        }
+      }
+    },
+    "Setup complete" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اكتمل الإعداد"
+          }
+        }
+      }
+    },
     "Sign in to %@ on your Mac" : {
       "comment" : "A provider, such as Claude",
       "localizations" : {
@@ -618,6 +970,16 @@
         }
       }
     },
+    "Sign in to iCloud on this Mac, with the same account as your iPhone" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سجّل الدخول إلى iCloud على جهاز Mac هذا، بالحساب نفسه المستخدم على iPhone"
+          }
+        }
+      }
+    },
     "Since %@" : {
       "comment" : "Period of the shared image",
       "localizations" : {
@@ -625,6 +987,71 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "منذ %@"
+          }
+        }
+      }
+    },
+    "Skipped, previous cycle still running" : {
+      "comment" : "State of the Mac helper: a sync is already running",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تم التخطي، فالمزامنة السابقة لم تنتهِ بعد"
+          }
+        }
+      }
+    },
+    "Starting" : {
+      "comment" : "State of the Mac helper",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "جارٍ البدء"
+          }
+        }
+      }
+    },
+    "Sync failed" : {
+      "comment" : "Menu bar",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تعذّرت المزامنة"
+          }
+        }
+      }
+    },
+    "Syncing" : {
+      "comment" : "State of the Mac helper",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "جارٍ المزامنة"
+          }
+        }
+      }
+    },
+    "Syncing…" : {
+      "comment" : "Menu bar",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "جارٍ المزامنة…"
+          }
+        }
+      }
+    },
+    "The GitHub response exceeded 2 MB." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تجاوز رد GitHub حجم 2 MB."
           }
         }
       }
@@ -646,6 +1073,36 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "البيانات الواردة من جهاز Mac ينقصها %@."
+          }
+        }
+      }
+    },
+    "The download could not be verified, so nothing was installed" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تعذّر التحقق من سلامة الملف الذي نُزّل، لذلك لم يُثبَّت أي شيء"
+          }
+        }
+      }
+    },
+    "The installed version could not be read." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تعذّرت قراءة الإصدار المثبّت."
+          }
+        }
+      }
+    },
+    "The release page is not a valid GitHub URL." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "رابط صفحة الإصدار ليس رابط GitHub صالحًا."
           }
         }
       }
@@ -707,6 +1164,16 @@
         }
       }
     },
+    "Try again" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إعادة المحاولة"
+          }
+        }
+      }
+    },
     "Unavailable" : {
       "comment" : "A provider that is not in the latest reading",
       "localizations" : {
@@ -728,12 +1195,34 @@
         }
       }
     },
+    "Up to date" : {
+      "comment" : "Menu bar: the last sync worked",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "البيانات محدّثة"
+          }
+        }
+      }
+    },
     "Update Nisab on this device to read data from this Mac." : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "حدّث Nisab على هذا الجهاز لقراءة البيانات من جهاز Mac."
+          }
+        }
+      }
+    },
+    "Waiting" : {
+      "comment" : "State of a setup step",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "في الانتظار"
           }
         }
       }
@@ -1331,6 +1820,16 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "Something went wrong on your Mac"
+          }
+        }
+      }
+    },
+    "iCloud could not be checked. Check your internet connection" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تعذّر التحقق من iCloud. تأكد من اتصالك بالإنترنت"
           }
         }
       }

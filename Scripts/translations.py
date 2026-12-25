@@ -19,7 +19,7 @@ SINGLE_FORM_KEYS = {
 }
 APP_CATALOG = "Nisab/Localizable.xcstrings"
 ALERT_KEYS = ("ALERT_TITLE", "ALERT_BODY")
-UNTRANSLATED_KEYS = {"CodexBar", "Mac", "iCloud"}
+UNTRANSLATED_KEYS = {"CodexBar", "Mac", "Nisab Bridge", "iCloud"}
 DIRECTION_CHARACTERS = re.compile("[\u061c\u200e\u200f\u202a-\u202e\u2066-\u2069]")
 ARABIC_LETTER = re.compile("[\u0621-\u064a]")
 PLACEHOLDER = re.compile(r"%(?:%|(?:(\d+)\$)?([-+#0']*\d*(?:\.\d+)?(?:hh|h|ll|l|q|z|t|j|L)?[@dDiuUxXoOfFeEgGaAcCsSp]))")
@@ -185,6 +185,7 @@ GROUPS = {
     "Settings": "Settings tab",
     "Widgets": "Widgets",
     "Share image": "Share image",
+    "Mac helper": "Nisab Bridge on the Mac",
     "Errors": "Errors and old data",
     "VoiceOver only": "Read aloud by VoiceOver, never shown",
     "Other": "Other text",
@@ -235,6 +236,14 @@ PLACES = {
     "ShareSnapshot.swift": ("Share image", "On the image"),
     "ShareRange.swift": ("Share image", "On the image, or its title when sharing"),
     "InfoPlist.xcstrings": ("Share image", "Question from iOS before saving the image"),
+    "SetupText.swift": ("Mac helper", "Setup window"),
+    "BridgeMenu.swift": ("Mac helper", "Menu bar"),
+    "BridgeSettings.swift": ("Mac helper", "Settings window"),
+    "BridgeStatus.swift": ("Mac helper", "Menu bar, or the details in the setup and Settings windows"),
+    "StatusView.swift": ("Mac helper", "Details in the setup and Settings windows"),
+    "BridgeModel.swift": ("Mac helper", "Details in the setup and Settings windows"),
+    "BridgeUpdates.swift": ("Mac helper", "Checking for updates"),
+    "BridgeUpdateChecker.swift": ("Mac helper", "Checking for updates, under Details"),
     "ProviderErrorText.swift": ("Errors", "Card of a provider that could not be read"),
     "HelperError.swift": ("Errors", "Message at the top of Limits, and in Settings"),
     "SnapshotRepository.swift": ("Errors", "Message at the top of Limits"),
@@ -251,7 +260,8 @@ Row = namedtuple("Row", "number key group english arabic place")
 
 def sources():
     listed = subprocess.run(
-        ["git", "ls-files", "-z", "Nisab/*.swift", "NisabWidgets/*.swift", "Shared/*.swift", "Packages/NisabCore/Sources/*.swift"],
+        ["git", "ls-files", "-z", "Nisab/*.swift", "NisabBridge/*.swift", "NisabWidgets/*.swift", "Shared/*.swift",
+         "Packages/NisabCore/Sources/*.swift"],
         cwd=ROOT, check=True, capture_output=True, text=True,
     ).stdout
     return [(name, (ROOT / name).read_text(encoding="utf-8")) for name in sorted(listed.split("\0")) if name]

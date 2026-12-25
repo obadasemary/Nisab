@@ -9,7 +9,11 @@ struct BridgeMenu: View {
 
     var body: some View {
         Text(model.status.menuText(lastError: model.lastError))
-        Text(model.lastPush.map { "Last sync \(BridgeSettings.syncTime($0))" } ?? "Not synced yet")
+        if let lastPush = model.lastPush {
+            Text("Last sync \(BridgeSettings.syncTime(lastPush))", comment: "Menu bar: a time such as 14:05")
+        } else {
+            Text("Not synced yet")
+        }
         Divider()
         Button("Sync Now") { model.syncNow() }
             .keyboardShortcut("r")

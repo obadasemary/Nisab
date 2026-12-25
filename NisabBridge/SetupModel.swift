@@ -14,7 +14,7 @@ final class SetupModel {
     private var install = MacSetup.InstallProgress.idle
     private var checkExistingCodexBar = false
     private var moving = false
-    private var moveMessage: String?
+    private var moveMessage: SetupText?
 
     @ObservationIgnored private let bridge: BridgeModel
     @ObservationIgnored private let relocator: AppRelocator
@@ -104,18 +104,18 @@ final class SetupModel {
         switch row.step {
         case .applications:
             if moving { return .working(nil) }
-            if let moveMessage { return .needsAction(message: moveMessage, button: SetupText.tryAgain) }
+            if let moveMessage { return .needsAction(message: moveMessage, button: .tryAgain) }
         case .codexBar:
             if !codexBarFound, checkExistingCodexBar {
-                return .needsAction(message: SetupText.codexBarUnavailable, button: SetupText.checkAgain)
+                return .needsAction(message: .codexBarUnavailable, button: .checkAgain)
             }
         case .codex:
             if !bridge.isCheckingCodex, bridge.hasCheckedCodex, bridge.codexReading == .unknown {
-                return .needsAction(message: SetupText.codexReadingUnavailable, button: SetupText.checkAgain)
+                return .needsAction(message: .codexReadingUnavailable, button: .checkAgain)
             }
         case .iCloud:
             if iCloudAvailable == nil, !isCheckingICloud {
-                return .needsAction(message: SetupText.iCloudUnavailable, button: SetupText.checkAgain)
+                return .needsAction(message: .iCloudUnavailable, button: .checkAgain)
             }
         }
         return row.state
@@ -179,10 +179,10 @@ final class SetupModel {
             moveMessage = nil
         } catch {
             moveMessage = switch error as? AppRelocationError {
-            case .occupied: SetupText.moveBlocked
-            case .appStillRunning: SetupText.quitOlderBridge
-            case .couldNotRestore: SetupText.restoreBridgeFailed
-            default: SetupText.moveFailed
+            case .occupied: .moveBlocked
+            case .appStillRunning: .quitOlderBridge
+            case .couldNotRestore: .restoreBridgeFailed
+            default: .moveFailed
             }
         }
     }

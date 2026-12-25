@@ -15,6 +15,13 @@ swiftlint lint --strict
 
 Use `xcodebuild` for these tests. Plain `swift test` does not compile the string catalog, so one test stops it.
 
+Text the Mac helper sends to iCloud must be the same English on every Mac. GitHub also runs those tests as an Arabic Mac:
+
+```sh
+(cd Packages/NisabCore && xcodebuild test -scheme NisabCore -destination 'platform=macOS' \
+  -testLanguage ar -testRegion SA -only-testing:NisabCoreTests/WireTextTests -quiet)
+```
+
 Visible text lives in string catalogs (`.xcstrings`). After you change it, run `Scripts/sync_strings.sh`. Then commit the catalogs with your change.
 
 New text also needs Arabic. Write it in the catalog and mark it `needs_review`. Counts need all six Arabic plural forms. Then check it:
@@ -74,7 +81,7 @@ Leave these changes out of your pull request. If you cannot test something on a 
 ## Pull requests
 
 - Add or update tests for any change in behaviour.
-- Keep the tests passing and SwiftLint clean. GitHub runs the package tests, SwiftLint and the translation check on every pull request; run the app tests yourself.
+- Keep the tests passing and SwiftLint clean. GitHub runs the package tests, SwiftLint and the translation check, and builds the Mac helper, on every pull request; run the app tests yourself.
 - Write a commit message that says what changed and why.
 - Say in the pull request if you change the CloudKit schema. It has to be deployed before a release.
 - Nisab reads the official CodexBar. Please do not add a fork of it or a copy of its binary.

@@ -109,7 +109,7 @@ public actor AlertEngine {
     }
 
     private static func text(_ error: any Error) -> String {
-        ErrorText.sanitize(String(describing: error))
+        ErrorText.sanitize(ErrorText.describe(error))
     }
 
     private func currentSettings() async throws -> AlertSettings {
