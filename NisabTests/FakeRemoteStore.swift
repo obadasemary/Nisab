@@ -6,6 +6,7 @@ actor FakeRemoteStore: RemoteStore {
     private var records: [String: CKRecord] = [:]
     private(set) var saved: [CKRecord] = []
     private(set) var queryCount = 0
+    private(set) var endedStalls = 0
     private var saveFailure: (any Error)?
     private var queryFailure: (any Error)?
     private var stalls = false
@@ -32,7 +33,10 @@ actor FakeRemoteStore: RemoteStore {
 
     func records(ofType type: String, updatedAfter date: Date) async throws -> [CKRecord] {
         queryCount += 1
-        if stalls { await Self.neverAnswer() }
+        if stalls {
+            await Self.neverAnswer()
+            endedStalls += 1
+        }
         if let queryFailure { throw queryFailure }
         return records.values.filter { $0.recordType == type && ($0["updatedAt"] as? Date).map { $0 > date } == true }
     }
@@ -52,6 +56,6 @@ actor FakeRemoteStore: RemoteStore {
     }
 
     private static func neverAnswer() async {
-        await Task.detached { try? await Task.sleep(for: .seconds(3)) }.value
+        await Task.detached { try? await Task.sleep(for: .seconds(20)) }.value
     }
 }

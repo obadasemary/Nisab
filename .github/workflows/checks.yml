@@ -69,7 +69,10 @@ jobs:
         if: failure()
         run: |
           for results in "$RUNNER_TEMP"/{tests,arabic,app,app-arabic}.xcresult; do
-            if [[ -d "$results" ]]; then xcrun xcresulttool get test-results summary --path "$results"; fi
+            [[ -d "$results" ]] || continue
+            summary=$(xcrun xcresulttool get test-results summary --path "$results")
+            echo "$summary"
+            jq -r '.testFailures[]? | "::error::\(.testIdentifierString // .testName): \(.failureText | gsub("\\s+"; " "))"' <<< "$summary"
           done
 
   translations:
