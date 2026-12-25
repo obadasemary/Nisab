@@ -87,11 +87,19 @@ struct CloudEraserTests {
     }
 
     @Test func givesUpWhenICloudStaysBusy() async throws {
-        store.seed(CloudRecords.Alert.type, ["alert-1"])
+        store.seed(CloudRecords.History.type, (0..<500).map { "h\($0)" })
         let names = try await eraser.recordNames()
         store.failDeletes(Array(repeating: Self.busy(1), count: 100))
         await #expect(throws: CKError.self) { try await eraser.erase(names) }
-        #expect(waits.all.count <= 15)
+        #expect(waits.all.count == 4)
+    }
+
+    @Test func offlineIsReportedAtOnce() async throws {
+        store.seed(CloudRecords.Alert.type, ["alert-1"])
+        let names = try await eraser.recordNames()
+        store.failDeletes([CKError(.networkUnavailable, userInfo: [CKErrorRetryAfterKey: 30.0])])
+        await #expect(throws: CKError.self) { try await eraser.erase(names) }
+        #expect(waits.all.isEmpty)
     }
 
     @Test func reportsProgress() async throws {

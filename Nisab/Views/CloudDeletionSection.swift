@@ -58,7 +58,13 @@ struct CloudDeletionSection: View {
         case .failed(.notStarted):
             String(localized: "Nothing was deleted. Check your internet connection and that you’re signed in to iCloud, then try again.", locale: DisplayLocale.current)
         case .failed(.unfinished):
-            String(localized: "The deletion didn’t finish. Check your internet connection and that you’re signed in to iCloud, then try again.", locale: DisplayLocale.current)
+            String(
+                localized: """
+                The deletion didn’t finish. Try again in a few minutes. \
+                If it fails again, check your internet connection and iCloud sign-in, and quit Nisab Bridge on every Mac.
+                """,
+                locale: DisplayLocale.current
+            )
         case .failed(.recordsLeft):
             String(localized: "Some data is still in iCloud. Quit Nisab Bridge on every Mac, delete Nisab from your other devices, then try again.", locale: DisplayLocale.current)
         }

@@ -1778,12 +1778,12 @@
         }
       }
     },
-    "The deletion didn’t finish. Check your internet connection and that you’re signed in to iCloud, then try again." : {
+    "The deletion didn’t finish. Try again in a few minutes. If it fails again, check your internet connection and iCloud sign-in, and quit Nisab Bridge on every Mac." : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "لم يكتمل الحذف. تأكد من اتصالك بالإنترنت ومن تسجيل الدخول إلى iCloud، ثم حاول مرة أخرى."
+            "value" : "لم يكتمل الحذف. حاول مرة أخرى بعد بضع دقائق. إذا تكرر ذلك، فتأكد من اتصالك بالإنترنت ومن تسجيل الدخول إلى iCloud، وأنهِ Nisab Bridge على كل جهاز Mac."
           }
         }
       }

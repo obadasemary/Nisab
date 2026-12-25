@@ -71,7 +71,7 @@ public struct CloudEraser: Sendable {
                     deleted += batch.count
                     await progress(min(1, Double(deleted) / Double(names.count)))
                 } catch {
-                    if Self.stopsEverything(error) { throw error }
+                    if Self.stopsEverything(error) || (error as? CKError)?.retryAfterSeconds != nil { throw error }
                     failure = error
                 }
             }
@@ -86,7 +86,7 @@ public struct CloudEraser: Sendable {
             do {
                 return try await work()
             } catch let error as CKError {
-                guard let wait = error.retryAfterSeconds else { throw error }
+                guard !Self.stopsEverything(error), let wait = error.retryAfterSeconds else { throw error }
                 try await sleep(.seconds(min(wait, Self.longestWait)))
             }
         }
