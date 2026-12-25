@@ -3916,6 +3916,57 @@
           }
         }
       }
+    },
+    "Sample Mac" : {
+      "comment" : "The name of the Mac in the sample data",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "جهاز Mac تجريبي"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mac de ejemplo"
+          }
+        }
+      }
+    },
+    "Sample account" : {
+      "comment" : "The name of the account in the sample data",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حساب تجريبي"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cuenta de ejemplo"
+          }
+        }
+      }
+    },
+    "Sample plan" : {
+      "comment" : "The name of the subscription in the sample data",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اشتراك تجريبي"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plan de ejemplo"
+          }
+        }
+      }
     }
   },
   "version" : "1.0"
