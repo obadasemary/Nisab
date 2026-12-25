@@ -21,7 +21,7 @@ struct ConnectedAlertPushTests {
     }
 
     private func alerts() -> AlertsRepository {
-        AlertsRepository(store: FakeAlertStore(), context: container.mainContext, saveDelay: .seconds(60), defaults: defaults) { now }
+        AlertsRepository(store: FakeAlertStore(), context: container.mainContext, saveDelay: .never, defaults: defaults) { now }
     }
 
     private static func push(_ rule: AlertRule, threshold: Int?, window: String = "session") -> AlertPush {

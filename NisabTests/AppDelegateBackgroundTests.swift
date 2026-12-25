@@ -105,7 +105,7 @@ struct AppDelegateBackgroundTests {
         #expect(await receivedIterator.next()?.kind == .sessionThreshold)
     }
 
-    @Test(.timeLimit(.minutes(1))) func remoteNotificationCompletesAfterDeadline() async {
+    @Test(.endsAHang) func remoteNotificationCompletesAfterDeadline() async {
         let delegate = AppDelegate()
         delegate.refreshDeadline = .milliseconds(50)
         let (entered, enteredContinuation) = AsyncStream.makeStream(of: Void.self)

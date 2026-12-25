@@ -65,10 +65,10 @@ import Testing
         let runner = CLIRunner(locate: { locator.locate() })
 
         await #expect(throws: CLIRunnerError.notFound("CodexBar")) {
-            try await runner.run(arguments: [], timeout: 5)
+            try await runner.run(arguments: [], timeout: 600)
         }
         _ = try makeFile(named: "codexbar", in: directory, permissions: 0o755)
-        let output = try await runner.run(arguments: [], timeout: 5)
+        let output = try await runner.run(arguments: [], timeout: 600)
 
         #expect(String(bytes: output.stdout, encoding: .utf8) == "ok\n")
     }

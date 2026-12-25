@@ -19,7 +19,7 @@ struct AlertSettingsMirrorTests {
     }
 
     private func repository() -> AlertsRepository {
-        AlertsRepository(store: FakeAlertStore(), context: container.mainContext, saveDelay: .seconds(60), defaults: defaults) { [now] in now }
+        AlertsRepository(store: FakeAlertStore(), context: container.mainContext, saveDelay: .never, defaults: defaults) { [now] in now }
     }
 
     @Test func roundTrips() {
@@ -68,7 +68,7 @@ struct AlertSettingsMirrorTests {
     @Test func failedRefreshWithoutCacheWritesNoMirror() async {
         let store = FakeAlertStore()
         store.failFetches(with: FakeAlertStoreError(message: "offline"))
-        let repository = AlertsRepository(store: store, context: container.mainContext, saveDelay: .seconds(60), defaults: defaults) { [now] in now }
+        let repository = AlertsRepository(store: store, context: container.mainContext, saveDelay: .never, defaults: defaults) { [now] in now }
 
         await repository.refresh()
 

@@ -290,7 +290,7 @@ struct ResetFallbackSchedulerTests {
         #expect(added.first?.fireDate == resetsAt.addingTimeInterval(1200))
     }
 
-    @Test(.timeLimit(.minutes(1))) func resetDuringThresholdAddRemovesReminder() async {
+    @Test(.endsAHang) func resetDuringThresholdAddRemovesReminder() async {
         let (entered, enteredContinuation) = AsyncStream.makeStream(of: Void.self)
         let center = GatedFallbackCenter(entered: enteredContinuation)
         let scheduler = ResetFallbackScheduler(center: center) { baseTime }
@@ -313,7 +313,7 @@ struct ResetFallbackSchedulerTests {
         #expect(await center.pending.isEmpty)
     }
 
-    @Test(.timeLimit(.minutes(1))) func reconcileQueuedBehindBlockedAddSeesItsReminder() async throws {
+    @Test(.endsAHang) func reconcileQueuedBehindBlockedAddSeesItsReminder() async throws {
         let (entered, enteredContinuation) = AsyncStream.makeStream(of: Void.self)
         let center = GatedFallbackCenter(entered: enteredContinuation)
         let scheduler = ResetFallbackScheduler(center: center) { baseTime }
@@ -338,7 +338,7 @@ struct ResetFallbackSchedulerTests {
         #expect(await center.pending.isEmpty)
     }
 
-    @Test(.timeLimit(.minutes(1))) func queuedWorkSurvivesCallerCancellation() async throws {
+    @Test(.endsAHang) func queuedWorkSurvivesCallerCancellation() async throws {
         let (entered, enteredContinuation) = AsyncStream.makeStream(of: Void.self)
         let center = GatedFallbackCenter(entered: enteredContinuation)
         let scheduler = ResetFallbackScheduler(center: center) { baseTime }

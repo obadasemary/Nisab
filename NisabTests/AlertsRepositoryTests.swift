@@ -30,7 +30,7 @@ struct AlertsRepositoryTests {
         context: ModelContext? = nil,
         saveDelay: Duration = .zero
     ) -> AlertsRepository {
-        AlertsRepository(store: store, context: context ?? self.context, saveDelay: saveDelay, retryDelay: .seconds(60), defaults: defaults) { [now] in now }
+        AlertsRepository(store: store, context: context ?? self.context, saveDelay: saveDelay, retryDelay: .never, defaults: defaults) { [now] in now }
     }
 
     private func seedEditableCache(in context: ModelContext? = nil) throws {
@@ -125,7 +125,7 @@ struct AlertsRepositoryTests {
         try seedEditableCache()
         let store = FakeAlertStore()
         store.settingsRecordToReturn = CloudRecords.record(settings(deficit: 5, updatedAt: now.addingTimeInterval(3600)))
-        let repository = repository(store, saveDelay: .seconds(60))
+        let repository = repository(store, saveDelay: .never)
 
         repository.update { $0.weeklyDeficitPoints = 9 }
         await repository.refresh()
@@ -165,13 +165,13 @@ struct AlertsRepositoryTests {
         do {
             let first = try ModelContainer(for: Self.schema, configurations: ModelConfiguration(schema: Self.schema, url: url, cloudKitDatabase: .none))
             try seedEditableCache(in: first.mainContext)
-            let repository = repository(store, context: first.mainContext, saveDelay: .seconds(60))
+            let repository = repository(store, context: first.mainContext, saveDelay: .never)
             repository.update { $0.weeklyDeficitPoints = 9 }
             #expect(store.saveAttempts == 0)
         }
 
         let second = try ModelContainer(for: Self.schema, configurations: ModelConfiguration(schema: Self.schema, url: url, cloudKitDatabase: .none))
-        let restarted = repository(store, context: second.mainContext, saveDelay: .seconds(60))
+        let restarted = repository(store, context: second.mainContext, saveDelay: .never)
 
         #expect(restarted.settings.weeklyDeficitPoints == 9)
         #expect(restarted.hasUnsavedChanges)
@@ -189,7 +189,7 @@ struct AlertsRepositoryTests {
         let store = FakeAlertStore()
         store.settingsRecordToReturn = CloudRecords.record(settings(deficit: 5, updatedAt: now.addingTimeInterval(3600)))
         store.suspendFetches()
-        let repository = repository(store, saveDelay: .seconds(60))
+        let repository = repository(store, saveDelay: .never)
 
         let refreshing = Task { await repository.refresh() }
         await store.waitUntilFetchSuspended()

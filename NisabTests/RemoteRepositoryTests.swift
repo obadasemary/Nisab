@@ -307,12 +307,12 @@ private struct Rig {
         container.mainContext.insert(CachedHeartbeat(Self.heartbeat(at: shown)))
         try container.mainContext.save()
         snapshots = SnapshotRepository(store: cloud, context: container.mainContext)
-        remote = RemoteRepository(store: store, snapshots: snapshots, defaults: defaults, now: sleeper.now, sleep: sleeper.sleep)
+        remote = RemoteRepository(store: store, snapshots: snapshots, defaults: defaults, answerLimit: .never, now: sleeper.now, sleep: sleeper.sleep)
         try seedReading(at: inICloud)
         if let allowsSync { await seedMac(allowsSync: allowsSync) }
     }
 
-    func makeRemote(answerLimit: Duration = .seconds(30)) -> RemoteRepository {
+    func makeRemote(answerLimit: Duration = .never) -> RemoteRepository {
         RemoteRepository(store: store, snapshots: snapshots, defaults: defaults, answerLimit: answerLimit, now: sleeper.now, sleep: sleeper.sleep)
     }
 
