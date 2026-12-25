@@ -191,6 +191,25 @@ struct CloudEraserTests {
         #expect(found.all == [["alert-1"], ["alert-2"]])
     }
 
+    @Test func namesAreReportedEvenIfALaterListingFails() async throws {
+        store.seed(CloudRecords.Alert.type, ["alert-1"])
+        let found = Log<[String]>()
+        let eraser = CloudEraser(store: store, found: { found.add($0) })
+        let names = try await eraser.recordNames()
+        store.republish(CloudRecords.Alert.type, "alert-2")
+        store.refuse(["alert-2"])
+        store.listOnlyOnce("alert-2")
+        store.failListing(CloudRecords.RemoteDevice.type, with: CKError(.networkFailure))
+        await #expect(throws: CKError.self) { try await eraser.erase(names) }
+        #expect(found.all == [["alert-1"], ["alert-2"]])
+
+        store.failListing(CloudRecords.RemoteDevice.type, with: CKError(.unknownItem))
+        let retry = CloudEraser(store: store, knownNames: Set(found.all.joined()))
+        let left = try await retry.recordNames()
+        #expect(left == ["alert-2"])
+        await #expect(throws: CKError.self) { try await retry.erase(left) }
+    }
+
     @Test func nothingToDeleteIsASuccess() async throws {
         let names = try await eraser.recordNames()
         #expect(names.isEmpty)

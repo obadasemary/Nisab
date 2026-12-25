@@ -88,12 +88,13 @@ public struct CloudEraser: Sendable {
         var listed: Set<String> = []
         for type in Self.recordTypes {
             do {
-                listed.formUnion(try await retrying { try await store.recordNames(ofType: type) })
+                let names = try await retrying { try await store.recordNames(ofType: type) }
+                listed.formUnion(names)
+                if !names.isEmpty { await found(names) }
             } catch let error as CKError where error.code == .unknownItem {
                 continue
             }
         }
-        if !listed.isEmpty { await found(listed.sorted()) }
         let candidates = knownNames.union(others).union(listed).sorted()
         return try await retrying { try await store.existingRecordNames(among: candidates) }.sorted()
     }
