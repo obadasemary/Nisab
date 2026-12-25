@@ -4,16 +4,22 @@
     "%@ of %@" : {
       "comment" : "Download progress, such as 1.2 MB of 3 MB",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ من %2$@"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "new",
             "value" : "%1$@ of %2$@"
           }
         },
-        "ar" : {
+        "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@ من %2$@"
+            "value" : "%1$@ de %2$@"
           }
         }
       }
@@ -72,6 +78,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "اطلب المساعدة من مسؤول جهاز Mac هذا، أو ثبّت التحديث يدويًا من صفحة الإصدار."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pide ayuda a un administrador de tu Mac o instala la actualización manualmente desde la página de la versión."
           }
         }
       }
@@ -147,6 +159,12 @@
             "state" : "translated",
             "value" : "التحقق من التحديثات تلقائيًا"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buscar actualizaciones automáticamente"
+          }
         }
       }
     },
@@ -156,6 +174,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "تأكد من اتصالك بالإنترنت، ثم أعد المحاولة."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comprueba tu conexión a internet y vuelve a intentarlo."
           }
         }
       }
@@ -167,6 +191,12 @@
             "state" : "translated",
             "value" : "جارٍ فحص التحديث وتجهيزه…"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comprobando y preparando la actualización…"
+          }
         }
       }
     },
@@ -176,6 +206,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "جارٍ التحقق من التحديثات…"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buscando actualizaciones…"
           }
         }
       }
@@ -191,7 +227,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Buscando…"
+            "value" : "Cerrar"
           }
         }
       }
@@ -235,6 +271,12 @@
             "state" : "translated",
             "value" : "تعذّر الاتصال بـ GitHub"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudo conectar con GitHub"
+          }
         }
       }
     },
@@ -244,6 +286,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "تعذّر تثبيت التحديث"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudo instalar la actualización"
           }
         }
       }
@@ -319,6 +367,12 @@
             "state" : "translated",
             "value" : "جارٍ تنزيل التحديث…"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Descargando la actualización…"
+          }
         }
       }
     },
@@ -328,6 +382,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "جارٍ إكمال المزامنة الحالية…"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Terminando la sincronización en curso…"
           }
         }
       }
@@ -387,6 +447,12 @@
             "state" : "translated",
             "value" : "جارٍ تثبيت التحديث…"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Instalando la actualización…"
+          }
         }
       }
     },
@@ -397,6 +463,12 @@
             "state" : "translated",
             "value" : "لا يمكنه تحديث نفسه من صورة قرص أو من مجلد التنزيلات."
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No puede actualizarse desde una imagen de disco ni desde la carpeta Descargas."
+          }
         }
       }
     },
@@ -406,6 +478,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "لم يُثبَّت التحديث، وتستمر نسختك الحالية في العمل. أعد المحاولة لاحقًا."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La actualización no se instaló. Tu versión actual sigue funcionando. Vuelve a intentarlo más tarde."
           }
         }
       }
@@ -547,6 +625,12 @@
             "state" : "translated",
             "value" : "لاحقًا"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Más tarde"
+          }
         }
       }
     },
@@ -572,6 +656,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "انقل Nisab Bridge إلى مجلد التطبيقات أولًا"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Primero mueve Nisab Bridge a la carpeta Aplicaciones"
           }
         }
       }
@@ -602,6 +692,12 @@
             "state" : "translated",
             "value" : "تحديث Nisab Bridge"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Actualización de Nisab Bridge"
+          }
         }
       }
     },
@@ -612,6 +708,12 @@
             "state" : "translated",
             "value" : "لا يملك Nisab Bridge إذنًا لتحديث نفسه"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nisab Bridge no tiene permiso para actualizarse"
+          }
         }
       }
     },
@@ -621,6 +723,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "سيُفتح Nisab Bridge مجددًا من تلقاء نفسه."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nisab Bridge volverá a abrirse automáticamente."
           }
         }
       }
@@ -744,6 +852,12 @@
             "state" : "translated",
             "value" : "فتح صفحة الإصدار"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abrir página de la versión"
+          }
         }
       }
     },
@@ -817,6 +931,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ملاحظات الإصدار"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notas de la versión"
           }
         }
       }
@@ -892,6 +1012,12 @@
             "state" : "translated",
             "value" : "عرض خطوات الإعداد"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostrar pasos de configuración"
+          }
         }
       }
     },
@@ -933,6 +1059,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "تخطي هذا الإصدار"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Omitir esta versión"
           }
         }
       }
@@ -1041,6 +1173,12 @@
             "state" : "translated",
             "value" : "تعذّر التحقق من سلامة هذا التحديث"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudo verificar esta actualización"
+          }
         }
       }
     },
@@ -1067,6 +1205,12 @@
             "state" : "translated",
             "value" : "أعد المحاولة، أو نزّل أحدث إصدار من صفحة الإصدار."
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vuelve a intentarlo o descarga la versión más reciente desde su página."
+          }
         }
       }
     },
@@ -1076,6 +1220,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "أعد المحاولة، أو ثبّت التحديث يدويًا من صفحة الإصدار."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vuelve a intentarlo o instala la actualización manualmente desde la página de la versión."
           }
         }
       }
@@ -1087,6 +1237,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "التحديث إلى %@…"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Actualizar a la versión %@…"
           }
         }
       }
@@ -1127,16 +1283,22 @@
     "Version %@ needs %@ or later" : {
       "comment" : "A version of Nisab Bridge, then a macOS version such as macOS 26.0",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يتطلب الإصدار %1$@ نظام %2$@ أو أحدث"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "new",
             "value" : "Version %1$@ needs macOS %2$@ or later"
           }
         },
-        "ar" : {
+        "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "يتطلب الإصدار %1$@ نظام %2$@ أو أحدث"
+            "value" : "La versión %1$@ requiere %2$@ o posterior"
           }
         }
       }
@@ -1164,6 +1326,12 @@
             "state" : "translated",
             "value" : "تستمر نسختك الحالية في العمل."
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tu versión actual sigue funcionando."
+          }
         }
       }
     },
@@ -1190,6 +1358,12 @@
             "state" : "translated",
             "value" : "تنزيل التحديث"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Descargar"
+          }
         }
       }
     },
@@ -1200,6 +1374,12 @@
             "state" : "translated",
             "value" : "سينزّل Nisab Bridge التحديث الآن، ثم يثبّته عند اختيار «إعادة الفتح للتحديث» أو عند إنهاء Nisab Bridge."
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nisab Bridge la descargará ahora. Se instalará cuando elijas “Volver a abrir para actualizar” o cuando salgas de Nisab Bridge."
+          }
         }
       }
     },
@@ -1209,6 +1389,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "اختر «إعادة الفتح للتحديث» لتثبيت التحديث الآن. ويُثبَّت أيضًا عند إنهاء Nisab Bridge."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elige “Volver a abrir para actualizar” para instalarla ahora. También se instalará cuando salgas de Nisab Bridge."
           }
         }
       }
@@ -1221,6 +1407,12 @@
             "state" : "translated",
             "value" : "إعادة الفتح للتحديث"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Volver a abrir para actualizar"
+          }
         }
       }
     },
@@ -1232,6 +1424,12 @@
             "state" : "translated",
             "value" : "الإصدار %@ جاهز للتثبيت"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La versión %@ está lista para instalarse"
+          }
         }
       }
     },
@@ -1242,6 +1440,12 @@
             "state" : "translated",
             "value" : "الإخفاء من شريط الأيقونات"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ocultar el icono del Dock"
+          }
         }
       }
     },
@@ -1251,6 +1455,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "يظل الاختصار ⌘Q يعمل عندما تكون إحدى نوافذ Nisab Bridge في المقدمة."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "⌘Q sigue funcionando mientras haya una ventana de Nisab Bridge en primer plano."
           }
         }
       }
