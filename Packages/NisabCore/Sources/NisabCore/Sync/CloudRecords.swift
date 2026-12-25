@@ -99,7 +99,7 @@ public enum CloudRecords {
         return r
     }
 
-    private static func field<Value>(_ name: String, in r: CKRecord, as type: Value.Type) throws -> Value {
+    static func field<Value>(_ name: String, in r: CKRecord, as type: Value.Type) throws -> Value {
         guard let value = r[name] as? Value else { throw CloudRecordError.missingField(name) }
         return value
     }

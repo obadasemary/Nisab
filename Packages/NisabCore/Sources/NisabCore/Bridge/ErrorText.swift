@@ -21,6 +21,7 @@ public enum ErrorText {
 
     public static func sanitize(_ text: String) -> String {
         let redacted = text.replacing(/[^\s@]+@[^\s@]+\.[A-Za-z]{2,}/, with: redaction)
+            .replacing(/remote-(?:mac|device)-[A-Za-z0-9-]+/, with: redaction)
         let collapsed = redacted.split(whereSeparator: \.isWhitespace).joined(separator: " ")
         return String(collapsed.prefix(maxLength))
     }
