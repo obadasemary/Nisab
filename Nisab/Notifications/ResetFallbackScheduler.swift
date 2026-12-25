@@ -53,11 +53,13 @@ final class ResetFallbackScheduler {
     private static let logger = Logger(subsystem: "com.SamuraiStudios.Nisab", category: "push")
     private static let plausibleSpan: TimeInterval = 86_400
     static let evidenceKey = "resetFallbackEvidence"
+    private static let forgottenAtKey = "resetFallbackForgottenAt"
 
     private let center: any FallbackNotificationCenter
     private let defaults: UserDefaults?
     private let now: @Sendable () -> Date
     private var evidence: FallbackEvidence
+    private var forgottenAt: Date?
     private var tail: Task<Void, Never>?
     private var generation = 0
 
@@ -67,6 +69,7 @@ final class ResetFallbackScheduler {
         self.now = now
         let stored = defaults?.data(forKey: Self.evidenceKey).flatMap { try? JSONDecoder().decode(FallbackEvidence.self, from: $0) }
         evidence = (stored ?? FallbackEvidence()).pruned(now: now())
+        forgottenAt = defaults?.object(forKey: Self.forgottenAtKey) as? Date
     }
 
     func reconcile(snapshot: UsageSnapshot?, settings: AlertSettings) async {
@@ -107,6 +110,9 @@ final class ResetFallbackScheduler {
             await scheduler.center.remove(identifiers: await scheduler.center.pendingReminders().map(\.identifier))
             scheduler.evidence = FallbackEvidence()
             scheduler.defaults?.removeObject(forKey: Self.evidenceKey)
+            let forgottenAt = scheduler.now()
+            scheduler.forgottenAt = forgottenAt
+            scheduler.defaults?.set(forgottenAt, forKey: Self.forgottenAtKey)
         }
     }
 
@@ -175,6 +181,7 @@ final class ResetFallbackScheduler {
     private func schedule(from push: AlertPush, settings: AlertSettings, primaryLabel: String?) async {
         let now = now()
         let observedAt = push.firedAt ?? now
+        if let forgottenAt, observedAt <= forgottenAt { return }
         guard let resetsAt = push.windowResetsAt,
               abs(observedAt.timeIntervalSince(now)) <= Self.plausibleSpan,
               abs(resetsAt.timeIntervalSince(observedAt)) <= Self.plausibleSpan,
