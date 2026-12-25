@@ -4,6 +4,7 @@ import SwiftUI
 
 struct BridgeSettings: View {
     @AppStorage(NisabBridgeApp.openAtLoginKey) private var openAtLogin = true
+    @AppStorage(DockPresence.hidesIconKey) private var hidesDockIcon = false
     let model: BridgeModel
     let updates: BridgeUpdates
     let remote: RemoteAccessModel
@@ -22,6 +23,15 @@ struct BridgeSettings: View {
                 }
                 Toggle("Show in menu bar", isOn: $showMenuBarItem)
                     .toggleStyle(.switch)
+                Toggle(isOn: $hidesDockIcon) {
+                    Text("Hide Dock icon")
+                    Text("⌘Q still works while a Nisab Bridge window is in front.")
+                }
+                .toggleStyle(.switch)
+                .onChange(of: hidesDockIcon) { DockPresence.setHidden(hidesDockIcon) }
+                if hidesDockIcon, !showMenuBarItem {
+                    Button("Quit Nisab Bridge") { NSApplication.shared.terminate(nil) }
+                }
             }
             RemoteAccessSection(model: remote)
             Section {

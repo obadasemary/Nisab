@@ -1234,6 +1234,26 @@
           }
         }
       }
+    },
+    "Hide Dock icon" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "الإخفاء من شريط الأيقونات"
+          }
+        }
+      }
+    },
+    "⌘Q still works while a Nisab Bridge window is in front." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يظل الاختصار ⌘Q يعمل عندما تكون إحدى نوافذ Nisab Bridge في المقدمة."
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

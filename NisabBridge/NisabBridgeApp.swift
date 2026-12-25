@@ -81,7 +81,7 @@ struct NisabBridgeApp: App {
     private var statusWindow: some Scene {
         appDelegate.reopenStatus = { [setup, openWindow, checklist = $showsChecklist] in
             if setup.completed, setup.inApplications { checklist.wrappedValue = false }
-            NSApplication.shared.setActivationPolicy(.regular)
+            DockPresence.opened(Self.statusWindowID)
             openWindow(id: Self.statusWindowID)
             NSApplication.shared.activate()
         }
@@ -147,7 +147,7 @@ struct NisabBridgeApp: App {
 
     private func showSettings(using action: OpenWindowAction) {
         if setup.completed, setup.inApplications { showsChecklist = false }
-        NSApplication.shared.setActivationPolicy(.regular)
+        DockPresence.opened(Self.statusWindowID)
         action(id: Self.statusWindowID)
         NSApplication.shared.activate()
     }
