@@ -4,7 +4,7 @@ import NisabCore
 import Testing
 @testable import Nisab
 
-@MainActor @Suite(.timeLimit(.minutes(1)))
+@MainActor @Suite(.endsAHang)
 struct DeletionAccountTests {
     private static func unfinishedRig() async throws -> DeletionRig {
         let rig = try DeletionRig()

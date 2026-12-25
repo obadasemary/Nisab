@@ -6,7 +6,7 @@ import Testing
 
 private let t0 = Date(timeIntervalSince1970: 1_798_000_000)
 
-@MainActor @Suite(.timeLimit(.minutes(1)))
+@MainActor @Suite(.endsAHang)
 struct CloudDataDeletionTests {
     @Test func clearsICloudAndEveryCopyOnThisDevice() async throws {
         let rig = try DeletionRig()
@@ -222,7 +222,7 @@ struct CloudDataDeletionTests {
     }
 
     @Test func offlineChangesNothing() async throws {
-        let rig = try DeletionRig(saveDelay: .seconds(60))
+        let rig = try DeletionRig(saveDelay: .never)
         rig.app.alerts.update { $0.weeklyDeficitPoints = 9 }
         rig.erase.failLists(with: CKError(.networkUnavailable))
         await rig.app.deletion.run()

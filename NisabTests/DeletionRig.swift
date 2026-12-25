@@ -40,7 +40,7 @@ struct DeletionRig {
 
     init(
         names: Set<String> = [CloudRecords.Snapshot.recordName, CloudRecords.AlertSettings.recordName],
-        saveDelay: Duration = .zero, uploadLimit: Duration = .seconds(30)
+        saveDelay: Duration = .zero, uploadLimit: Duration = .never
     ) throws {
         erase = FakeEraseStore(names)
         self.saveDelay = saveDelay
@@ -72,8 +72,10 @@ struct DeletionRig {
         let costs = CostRepository(store: cloud, context: context, now: { t0 })
         let history = HistoryRepository(store: cloud, context: context, now: { t0 })
         let log = DeletionLog(defaults: defaults) { [account] in try account.current() }
-        let alerts = AlertsRepository(store: alertStore, context: context, saveDelay: saveDelay, defaults: defaults, deletions: log) { t0 }
-        let remote = RemoteRepository(store: remoteStore, snapshots: snapshots, defaults: defaults, deletions: log)
+        let alerts = AlertsRepository(
+            store: alertStore, context: context, saveDelay: saveDelay, retryDelay: .never, defaults: defaults, deletions: log
+        ) { t0 }
+        let remote = RemoteRepository(store: remoteStore, snapshots: snapshots, defaults: defaults, deletions: log, answerLimit: .never)
         let signedIn = SignedInEraseStore(account: account, stores: ["A": erase, "B": otherErase])
         let deletion = CloudDataDeletion(
             store: { _ in signedIn }, log: log, snapshots: snapshots, costs: costs, history: history, alerts: alerts, remote: remote,

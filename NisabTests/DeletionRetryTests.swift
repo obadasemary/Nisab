@@ -4,7 +4,7 @@ import NisabCore
 import Testing
 @testable import Nisab
 
-@MainActor @Suite(.timeLimit(.minutes(1)))
+@MainActor @Suite(.endsAHang)
 struct DeletionRetryTests {
     @Test(arguments: [false, true])
     func aRetryChecksEveryRecordFoundBefore(foundLate: Bool) async throws {
