@@ -548,6 +548,8 @@ def render_page(rows, code, samples=(), doubts=()):
 
 
 def page(code, samples, doubts, out):
+    if samples and Path(samples).stem != code:
+        raise SystemExit(f"{samples}: expected {code}.tsv, the file the package tests write for this language")
     rows = page_rows(code)
     sentences = read_lines(samples, 3) if samples else []
     text = render_page(rows, code, sentences, read_doubts(doubts) if doubts else [])
@@ -563,7 +565,7 @@ def main():
     check_parser.add_argument("--allow-unreviewed", action="store_true", help="accept text the owner has not read yet")
     page_parser = commands.add_parser("page", help="write the page the owner reads")
     page_parser.add_argument("language", choices=LANGUAGES)
-    page_parser.add_argument("--samples", help="real sentences: group, English and translation, separated by tabs")
+    page_parser.add_argument("--samples", help="real sentences, in <language>.tsv: group, English and translation, separated by tabs")
     page_parser.add_argument("--doubts", help="texts to read first: keys joined by ' | ', a tab, then the doubt")
     page_parser.add_argument("--out", required=True)
     approve_parser = commands.add_parser("approve", help="mark one language as approved; only after the owner approves")

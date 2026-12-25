@@ -30,7 +30,7 @@ New text also needs every language Nisab has, today Arabic and Spanish. Write it
 python3 Scripts/translations.py check --allow-unreviewed
 ```
 
-On GitHub the same check stays red until the maintainer has approved the new text with `python3 Scripts/translations.py approve <language>`. `python3 Scripts/translations.py page <language> --out <file>` writes a page with every text beside the English, to read before that.
+On GitHub the same check stays red until the maintainer has approved the new text with `python3 Scripts/translations.py approve <language>`. `python3 Scripts/translations.py page <language> --out <file>` writes a page with every text beside the English, to read before that. The check reads only the mark in the catalog. It does not prove who read the text.
 
 Run the app's tests in the Simulator:
 
@@ -78,8 +78,8 @@ Open an issue first. These steps use French, `fr`:
    TEST_RUNNER_NISAB_WIDGET_SAMPLE_DIR=/tmp/widgets TEST_RUNNER_NISAB_SHARE_SAMPLE_DIR=/tmp/share \
      xcodebuild test -project Nisab.xcodeproj -scheme Nisab \
      -destination 'platform=iOS Simulator,name=iPhone 17 Pro' -testLanguage fr -testRegion FR \
-     -only-testing:NisabTests/WidgetImageTests/writesSamplesWhenAsked \
-     -only-testing:NisabTests/ShareImageTests/writesSampleWhenAsked \
+     '-only-testing:NisabTests/WidgetImageTests/writesSamplesWhenAsked()' \
+     '-only-testing:NisabTests/ShareImageTests/writesSampleWhenAsked()' \
      CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY=- DEVELOPMENT_TEAM=
    ```
 6. Add the language to the README and the changelog.

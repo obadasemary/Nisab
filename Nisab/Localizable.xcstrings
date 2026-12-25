@@ -736,7 +736,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Las alertas esperan hasta que terminan las horas de silencio. Si la sesión se restablece durante esas horas, el aviso no se envía."
+            "value" : "Las alertas esperan hasta que terminan las horas de silencio. El aviso de restablecimiento de la sesión no se envía si debía llegar durante esas horas."
           }
         }
       }

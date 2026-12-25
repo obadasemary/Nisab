@@ -82,7 +82,7 @@ class KeyProblemsTests(unittest.TestCase):
         self.assertProblem("state is new", "ALERT_BODY", entry(unit("%@", "new"), shouldTranslate=False), allow_unreviewed=True)
 
     def test_alert_keys_must_exist_in_the_app(self):
-        good = entry(unit("%@"), spanish=unit("%@"), shouldTranslate=False)
+        good = {"shouldTranslate": False, "localizations": {code: unit("%@") for code in translations.LANGUAGES}}
         problems = translations.catalog_problems(translations.APP_CATALOG, {"strings": {"ALERT_TITLE": good}})
         self.assertEqual(problems, [("ALERT_BODY", "missing key")])
         both = {"strings": {"ALERT_TITLE": good, "ALERT_BODY": good}}
@@ -174,7 +174,8 @@ class LanguageListTests(unittest.TestCase):
             del translations.LANGUAGES["es"]
             self.assertEqual(len(translations.project_problems()), 2)
             waiting = {"strings": {"Done": entry(unit("تم"), spanish=unit("Listo"))}}
-            self.assertIn("es is not in LANGUAGES", translations.catalog_problems("Test", waiting)[0][1])
+            problems = [problem for _, problem in translations.catalog_problems("Test", waiting)]
+            self.assertIn("es is not in LANGUAGES in Scripts/translations.py", problems)
 
 
 class ApproveTests(unittest.TestCase):
@@ -254,6 +255,16 @@ class PageTests(unittest.TestCase):
             self.assertEqual(translations.read_doubts(path), [(["Day", "Today"], "Same word")])
             with self.assertRaises(SystemExit):
                 translations.read_lines(path, 3)
+
+    def test_sentences_must_be_in_the_language_of_the_page(self):
+        with tempfile.TemporaryDirectory() as folder:
+            samples, out = Path(folder) / "es.tsv", Path(folder) / "page.html"
+            samples.write_text("Alerts\tDone\tListo\n", encoding="utf-8")
+            with self.assertRaises(SystemExit):
+                translations.page("ar", samples, None, out)
+            self.assertFalse(out.exists())
+            with mock.patch("builtins.print"):
+                self.assertEqual(translations.page("es", samples, None, out), 0)
 
     def test_every_text_has_one_number_and_a_place_in_plain_words(self):
         rows = translations.page_rows("ar")
