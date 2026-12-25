@@ -1168,7 +1168,7 @@
       "localizations" : {
         "ar" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "تطبيق Nisab مستقل، ولا يتبع OpenAI أو Anthropic أو Cursor."
           }
         }
@@ -1407,7 +1407,7 @@
       "localizations" : {
         "ar" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "سياسة الخصوصية"
           }
         }
@@ -1660,7 +1660,7 @@
       "localizations" : {
         "ar" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "الدعم"
           }
         }
