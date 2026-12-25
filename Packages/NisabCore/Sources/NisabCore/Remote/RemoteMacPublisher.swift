@@ -24,7 +24,8 @@ public actor RemoteMacPublisher {
     private let helperVersion: String
     private let now: @Sendable () -> Date
     private var saved: (content: Content, at: Date)?
-    private var failed: (content: Content, at: Date)?
+    private var failed: (content: Content, at: Date, retryAfter: TimeInterval)?
+    private var lastPublish: Task<Outcome, Never>?
     private var lastPrune: Date?
 
     public init(store: any RemoteStore, id: String, name: String, helperVersion: String, now: @escaping @Sendable () -> Date = Date.init) {
@@ -37,10 +38,21 @@ public actor RemoteMacPublisher {
 
     public func publishIfNeeded(allowsSync: Bool, lastRequestID: String?) async -> Outcome {
         let content = Content(allowsSync: allowsSync, lastRequestID: lastRequestID)
+        let previous = lastPublish
+        let publish = Task {
+            _ = await previous?.value
+            return await save(content)
+        }
+        lastPublish = publish
+        return await publish.value
+    }
+
+    private func save(_ content: Content) async -> Outcome {
         let date = now()
         guard needsSave(content, at: date) else { return .notNeeded }
         let mac = RemoteMac(
-            id: id, name: name, helperVersion: helperVersion, allowsSync: allowsSync, lastRequestID: lastRequestID, updatedAt: date
+            id: id, name: name, helperVersion: helperVersion,
+            allowsSync: content.allowsSync, lastRequestID: content.lastRequestID, updatedAt: date
         )
         do {
             try await store.save(CloudRecords.record(mac))
@@ -48,14 +60,14 @@ public actor RemoteMacPublisher {
             failed = nil
             return .saved
         } catch {
-            failed = (content, date)
+            failed = (content, date, max(0, (error as? CKError)?.retryAfterSeconds ?? 0))
             return .failed(Self.text(error))
         }
     }
 
     public func pruneIfDue() async -> PruneOutcome? {
         let date = now()
-        if let lastPrune, date.timeIntervalSince(lastPrune) < Self.day { return nil }
+        if let lastPrune, !Self.hasPassed(Self.day, from: lastPrune, to: date) { return nil }
         lastPrune = date
         let cutoff = date.addingTimeInterval(-Self.retention)
         do {
@@ -71,10 +83,18 @@ public actor RemoteMacPublisher {
     }
 
     private func needsSave(_ content: Content, at date: Date) -> Bool {
-        if let saved, saved.content == content, date.timeIntervalSince(saved.at) < Self.day { return false }
+        guard let failed else {
+            guard let saved, saved.content == content else { return true }
+            return Self.hasPassed(Self.day, from: saved.at, to: date)
+        }
+        guard Self.hasPassed(failed.retryAfter, from: failed.at, to: date) else { return false }
+        if failed.content != content { return true }
         if let lastRequestID = content.lastRequestID, lastRequestID != saved?.content.lastRequestID { return true }
-        guard let failed, failed.content == content else { return true }
-        return date.timeIntervalSince(failed.at) >= Self.retryInterval
+        return Self.hasPassed(Self.retryInterval, from: failed.at, to: date)
+    }
+
+    private static func hasPassed(_ interval: TimeInterval, from start: Date, to date: Date) -> Bool {
+        !(0..<interval).contains(date.timeIntervalSince(start))
     }
 
     private func oldNames(_ type: String, before cutoff: Date) async throws -> [String] {
