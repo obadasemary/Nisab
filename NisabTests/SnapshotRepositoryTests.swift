@@ -159,6 +159,18 @@ struct SnapshotRepositoryTests {
         }
     }
 
+    @Test func refreshReportsWhetherICloudAnswered() async throws {
+        let store = FakeCloudStore()
+        let repository = SnapshotRepository(store: store, context: context)
+
+        #expect(await repository.refresh())
+
+        for error: any Error in [CKError(.networkUnavailable), CKError(.notAuthenticated), CKError(.operationCancelled), CancellationError()] {
+            store.failFetches(with: error)
+            #expect(await !repository.refresh())
+        }
+    }
+
     @Test func newerSchemaVersionExplainsAndStillUpdatesHeartbeat() async throws {
         try seedCache(at: older)
         let store = FakeCloudStore()

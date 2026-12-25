@@ -58,6 +58,10 @@ struct NisabApp: App {
                 guard scenePhase == .active else { return }
                 await live.alerts.refresh()
             }
+            .task(id: scenePhase == .active && !demoMode.isOn) {
+                guard scenePhase == .active, !demoMode.isOn else { return }
+                await live.remote.registerDevice(.current(now: .now))
+            }
             .task(id: PermissionKey(isActive: scenePhase == .active, setupCompleted: setupProgress.setupCompleted && !demoMode.isOn)) {
                 guard scenePhase == .active else { return }
                 await live.permission.activate(setupCompleted: setupProgress.setupCompleted && !demoMode.isOn)
@@ -100,6 +104,7 @@ struct NisabApp: App {
         .environment(session.alerts)
         .environment(session.budget)
         .environment(session.permission)
+        .environment(session.remote)
         .modelContainer(session.container)
     }
 
@@ -122,7 +127,7 @@ struct NisabApp: App {
         let permission = demoMode.live.permission
         appDelegate.onRemoteRegistration = { permission.remoteRegistrationFailed = !$0 }
         appDelegate.onAlertReceived = {
-            async let snapshotRefresh: Void = repository.refresh()
+            async let snapshotRefresh = repository.refresh()
             async let alertsRefresh: Void = alerts.refresh()
             _ = await (snapshotRefresh, alertsRefresh)
             await repository.widgetPublisher?.finishPendingWork()

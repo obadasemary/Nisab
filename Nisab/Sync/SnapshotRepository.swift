@@ -26,6 +26,7 @@ final class SnapshotRepository {
     @ObservationIgnored private let now: @Sendable () -> Date
     @ObservationIgnored private var lastRequest = 0
     @ObservationIgnored private var oldestAcceptedRequest = 0
+    @ObservationIgnored private var lastAnsweredRequest = 0
 
     init(
         store: any CloudStore,
@@ -74,22 +75,26 @@ final class SnapshotRepository {
         state = .loaded
     }
 
-    func refresh() async {
+    @discardableResult
+    func refresh() async -> Bool {
         lastRequest += 1
         let request = lastRequest
         do {
             async let snapshotFetch = store.fetch(recordName: CloudRecords.Snapshot.recordName)
             async let heartbeatFetch = store.fetch(recordName: CloudRecords.Heartbeat.recordName)
             let snapshotRecord = try await snapshotFetch
-            guard accept(request) else { return }
+            guard accept(request) else { return lastAnsweredRequest > request }
             if snapshotRecord == nil { widgetPublisher?.remove() }
             let heartbeatRecord = try await heartbeatFetch
-            guard accept(request) else { return }
+            guard accept(request) else { return lastAnsweredRequest > request }
             lastFetchAt = now()
             try apply(snapshotRecord: snapshotRecord, heartbeatRecord: heartbeatRecord)
+            lastAnsweredRequest = request
+            return true
         } catch {
-            guard request >= oldestAcceptedRequest else { return }
+            guard request >= oldestAcceptedRequest else { return lastAnsweredRequest > request }
             handleFailure(error, request: request)
+            return false
         }
     }
 

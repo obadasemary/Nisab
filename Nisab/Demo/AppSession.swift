@@ -12,6 +12,7 @@ struct AppSession {
     let alerts: AlertsRepository
     let budget: BudgetStore
     let permission: NotificationPermission
+    let remote: RemoteRepository
     let sampleDate: Date?
 
     var accountStatus: SettingsAccountStatus {
@@ -22,16 +23,18 @@ struct AppSession {
         let context = container.mainContext
         let alertStore = CloudKitAlertStore()
         let registrar = PushRegistrar(store: alertStore) { UIApplication.shared.registerForRemoteNotifications() }
+        let repository = SnapshotRepository(
+            store: CloudKitStore(), context: context, widgetPublisher: WidgetData.file.map { WidgetSnapshotPublisher(store: $0) }
+        )
         return Self(
             container: container,
-            repository: SnapshotRepository(
-                store: CloudKitStore(), context: context, widgetPublisher: WidgetData.file.map { WidgetSnapshotPublisher(store: $0) }
-            ),
+            repository: repository,
             costs: CostRepository(store: CloudKitStore(), context: context),
             history: HistoryRepository(store: CloudKitStore(), context: context),
             alerts: AlertsRepository(store: alertStore, context: context, defaults: defaults),
             budget: BudgetStore(defaults: defaults),
             permission: NotificationPermission(client: SystemNotificationCenter()) { await registrar.register() },
+            remote: RemoteRepository(store: CloudKitRemoteStore(), snapshots: repository, defaults: defaults),
             sampleDate: nil
         )
     }
@@ -43,14 +46,16 @@ struct AppSession {
         let data = DemoData(now: now.addingTimeInterval(-60))
         try seed(data, in: context)
         let cloud = DemoCloudStore(data: data)
+        let repository = SnapshotRepository(store: cloud, context: context, now: { now })
         return Self(
             container: container,
-            repository: SnapshotRepository(store: cloud, context: context, now: { now }),
+            repository: repository,
             costs: CostRepository(store: cloud, context: context, now: { now }),
             history: HistoryRepository(store: cloud, context: context, now: { now }),
             alerts: AlertsRepository(store: DemoAlertStore(data: data), context: context, defaults: nil, now: { now }),
             budget: BudgetStore(monthlyBudget: 150),
             permission: NotificationPermission(),
+            remote: RemoteRepository(store: nil, snapshots: repository, defaults: nil),
             sampleDate: now
         )
     }

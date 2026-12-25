@@ -1,0 +1,174 @@
+import CloudKit
+import Foundation
+import NisabCore
+import Observation
+import os
+
+@Observable @MainActor
+final class RemoteRepository {
+    enum Status: Equatable {
+        case idle
+        case asking
+        case syncing(macName: String)
+        case noAnswer
+        case slow
+        case notSent(String)
+    }
+
+    static let availabilityKey = "remoteAvailability"
+    static let pollInterval: Duration = .seconds(5)
+
+    private static let logger = Logger(subsystem: "com.SamuraiStudios.Nisab", category: "remote")
+    private static let macLifetime: TimeInterval = 90 * 86_400
+
+    private(set) var availability: RemoteAvailability {
+        didSet {
+            guard availability != oldValue else { return }
+            defaults?.set(availability.rawValue, forKey: Self.availabilityKey)
+        }
+    }
+    private(set) var status = Status.idle
+    private var wait: RemoteSyncWait?
+
+    @ObservationIgnored private let store: (any RemoteStore)?
+    @ObservationIgnored private let snapshots: SnapshotRepository
+    @ObservationIgnored private let defaults: UserDefaults?
+    @ObservationIgnored private let now: @Sendable () -> Date
+    @ObservationIgnored private let sleep: @Sendable (Duration) async throws -> Void
+    @ObservationIgnored private var startSnapshotAt: Date?
+
+    init(
+        store: (any RemoteStore)?,
+        snapshots: SnapshotRepository,
+        defaults: UserDefaults?,
+        now: @escaping @Sendable () -> Date = Date.init,
+        sleep: @escaping @Sendable (Duration) async throws -> Void = { try await Task.sleep(for: $0) }
+    ) {
+        self.store = store
+        self.snapshots = snapshots
+        self.defaults = defaults
+        self.now = now
+        self.sleep = sleep
+        availability = defaults?.string(forKey: Self.availabilityKey).flatMap(RemoteAvailability.init(rawValue:)) ?? .unknown
+    }
+
+    var isWaiting: Bool { wait != nil }
+
+    func refresh() async {
+        guard let store else { return }
+        clearOldMessage()
+        _ = try? await readMacs(from: store)
+    }
+
+    func syncNow() async {
+        guard let store, status != .asking, !isWaiting else { return }
+        status = .asking
+        startSnapshotAt = snapshots.snapshot?.generatedAt
+        guard await snapshots.refresh() else {
+            status = snapshots.state == .error(SnapshotRepository.notAuthenticatedMessage) ? .idle : .notSent(Self.notSentMessage)
+            return
+        }
+        startSnapshotAt = snapshots.snapshot?.generatedAt
+        let heartbeatAt = snapshots.heartbeat?.lastSeenAt
+        do {
+            _ = try await readMacs(from: store)
+            guard availability == .on else {
+                status = .idle
+                return
+            }
+            let request = RemoteRequest(id: UUID().uuidString, sentAt: now())
+            try await store.save(CloudRecords.record(request))
+            wait = RemoteSyncWait(requestID: request.id, startedAt: now(), snapshotAt: startSnapshotAt, heartbeatAt: heartbeatAt)
+        } catch {
+            Self.log("Sync request", error)
+            status = .notSent(Self.message(for: error))
+        }
+    }
+
+    func follow() async {
+        while isWaiting, !Task.isCancelled {
+            let reading = await read()
+            guard !Task.isCancelled, let step = wait?.step(reading, now: now()) else { return }
+            if step.isFinal { wait = nil }
+            status = Self.status(after: step)
+            guard !step.isFinal else { return }
+            do {
+                try await sleep(Self.pollInterval)
+            } catch {
+                return
+            }
+        }
+    }
+
+    func registerDevice(_ device: RemoteDevice?) async {
+        guard let store, let defaults, let device else { return }
+        let registration = DeviceRegistration(device)
+        guard registration.isDue(after: DeviceRegistration(defaults: defaults)) else { return }
+        do {
+            try await store.save(CloudRecords.record(device))
+            registration.save(in: defaults)
+        } catch {
+            Self.log("Device record", error)
+        }
+    }
+
+    private func clearOldMessage() {
+        switch status {
+        case .idle, .asking, .syncing: return
+        case .noAnswer, .slow, .notSent: break
+        }
+        guard let newest = snapshots.snapshot?.generatedAt, startSnapshotAt.map({ newest > $0 }) ?? true else { return }
+        status = .idle
+    }
+
+    private func read() async -> RemoteSyncWait.Reading? {
+        guard let store, await snapshots.refresh() else { return nil }
+        do {
+            let macs = try await readMacs(from: store)
+            let request = try await store.fetch(recordName: CloudRecords.RemoteRequest.syncRecordName)
+            return RemoteSyncWait.Reading(
+                snapshotAt: snapshots.snapshot?.generatedAt,
+                heartbeat: snapshots.heartbeat,
+                macs: macs,
+                requestID: request.flatMap { try? CloudRecords.remoteRequest(from: $0).id }
+            )
+        } catch {
+            return nil
+        }
+    }
+
+    private func readMacs(from store: any RemoteStore) async throws -> [RemoteMac] {
+        do {
+            let records = try await store.records(ofType: CloudRecords.RemoteMac.type, updatedAfter: now().addingTimeInterval(-Self.macLifetime))
+            let macs = records.compactMap { try? CloudRecords.remoteMac(from: $0) }
+            availability = RemoteAvailability(macs: macs, heartbeat: snapshots.heartbeat)
+            return macs
+        } catch RemoteStoreError.typeMissing {
+            availability = .unknown
+            return []
+        }
+    }
+
+    private static func status(after step: RemoteSyncWait.Step) -> Status {
+        switch step {
+        case .asking: .asking
+        case .syncing(let macName): .syncing(macName: macName)
+        case .noAnswer: .noAnswer
+        case .slow: .slow
+        case .done, .failed, .switchedOff, .unreachable: .idle
+        }
+    }
+
+    private static var notSentMessage: String {
+        String(localized: "Couldn’t send the request. Check your internet connection.", locale: DisplayLocale.current)
+    }
+
+    private static func message(for error: any Error) -> String {
+        (error as? CKError)?.code == .notAuthenticated ? SnapshotRepository.notAuthenticatedMessage : notSentMessage
+    }
+
+    private static func log(_ what: String, _ error: any Error) {
+        let error = error as NSError
+        logger.error("\(what, privacy: .public) not saved: \(error.domain, privacy: .public) \(error.code)")
+    }
+}
