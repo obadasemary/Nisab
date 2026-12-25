@@ -1,5 +1,6 @@
 import CloudKit
 import Foundation
+import Synchronization
 @testable import NisabCore
 
 actor FakeRemoteStore: RemoteStore {
@@ -89,3 +90,13 @@ actor FakeRemoteStore: RemoteStore {
         }
     }
 }
+
+#if os(macOS)
+final class FakeHandledStorage: HandledRequestStorage {
+    private let id = Mutex<String?>(nil)
+
+    func load() -> String? { id.withLock { $0 } }
+
+    func save(_ newID: String) { id.withLock { $0 = newID } }
+}
+#endif

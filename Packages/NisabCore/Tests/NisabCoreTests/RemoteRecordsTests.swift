@@ -60,6 +60,22 @@ struct RemoteRecordsTests {
         #expect(names == ["remote-request-sync", "remote-request-sync"])
     }
 
+    @Test func requestAgeIgnoresThePhoneClock() {
+        let savedAt = date.addingTimeInterval(-3_600)
+        #expect(CloudRecords.requestDate(savedAt: savedAt, requestedAt: date) == savedAt)
+        #expect(CloudRecords.requestDate(savedAt: nil, requestedAt: date) == date)
+    }
+
+    @Test func newestFirstSkipsUnreadableRecords() {
+        let records = [("old", -60.0), ("broken", 0), ("new", -30)].map { id, age in
+            CloudRecords.record(RemoteDevice(
+                id: id, name: "iPhone", model: "iPhone", system: "iOS 26.3", appVersion: "1", updatedAt: date.addingTimeInterval(age)
+            ))
+        }
+        records[1]["updatedAt"] = nil
+        #expect(RemoteDevice.newestFirst(records).map(\.id) == ["new", "old"])
+    }
+
     @Test(arguments: ["requestID", "requestedAt"]) func requestMissingFieldIsReported(field: String) {
         let record = CloudRecords.record(RemoteRequest(id: "r1", sentAt: date))
         record[field] = nil
