@@ -100,7 +100,7 @@ struct NisabBridgeApp: App {
             if inFront { NSApplication.shared.activate() }
         }
         updates.flow.hide = { [flow = updates.flow, dismissWindow] in
-            Task { if !flow.isBusy { dismissWindow(id: BridgeUpdates.windowID) } }
+            Task { if !flow.isShown { dismissWindow(id: BridgeUpdates.windowID) } }
         }
         updates.showSetup = { [openWindow, checklist = $showsChecklist] in
             checklist.wrappedValue = true

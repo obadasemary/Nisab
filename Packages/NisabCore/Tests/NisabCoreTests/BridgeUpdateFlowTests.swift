@@ -30,6 +30,10 @@ import Testing
         flow.found(version, userInitiated: userInitiated) { [log] in log.choices.append($0) }
     }
 
+    private func makeReady(_ version: String? = nil) {
+        flow.ready(version) { [log] in log.choices.append($0) }
+    }
+
     private func sparkleError(_ code: Int, underlying: NSError? = nil) -> NSError {
         NSError(domain: "SUSparkleErrorDomain", code: code, userInfo: underlying.map { [NSUnderlyingErrorKey: $0] } ?? [:])
     }
@@ -98,10 +102,15 @@ import Testing
         #expect(flow.step.downloadedFraction == 1)
         flow.prepare()
         #expect(!flow.canClose)
+        makeReady()
+        #expect(flow.step == .ready(version: "0.1.15"))
+        #expect(log.choices == [.install])
+        flow.choose(.install)
+        #expect(flow.step == .finishingSync)
         flow.finishSync()
         flow.install()
         #expect(flow.step == .installing)
-        #expect(log.choices == [.install])
+        #expect(log.choices == [.install, .install])
     }
 
     @Test func closingCancelsADownload() {
@@ -245,6 +254,62 @@ import Testing
             Issue.record("Expected a check failure")
             return
         }
+    }
+}
+
+extension BridgeUpdateFlowTests {
+    @Test func aReadyUpdateWaitsAndDoesNotTakeTheFocus() {
+        makeReady("0.1.15")
+        #expect(flow.isReady)
+        #expect(flow.isShown)
+        #expect(flow.canClose)
+        #expect(log.shown == [false])
+        #expect(log.choices.isEmpty)
+    }
+
+    @Test(arguments: [true, false])
+    func postponingAReadyUpdateKeepsItReady(byClosing: Bool) {
+        makeReady("0.1.15")
+        if byClosing { flow.close() } else { flow.choose(.later) }
+        flow.close()
+        #expect(flow.isReady)
+        #expect(!flow.isShown)
+        #expect(log.hidden == 1)
+        #expect(log.choices.isEmpty)
+        #expect(flow.offeredVersion == "0.1.15")
+
+        flow.choose(.install)
+        #expect(flow.step == .finishingSync)
+        #expect(flow.isShown)
+        #expect(log.shown == [false, true])
+        #expect(log.choices == [.install])
+        flow.choose(.install)
+        #expect(log.choices == [.install])
+    }
+
+    @Test func askingForAPostponedUpdateShowsItAgain() {
+        makeReady("0.1.15")
+        flow.close()
+        flow.reveal()
+        #expect(flow.isReady)
+        #expect(flow.isShown)
+        #expect(log.shown == [false, true])
+        flow.close()
+        #expect(log.hidden == 2)
+        #expect(log.choices.isEmpty)
+    }
+
+    @Test func aPostponedUpdateThatFailsShowsTheFailure() {
+        makeReady("0.1.15")
+        flow.close()
+        flow.fail(sparkleError(4005))
+        guard case .failed(.install, _) = flow.step else {
+            Issue.record("Expected an install failure")
+            return
+        }
+        #expect(!flow.isReady)
+        #expect(flow.isShown)
+        #expect(log.shown == [false, false])
     }
 }
 #endif

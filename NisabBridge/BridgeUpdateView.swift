@@ -64,7 +64,12 @@ struct BridgeUpdateView: View {
             Button("Skip This Version") { flow.choose(.skip) }
             Button("Later") { flow.choose(.later) }
                 .keyboardShortcut(.cancelAction)
-            Button("Install and Relaunch") { flow.choose(.install) }
+            Button("Download Update") { flow.choose(.install) }
+                .keyboardShortcut(.defaultAction)
+        case .ready:
+            Button("Later") { flow.choose(.later) }
+                .keyboardShortcut(.cancelAction)
+            Button("Restart to Update") { flow.choose(.install) }
                 .keyboardShortcut(.defaultAction)
         case .availableOnPage(_, let page):
             Button("Cancel", role: .cancel) { flow.close() }
@@ -109,6 +114,8 @@ struct BridgeUpdateView: View {
             )
         case .downloading: String(localized: "Downloading the update…", locale: locale)
         case .preparing: String(localized: "Checking and preparing the update…", locale: locale)
+        case .ready(let version):
+            String(localized: "Version \(version) is ready to install", locale: locale, comment: "A version of Nisab Bridge, such as 0.2")
         case .finishingSync: String(localized: "Finishing the current sync…", locale: locale)
         case .installing: String(localized: "Installing the update…", locale: locale)
         case .failed(let failure, _): Self.title(failure, locale: locale)
@@ -119,7 +126,9 @@ struct BridgeUpdateView: View {
         let locale = DisplayLocale.current
         return switch flow.step {
         case .available:
-            String(localized: "Nisab Bridge will download it, install it and reopen by itself.", locale: locale)
+            String(localized: "Nisab Bridge will download it now, and install it when you restart or quit Nisab Bridge.", locale: locale)
+        case .ready:
+            String(localized: "Restart Nisab Bridge to install it now. It is also installed when you quit Nisab Bridge.", locale: locale)
         case .needsNewerMacOS:
             String(localized: "Your current version keeps working.", locale: locale)
         case .notInApplications:

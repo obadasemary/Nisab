@@ -47,7 +47,7 @@ final class BridgeUpdates {
     }
 
     func check() {
-        guard !flow.isBusy else { return flow.show(true) }
+        guard !flow.isBusy else { return flow.reveal() }
         guard inApplications else { return flow.finish(.notInApplications) }
         guard let updater else { return checkByHand() }
         startCheck(updater)
@@ -152,12 +152,17 @@ private final class UpdateDriver: NSObject, SPUUserDriver, SPUUpdaterDelegate {
     func showUpdateFound(with item: SUAppcastItem, state: SPUUserUpdateState, reply: @escaping (SPUUserUpdateChoice) -> Void) {
         if state.userInitiated, !flow.isBusy { return reply(.dismiss) }
         let page = item.isInformationOnlyUpdate ? item.infoURL ?? BridgeUpdateSource.releasePage : nil
-        flow.found(item.displayVersionString, page: page, userInitiated: state.userInitiated) { choice in
+        let answer: (BridgeUpdateFlow.Choice) -> Void = { choice in
             switch choice {
             case .install: reply(.install)
             case .later: reply(.dismiss)
             case .skip: reply(.skip)
             }
+        }
+        if state.stage == .installing {
+            flow.ready(item.displayVersionString, reply: answer)
+        } else {
+            flow.found(item.displayVersionString, page: page, userInitiated: state.userInitiated, reply: answer)
         }
     }
 
@@ -203,7 +208,7 @@ private final class UpdateDriver: NSObject, SPUUserDriver, SPUUpdaterDelegate {
     func showExtractionReceivedProgress(_ progress: Double) {}
 
     func showReady(toInstallAndRelaunch reply: @escaping (SPUUserUpdateChoice) -> Void) {
-        reply(.install)
+        flow.ready { _ in reply(.install) }
     }
 
     func showInstallingUpdate(withApplicationTerminated applicationTerminated: Bool, retryTerminatingApplication: @escaping () -> Void) {
@@ -219,7 +224,7 @@ private final class UpdateDriver: NSObject, SPUUserDriver, SPUUpdaterDelegate {
     }
 
     func showUpdateInFocus() {
-        flow.show(true)
+        flow.reveal()
     }
 
     func updater(

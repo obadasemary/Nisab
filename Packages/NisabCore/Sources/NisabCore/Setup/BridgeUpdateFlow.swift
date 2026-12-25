@@ -20,13 +20,16 @@ public final class BridgeUpdateFlow {
         case availableOnPage(version: String, page: URL)
         case needsNewerMacOS(version: String, minimum: String)
         case downloading(received: UInt64, expected: UInt64)
-        case preparing, finishingSync, installing
+        case preparing
+        case ready(version: String)
+        case finishingSync, installing
         case failed(Failure, detail: String)
     }
 
     public private(set) var step = Step.idle
     public private(set) var offeredVersion: String?
     public private(set) var checksNext = false
+    public private(set) var isPostponed = false
 
     @ObservationIgnored public var show: (_ inFront: Bool) -> Void = { _ in }
     @ObservationIgnored public var hide: () -> Void = {}
@@ -41,6 +44,11 @@ public final class BridgeUpdateFlow {
     }
 
     public var isBusy: Bool { step != .idle }
+    public var isShown: Bool { isBusy && !isPostponed }
+
+    public var isReady: Bool {
+        if case .ready = step { true } else { false }
+    }
 
     public var canClose: Bool {
         switch step {
@@ -93,10 +101,28 @@ public final class BridgeUpdateFlow {
         finish(BridgeUpdateError.step(for: error, isChecking: isChecking), acknowledge: acknowledge)
     }
 
+    public func ready(_ version: String? = nil, reply: @escaping (Choice) -> Void) {
+        clearPending()
+        self.reply = reply
+        offeredVersion = version ?? offeredVersion
+        step = .ready(version: offeredVersion ?? "")
+        show(false)
+    }
+
+    public func reveal() {
+        isPostponed = false
+        show(true)
+    }
+
     public func choose(_ choice: Choice) {
         guard let reply else { return }
+        if isReady, choice != .install { return postpone() }
+        let wasReady = isReady
         clearPending()
         switch choice {
+        case .install where wasReady:
+            step = .finishingSync
+            show(true)
         case .install:
             step = .downloading(received: 0, expected: 0)
         case .later:
@@ -147,6 +173,7 @@ public final class BridgeUpdateFlow {
 
     public func close() {
         guard canClose else { return }
+        guard !isReady else { return postpone() }
         let actions = (reply, cancel, acknowledge)
         clearPending()
         dismissed()
@@ -161,7 +188,14 @@ public final class BridgeUpdateFlow {
         acknowledge?()
     }
 
+    private func postpone() {
+        guard !isPostponed else { return }
+        isPostponed = true
+        hide()
+    }
+
     private func clearPending() {
+        isPostponed = false
         reply = nil
         cancel = nil
         acknowledge = nil

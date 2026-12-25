@@ -44,7 +44,11 @@ struct BridgeSettings: View {
                     HStack {
                         Text(verbatim: DisplayText.isolated("\(BridgeVersion.current) (\(BridgeVersion.build))"))
                             .foregroundStyle(.secondary)
-                        Button("Check for Updates", action: updates.check)
+                        if updates.flow.isReady {
+                            Button("Restart to Update") { updates.flow.choose(.install) }
+                        } else {
+                            Button("Check for Updates", action: updates.check)
+                        }
                     }
                 }
                 if updates.installsUpdates {

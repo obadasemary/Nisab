@@ -380,16 +380,6 @@
         }
       }
     },
-    "Install and Relaunch" : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "تثبيت وإعادة فتح"
-          }
-        }
-      }
-    },
     "Installing the update…" : {
       "localizations" : {
         "ar" : {
@@ -621,16 +611,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "لا يملك Nisab Bridge إذنًا لتحديث نفسه"
-          }
-        }
-      }
-    },
-    "Nisab Bridge will download it, install it and reopen by itself." : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "سينزّل Nisab Bridge التحديث ويثبّته ويُفتح مجددًا من تلقاء نفسه."
           }
         }
       }
@@ -1199,6 +1179,58 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "iPhone y iPad"
+          }
+        }
+      }
+    },
+    "Download Update" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تنزيل التحديث"
+          }
+        }
+      }
+    },
+    "Nisab Bridge will download it now, and install it when you restart or quit Nisab Bridge." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "سينزّل Nisab Bridge التحديث الآن، ثم يثبّته عند إعادة فتح Nisab Bridge أو إنهائه."
+          }
+        }
+      }
+    },
+    "Restart Nisab Bridge to install it now. It is also installed when you quit Nisab Bridge." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "أعد فتح Nisab Bridge لتثبيته الآن. ويُثبَّت أيضًا عند إنهاء Nisab Bridge."
+          }
+        }
+      }
+    },
+    "Restart to Update" : {
+      "comment" : "Restarts Nisab Bridge, not the Mac",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "إعادة الفتح للتحديث"
+          }
+        }
+      }
+    },
+    "Version %@ is ready to install" : {
+      "comment" : "A version of Nisab Bridge, such as 0.2",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "الإصدار %@ جاهز للتثبيت"
           }
         }
       }
