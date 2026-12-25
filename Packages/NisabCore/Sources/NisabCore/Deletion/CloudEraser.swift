@@ -45,7 +45,7 @@ public struct CloudEraser: Sendable {
         try await existing(andAlso: [])
     }
 
-    private func existing(andAlso others: [String]) async throws -> [String] {
+    private func existing(andAlso others: Set<String>) async throws -> [String] {
         var names = knownNames.union(others)
         for type in Self.recordTypes {
             do {
@@ -61,6 +61,7 @@ public struct CloudEraser: Sendable {
     /// Returns only after a check finds no record left.
     public func erase(_ names: [String], progress: @Sendable (Double) async -> Void = { _ in }) async throws {
         var remaining = names
+        var seen = Set(names)
         var failure: (any Error)?
         var deleted = 0
         for _ in 0..<Self.passes {
@@ -75,7 +76,8 @@ public struct CloudEraser: Sendable {
                     failure = error
                 }
             }
-            remaining = try await existing(andAlso: names)
+            remaining = try await existing(andAlso: seen)
+            seen.formUnion(remaining)
             if remaining.isEmpty { return }
         }
         throw failure ?? CloudEraseError.recordsLeft

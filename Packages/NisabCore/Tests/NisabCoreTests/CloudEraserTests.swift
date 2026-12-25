@@ -161,6 +161,16 @@ struct CloudEraserTests {
         await #expect(throws: CKError.self) { try await eraser.erase(names) }
     }
 
+    @Test func aRecordFoundByALaterCheckIsStillCheckedAtTheEnd() async throws {
+        store.seed(CloudRecords.Alert.type, ["alert-1"])
+        let names = try await eraser.recordNames()
+        store.republish(CloudRecords.Alert.type, "alert-2")
+        store.refuse(["alert-2"])
+        store.listOnlyOnce("alert-2")
+        await #expect(throws: CKError.self) { try await eraser.erase(names) }
+        #expect(store.names == ["alert-2"])
+    }
+
     @Test func nothingToDeleteIsASuccess() async throws {
         let names = try await eraser.recordNames()
         #expect(names.isEmpty)
@@ -208,6 +218,7 @@ private final class FakeEraseStore: CloudEraseStore {
         var deleteFailures: [(any Error)?] = []
         var refused: Set<String> = []
         var hidden: Set<String> = []
+        var listedOnce: Set<String> = []
         var republished: [String: String] = [:]
         var listsDeleted = false
     }
@@ -226,6 +237,7 @@ private final class FakeEraseStore: CloudEraseStore {
     func failDeletes(_ errors: [(any Error)?]) { state.withLock { $0.deleteFailures = errors } }
     func refuse(_ names: Set<String>) { state.withLock { $0.refused = names } }
     func hideFromListing(_ names: Set<String>) { state.withLock { $0.hidden = names } }
+    func listOnlyOnce(_ name: String) { state.withLock { _ = $0.listedOnce.insert(name) } }
     func republish(_ type: String, _ name: String) { state.withLock { $0.republished[name] = type } }
     func keepListingDeleted() { state.withLock { $0.listsDeleted = true } }
 
@@ -237,7 +249,9 @@ private final class FakeEraseStore: CloudEraseStore {
             }
             if let error = s.listingFailures[type] { throw error }
             let listed = s.listsDeleted ? s.records.merging(s.deleted) { first, _ in first } : s.records
-            return listed.filter { $0.value == type && !s.hidden.contains($0.key) }.map(\.key).sorted()
+            let names = listed.filter { $0.value == type && !s.hidden.contains($0.key) }.map(\.key).sorted()
+            s.hidden.formUnion(s.listedOnce.intersection(names))
+            return names
         }
     }
 
