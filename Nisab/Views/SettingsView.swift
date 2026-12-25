@@ -155,8 +155,14 @@ struct SettingsView: View {
     }
 
     private var aboutSection: some View {
-        Section("About") {
+        Section {
             LabeledContent("Version", value: Self.appVersion)
+            Link("Privacy Policy", destination: AppLinks.privacyPolicy)
+            Link("Support", destination: AppLinks.support)
+        } header: {
+            Text("About")
+        } footer: {
+            Text("Nisab is not affiliated with OpenAI, Anthropic or Cursor.")
         }
     }
 

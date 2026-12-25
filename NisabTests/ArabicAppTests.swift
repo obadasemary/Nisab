@@ -98,6 +98,19 @@ struct ArabicAppTests {
         #expect(try ShareImageFixture.brandMarkPixelCount(image, in: ShareImageFixture.headerLeft) == 0)
     }
 
+    @Test func shareImageMarksSampleData() throws {
+        let image = try #require(ShareImage.render(try ShareImageFixture.stressSnapshot(), colorScheme: .light, isSample: true)?.cgImage)
+        #expect(try ShareImageFixture.sampleMarkPixelCount(image, in: ShareImageFixture.headerLeft) > 3_000)
+        #expect(ShareCardView.sampleMark(locale: DisplayLocale.current) == "بيانات تجريبية")
+    }
+
+    @Test func aboutTexts() {
+        #expect(String(localized: "Privacy Policy", locale: DisplayLocale.current) == "سياسة الخصوصية")
+        #expect(String(localized: "Support", locale: DisplayLocale.current) == "الدعم")
+        let notice = String(localized: "Nisab is not affiliated with OpenAI, Anthropic or Cursor.", locale: DisplayLocale.current)
+        #expect(notice == "تطبيق Nisab مستقل، ولا يتبع OpenAI أو Anthropic أو Cursor.")
+    }
+
     @Test func stressShareImageKeepsFourRowsMoreLineAndFooter() throws {
         let image = try #require(ShareImage.render(try ShareImageFixture.stressSnapshot(), colorScheme: .light)?.cgImage)
         let fourthRow = CGRect(x: 628, y: 482, width: 520, height: 24)

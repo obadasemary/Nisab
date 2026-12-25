@@ -10,10 +10,17 @@ enum ShareImageError: Error {
 struct ShareImage: Transferable, Sendable {
     let snapshot: ShareSnapshot
     let colorScheme: ColorScheme
+    var isSample = false
+
+    var previewTitle: String {
+        isSample ? ShareCardView.sampleMark(locale: DisplayLocale.current) : snapshot.previewTitle
+    }
 
     @MainActor
-    static func render(_ snapshot: ShareSnapshot, colorScheme: ColorScheme, locale: Locale = DisplayLocale.current) -> UIImage? {
-        let card = ShareCardView(snapshot: snapshot)
+    static func render(
+        _ snapshot: ShareSnapshot, colorScheme: ColorScheme, locale: Locale = DisplayLocale.current, isSample: Bool = false
+    ) -> UIImage? {
+        let card = ShareCardView(snapshot: snapshot, isSample: isSample)
             .environment(\.colorScheme, colorScheme)
             .displayEnvironment(locale: locale)
         let renderer = ImageRenderer(content: card)
@@ -25,7 +32,7 @@ struct ShareImage: Transferable, Sendable {
 
     @MainActor
     func pngData() throws -> Data {
-        try Self.pngData(from: Self.render(snapshot, colorScheme: colorScheme))
+        try Self.pngData(from: Self.render(snapshot, colorScheme: colorScheme, isSample: isSample))
     }
 
     static func pngData(from image: UIImage?) throws -> Data {

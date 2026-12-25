@@ -9,7 +9,7 @@ let package = Package(
         .library(name: "NisabCore", type: .dynamic, targets: ["NisabCore"]),
     ],
     targets: [
-        .target(name: "NisabCore", resources: [.process("Localizable.xcstrings")]),
+        .target(name: "NisabCore", resources: [.process("Localizable.xcstrings"), .process("PrivacyInfo.xcprivacy")]),
         .testTarget(
             name: "NisabCoreTests",
             dependencies: ["NisabCore"],

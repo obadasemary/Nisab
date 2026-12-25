@@ -6,6 +6,11 @@ struct ShareCardView: View {
     static let maxRows = 4
 
     let snapshot: ShareSnapshot
+    let isSample: Bool
+
+    static func sampleMark(locale: Locale) -> String {
+        String(localized: "Sample data", locale: locale)
+    }
 
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.locale) private var locale
@@ -51,6 +56,14 @@ struct ShareCardView: View {
                     .font(.system(size: 28, weight: .bold, design: .rounded))
             }
             Spacer()
+            if isSample {
+                Text(verbatim: Self.sampleMark(locale: locale))
+                    .font(.system(size: 22, weight: .bold, design: .rounded))
+                    .foregroundStyle(.black)
+                    .padding(.horizontal, 18)
+                    .padding(.vertical, 6)
+                    .background(Color(red: 1, green: 0.8, blue: 0), in: .capsule)
+            }
             Text("AI USAGE SNAPSHOT")
                 .font(.system(size: 13, weight: .semibold, design: .rounded))
                 .tracking(locale.isArabic ? 0 : 1.4)

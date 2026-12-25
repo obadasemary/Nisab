@@ -105,6 +105,10 @@ private struct StressProvider {
         }
     }
 
+    static func sampleMarkPixelCount(_ image: CGImage, in rect: CGRect) throws -> Int {
+        try pixelCount(image, in: rect) { $0[0] >= 245 && (195...215).contains($0[1]) && $0[2] <= 30 }
+    }
+
     private static func pixelCount(_ image: CGImage, in rect: CGRect, where matches: ([UInt8]) -> Bool) throws -> Int {
         let region = try #require(image.cropping(to: rect))
         let width = region.width
@@ -185,6 +189,22 @@ private struct StressProvider {
         #expect(try Fixture.brandMarkPixelCount(image, in: Fixture.headerRight) == 0)
     }
 
+    @Test(arguments: [ColorScheme.light, .dark])
+    func marksSampleData(colorScheme: ColorScheme) throws {
+        let snapshot = try Fixture.fixtureSnapshot()
+        let sample = try #require(ShareImage.render(snapshot, colorScheme: colorScheme, isSample: true)?.cgImage)
+        let real = try #require(ShareImage.render(snapshot, colorScheme: colorScheme)?.cgImage)
+        let whole = CGRect(origin: .zero, size: ShareCardView.size)
+        #expect(try Fixture.sampleMarkPixelCount(sample, in: Fixture.headerRight) > 3_000)
+        #expect(try Fixture.sampleMarkPixelCount(real, in: whole) == 0)
+    }
+
+    @Test func exportsTheSampleMark() throws {
+        let data = try ShareImage(snapshot: try Fixture.fixtureSnapshot(), colorScheme: .light, isSample: true).pngData()
+        let image = try #require(UIImage(data: data)?.cgImage)
+        #expect(try Fixture.sampleMarkPixelCount(image, in: Fixture.headerRight) > 3_000)
+    }
+
     @Test func exportsPNG() throws {
         let data = try ShareImage(snapshot: try Fixture.fixtureSnapshot(), colorScheme: .light).pngData()
         #expect(Array(data.prefix(4)) == [0x89, 0x50, 0x4E, 0x47])
@@ -217,6 +237,11 @@ private struct StressProvider {
             let url = directory.appendingPathComponent(name)
             try ShareImage(snapshot: snapshot, colorScheme: scheme).pngData().write(to: url)
             #expect(FileManager.default.fileExists(atPath: url.path))
+        }
+        let session = try AppSession.demo(now: Fixture.now)
+        for (name, scheme) in [("share-sample-light.png", ColorScheme.light), ("share-sample-dark.png", .dark)] {
+            let image = try #require(ShareToolbarButton.shareImage(session: session, date: Fixture.now, range: .month, colorScheme: scheme))
+            try image.pngData().write(to: directory.appendingPathComponent(name))
         }
     }
 
