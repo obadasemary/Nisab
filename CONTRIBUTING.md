@@ -81,7 +81,7 @@ Leave these changes out of your pull request. If you cannot test something on a 
 ## Pull requests
 
 - Add or update tests for any change in behaviour.
-- Keep the tests passing and SwiftLint clean. GitHub runs the package tests, SwiftLint and the translation check on every pull request; run the app tests yourself.
+- Keep the tests passing and SwiftLint clean. GitHub runs the package tests, SwiftLint and the translation check, and builds the Mac helper, on every pull request; run the app tests yourself.
 - Write a commit message that says what changed and why.
 - Say in the pull request if you change the CloudKit schema. It has to be deployed before a release.
 - Nisab reads the official CodexBar. Please do not add a fork of it or a copy of its binary.

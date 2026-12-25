@@ -38,6 +38,8 @@ jobs:
         run: >-
           xcodebuild test -scheme NisabCore -destination 'platform=macOS' -testLanguage ar -testRegion SA
           -only-testing:NisabCoreTests/WireTextTests -resultBundlePath "$RUNNER_TEMP/arabic.xcresult" -quiet
+      - name: Build the Mac helper
+        run: xcodebuild build -project Nisab.xcodeproj -scheme NisabBridge -destination 'platform=macOS' CODE_SIGNING_ALLOWED=NO -quiet
       - name: Show the failed tests
         if: failure()
         run: |
