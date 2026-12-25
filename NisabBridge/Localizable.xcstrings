@@ -1,6 +1,23 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "%@ of %@" : {
+      "comment" : "Download progress, such as 1.2 MB of 3 MB",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ of %2$@"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@ من %2$@"
+          }
+        }
+      }
+    },
     "A device shows up after Nisab is opened on it. Older versions of Nisab have to be updated first." : {
       "localizations" : {
         "ar" : {
@@ -45,6 +62,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Permitir el acceso remoto desde tu iPhone o iPad"
+          }
+        }
+      }
+    },
+    "Ask an administrator of this Mac, or install it by hand from the release page." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "اطلب المساعدة من مسؤول جهاز Mac هذا، أو ثبّت التحديث يدويًا من صفحة الإصدار."
           }
         }
       }
@@ -113,12 +140,52 @@
         }
       }
     },
-    "Checking…" : {
+    "Check for updates automatically" : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "جارٍ التحقق…"
+            "state" : "needs_review",
+            "value" : "التحقق من التحديثات تلقائيًا"
+          }
+        }
+      }
+    },
+    "Check your internet connection, then try again." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تأكد من اتصالك بالإنترنت، ثم أعد المحاولة."
+          }
+        }
+      }
+    },
+    "Checking and preparing the update…" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "جارٍ فحص التحديث وتجهيزه…"
+          }
+        }
+      }
+    },
+    "Checking for updates…" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "جارٍ التحقق من التحديثات…"
+          }
+        }
+      }
+    },
+    "Close" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "إغلاق"
           }
         },
         "es" : {
@@ -157,6 +224,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No se pudieron buscar actualizaciones"
+          }
+        }
+      }
+    },
+    "Couldn’t connect to GitHub" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تعذّر الاتصال بـ GitHub"
+          }
+        }
+      }
+    },
+    "Couldn’t install the update" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تعذّر تثبيت التحديث"
           }
         }
       }
@@ -225,6 +312,26 @@
         }
       }
     },
+    "Downloading the update…" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "جارٍ تنزيل التحديث…"
+          }
+        }
+      }
+    },
+    "Finishing the current sync…" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "جارٍ إكمال المزامنة الحالية…"
+          }
+        }
+      }
+    },
     "Full Disk Access" : {
       "localizations" : {
         "ar" : {
@@ -269,6 +376,46 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Instala Nisab en el dispositivo."
+          }
+        }
+      }
+    },
+    "Install and Relaunch" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تثبيت وإعادة فتح"
+          }
+        }
+      }
+    },
+    "Installing the update…" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "جارٍ تثبيت التحديث…"
+          }
+        }
+      }
+    },
+    "It can’t update itself from a disk image or from Downloads." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "لا يمكنه تحديث نفسه من صورة قرص أو من مجلد التنزيلات."
+          }
+        }
+      }
+    },
+    "It was not installed. Your current version keeps working. Try again later." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "لم يُثبَّت التحديث، وتستمر نسختك الحالية في العمل. أعد المحاولة لاحقًا."
           }
         }
       }
@@ -403,6 +550,16 @@
         }
       }
     },
+    "Later" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "لاحقًا"
+          }
+        }
+      }
+    },
     "Login item" : {
       "localizations" : {
         "ar" : {
@@ -415,6 +572,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Abrir al iniciar sesión"
+          }
+        }
+      }
+    },
+    "Move Nisab Bridge to Applications first" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "انقل Nisab Bridge إلى مجلد التطبيقات أولًا"
           }
         }
       }
@@ -437,6 +604,46 @@
     },
     "Nisab Bridge" : {
       "shouldTranslate" : false
+    },
+    "Nisab Bridge Update" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تحديث Nisab Bridge"
+          }
+        }
+      }
+    },
+    "Nisab Bridge has no permission to update itself" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "لا يملك Nisab Bridge إذنًا لتحديث نفسه"
+          }
+        }
+      }
+    },
+    "Nisab Bridge will download it, install it and reopen by itself." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "سينزّل Nisab Bridge التحديث ويثبّته ويُفتح مجددًا من تلقاء نفسه."
+          }
+        }
+      }
+    },
+    "Nisab Bridge will reopen by itself." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "سيُفتح Nisab Bridge مجددًا من تلقاء نفسه."
+          }
+        }
+      }
     },
     "No Nisab Bridge release is published yet" : {
       "localizations" : {
@@ -550,6 +757,16 @@
         }
       }
     },
+    "Open Release Page" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "فتح صفحة الإصدار"
+          }
+        }
+      }
+    },
     "Open Settings" : {
       "localizations" : {
         "ar" : {
@@ -610,6 +827,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Salir de Nisab Bridge"
+          }
+        }
+      }
+    },
+    "Release Notes" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ملاحظات الإصدار"
           }
         }
       }
@@ -678,6 +905,16 @@
         }
       }
     },
+    "Show Setup Steps" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "عرض خطوات الإعداد"
+          }
+        }
+      }
+    },
     "Show in menu bar" : {
       "localizations" : {
         "ar" : {
@@ -706,6 +943,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Inicia sesión con la misma cuenta de iCloud que en tu Mac."
+          }
+        }
+      }
+    },
+    "Skip This Version" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تخطي هذا الإصدار"
           }
         }
       }
@@ -807,6 +1054,16 @@
         }
       }
     },
+    "This update couldn’t be verified" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تعذّر التحقق من سلامة هذا التحديث"
+          }
+        }
+      }
+    },
     "Try Again" : {
       "localizations" : {
         "ar" : {
@@ -819,6 +1076,37 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Reintentar"
+          }
+        }
+      }
+    },
+    "Try again, or get the latest version from its release page." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "أعد المحاولة، أو نزّل أحدث إصدار من صفحة الإصدار."
+          }
+        }
+      }
+    },
+    "Try again, or install it by hand from the release page." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "أعد المحاولة، أو ثبّت التحديث يدويًا من صفحة الإصدار."
+          }
+        }
+      }
+    },
+    "Update to %@…" : {
+      "comment" : "Menu bar: a version of Nisab Bridge, such as 0.2",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "التحديث إلى %@…"
           }
         }
       }
@@ -856,6 +1144,23 @@
         }
       }
     },
+    "Version %@ needs %@ or later" : {
+      "comment" : "A version of Nisab Bridge, then a macOS version such as macOS 26.0",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Version %1$@ needs macOS %2$@ or later"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يتطلب الإصدار %1$@ نظام %2$@ أو أحدث"
+          }
+        }
+      }
+    },
     "You have the latest version" : {
       "localizations" : {
         "ar" : {
@@ -868,6 +1173,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tienes la versión más reciente"
+          }
+        }
+      }
+    },
+    "Your current version keeps working." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تستمر نسختك الحالية في العمل."
           }
         }
       }

@@ -44,9 +44,12 @@ struct BridgeSettings: View {
                     HStack {
                         Text(verbatim: DisplayText.isolated("\(BridgeVersion.current) (\(BridgeVersion.build))"))
                             .foregroundStyle(.secondary)
-                        Button(updates.isChecking ? "Checking…" : "Check for Updates", action: updates.check)
-                            .disabled(updates.isChecking)
+                        Button("Check for Updates", action: updates.check)
                     }
+                }
+                if updates.installsUpdates {
+                    Toggle("Check for updates automatically", isOn: automaticChecks)
+                        .toggleStyle(.switch)
                 }
             }
             DisclosureGroup("Details") {
@@ -70,6 +73,10 @@ struct BridgeSettings: View {
             openAtLogin = enabled
             NisabBridgeApp.updateLoginItem(enabled, model: model)
         })
+    }
+
+    private var automaticChecks: Binding<Bool> {
+        Binding(get: { updates.checksAutomatically }, set: { updates.setChecksAutomatically($0) })
     }
 
     static func syncTime(_ date: Date) -> String {

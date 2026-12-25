@@ -32,6 +32,7 @@ final class BridgeModel {
     @ObservationIgnored private var setupCheckID: UUID?
     @ObservationIgnored private var activeCycle: Task<Void, Never>?
     @ObservationIgnored private var loop: Task<Void, Never>?
+    @ObservationIgnored private let pause = SyncPause()
     @ObservationIgnored private let logger = Logger(subsystem: "com.SamuraiStudios.NisabBridge", category: "sync")
 
     func start() {
@@ -45,11 +46,6 @@ final class BridgeModel {
             await coordinator.prepare()
             await run(scheduler)
         }
-    }
-
-    func syncNow() {
-        guard let scheduler else { return }
-        _ = startCycle(scheduler, includingCost: true)
     }
 
     func syncForSetup() async {
@@ -69,6 +65,10 @@ final class BridgeModel {
     }
 
     private func startCycle(_ scheduler: CycleScheduler, includingCost: Bool = false) -> Task<Void, Never>? {
+        guard !pause.isOn else {
+            logger.notice("Cycle skipped: updating")
+            return nil
+        }
         guard activeCycle == nil else {
             status = .skippedBusy
             logger.notice("Cycle skipped: busy")
@@ -277,6 +277,21 @@ final class BridgeModel {
 }
 
 extension BridgeModel {
+    func syncNow() {
+        guard let scheduler else { return }
+        _ = startCycle(scheduler, includingCost: true)
+    }
+
+    var isPaused: Bool { pause.isOn }
+
+    func pauseSyncing() async -> Bool {
+        await pause.begin(waitingFor: activeCycle)
+    }
+
+    func resumeSyncing() {
+        pause.end()
+    }
+
     static func macName() -> String {
         Host.current().localizedName ?? ProcessInfo.processInfo.hostName
     }

@@ -1,79 +1,239 @@
 import AppKit
 import NisabCore
-import SwiftUI
+import os
+import Sparkle
 
 @Observable
 @MainActor
 final class BridgeUpdates {
-    struct Notice: Identifiable {
-        let id = UUID()
-        let result: BridgeUpdateChecker.Result
+    static let windowID = "update"
+
+    let flow = BridgeUpdateFlow()
+    private(set) var checksAutomatically = false
+    private(set) var installsUpdates = false
+
+    @ObservationIgnored var showSetup: () -> Void = {}
+    @ObservationIgnored private let bridge: BridgeModel
+    @ObservationIgnored private let inApplications: Bool
+    @ObservationIgnored private let checker = BridgeUpdateChecker()
+    @ObservationIgnored private var updater: SPUUpdater?
+    @ObservationIgnored private var driver: UpdateDriver?
+    @ObservationIgnored private var manualCheck: Task<Void, Never>?
+    @ObservationIgnored private var checksNext = false
+    @ObservationIgnored private var installerRetries = 0
+    @ObservationIgnored private let logger = Logger(subsystem: "com.SamuraiStudios.NisabBridge", category: "updates")
+
+    init(bridge: BridgeModel, inApplications: Bool) {
+        self.bridge = bridge
+        self.inApplications = inApplications
     }
 
-    var notice: Notice?
-    private(set) var isChecking = false
-    private let checker = BridgeUpdateChecker()
-    private var task: Task<Void, Never>?
+    func start() {
+        #if !DEBUG
+        guard updater == nil, inApplications, BridgeUpdateSource.canInstall(info: Bundle.main.infoDictionary ?? [:]) else { return }
+        HTTPCookieStorage.shared.cookieAcceptPolicy = .never
+        let driver = UpdateDriver(flow: flow, owner: self)
+        let updater = SPUUpdater(hostBundle: .main, applicationBundle: .main, userDriver: driver, delegate: driver)
+        do {
+            try updater.start()
+        } catch {
+            logger.error("The updater did not start: \(error.localizedDescription, privacy: .public)")
+            return
+        }
+        self.driver = driver
+        self.updater = updater
+        installsUpdates = true
+        checksAutomatically = updater.automaticallyChecksForUpdates
+        #endif
+    }
 
     func check() {
-        guard !isChecking, notice == nil else { return }
-        isChecking = true
-        task = Task {
-            let result = await checker.check(runningVersion: BridgeVersion.current)
-            guard !Task.isCancelled else { return }
-            notice = Notice(result: result)
-            isChecking = false
-        }
+        guard !flow.isBusy else { return flow.show(true) }
+        guard inApplications else { return flow.finish(.notInApplications) }
+        guard let updater else { return checkByHand() }
+        checksNext = updater.sessionInProgress
+        flow.check { [weak self] in self?.checksNext = false }
+        if !checksNext { updater.checkForUpdates() }
     }
 
-    func cancel() {
-        task?.cancel()
-        task = nil
-        notice = nil
-        isChecking = false
+    func retry() {
+        installerRetries = 0
+        guard let updater, updater.sessionInProgress else {
+            flow.close()
+            return check()
+        }
+        checksNext = true
+        flow.retry { [weak self] in self?.checksNext = false }
+    }
+
+    func setChecksAutomatically(_ enabled: Bool) {
+        updater?.automaticallyChecksForUpdates = enabled
+        checksAutomatically = enabled
+    }
+
+    func open(_ page: URL) {
+        NSWorkspace.shared.open(page)
+        flow.close()
+    }
+
+    func openSetup() {
+        flow.close()
+        showSetup()
+    }
+
+    fileprivate func cycleFinished() {
+        bridge.resumeSyncing()
+        guard checksNext else {
+            installerRetries = 0
+            return
+        }
+        checksNext = false
+        flow.dismissed()
+        check()
+    }
+
+    fileprivate func waitForOldInstaller(then retry: @escaping () -> Void) -> Bool {
+        guard installerRetries < 3 else { return false }
+        installerRetries += 1
+        checksNext = true
+        flow.check { [weak self] in self?.checksNext = false }
+        Task {
+            try? await Task.sleep(for: .seconds(1))
+            retry()
+        }
+        return true
+    }
+
+    fileprivate func syncAgain() {
+        bridge.resumeSyncing()
+    }
+
+    fileprivate func finishSync() async {
+        flow.finishSync()
+        let finished = await bridge.pauseSyncing()
+        logger.notice("Restarting for an update, sync \(finished ? "finished" : "cut off", privacy: .public)")
+    }
+
+    private func checkByHand() {
+        flow.check { [weak self] in self?.manualCheck?.cancel() }
+        manualCheck = Task {
+            let result = await checker.check(runningVersion: BridgeVersion.current)
+            guard !Task.isCancelled else { return }
+            switch result {
+            case .upToDate: flow.finish(.upToDate)
+            case .available(let version, let page): flow.finish(.availableOnPage(version: version, page: page))
+            case .noRelease: flow.finish(.noRelease)
+            case .failed(let detail): flow.finish(.failed(.check, detail: detail))
+            }
+        }
     }
 }
 
-struct BridgeUpdateSheet: View {
-    @Environment(\.dismiss) private var dismiss
-    let result: BridgeUpdateChecker.Result
+@MainActor
+private final class UpdateDriver: NSObject, SPUUserDriver, SPUUpdaterDelegate {
+    private let flow: BridgeUpdateFlow
+    private weak var owner: BridgeUpdates?
 
-    var body: some View {
-        VStack(alignment: .leading, spacing: 16) {
-            Text(title)
-                .font(.headline)
-            if case .failed(let detail) = result {
-                DisclosureGroup("Details") {
-                    Text(detail)
-                        .foregroundStyle(.secondary)
-                        .textSelection(.enabled)
-                }
-            }
-            HStack {
-                Spacer()
-                if case .available(_, let pageURL) = result {
-                    Button("Cancel", role: .cancel) { dismiss() }
-                    Button("Download") {
-                        NSWorkspace.shared.open(pageURL)
-                        dismiss()
-                    }
-                    .keyboardShortcut(.defaultAction)
-                } else {
-                    Button("OK") { dismiss() }
-                        .keyboardShortcut(.defaultAction)
-                }
-            }
-        }
-        .padding(24)
-        .frame(width: 360)
+    init(flow: BridgeUpdateFlow, owner: BridgeUpdates) {
+        self.flow = flow
+        self.owner = owner
     }
 
-    private var title: String {
-        switch result {
-        case .upToDate: String(localized: "You have the latest version", locale: DisplayLocale.current)
-        case .available(let version, _): String(localized: "Version \(version) is available", locale: DisplayLocale.current, comment: "A version of Nisab Bridge, such as 0.2")
-        case .noRelease: String(localized: "No Nisab Bridge release is published yet", locale: DisplayLocale.current)
-        case .failed: String(localized: "Couldn’t check for updates", locale: DisplayLocale.current)
+    func show(_ request: SPUUpdatePermissionRequest, reply: @escaping (SUUpdatePermissionResponse) -> Void) {
+        reply(SUUpdatePermissionResponse(automaticUpdateChecks: true, sendSystemProfile: false))
+    }
+
+    func showUserInitiatedUpdateCheck(cancellation: @escaping () -> Void) {
+        guard flow.step == .checking else { return cancellation() }
+        flow.check(cancel: cancellation)
+    }
+
+    func showUpdateFound(with item: SUAppcastItem, state: SPUUserUpdateState, reply: @escaping (SPUUserUpdateChoice) -> Void) {
+        if item.isInformationOnlyUpdate {
+            reply(.dismiss)
+            let page = item.infoURL ?? BridgeUpdateSource.releasePage
+            return flow.finish(.availableOnPage(version: item.displayVersionString, page: page))
         }
+        flow.found(item.displayVersionString, userInitiated: state.userInitiated) { choice in
+            switch choice {
+            case .install: reply(.install)
+            case .later: reply(.dismiss)
+            case .skip: reply(.skip)
+            }
+        }
+    }
+
+    func showUpdateReleaseNotes(with downloadData: SPUDownloadData) {}
+
+    func showUpdateReleaseNotesFailedToDownloadWithError(_ error: any Error) {}
+
+    func showUpdateNotFoundWithError(_ error: any Error, acknowledgement: @escaping () -> Void) {
+        let info = (error as NSError).userInfo
+        let reason = (info[SPUNoUpdateFoundReasonKey] as? NSNumber).flatMap { SPUNoUpdateFoundReason(rawValue: $0.int32Value) }
+        if reason == .systemIsTooOld, let item = info[SPULatestAppcastItemFoundKey] as? SUAppcastItem,
+           let minimum = item.minimumSystemVersion {
+            flow.finish(.needsNewerMacOS(version: item.displayVersionString, minimum: minimum), acknowledge: acknowledgement)
+        } else {
+            flow.finish(.upToDate, acknowledge: acknowledgement)
+        }
+    }
+
+    func showUpdaterError(_ error: any Error, acknowledgement: @escaping () -> Void) {
+        owner?.syncAgain()
+        if (error as NSError).code == Int(SUError.resumeAppcastError.rawValue), owner?.waitForOldInstaller(then: acknowledgement) == true { return }
+        flow.fail(error, acknowledge: acknowledgement)
+    }
+
+    func showDownloadInitiated(cancellation: @escaping () -> Void) {
+        flow.downloadStarted(cancel: cancellation)
+    }
+
+    func showDownloadDidReceiveExpectedContentLength(_ expectedContentLength: UInt64) {
+        flow.downloadExpects(expectedContentLength)
+    }
+
+    func showDownloadDidReceiveData(ofLength length: UInt64) {
+        flow.downloadReceived(length)
+    }
+
+    func showDownloadDidStartExtractingUpdate() {
+        flow.prepare()
+    }
+
+    func showExtractionReceivedProgress(_ progress: Double) {}
+
+    func showReady(toInstallAndRelaunch reply: @escaping (SPUUserUpdateChoice) -> Void) {
+        reply(.install)
+    }
+
+    func showInstallingUpdate(withApplicationTerminated applicationTerminated: Bool, retryTerminatingApplication: @escaping () -> Void) {
+        flow.install()
+    }
+
+    func showUpdateInstalledAndRelaunched(_ relaunched: Bool, acknowledgement: @escaping () -> Void) {
+        acknowledgement()
+    }
+
+    func dismissUpdateInstallation() {
+        flow.dismissed()
+    }
+
+    func showUpdateInFocus() {
+        flow.show(true)
+    }
+
+    func updater(
+        _ updater: SPUUpdater, shouldPostponeRelaunchForUpdate item: SUAppcastItem, untilInvokingBlock installHandler: @escaping () -> Void
+    ) -> Bool {
+        guard let owner else { return false }
+        Task {
+            await owner.finishSync()
+            installHandler()
+        }
+        return true
+    }
+
+    func updater(_ updater: SPUUpdater, didFinishUpdateCycleFor updateCheck: SPUUpdateCheck, error: (any Error)?) {
+        owner?.cycleFinished()
     }
 }

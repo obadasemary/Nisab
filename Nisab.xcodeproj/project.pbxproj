@@ -9,6 +9,7 @@
 /* Begin PBXBuildFile section */
 		B71A0000000000000000B001 /* NisabCore in Frameworks */ = {isa = PBXBuildFile; productRef = B71A0000000000000000B002 /* NisabCore */; };
 		B71A0000000000000000B006 /* NisabCore in Embed Frameworks */ = {isa = PBXBuildFile; productRef = B71A0000000000000000B002 /* NisabCore */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
+		B71A0000000000000000B020 /* Sparkle in Frameworks */ = {isa = PBXBuildFile; productRef = B71A0000000000000000B021 /* Sparkle */; };
 		B71A0000000000000000B010 /* NisabCore in Frameworks */ = {isa = PBXBuildFile; productRef = B71A0000000000000000B012 /* NisabCore */; };
 		B71A0000000000000000B011 /* NisabCore in Embed Frameworks */ = {isa = PBXBuildFile; productRef = B71A0000000000000000B012 /* NisabCore */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
 		B71A0000000000000000B013 /* NisabCore in Frameworks */ = {isa = PBXBuildFile; productRef = B71A0000000000000000B014 /* NisabCore */; };
@@ -171,6 +172,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				B71A0000000000000000B001 /* NisabCore in Frameworks */,
+				B71A0000000000000000B020 /* Sparkle in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -258,6 +260,7 @@
 			name = NisabBridge;
 			packageProductDependencies = (
 				B71A0000000000000000B002 /* NisabCore */,
+				B71A0000000000000000B021 /* Sparkle */,
 			);
 			productName = NisabBridge;
 			productReference = B71A0000000000000000A011 /* NisabBridge.app */;
@@ -402,6 +405,7 @@
 			mainGroup = B71A0000000000000000A001;
 			packageReferences = (
 				B71A0000000000000000B004 /* XCLocalSwiftPackageReference "Packages/NisabCore" */,
+				B71A0000000000000000B022 /* XCRemoteSwiftPackageReference "Sparkle" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = B71A0000000000000000A002 /* Products */;
@@ -901,6 +905,17 @@
 		};
 /* End XCLocalSwiftPackageReference section */
 
+/* Begin XCRemoteSwiftPackageReference section */
+		B71A0000000000000000B022 /* XCRemoteSwiftPackageReference "Sparkle" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/sparkle-project/Sparkle";
+			requirement = {
+				kind = exactVersion;
+				version = 2.11.1;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
 /* Begin XCSwiftPackageProductDependency section */
 		B71A0000000000000000B002 /* NisabCore */ = {
 			isa = XCSwiftPackageProductDependency;
@@ -921,6 +936,11 @@
 		B71A0000000000000000B018 /* NisabCore */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = NisabCore;
+		};
+		B71A0000000000000000B021 /* Sparkle */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = B71A0000000000000000B022 /* XCRemoteSwiftPackageReference "Sparkle" */;
+			productName = Sparkle;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};
