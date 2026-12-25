@@ -99,10 +99,24 @@ struct SignedInEraseStore: CloudEraseStore {
 final class FakeAccount: Sendable {
     private let name = Mutex<String?>("A")
     private let lookups = Mutex(0)
+    private let gate = Mutex<Gate?>(nil)
 
     var lookupCount: Int { lookups.withLock(\.self) }
 
     func signIn(_ account: String?) { name.withLock { $0 = account } }
+
+    /// The next lookup reads the account now and gives its answer only when the gate opens.
+    func holdNextAnswer(at gate: Gate) { self.gate.withLock { $0 = gate } }
+
+    func answer() async throws -> String {
+        let answer = Result { try current() }
+        let held = gate.withLock { gate in
+            defer { gate = nil }
+            return gate
+        }
+        await held?.pass()
+        return try answer.get()
+    }
 
     func current() throws -> String {
         defer { lookups.withLock { $0 += 1 } }
