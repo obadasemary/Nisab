@@ -163,7 +163,7 @@ struct TranslatedTextTests {
     static let compactGroup = "The same in a small widget"
 
     @Test func findsTheLanguagesOfTheCatalog() {
-        #expect(Set(TranslatedLanguage.codes).isSuperset(of: ["ar", "es", "fr", "tr", "de", "pt-BR", "ja"]))
+        #expect(Set(TranslatedLanguage.codes).isSuperset(of: ["ar", "es", "fr", "tr", "de", "pt-BR", "ja", "zh-Hans"]))
     }
 
     @Test(arguments: TranslatedLanguage.codes)
@@ -185,6 +185,7 @@ struct TranslatedTextTests {
         ("de", 0, "0 Tage"), ("de", 1, "1 Tag"), ("de", 2, "2 Tage"), ("de", 100, "100 Tage"),
         ("pt-BR", 0, "0 dia"), ("pt-BR", 1, "1 dia"), ("pt-BR", 2, "2 dias"), ("pt-BR", 100, "100 dias"),
         ("ja", 0, "0日間"), ("ja", 1, "1日間"), ("ja", 2, "2日間"), ("ja", 100, "100日間"),
+        ("zh-Hans", 0, "0天"), ("zh-Hans", 1, "1天"), ("zh-Hans", 2, "2天"), ("zh-Hans", 100, "100天"),
     ])
     func countsUseTheFormsOfTheLanguage(_ code: String, _ days: Int, _ text: String) {
         #expect(ShareRange.days(days).text(locale: TranslatedLanguage.locale(code)) == text)
@@ -201,6 +202,7 @@ struct TranslatedTextTests {
         ("de", "de_DE"), ("de", "de_AT"), ("de", "de_CH"),
         ("pt-BR", "pt_BR"), ("pt-BR", "pt_PT"), ("pt-BR", "pt_US"), ("pt-BR", "en_US"),
         ("ja", "ja_JP"), ("ja", "ja_US"), ("ja", "en_US"),
+        ("zh-Hans", "zh_CN"), ("zh-Hans", "zh_Hans_SG"), ("zh-Hans", "zh_Hant_TW"), ("zh-Hans", "zh_Hant_HK"), ("zh-Hans", "en_US"),
     ])
     func moneyAndPercentagesAreTheSameInEveryRegion(_ language: String, _ identifier: String) {
         let locale = DisplayLocale.make(language: language, base: Locale(identifier: identifier))
@@ -275,6 +277,36 @@ struct TranslatedTextTests {
     func portugueseDevicesGetWhatTheSystemPicks(_ preferences: [String], _ expected: String) {
         let translations = CoreStrings.bundle.localizations.filter { $0 != "Base" }
         #expect(Bundle.preferredLocalizations(from: translations, forPreferences: preferences).first == expected)
+    }
+
+    @Test(arguments: ["zh_CN", "zh_Hans_SG", "zh_Hant_TW", "en_TW", "zh_Hant_HK", "en_US"])
+    func chineseTextsReadAsSentences(_ region: String) {
+        let locale = DisplayLocale.make(language: "zh-Hans", base: Locale(identifier: region))
+        let session = AlertMessage(provider: "codex", windowName: "session", fact: .used(percent: 80, resetsIn: .hours(1, minutes: 20)))
+        let weekly = AlertMessage(provider: "codex", windowName: "weekly", fact: .aheadOfPace(percent: 7, runsOutIn: .days(2, hours: 3)))
+        let reset = AlertMessage(provider: "codex", windowName: "session", fact: .resetHours(5))
+        #expect(session.title(locale: locale) == "Codex：会话限额")
+        #expect(session.body(locale: locale) == "已使用80%。将在1小时20分钟后重置。")
+        #expect(weekly.title(locale: locale) == "Codex：每周限额")
+        #expect(weekly.body(locale: locale) == "用量超出预期进度7%。限额将在2天3小时后用完。")
+        #expect(reset.body(locale: locale) == "限额已重置。本周期剩余5小时。")
+        #expect(ShareRange.since(dayKey: "2026-11-03").text(locale: locale) == "11月3日至今")
+    }
+
+    @Test(arguments: [
+        (["zh-Hans-CN", "en"], "zh-Hans"), (["zh-Hans-SG", "en"], "zh-Hans"), (["zh-Hans-TW", "en"], "zh-Hans"),
+        (["zh", "en"], "zh-Hans"), (["zh-CN", "en"], "zh-Hans"),
+        (["zh-Hant-TW", "en"], "en"), (["zh-Hant-HK", "en"], "en"), (["zh-HK", "en"], "en"), (["zh-TW", "en"], "en"),
+        (["zh-Hant-TW"], "en"), (["zh-Hant-HK", "ja", "en"], "ja"), (["zh-Hant-TW", "zh-Hans-TW", "en"], "zh-Hans"),
+    ])
+    func chineseDevicesGetWhatTheSystemPicks(_ preferences: [String], _ expected: String) throws {
+        let translations = CoreStrings.bundle.localizations.filter { $0 != "Base" }
+        let resolved = Bundle.preferredLocalizations(from: translations, forPreferences: preferences).first
+        #expect(resolved == expected)
+        try SavedLanguageTests.withDefaults { defaults in
+            SavedLanguage.save(choice: preferences[0], resolved: try #require(resolved), translations: translations, in: defaults)
+            #expect(defaults.string(forKey: SavedLanguage.key) == expected)
+        }
     }
 
     @Test(.enabled(if: ProcessInfo.processInfo.environment["NISAB_SENTENCES_DIR"] != nil), arguments: TranslatedLanguage.codes)

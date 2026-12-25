@@ -17,7 +17,7 @@ public enum DisplayText {
     private static func comma(_ locale: Locale) -> String {
         switch locale.language.languageCode {
         case .arabic: "، "
-        case .japanese: "、"
+        case .japanese, .chinese: "、"
         default: ", "
         }
     }

@@ -6,7 +6,7 @@ import UserNotifications
 struct SavedLanguageTests {
     private static let base = Locale(identifier: "en_EG")
 
-    private static func withDefaults(_ body: (UserDefaults) throws -> Void) throws {
+    static func withDefaults(_ body: (UserDefaults) throws -> Void) throws {
         let name = "SavedLanguageTests-\(UUID().uuidString)"
         let defaults = try #require(UserDefaults(suiteName: name))
         defer { defaults.removePersistentDomain(forName: name) }

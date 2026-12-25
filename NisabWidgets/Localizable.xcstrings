@@ -44,6 +44,12 @@
             "state" : "translated",
             "value" : "Sağlayıcıların otomatik seçilmesi için boş bırakın."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "留空以自动选取提供商。"
+          }
         }
       }
     },
@@ -89,6 +95,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sağlayıcılar"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "提供商"
           }
         }
       }
@@ -136,6 +148,12 @@
             "state" : "translated",
             "value" : "Mac’inizdeki oturum limitlerini ve haftalık limitleri görün."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "查看从Mac读取的会话限额和每周限额。"
+          }
         }
       }
     },
@@ -181,6 +199,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kullanım Limitleri"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "用量限额"
           }
         }
       }

@@ -73,6 +73,13 @@ LANGUAGES = {
         single_form_keys=SINGLE_FORM_KEYS | DURATION_KEYS,
         note="Japanese uses the same form for every number.",
     ),
+    "zh-Hans": Language(
+        name="Simplified Chinese",
+        forms={"other": 2},
+        forms_without_number=set(),
+        single_form_keys=SINGLE_FORM_KEYS | DURATION_KEYS,
+        note="Chinese uses the same form for every number.",
+    ),
 }
 PROJECT = "Nisab.xcodeproj/project.pbxproj"
 ALERT_EXTENSION = "NisabNotificationService/Info.plist"

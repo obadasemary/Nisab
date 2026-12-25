@@ -52,6 +52,12 @@
             "state" : "translated",
             "value" : "Nisab, paylaştığınız kullanım görüntüsünü fotoğraf arşivinize kaydeder."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nisab会将你共享的用量图片存储到照片图库。"
+          }
         }
       }
     }
