@@ -144,7 +144,7 @@ struct LimitsView: View {
         }
         .refreshable {
             await repository.refresh()
-            await remote.refresh()
+            startRemoteRefresh()
             await costs.refresh(providers: providerOrder, force: true)
             await history.refresh(usages: repository.snapshot?.providers ?? [], force: true)
         }
@@ -162,7 +162,7 @@ struct LimitsView: View {
         let clock = ContinuousClock()
         while !Task.isCancelled {
             await repository.refresh()
-            await remote.refresh()
+            startRemoteRefresh()
             await costs.refresh(providers: providerOrder)
             startHistoryRefresh()
 
@@ -175,6 +175,11 @@ struct LimitsView: View {
                 return
             }
         }
+    }
+
+    private func startRemoteRefresh() {
+        let remote = remote
+        Task { await remote.refresh() }
     }
 
     private func startHistoryRefresh() {

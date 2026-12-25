@@ -35,18 +35,21 @@ final class RemoteRepository {
     @ObservationIgnored private let defaults: UserDefaults?
     @ObservationIgnored private let now: @Sendable () -> Date
     @ObservationIgnored private let sleep: @Sendable (Duration) async throws -> Void
+    @ObservationIgnored private let answerLimit: Duration
     @ObservationIgnored private var startSnapshotAt: Date?
 
     init(
         store: (any RemoteStore)?,
         snapshots: SnapshotRepository,
         defaults: UserDefaults?,
-        now: @escaping @Sendable () -> Date = Date.init,
+        answerLimit: Duration = .seconds(30),
+        now: @escaping @Sendable () -> Date = RemoteRepository.steadyClock(),
         sleep: @escaping @Sendable (Duration) async throws -> Void = { try await Task.sleep(for: $0) }
     ) {
         self.store = store
         self.snapshots = snapshots
         self.defaults = defaults
+        self.answerLimit = answerLimit
         self.now = now
         self.sleep = sleep
         availability = defaults?.string(forKey: Self.availabilityKey).flatMap(RemoteAvailability.init(rawValue:)) ?? .unknown
@@ -64,20 +67,20 @@ final class RemoteRepository {
         guard let store, status != .asking, !isWaiting else { return }
         status = .asking
         startSnapshotAt = snapshots.snapshot?.generatedAt
-        guard await snapshots.refresh() else {
-            status = snapshots.state == .error(SnapshotRepository.notAuthenticatedMessage) ? .idle : .notSent(Self.notSentMessage)
-            return
-        }
-        startSnapshotAt = snapshots.snapshot?.generatedAt
-        let heartbeatAt = snapshots.heartbeat?.lastSeenAt
         do {
-            _ = try await readMacs(from: store)
+            guard try await firstAnswer(within: answerLimit, of: refreshSnapshots) else {
+                status = snapshots.state == .error(SnapshotRepository.notAuthenticatedMessage) ? .idle : .notSent(Self.notSentMessage)
+                return
+            }
+            startSnapshotAt = snapshots.snapshot?.generatedAt
+            let heartbeatAt = snapshots.heartbeat?.lastSeenAt
+            _ = try await firstAnswer(within: answerLimit) { try await self.readMacs(from: store) }
             guard availability == .on else {
                 status = .idle
                 return
             }
             let request = RemoteRequest(id: UUID().uuidString, sentAt: now())
-            try await store.save(CloudRecords.record(request))
+            try await firstAnswer(within: answerLimit) { try await store.save(CloudRecords.record(request)) }
             wait = RemoteSyncWait(requestID: request.id, startedAt: now(), snapshotAt: startSnapshotAt, heartbeatAt: heartbeatAt)
         } catch {
             Self.log("Sync request", error)
@@ -87,7 +90,7 @@ final class RemoteRepository {
 
     func follow() async {
         while isWaiting, !Task.isCancelled {
-            let reading = await read()
+            let reading = try? await firstAnswer(within: answerLimit, of: read)
             guard !Task.isCancelled, let step = wait?.step(reading, now: now()) else { return }
             if step.isFinal { wait = nil }
             status = Self.status(after: step)
@@ -121,20 +124,27 @@ final class RemoteRepository {
         status = .idle
     }
 
-    private func read() async -> RemoteSyncWait.Reading? {
-        guard let store, await snapshots.refresh() else { return nil }
-        do {
-            let macs = try await readMacs(from: store)
-            let request = try await store.fetch(recordName: CloudRecords.RemoteRequest.syncRecordName)
-            return RemoteSyncWait.Reading(
-                snapshotAt: snapshots.snapshot?.generatedAt,
-                heartbeat: snapshots.heartbeat,
-                macs: macs,
-                requestID: request.flatMap { try? CloudRecords.remoteRequest(from: $0).id }
-            )
-        } catch {
-            return nil
+    private func refreshSnapshots() async -> Bool {
+        while !Task.isCancelled {
+            switch await snapshots.refresh() {
+            case .answered: return true
+            case .failed: return false
+            case .superseded: continue
+            }
         }
+        return false
+    }
+
+    private func read() async throws -> RemoteSyncWait.Reading {
+        guard let store, await refreshSnapshots() else { throw CKError(.networkFailure) }
+        let macs = try await readMacs(from: store)
+        let request = try await store.fetch(recordName: CloudRecords.RemoteRequest.syncRecordName)
+        return RemoteSyncWait.Reading(
+            snapshotAt: snapshots.snapshot?.generatedAt,
+            heartbeat: snapshots.heartbeat,
+            macs: macs,
+            requestID: request.flatMap { try? CloudRecords.remoteRequest(from: $0).id }
+        )
     }
 
     private func readMacs(from store: any RemoteStore) async throws -> [RemoteMac] {
@@ -165,6 +175,12 @@ final class RemoteRepository {
 
     private static func message(for error: any Error) -> String {
         (error as? CKError)?.code == .notAuthenticated ? SnapshotRepository.notAuthenticatedMessage : notSentMessage
+    }
+
+    nonisolated static func steadyClock() -> @Sendable () -> Date {
+        let date = Date.now
+        let start = ContinuousClock.now
+        return { date.addingTimeInterval((ContinuousClock.now - start) / .seconds(1)) }
     }
 
     private static func log(_ what: String, _ error: any Error) {

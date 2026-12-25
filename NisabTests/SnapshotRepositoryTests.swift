@@ -163,12 +163,25 @@ struct SnapshotRepositoryTests {
         let store = FakeCloudStore()
         let repository = SnapshotRepository(store: store, context: context)
 
-        #expect(await repository.refresh())
+        #expect(await repository.refresh() == .answered)
 
         for error: any Error in [CKError(.networkUnavailable), CKError(.notAuthenticated), CKError(.operationCancelled), CancellationError()] {
             store.failFetches(with: error)
-            #expect(await !repository.refresh())
+            #expect(await repository.refresh() == .failed)
         }
+    }
+
+    @Test func overlappingRefreshIsNotAFailure() async throws {
+        let store = FakeCloudStore()
+        let repository = SnapshotRepository(store: store, context: context)
+        store.holdFetches()
+        let earlier = Task { await repository.refresh() }
+        while store.fetchCount < 2 { await Task.yield() }
+        let clear = Task { await repository.clearCache() }
+        while store.fetchCount < 4 { await Task.yield() }
+        store.releaseFetches()
+        #expect(await earlier.value != .failed)
+        await clear.value
     }
 
     @Test func newerSchemaVersionExplainsAndStillUpdatesHeartbeat() async throws {

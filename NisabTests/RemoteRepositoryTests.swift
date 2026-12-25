@@ -83,6 +83,37 @@ struct RemoteRepositoryTests {
         #expect(rig.remote.status == .asking)
     }
 
+    @Test func signedOutWhileSendingSaysSo() async throws {
+        let rig = try await Rig()
+        await rig.store.failSaves(with: CKError(.notAuthenticated))
+        await rig.remote.syncNow()
+        #expect(rig.remote.status == .notSent(SnapshotRepository.notAuthenticatedMessage))
+    }
+
+    @Test func clearingTheCacheDuringATapStillSends() async throws {
+        let rig = try await Rig()
+        rig.cloud.holdFetches()
+        let tap = Task { await rig.remote.syncNow() }
+        while rig.cloud.fetchCount < 2 { await Task.yield() }
+        let clear = Task { await rig.snapshots.clearCache() }
+        while rig.cloud.fetchCount < 4 { await Task.yield() }
+        rig.cloud.releaseFetches()
+        await tap.value
+        await clear.value
+        #expect(rig.remote.status == .asking)
+        #expect(await rig.store.saved.count == 1)
+    }
+
+    @Test func stalledConnectionEndsTheTap() async throws {
+        let rig = try await Rig()
+        await rig.store.stall()
+        let remote = rig.makeRemote(answerLimit: .milliseconds(50))
+        let started = ContinuousClock.now
+        await remote.syncNow()
+        #expect(remote.status == Self.notSent)
+        #expect(ContinuousClock.now - started < .seconds(2))
+    }
+
     @Test func offlineTapIsNotSent() async throws {
         let rig = try await Rig()
         rig.cloud.failFetches(with: CKError(.networkUnavailable))
@@ -127,6 +158,34 @@ struct RemoteRepositoryTests {
         #expect(rig.sleeper.slept == Array(repeating: .seconds(5), count: 24))
     }
 
+    @Test func followsAnotherPhonesRequest() async throws {
+        let rig = try await Rig()
+        await rig.remote.syncNow()
+        rig.sleeper.advance(110)
+        await rig.store.seed(CloudRecords.record(RemoteRequest(id: "other", sentAt: t0 + 100)))
+        await rig.followOnce()
+        rig.sleeper.advance(60)
+        await rig.followOnce()
+        #expect(rig.remote.status == .asking)
+
+        await rig.seedMac(lastRequestID: "other")
+        await rig.followOnce()
+        #expect(rig.remote.status == .syncing(macName: "Studio"))
+
+        rig.sleeper.advance(360)
+        await rig.followOnce()
+        #expect(rig.remote.status == .slow)
+    }
+
+    @Test func aFailedSyncLeavesItToTheBanner() async throws {
+        let rig = try await Rig()
+        await rig.remote.syncNow()
+        rig.cloud.seed(CloudRecords.record(Heartbeat(lastSeenAt: t0 + 30, macName: "Studio", helperVersion: "0.1.13", lastError: "Timed out")))
+        await rig.followOnce()
+        #expect(rig.remote.status == .idle)
+        #expect(!rig.remote.isWaiting)
+    }
+
     @Test func carriesOnAfterTheBackground() async throws {
         let rig = try await Rig()
         await rig.remote.syncNow()
@@ -142,8 +201,12 @@ struct RemoteRepositoryTests {
         let rig = try await Rig()
         await rig.remote.syncNow()
         rig.sleeper.advance(130)
+        rig.cloud.holdFetches()
+        let fetches = rig.cloud.fetchCount
         let follow = Task { await rig.remote.follow() }
+        while rig.cloud.fetchCount == fetches { await Task.yield() }
         follow.cancel()
+        rig.cloud.releaseFetches()
         await follow.value
         #expect(rig.remote.isWaiting)
         #expect(rig.remote.status == .asking)
@@ -227,8 +290,8 @@ private struct Rig {
         if let allowsSync { await seedMac(allowsSync: allowsSync) }
     }
 
-    func makeRemote() -> RemoteRepository {
-        RemoteRepository(store: store, snapshots: snapshots, defaults: defaults, now: sleeper.now, sleep: sleeper.sleep)
+    func makeRemote(answerLimit: Duration = .seconds(30)) -> RemoteRepository {
+        RemoteRepository(store: store, snapshots: snapshots, defaults: defaults, answerLimit: answerLimit, now: sleeper.now, sleep: sleeper.sleep)
     }
 
     func followOnce() async {
