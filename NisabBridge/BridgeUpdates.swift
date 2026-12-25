@@ -166,6 +166,7 @@ private final class UpdateDriver: NSObject, SPUUserDriver, SPUUpdaterDelegate {
     func showUpdateReleaseNotesFailedToDownloadWithError(_ error: any Error) {}
 
     func showUpdateNotFoundWithError(_ error: any Error, acknowledgement: @escaping () -> Void) {
+        guard flow.isBusy else { return acknowledgement() }
         let info = (error as NSError).userInfo
         let reason = (info[SPUNoUpdateFoundReasonKey] as? NSNumber).flatMap { SPUNoUpdateFoundReason(rawValue: $0.int32Value) }
         if reason == .systemIsTooOld, let item = info[SPULatestAppcastItemFoundKey] as? SUAppcastItem,

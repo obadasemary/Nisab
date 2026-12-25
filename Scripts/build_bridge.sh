@@ -27,9 +27,14 @@ ID="$(setting PRODUCT_BUNDLE_IDENTIFIER)"
 NISAB_CONTAINER="$(setting NISAB_ICLOUD_CONTAINER)"
 export NISAB_CONTAINER
 [ -n "$ID" ] && [ -n "$NISAB_CONTAINER" ] || fail "Could not read the build settings"
-if [ -z "$(setting NISAB_UPDATE_KEY)" ]; then
-  [ "$ID" != com.SamuraiStudios.NisabBridge ] || fail "NISAB_UPDATE_KEY is empty, so this release could never update itself"
-elif [ "$ID" != com.SamuraiStudios.NisabBridge ] && [ -z "${NISAB_DOWNLOAD_PREFIX:-}" ]; then
+UPDATE_KEY="$(setting NISAB_UPDATE_KEY)"
+FEED="$(setting NISAB_UPDATE_FEED)"
+UPDATES_ITSELF=yes
+if [ "$ID" = com.SamuraiStudios.NisabBridge ]; then
+  [ -n "$UPDATE_KEY" ] || fail "NISAB_UPDATE_KEY is empty, so this release could never update itself"
+elif [ -z "$UPDATE_KEY" ] || [ -z "$FEED" ] || [ "$FEED" = https://raw.githubusercontent.com/obadasemary/Nisab/updates/appcast.xml ]; then
+  UPDATES_ITSELF=no
+elif [ -z "${NISAB_DOWNLOAD_PREFIX:-}" ]; then
   fail "Set NISAB_DOWNLOAD_PREFIX to the address of the folder that will hold your DMG"
 fi
 
@@ -77,8 +82,8 @@ xcrun stapler staple "$DMG"
 xcrun stapler validate "$DMG"
 
 echo "$DMG"
-if [ -n "$(plutil -extract SUPublicEDKey raw "$APP/Contents/Info.plist")" ]; then
+if [ "$UPDATES_ITSELF" = yes ]; then
   Scripts/make_appcast.sh "$APP" "$DMG" "$APPCAST"
 else
-  echo "NISAB_UPDATE_KEY is empty, so this build can't update itself and has no appcast" >&2
+  echo "This build has no update feed and key of its own, so it can't update itself and has no appcast" >&2
 fi
