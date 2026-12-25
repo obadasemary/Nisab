@@ -5,7 +5,7 @@ import Testing
 
 struct WidgetPercentTests {
     private static let english = Locale(identifier: "en_US")
-    private static let others = [("ar", "ar_EG"), ("es", "es_ES"), ("es", "es_MX"), ("fr", "fr_FR"), ("fr", "fr_CA")].map { language, region in
+    private static let others = [("ar", "ar_EG"), ("es", "es_ES"), ("es", "es_MX"), ("fr", "fr_FR"), ("fr", "fr_CA"), ("de", "de_DE"), ("de", "de_CH")].map { language, region in
         DisplayLocale.make(language: language, base: Locale(identifier: region))
     }
 

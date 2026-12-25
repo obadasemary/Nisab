@@ -20,7 +20,7 @@ def plural(**forms):
     return {"variations": {"plural": {form: unit(value) for form, value in forms.items()}}}
 
 
-def entry(arabic=None, english=None, spanish=None, french=None, turkish=None, **fields):
+def entry(arabic=None, english=None, spanish=None, french=None, turkish=None, german=None, **fields):
     localizations = {}
     if arabic is not None:
         localizations["ar"] = arabic
@@ -30,6 +30,8 @@ def entry(arabic=None, english=None, spanish=None, french=None, turkish=None, **
         localizations["fr"] = french
     if turkish is not None:
         localizations["tr"] = turkish
+    if german is not None:
+        localizations["de"] = german
     if english is not None:
         localizations["en"] = unit(english)
     return {**fields, "localizations": localizations}
@@ -39,6 +41,7 @@ DAYS = dict(zero="لا أيام", one="يوم", two="يومان", few="%lld أي
 SPANISH_DAYS = dict(one="%lld día", many="%lld de días", other="%lld días")
 FRENCH_DAYS = dict(one="%lld jour", many="%lld de jours", other="%lld jours")
 TURKISH_DAYS = dict(one="%lld gün", other="%lld gün")
+GERMAN_DAYS = dict(one="%lld Tag", other="%lld Tage")
 
 
 class KeyProblemsTests(unittest.TestCase):
@@ -211,6 +214,62 @@ class TurkishTests(unittest.TestCase):
     def test_the_percent_sign_never_follows_a_value(self):
         for key, text in self.turkish_texts():
             self.assertNotIn("%%", text, key)
+
+
+class GermanTests(unittest.TestCase):
+    CAPITALS = {
+        "TRACKED TOKENS · %@", "EST. SPEND · %@", "DATA THROUGH %@", "TOP MODELS", "SUBSCRIPTIONS", "AI USAGE SNAPSHOT",
+        "AGGREGATE ONLY · NO ACCOUNT DETAILS", "%lld CONNECTED", "Since %@", "share.range.days", "share.range.today",
+        "Partial", "None priced", "Top %lld by spend",
+    }
+
+    def german_texts(self):
+        for name in translations.catalog_paths():
+            for key, item in translations.load(name)["strings"].items():
+                for value in translations.units(item.get("localizations", {}).get("de", {})).values():
+                    yield key, value["value"]
+
+    def test_good_text_passes(self):
+        self.assertEqual(key_problems("Done", entry(german=unit("Fertig")), "de"), [])
+        self.assertEqual(key_problems("%lld days", entry(german=plural(**GERMAN_DAYS)), "de"), [])
+
+    def test_only_one_and_other_exist_and_keep_the_number(self):
+        for forms, text in [
+            (dict(other="%lld Tage"), "missing plural forms: one"),
+            (dict(GERMAN_DAYS, many="%lld Tage"), "does not have: many"),
+            (dict(GERMAN_DAYS, one="ein Tag"), "one: placeholders"),
+        ]:
+            problems = key_problems("%lld days", entry(german=plural(**forms)), "de")
+            self.assertEqual(len(problems), 1, problems)
+            self.assertIn(text, problems[0])
+
+    def test_the_reader_is_always_du(self):
+        formal = re.compile(r"\b(?:Sie|Ihr|Ihre[mnrs]?|Ihnen)\b")
+        self.assertRegex("Öffnen Sie Nisab", formal)
+        for key, text in self.german_texts():
+            self.assertNotRegex(text, formal, key)
+
+    def test_no_article_stands_before_a_value(self):
+        article = re.compile(
+            rf"\b(?:der|die|das|dem|den|des|(?:k?ein|dein)(?:e[mnrs]?)?|zum|zur|beim|vom|im)\s(?:{translations.PLACEHOLDER.pattern})", re.IGNORECASE
+        )
+        self.assertRegex("Melde dich beim %@ an", article)
+        for key, text in self.german_texts():
+            self.assertNotRegex(text, article, key)
+
+    def test_spacing_and_quotes(self):
+        wrong = re.compile("(?<!\u00a0)…|[\"'“](?=\\w)|\\.\\.\\.")
+        for key, text in self.german_texts():
+            self.assertNotRegex(translations.PLACEHOLDER.sub("A", text), wrong, key)
+            self.assertEqual(text.count("„"), text.count("“"), key)
+
+    def test_capitals_have_no_sharp_s(self):
+        found = set()
+        for key, text in self.german_texts():
+            if key in self.CAPITALS:
+                found.add(key)
+                self.assertNotIn("ß", text, key)
+        self.assertEqual(found, self.CAPITALS)
 
 
 class LanguageListTests(unittest.TestCase):

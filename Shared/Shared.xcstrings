@@ -10,6 +10,12 @@
             "value" : "%1$@: استُخدم %2$@"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@: %2$@ genutzt"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "new",
@@ -43,6 +49,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$@، آخر قراءة %2$@"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@, letzter Stand: %2$@"
           }
         },
         "en" : {
@@ -79,6 +91,12 @@
             "value" : "لا توجد حدود"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keine Limitdaten"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -105,6 +123,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "لا توجد خدمات"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keine Anbieter"
           }
         },
         "es" : {
@@ -135,6 +159,12 @@
             "value" : "لا توجد خدمات متاحة"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keine Anbieter verfügbar"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -161,6 +191,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "لا يوجد استخدام"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keine Daten"
           }
         },
         "es" : {
@@ -191,6 +227,12 @@
             "value" : "افتح Nisab"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nisab\nöffnen"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -217,6 +259,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "افتح Nisab للربط"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Öffne Nisab zum Verbinden"
           }
         },
         "es" : {
@@ -247,6 +295,12 @@
             "value" : "افتح Nisab لربط جهاز Mac"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Öffne Nisab, um deinen Mac zu verbinden"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -273,6 +327,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "الخدمة"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anbieter"
           }
         },
         "es" : {
@@ -303,6 +363,12 @@
             "value" : "غير متاح"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nicht verfügbar"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -329,6 +395,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "الاستخدام مخفي"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nutzung ausgeblendet"
           }
         },
         "es" : {

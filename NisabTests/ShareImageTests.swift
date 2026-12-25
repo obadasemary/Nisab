@@ -225,6 +225,11 @@ private struct StressProvider {
         #expect(ShareCardView.capitals("Son 30 gün, ılık Ekim", locale: locale) == expected)
     }
 
+    @Test func germanCapitalsKeepUmlauts() {
+        let locale = DisplayLocale.make(language: "de", base: Locale(identifier: "en_US"))
+        #expect(ShareCardView.capitals("Seit 3. März, größer", locale: locale) == "SEIT 3. MÄRZ, GRÖSSER")
+    }
+
     @Test func missingImageThrows() {
         #expect(throws: ShareImageError.renderFailed) { try ShareImage.pngData(from: nil) }
     }
