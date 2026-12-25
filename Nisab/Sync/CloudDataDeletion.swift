@@ -98,6 +98,7 @@ final class CloudDataDeletion {
         var expected: String?
         if case .failed = state { expected = stateAccount }
         guard let account = try? await log.currentAccount() else {
+            hiddenState = nil
             state = .failed(.notStarted)
             return false
         }
