@@ -129,6 +129,19 @@ struct AppRouterTests {
         #expect(place(in: .limits) == nil)
     }
 
+    @Test func openingClearsTheOtherTabOnlyWhenItsPageIsRebuilt() {
+        let router = AppRouter()
+        let places = router.places(in: .limits)
+        places.save("credits", in: .details("codex"))
+        router.open(provider: "claude")
+        #expect(places.section(in: .details("codex")) == nil)
+
+        router.setWide(true, in: .limits, providers: ["codex"])
+        places.save("credits", in: .details("codex"), isWide: true)
+        router.open(provider: "claude")
+        #expect(places.section(in: .details("codex")) == "credits")
+    }
+
     @Test func layoutChangesAndTheShownProviderKeepThePlace() {
         let router = AppRouter()
         router.select("claude", in: .limits)

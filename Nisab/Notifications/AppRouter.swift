@@ -59,7 +59,7 @@ final class AppRouter {
         limitsPath = provider.map { [$0] } ?? []
         limitsPaged = nil
         calendarDraft = nil
-        places(in: .limits).clear()
+        clearPlaces(opening: .limits)
     }
 
     func open(provider: String) {
@@ -69,7 +69,7 @@ final class AppRouter {
         alertsPath = [provider]
         alertsPaged = nil
         calendarDraft = nil
-        places(in: .alerts).clear()
+        clearPlaces(opening: .alerts)
     }
 
     func select(_ provider: String, in tab: Tab, shown: String? = nil) {
@@ -82,6 +82,12 @@ final class AppRouter {
             alertsPath = [provider]
             alertsPaged = nil
         case .cost, .settings: break
+        }
+    }
+
+    private func clearPlaces(opening tab: Tab) {
+        for other in [Tab.limits, .alerts] where other == tab || !wideTabs.contains(other) {
+            places(in: other).clear()
         }
     }
 
