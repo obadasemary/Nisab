@@ -59,6 +59,7 @@ final class ResetFallbackScheduler {
     private let now: @Sendable () -> Date
     private var evidence: FallbackEvidence
     private var tail: Task<Void, Never>?
+    private var generation = 0
 
     init(center: any FallbackNotificationCenter, defaults: UserDefaults? = nil, now: @escaping @Sendable () -> Date = Date.init) {
         self.center = center
@@ -75,8 +76,9 @@ final class ResetFallbackScheduler {
     }
 
     func reconcile(snapshot: UsageSnapshot?, alerts: AlertsRepository) async {
+        let startGeneration = generation
         await cancel(forAlerts: alerts.days.flatMap(\.events))
-        guard alerts.hasKnownSettings else { return }
+        guard generation == startGeneration, alerts.hasKnownSettings else { return }
         await reconcile(snapshot: snapshot, settings: alerts.settings)
     }
 
@@ -96,6 +98,15 @@ final class ResetFallbackScheduler {
             }
         default:
             return
+        }
+    }
+
+    func forget() async {
+        generation += 1
+        await serialized { scheduler in
+            await scheduler.center.remove(identifiers: await scheduler.center.pendingReminders().map(\.identifier))
+            scheduler.evidence = FallbackEvidence()
+            scheduler.defaults?.removeObject(forKey: Self.evidenceKey)
         }
     }
 

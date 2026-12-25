@@ -11,6 +11,10 @@ public final class CloudKitAlertStore: AlertStore {
         database = CKContainer(identifier: containerIdentifier).privateCloudDatabase
     }
 
+    init(database: CKDatabase) {
+        self.database = database
+    }
+
     public func fetch(recordName: String) async throws -> CKRecord? {
         do {
             return try await database.record(for: CKRecord.ID(recordName: recordName))
@@ -20,11 +24,15 @@ public final class CloudKitAlertStore: AlertStore {
     }
 
     public func existingRecordNames(among names: [String]) async throws -> Set<String> {
+        try await existingRecordNames(among: names, in: .default)
+    }
+
+    func existingRecordNames(among names: [String], in zone: CKRecordZone.ID) async throws -> Set<String> {
         var seen: Set<String> = []
         let unique = names.filter { seen.insert($0).inserted }
         var found: Set<String> = []
         for batch in CloudKitStore.batches(unique, size: CloudKitStore.deleteBatchSize) {
-            let ids = batch.map { CKRecord.ID(recordName: $0) }
+            let ids = batch.map { CKRecord.ID(recordName: $0, zoneID: zone) }
             let results = try await database.records(for: ids, desiredKeys: [])
             for id in ids {
                 guard let result = results[id] else { throw AlertStoreError.missingResult(id.recordName) }

@@ -545,6 +545,16 @@
         }
       }
     },
+    "Cancel" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إلغاء"
+          }
+        }
+      }
+    },
     "Changes not saved yet" : {
       "localizations" : {
         "ar" : {
@@ -808,6 +818,46 @@
         }
       }
     },
+    "Delete" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حذف"
+          }
+        }
+      }
+    },
+    "Delete all Nisab data from iCloud?" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "هل تريد حذف كل بيانات Nisab من iCloud؟"
+          }
+        }
+      }
+    },
+    "Delete data from iCloud" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حذف البيانات من iCloud"
+          }
+        }
+      }
+    },
+    "Deleting… Keep Nisab open until it finishes." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "جارٍ الحذف… اترك Nisab مفتوحًا حتى ينتهي."
+          }
+        }
+      }
+    },
     "Details" : {
       "localizations" : {
         "ar" : {
@@ -880,6 +930,16 @@
         }
       }
     },
+    "First quit Nisab Bridge on every Mac and delete Nisab from your other iPhones and iPads. Until then, they keep their copies and can upload data again." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أنهِ Nisab Bridge أولًا على كل جهاز Mac، واحذف Nisab من أجهزة iPhone وiPad الأخرى. وحتى تفعل ذلك، ستحتفظ هذه الأجهزة بنسخها وقد ترفع البيانات من جديد."
+          }
+        }
+      }
+    },
     "First reading" : {
       "localizations" : {
         "ar" : {
@@ -906,7 +966,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "إصدار NisabBridge"
+            "value" : "إصدار Nisab Bridge"
           }
         }
       }
@@ -1288,6 +1348,16 @@
         }
       }
     },
+    "Nothing was deleted. Check your internet connection and that you’re signed in to iCloud, then try again." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لم يُحذف أي شيء. تأكد من اتصالك بالإنترنت ومن تسجيل الدخول إلى iCloud، ثم حاول مرة أخرى."
+          }
+        }
+      }
+    },
     "Notifications" : {
       "localizations" : {
         "ar" : {
@@ -1616,6 +1686,16 @@
         }
       }
     },
+    "Some data is still in iCloud. Quit Nisab Bridge on every Mac, delete Nisab from your other devices, then try again." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ما زالت بعض البيانات في iCloud. أنهِ Nisab Bridge على كل جهاز Mac، واحذف Nisab من أجهزتك الأخرى، ثم حاول مرة أخرى."
+          }
+        }
+      }
+    },
     "Some totals are incomplete" : {
       "localizations" : {
         "ar" : {
@@ -1694,6 +1774,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "غير متاح مؤقتًا"
+          }
+        }
+      }
+    },
+    "The deletion didn’t finish. Try again in a few minutes. If it fails again, check your internet connection and iCloud sign-in, and quit Nisab Bridge on every Mac." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لم يكتمل الحذف. حاول مرة أخرى بعد بضع دقائق. إذا تكرر ذلك، فتأكد من اتصالك بالإنترنت ومن تسجيل الدخول إلى iCloud، وأنهِ Nisab Bridge على كل جهاز Mac."
+          }
+        }
+      }
+    },
+    "This deletes your usage, cost, history, alerts, alert settings and device list from iCloud for all your devices, and clears this device’s copy. You can’t undo this.\n\nFirst quit Nisab Bridge on every Mac and delete Nisab from your other devices. Otherwise your data can be uploaded again." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سيُحذف من iCloud الاستخدام والتكلفة والسجل والتنبيهات وإعدادات التنبيهات وقائمة الأجهزة، لجميع أجهزتك، وستُمسح النسخة الموجودة على هذا الجهاز. لا يمكن التراجع عن ذلك.\n\nأنهِ Nisab Bridge أولًا على كل جهاز Mac، واحذف Nisab من أجهزتك الأخرى، وإلا فقد تُرفع بياناتك من جديد."
           }
         }
       }
@@ -1894,6 +1994,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "يتحقق جهاز Mac من هذه الخدمات كل 5 دقائق، ولا يرسل التنبيهات وهو في وضع السكون."
+          }
+        }
+      }
+    },
+    "Your Nisab data was deleted from iCloud, and this device’s copy was cleared." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حُذفت بيانات Nisab من iCloud، ومُسحت النسخة الموجودة على هذا الجهاز."
           }
         }
       }

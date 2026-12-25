@@ -9,6 +9,10 @@ enum AlertSettingsMirror {
         defaults.set(data, forKey: key)
     }
 
+    static func remove(from defaults: UserDefaults?) {
+        defaults?.removeObject(forKey: key)
+    }
+
     static func read(from defaults: UserDefaults) -> AlertSettings? {
         defaults.data(forKey: key).flatMap { try? JSONDecoder().decode(AlertSettings.self, from: $0) }
     }

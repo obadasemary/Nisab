@@ -31,6 +31,7 @@ final class SnapshotRepository {
     @ObservationIgnored let widgetPublisher: WidgetSnapshotPublisher?
     @ObservationIgnored private let now: @Sendable () -> Date
     @ObservationIgnored private var lastRequest = 0
+    @ObservationIgnored private var generation = 0
     @ObservationIgnored private var oldestAcceptedRequest = 0
     @ObservationIgnored private var lastAnsweredRequest = 0
 
@@ -71,7 +72,15 @@ final class SnapshotRepository {
     }
 
     func loadWidgetReading() async -> UsageSnapshot? {
-        await widgetPublisher?.savedReading()
+        let startGeneration = generation
+        await widgetPublisher?.finishPendingWork()
+        let reading = await widgetPublisher?.savedReading()
+        return generation == startGeneration ? reading : nil
+    }
+
+    func hasWidgetCopy() async -> Bool {
+        await widgetPublisher?.finishPendingWork()
+        return widgetPublisher?.hasFile ?? false
     }
 
     func useWidgetReading(_ reading: UsageSnapshot) {
@@ -156,21 +165,26 @@ final class SnapshotRepository {
 
     func clearCache() async {
         do {
-            try context.delete(model: CachedSnapshot.self)
-            try context.delete(model: CachedHeartbeat.self)
-            try context.delete(model: CachedProviderReading.self)
-            try context.save()
+            try forget()
         } catch {
             state = .error(error.localizedDescription)
             return
         }
+        await refresh()
+    }
+
+    func forget() throws {
+        try context.delete(model: CachedSnapshot.self)
+        try context.delete(model: CachedHeartbeat.self)
+        try context.delete(model: CachedProviderReading.self)
+        try context.save()
         oldestAcceptedRequest = lastRequest + 1
+        generation += 1
         snapshot = nil
         heartbeat = nil
         lastHealthyReadings = [:]
         state = .empty
         widgetPublisher?.remove()
-        await refresh()
     }
 
     private func upsert(_ fetched: UsageSnapshot) throws {

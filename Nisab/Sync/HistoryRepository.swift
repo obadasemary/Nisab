@@ -59,12 +59,12 @@ final class HistoryRepository {
     }
 
     func clearCache() {
-        do {
-            try context.delete(model: CachedHistory.self)
-            try context.save()
-        } catch {
-            return
-        }
+        try? forget()
+    }
+
+    func forget() throws {
+        try context.delete(model: CachedHistory.self)
+        try context.save()
         cacheGeneration += 1
         points = [:]
         lastFetchAt = nil

@@ -113,12 +113,15 @@ final class CostRepository {
 
     func clearCache() {
         do {
-            try context.delete(model: CachedCostHistory.self)
-            try context.save()
+            try forget()
         } catch {
             errorMessage = error.localizedDescription
-            return
         }
+    }
+
+    func forget() throws {
+        try context.delete(model: CachedCostHistory.self)
+        try context.save()
         cacheGeneration += 1
         histories = [:]
         lastFetchAt = nil

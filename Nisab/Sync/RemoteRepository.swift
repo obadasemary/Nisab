@@ -33,15 +33,19 @@ final class RemoteRepository {
     @ObservationIgnored private let store: (any RemoteStore)?
     @ObservationIgnored private let snapshots: SnapshotRepository
     @ObservationIgnored private let defaults: UserDefaults?
+    @ObservationIgnored private let deletions: DeletionLog?
     @ObservationIgnored private let now: @Sendable () -> Date
     @ObservationIgnored private let sleep: @Sendable (Duration) async throws -> Void
     @ObservationIgnored private let answerLimit: Duration
     @ObservationIgnored private var startSnapshotAt: Date?
+    @ObservationIgnored private var uploads: [UUID: Task<Void, any Error>] = [:]
+    @ObservationIgnored private var isPaused = false
 
     init(
         store: (any RemoteStore)?,
         snapshots: SnapshotRepository,
         defaults: UserDefaults?,
+        deletions: DeletionLog? = nil,
         answerLimit: Duration = .seconds(30),
         now: @escaping @Sendable () -> Date = RemoteRepository.steadyClock(),
         sleep: @escaping @Sendable (Duration) async throws -> Void = { try await Task.sleep(for: $0) }
@@ -49,6 +53,7 @@ final class RemoteRepository {
         self.store = store
         self.snapshots = snapshots
         self.defaults = defaults
+        self.deletions = deletions
         self.answerLimit = answerLimit
         self.now = now
         self.sleep = sleep
@@ -56,6 +61,7 @@ final class RemoteRepository {
     }
 
     var isWaiting: Bool { wait != nil }
+    var registeredDeviceID: String? { defaults.flatMap(DeviceRegistration.init(defaults:))?.id }
 
     func refresh() async {
         guard let store else { return }
@@ -64,7 +70,7 @@ final class RemoteRepository {
     }
 
     func syncNow() async {
-        guard let store, status != .asking, !isWaiting else { return }
+        guard let store, !isPaused, status != .asking, !isWaiting else { return }
         status = .asking
         startSnapshotAt = snapshots.snapshot?.generatedAt
         do {
@@ -80,7 +86,9 @@ final class RemoteRepository {
                 return
             }
             let request = RemoteRequest(id: UUID().uuidString, sentAt: now())
-            try await firstAnswer(within: answerLimit) { try await store.save(CloudRecords.record(request)) }
+            try await firstAnswer(within: answerLimit) {
+                try await self.upload { try await store.save(CloudRecords.record(request)) }
+            }
             wait = RemoteSyncWait(requestID: request.id, startedAt: now(), snapshotAt: startSnapshotAt, heartbeatAt: heartbeatAt)
         } catch {
             Self.log("Sync request", error)
@@ -106,12 +114,56 @@ final class RemoteRepository {
     func registerDevice(_ device: RemoteDevice?) async {
         guard let store, let defaults, let device else { return }
         let registration = DeviceRegistration(device)
-        guard registration.isDue(after: DeviceRegistration(defaults: defaults)) else { return }
+        guard registration.isDue(after: DeviceRegistration(defaults: defaults)), await allowsUploads(to: store) else { return }
         do {
-            try await store.save(CloudRecords.record(device))
-            registration.save(in: defaults)
+            try await upload {
+                try await store.save(CloudRecords.record(device))
+                registration.save(in: defaults)
+            }
         } catch {
             Self.log("Device record", error)
+        }
+    }
+
+    func pauseUploads() {
+        isPaused = true
+    }
+
+    func finishUploads() async {
+        for upload in uploads.values {
+            _ = await upload.result
+        }
+    }
+
+    func resumeUploads() {
+        isPaused = false
+    }
+
+    func forget() {
+        defaults?.removeObject(forKey: DeviceRegistration.key)
+        wait = nil
+        status = .idle
+        availability = .unknown
+    }
+
+    private func upload(_ save: @escaping @MainActor () async throws -> Void) async throws {
+        guard !isPaused else { throw CancellationError() }
+        let id = UUID()
+        let task = Task { try await save() }
+        uploads[id] = task
+        defer { uploads[id] = nil }
+        try await withTaskCancellationHandler {
+            try await task.value
+        } onCancel: {
+            task.cancel()
+        }
+    }
+
+    private func allowsUploads(to store: any RemoteStore) async -> Bool {
+        guard let deletions else { return true }
+        return await deletions.allowsUploads { [snapshots] in
+            guard snapshots.heartbeat != nil else { return false }
+            return (try? await store.fetch(recordName: CloudRecords.Heartbeat.recordName)) != nil
         }
     }
 

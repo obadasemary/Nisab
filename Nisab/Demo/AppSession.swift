@@ -14,6 +14,7 @@ struct AppSession {
     let permission: NotificationPermission
     let remote: RemoteRepository
     let sampleDate: Date?
+    var deletion: CloudDataDeletion?
 
     var accountStatus: SettingsAccountStatus {
         sampleDate == nil ? .live : .sample
@@ -21,21 +22,32 @@ struct AppSession {
 
     static func live(container: ModelContainer, defaults: UserDefaults) -> Self {
         let context = container.mainContext
+        let deletions = DeletionLog(defaults: defaults) {
+            try await firstAnswer(within: .seconds(15)) { try await CloudKitEraseStore.currentUser() }
+        }
         let alertStore = CloudKitAlertStore()
         let registrar = PushRegistrar(store: alertStore) { UIApplication.shared.registerForRemoteNotifications() }
         let repository = SnapshotRepository(
             store: CloudKitStore(), context: context, widgetPublisher: WidgetData.file.map { WidgetSnapshotPublisher(store: $0) }
         )
+        let costs = CostRepository(store: CloudKitStore(), context: context)
+        let history = HistoryRepository(store: CloudKitStore(), context: context)
+        let alerts = AlertsRepository(store: alertStore, context: context, defaults: defaults, deletions: deletions)
+        let remote = RemoteRepository(store: CloudKitRemoteStore(), snapshots: repository, defaults: defaults, deletions: deletions)
         return Self(
             container: container,
             repository: repository,
-            costs: CostRepository(store: CloudKitStore(), context: context),
-            history: HistoryRepository(store: CloudKitStore(), context: context),
-            alerts: AlertsRepository(store: alertStore, context: context, defaults: defaults),
+            costs: costs,
+            history: history,
+            alerts: alerts,
             budget: BudgetStore(defaults: defaults),
             permission: NotificationPermission(client: SystemNotificationCenter()) { await registrar.register() },
-            remote: RemoteRepository(store: CloudKitRemoteStore(), snapshots: repository, defaults: defaults),
-            sampleDate: nil
+            remote: remote,
+            sampleDate: nil,
+            deletion: CloudDataDeletion(
+                store: { CloudKitEraseStore(owner: $0) }, log: deletions, snapshots: repository, costs: costs, history: history,
+                alerts: alerts, remote: remote
+            )
         )
     }
 

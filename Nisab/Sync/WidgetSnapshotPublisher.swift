@@ -12,14 +12,19 @@ final class WidgetSnapshotPublisher {
     }
 
     private let store: SnapshotFileStore
+    private let read: @Sendable () async -> UsageSnapshot?
     private let reload: () -> Void
     private var pending: Task<Void, Never>?
     private var queuedWrites = 0
     private var paused = false
     private var deferred: UsageSnapshot?
 
-    init(store: SnapshotFileStore, reload: @escaping () -> Void = { WidgetCenter.shared.reloadTimelines(ofKind: WidgetData.kind) }) {
+    init(
+        store: SnapshotFileStore, read: (@Sendable () async -> UsageSnapshot?)? = nil,
+        reload: @escaping () -> Void = { WidgetCenter.shared.reloadTimelines(ofKind: WidgetData.kind) }
+    ) {
         self.store = store
+        self.read = read ?? { store.load() }
         self.reload = reload
     }
 
@@ -36,9 +41,11 @@ final class WidgetSnapshotPublisher {
         enqueue(.remove)
     }
 
+    var hasFile: Bool { store.exists }
+
     @concurrent nonisolated
     func savedReading() async -> UsageSnapshot? {
-        store.load()
+        await read()
     }
 
     func finishPendingWork() async {

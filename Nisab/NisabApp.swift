@@ -1,3 +1,4 @@
+import CloudKit
 import NisabCore
 import SwiftData
 import SwiftUI
@@ -56,15 +57,19 @@ struct NisabApp: App {
             }
             .task(id: scenePhase) {
                 guard scenePhase == .active else { return }
+                await live.deletion?.checkAccount()
                 await live.alerts.refresh()
             }
-            .task(id: scenePhase == .active && !demoMode.isOn) {
+            .task(id: registrationKey) {
                 guard scenePhase == .active, !demoMode.isOn else { return }
                 await live.remote.registerDevice(.current(now: .now))
             }
             .task(id: PermissionKey(isActive: scenePhase == .active, setupCompleted: setupProgress.setupCompleted && !demoMode.isOn)) {
                 guard scenePhase == .active else { return }
                 await live.permission.activate(setupCompleted: setupProgress.setupCompleted && !demoMode.isOn)
+            }
+            .onReceive(NotificationCenter.default.publisher(for: .CKAccountChanged).receive(on: RunLoop.main)) { _ in
+                Task { await live.deletion?.checkAccount() }
             }
             .onChange(of: scenePhase, initial: true) { _, phase in
                 guard phase == .active else { return }
@@ -108,6 +113,15 @@ struct NisabApp: App {
         .modelContainer(session.container)
     }
 
+    private var registrationKey: RegistrationKey {
+        let live = demoMode.live
+        return RegistrationKey(
+            isActive: scenePhase == .active && !demoMode.isOn,
+            hasHeartbeat: live.repository.heartbeat != nil,
+            uploadRound: live.deletion?.uploadRound
+        )
+    }
+
     private var reconcileKey: ReconcileKey {
         let repository = demoMode.live.repository
         let alerts = demoMode.live.alerts
@@ -126,6 +140,10 @@ struct NisabApp: App {
         let scheduler = appDelegate.scheduler
         let permission = demoMode.live.permission
         appDelegate.onRemoteRegistration = { permission.remoteRegistrationFailed = !$0 }
+        demoMode.live.deletion?.forgetOthers = { [setupProgress] in
+            setupProgress.reset()
+            await scheduler.forget()
+        }
         appDelegate.onAlertReceived = {
             async let snapshotRefresh = repository.refresh()
             async let alertsRefresh: Void = alerts.refresh()
@@ -159,6 +177,12 @@ struct NisabApp: App {
             fatalError("Could not open the local store: \(error)")
         }
     }
+}
+
+private struct RegistrationKey: Equatable {
+    let isActive: Bool
+    let hasHeartbeat: Bool
+    let uploadRound: Int?
 }
 
 private struct PermissionKey: Equatable {

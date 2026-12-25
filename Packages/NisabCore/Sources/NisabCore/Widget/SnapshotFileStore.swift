@@ -7,6 +7,8 @@ public struct SnapshotFileStore: Sendable {
         self.url = url
     }
 
+    public var exists: Bool { FileManager.default.fileExists(atPath: url.path) }
+
     public func load() -> UsageSnapshot? {
         guard let data = try? Data(contentsOf: url),
               let file = try? JSONDecoder().decode(StoredSnapshot.self, from: data),

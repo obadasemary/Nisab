@@ -40,6 +40,9 @@ struct SettingsView: View {
                 NotificationsSection()
                 budgetSection
                 dataSection
+                if let deletion = session.deletion {
+                    CloudDeletionSection(deletion: deletion, isClearing: isClearing)
+                }
                 aboutSection
             }
             .demoBar()
@@ -153,7 +156,7 @@ struct SettingsView: View {
             Button("Clear local cache", role: .destructive) {
                 Task { await clearCache() }
             }
-            .disabled(isClearing)
+            .disabled(isClearing || session.deletion?.state == .deleting)
         }
     }
 

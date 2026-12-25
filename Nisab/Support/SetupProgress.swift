@@ -27,4 +27,9 @@ final class SetupProgress {
         defaults.set(true, forKey: Self.key)
         setupCompleted = true
     }
+
+    func reset() {
+        defaults.removeObject(forKey: Self.key)
+        setupCompleted = false
+    }
 }
