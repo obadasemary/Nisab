@@ -25,9 +25,9 @@ struct PlacedScrollView<Content: View>: View {
             .onScrollGeometryChange(for: ScrollLayout.self) { ScrollLayout($0) } action: { _, _ in
                 scrollToPending(with: reader)
             }
-            .onScrollPhaseChange { _, phase, context in
+            .onScrollPhaseChange { oldPhase, phase, context in
                 if phase == .tracking || phase == .interacting { pending = nil }
-                guard phase == .idle else { return }
+                guard phase == .idle, oldPhase != .idle, pending == nil else { return }
                 save(scrolled: context.geometry.contentOffset.y + context.geometry.contentInsets.top)
             }
             .onAppear {

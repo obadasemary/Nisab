@@ -51,15 +51,24 @@ import UIKit
     @Test func detailsReturnToTheSectionThatWasAtTheTop() async throws {
         let screen = try ScreenHost { LimitsView() }
         defer { screen.close() }
+        let details = ScrollPlaces.Screen.details("codex")
+        let places = screen.router.places(in: .limits)
         screen.router.select("codex", in: .limits)
         try #require(await screen.waitUntil { screen.navigationControllers.first?.viewControllers.count == 2 })
-        screen.router.places(in: .limits).save("costStats", in: .details("codex"), isWide: false)
+        await screen.settle()
+        places.save("costStats", in: details, isWide: false)
+        await screen.settle()
+        #expect(places.section(in: details) == "costStats")
 
         await screen.resize(isWide: true)
-        #expect(await screen.waitUntil { (screen.detailDistanceFromTop ?? 0) > 50 }, "wide details: \(screen.detailState)")
+        let wide = await screen.farthestDetailDistance()
+        let wideState = "wide: farthest \(wide), saved \(places.section(in: details) ?? "nothing"), \(screen.detailState)"
 
         await screen.resize(isWide: false)
-        #expect(await screen.waitUntil { (screen.detailDistanceFromTop ?? 0) > 50 }, "narrow details: \(screen.detailState)")
+        let narrow = await screen.farthestDetailDistance()
+        let narrowState = "narrow: farthest \(narrow), saved \(places.section(in: details) ?? "nothing"), \(screen.detailState)"
+        let unread = [true, false].map { places.restore(in: details, isWide: $0) ?? "nothing" }
+        #expect(wide > 50 && narrow > 50, "\(wideState) | \(narrowState) | unread \(unread)")
 
         screen.router.openLimits(provider: "codex")
         await screen.settle()
@@ -125,6 +134,15 @@ private final class ScreenHost {
         navigationControllers.last?.topViewController?.view.flatMap(visibleScrollView).map(distanceFromTop)
     }
 
+    func farthestDetailDistance() async -> CGFloat {
+        var farthest: CGFloat = 0
+        _ = await waitUntil(attempts: 40) {
+            farthest = max(farthest, detailDistanceFromTop ?? 0)
+            return false
+        }
+        return min(farthest, detailDistanceFromTop ?? 0) > 50 ? farthest : -farthest
+    }
+
     var detailState: String {
         guard let view = navigationControllers.last?.topViewController?.view else { return "no page" }
         return Self.scrollViews(in: view)
@@ -155,8 +173,8 @@ private final class ScreenHost {
         try? await Task.sleep(for: .milliseconds(300))
     }
 
-    func waitUntil(_ condition: () -> Bool) async -> Bool {
-        for _ in 0..<100 {
+    func waitUntil(attempts: Int = 100, _ condition: () -> Bool) async -> Bool {
+        for _ in 0..<attempts {
             window.layoutIfNeeded()
             if condition() { return true }
             try? await Task.sleep(for: .milliseconds(50))
