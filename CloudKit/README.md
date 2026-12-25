@@ -18,6 +18,9 @@ The released apps use `iCloud.com.SamuraiStudios.Nisab`, which only the maintain
 | `Alert` | `alert-<key>` | `___recordID` queryable, `firedAt` queryable and sortable |
 | `AlertSettings` | `alert-settings` | `___recordID` queryable |
 | `AlertState` | `state-<key>` | `___recordID` queryable, `firedAt` queryable |
+| `RemoteRequest` | `remote-request-sync` | `___recordID` queryable |
+| `RemoteMac` | `remote-mac-<id>` | `___recordID` queryable, `updatedAt` queryable |
+| `RemoteDevice` | `remote-device-<id>` | `___recordID` queryable, `updatedAt` queryable |
 
 ## Management token (once per machine)
 
@@ -49,7 +52,7 @@ Do steps 1 and 2 again whenever `AlertSubscription.make()` changes, before you s
 xcrun cktool export-schema --team-id "$TEAM_ID" --container-id "$CONTAINER" --environment production
 ```
 
-The output lists `Snapshot`, `Heartbeat`, `CostHistory`, `SnapshotHistory`, `Alert`, `AlertSettings` and `AlertState`.
+The output lists `Snapshot`, `Heartbeat`, `CostHistory`, `SnapshotHistory`, `Alert`, `AlertSettings`, `AlertState`, `RemoteRequest`, `RemoteMac` and `RemoteDevice`. The normal sync works without the last three, but remote access does not.
 
 4. Open the TestFlight app and its Alerts tab. "Alerts can’t reach this device yet" means the subscription was not saved. No warning does not prove that a changed subscription was saved, because an older one also hides the warning. An alert that arrives in Arabic in the TestFlight app, with Nisab in Arabic, proves it.
 
