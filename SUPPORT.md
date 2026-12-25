@@ -18,7 +18,11 @@ You need iOS 26 or iPadOS 26, and macOS 15, or later.
 
 **The app doesn't find my Mac.** Check that both devices use the same iCloud account and that NisabBridge is open.
 
-**The numbers are old.** The Mac has to be awake and online. Click Sync Now in the NisabBridge menu.
+**The numbers are old.** The Mac has to be awake and online. Tap Sync Now on the Limits tab, or click Sync Now in the NisabBridge menu.
+
+**I don't see Sync Now in the app.** Update NisabBridge on your Mac, and turn on "Allow remote access from your iPhone or iPad" in its settings. Then pull to refresh on the Limits tab.
+
+**How do I stop a device from seeing my data?** Delete Nisab on it, or sign it out of iCloud. Removing it from the list in NisabBridge doesn't stop it.
 
 **One provider shows an error.** Open CodexBar on your Mac and check that provider there.
 
@@ -26,7 +30,7 @@ You need iOS 26 or iPadOS 26, and macOS 15, or later.
 
 **Can I try it without a Mac?** Yes. Tap "Try with sample data" on the first screen, or turn on Sample data in Nisab's settings.
 
-**How do I delete my data?** See the [privacy policy](PRIVACY.md#your-choices).
+**How do I delete my data?** See the [privacy policy](PRIVACY.md#delete-everything).
 
 Nisab is independent and not affiliated with OpenAI, Anthropic, Cursor or CodexBar. For a security problem, see [SECURITY.md](SECURITY.md).
 
@@ -52,7 +56,11 @@ Nisab is independent and not affiliated with OpenAI, Anthropic, Cursor or CodexB
 
 **التطبيق لا يعثر على جهاز Mac.** تأكد من أن الجهازين يستخدمان حساب iCloud نفسه وأن NisabBridge مفتوح.
 
-**الأرقام قديمة.** يجب أن يكون جهاز Mac متصلًا بالإنترنت وليس في وضع السكون. انقر «المزامنة الآن» (Sync Now) في قائمة NisabBridge.
+**الأرقام قديمة.** يجب أن يكون جهاز Mac متصلًا بالإنترنت وليس في وضع السكون. اضغط «المزامنة الآن» في تبويب «الحدود»، أو انقر «المزامنة الآن» (Sync Now) في قائمة NisabBridge.
+
+**لا أرى «المزامنة الآن» في التطبيق.** حدّث NisabBridge على جهاز Mac، وفعّل «السماح بالوصول عن بُعد من iPhone أو iPad» في إعداداته. ثم اسحب الشاشة إلى الأسفل في تبويب «الحدود» للتحديث.
+
+**كيف أمنع جهازًا من رؤية بياناتي؟** احذف Nisab منه، أو سجّل الخروج من iCloud عليه. إزالته من القائمة في NisabBridge لا تمنعه.
 
 **خدمة واحدة تعرض خطأ.** افتح CodexBar على جهاز Mac وتحقق من تلك الخدمة هناك.
 
@@ -60,7 +68,7 @@ Nisab is independent and not affiliated with OpenAI, Anthropic, Cursor or CodexB
 
 **هل يمكنني تجربته من دون جهاز Mac؟** نعم. اضغط «استخدام بيانات تجريبية» في أول شاشة، أو فعّل «بيانات تجريبية» في إعدادات Nisab.
 
-**كيف أحذف بياناتي؟** راجع [سياسة الخصوصية](PRIVACY.md#خياراتك).
+**كيف أحذف بياناتي؟** راجع [سياسة الخصوصية](PRIVACY.md#حذف-كل-البيانات).
 
 تطبيق Nisab مستقل، ولا يتبع OpenAI أو Anthropic أو Cursor أو CodexBar. للإبلاغ عن مشكلة أمنية، راجع [SECURITY.md](SECURITY.md).
 

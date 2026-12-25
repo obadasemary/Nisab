@@ -14,20 +14,33 @@ NisabBridge reads usage data that the CodexBar app produces on your Mac, and sav
 - **Cost:** spend and tokens by day and by model. Project names and folder paths are removed first.
 - **Alerts:** the alerts that were sent, and your alert settings.
 - **Your Mac:** its name, app versions, the last sync time and the last error, with email addresses removed.
+- **Remote access:** three small records, described below.
 
 The app keeps a copy on your iPhone or iPad so it works offline. Your monthly budget stays on that device.
 
 If CodexBar returns data that NisabBridge can't fully read, NisabBridge keeps that answer in a file on your Mac for about 30 days, to help find the problem. It can include your account email. It is never sent anywhere unless you send it yourself.
 
+### Remote access
+
+Sync Now in the app asks your Mac to sync through your private iCloud database. While remote access is on, NisabBridge looks there for a new request about every 30 seconds. A request can only ask for a sync.
+
+| Record | What it holds | Saved when |
+| --- | --- | --- |
+| Mac | Its name, a random ID, the NisabBridge version, whether remote access is on, the ID of the last request it took, and the time it was saved | NisabBridge starts, one of these changes, or a day has passed |
+| Device | The name iOS gives the app (usually just "iPhone" or "iPad"), the kind of device, its iOS or iPadOS version, the Nisab version, an ID Apple gives the app on that device, and the time it was saved | You open Nisab, at most about once an hour unless a version changes |
+| Sync request | A random ID and the time you asked | You tap Sync Now |
+
+The Mac and device records are saved even when remote access is off.
+
 ## How it is used
 
-Only to show your usage and to send you alerts. Nisab has no ads, no analytics and no tracking. Your data is not sold.
+Only to show your usage, to sync when you ask, and to send you alerts. Nisab has no ads, no analytics and no tracking. Your data is not sold.
 
 ## Who can see it
 
-You. The developer has no server and cannot read your private iCloud database. Apple stores it as part of iCloud, under [Apple's privacy policy](https://www.apple.com/legal/privacy/).
+You, on any iPhone, iPad or Mac that uses your iCloud account. The developer has no server and cannot read your private iCloud database. Apple stores it as part of iCloud, under [Apple's privacy policy](https://www.apple.com/legal/privacy/).
 
-NisabBridge contacts GitHub when you choose to install CodexBar or check for updates. The Privacy Policy and Support links in the app open GitHub in your browser. GitHub then sees an ordinary web request, under [its own privacy statement](https://docs.github.com/site-policy/privacy-policies/github-privacy-statement).
+NisabBridge contacts GitHub when you choose to install CodexBar or check for updates. Links in the app and in NisabBridge, such as Privacy Policy and Support, open GitHub in your browser. GitHub then sees an ordinary web request, under [its own privacy statement](https://docs.github.com/site-policy/privacy-policies/github-privacy-statement).
 
 CodexBar is a separate app by another developer. It connects to your AI providers under its own terms and theirs.
 
@@ -40,6 +53,8 @@ If you agree to share crash data with app developers in your device settings, or
 - Limits history: about 30 days.
 - Alerts: about 90 days.
 - Cost: up to 365 days, replaced at each sync.
+- Mac and device records for remote access: until they have not been updated for 90 days. A Mac never removes its own record.
+- Sync request: only the latest one is kept, until the next one replaces it or you delete it. Your Mac ignores a request older than 5 minutes.
 - Everything else: until it is replaced or you delete it.
 
 Old entries are removed while NisabBridge is running.
@@ -47,10 +62,22 @@ Old entries are removed while NisabBridge is running.
 ## Your choices
 
 - **Turn off notifications** in the Settings app at any time.
+- **Turn off remote access:** in the NisabBridge settings on your Mac, turn off "Allow remote access from your iPhone or iPad". That Mac stops looking for requests. It still syncs by itself, and your devices still show your data.
+- **Stop a device from reading your data:** delete Nisab on it, or sign it out of iCloud. "Remove from List" in the NisabBridge settings is not enough. It only deletes the device record: the device can still read your data, and it comes back to the list when Nisab is opened there.
 - **Stop syncing:** choose Quit Nisab Bridge in its menu on your Mac, and delete NisabBridge from Applications. It opens again at login if you only quit it.
-- **Delete the iCloud data:** stop syncing first. Then, on your iPhone, open Settings, tap your name, then iCloud, then Storage. Choose Nisab and delete its data.
-- **Delete the copy on a device:** delete the Nisab app, or use Clear local cache in its settings. The cache fills again while the iCloud data exists.
-- **Delete the files on your Mac:** delete the folder `NisabBridge` in `~/Library/Application Support`.
+- **Clear the copy on a device:** use Clear local cache in the app's settings. It fills again while the iCloud data exists.
+
+### Delete everything
+
+Follow this order, because NisabBridge and the app save new records when they are open.
+
+1. **Stop syncing** on every Mac that has NisabBridge, as above. This deletes no data.
+2. **Close Nisab** on every iPhone and iPad, and don't open it again.
+3. **Delete the iCloud data:** on your iPhone, open Settings, tap your name, then iCloud, then Storage (or Manage Account Storage). Choose Nisab and delete its data. This erases every record described on this page, for all your devices. It can't be undone.
+4. **Delete the Nisab app** from every iPhone and iPad. This erases the copy on that device, your monthly budget and the app's settings.
+5. **Delete the files on each Mac:** delete the folder `NisabBridge` in `~/Library/Application Support`, and the file `com.SamuraiStudios.NisabBridge.plist` in `~/Library/Preferences`. This erases the saved CodexBar answers, the readings kept there to work out alerts, the NisabBridge settings and the Mac's random ID.
+
+Backups you made of a device or a Mac, such as iCloud Backup or Time Machine, can still hold an older copy until you delete them.
 
 ## Children
 
@@ -80,20 +107,33 @@ Changes appear on this page with a new date. Questions: SUPPORT_EMAIL
 - **التكلفة:** التكلفة والتوكن حسب اليوم والنموذج، بعد حذف أسماء المشاريع ومسارات المجلدات.
 - **التنبيهات:** التنبيهات المُرسلة وإعداداتها.
 - **جهاز Mac:** اسمه وإصدارات التطبيقات ووقت آخر مزامنة وآخر خطأ، بعد حذف عناوين البريد الإلكتروني.
+- **الوصول عن بُعد:** ثلاثة سجلات صغيرة، موضّحة أدناه.
 
 يحتفظ التطبيق بنسخة على iPhone أو iPad ليعمل من دون إنترنت. وتبقى الميزانية الشهرية على ذلك الجهاز.
 
 إذا أرسل CodexBar بيانات لا يستطيع NisabBridge قراءتها كاملة، يحفظها في ملف على جهاز Mac لنحو 30 يومًا للمساعدة على معرفة السبب. قد يتضمن الملف بريد حسابك. لا يُرسل الملف إلى أي جهة إلا إذا أرسلته بنفسك.
 
+### الوصول عن بُعد
+
+يطلب زر «المزامنة الآن» في التطبيق من جهاز Mac أن يزامن، عبر قاعدة بياناتك الخاصة في iCloud. وما دام الوصول عن بُعد مفعّلًا، يبحث NisabBridge فيها عن طلب جديد كل 30 ثانية تقريبًا. لا يمكن للطلب أن يطلب شيئًا غير المزامنة.
+
+| السجل | ما يتضمنه | متى يُحفظ |
+| --- | --- | --- |
+| جهاز Mac | اسمه، ومعرّف عشوائي، وإصدار NisabBridge، وهل الوصول عن بُعد مفعّل، ومعرّف آخر طلب استلمه، ووقت الحفظ | عند فتح NisabBridge، أو تغيّر أي من هذه البيانات، أو مرور يوم |
+| جهاز iPhone أو iPad | الاسم الذي يعطيه iOS للتطبيق (غالبًا «iPhone» أو «iPad» فقط)، ونوع الجهاز، وإصدار iOS أو iPadOS، وإصدار Nisab، ومعرّف تعطيه Apple للتطبيق على ذلك الجهاز، ووقت الحفظ | عند فتح Nisab، مرة كل ساعة تقريبًا على الأكثر ما لم يتغيّر أحد الإصدارات |
+| طلب المزامنة | معرّف عشوائي ووقت الطلب | عند الضغط على «المزامنة الآن» |
+
+يُحفظ سجل جهاز Mac وسجل جهاز iPhone أو iPad حتى عند إيقاف الوصول عن بُعد.
+
 ## كيف تُستخدم البيانات
 
-لعرض استخدامك وإرسال التنبيهات إليك فقط. لا إعلانات في Nisab ولا أدوات تحليل ولا تتبّع، ولا تُباع بياناتك.
+لعرض استخدامك، والمزامنة عندما تطلبها، وإرسال التنبيهات إليك فقط. لا إعلانات في Nisab ولا أدوات تحليل ولا تتبّع، ولا تُباع بياناتك.
 
 ## من يستطيع رؤيتها
 
-أنت. ليس لدى المطوّر خادم، ولا يستطيع قراءة قاعدة بياناتك الخاصة في iCloud. تخزّنها Apple ضمن iCloud وفق [سياسة الخصوصية لدى Apple](https://www.apple.com/legal/privacy/).
+أنت، على أي جهاز iPhone أو iPad أو Mac يستخدم حسابك على iCloud. ليس لدى المطوّر خادم، ولا يستطيع قراءة قاعدة بياناتك الخاصة في iCloud. تخزّنها Apple ضمن iCloud وفق [سياسة الخصوصية لدى Apple](https://www.apple.com/legal/privacy/).
 
-يتصل NisabBridge بموقع GitHub عندما تختار تثبيت CodexBar أو البحث عن تحديثات، ويفتح رابطا سياسة الخصوصية والدعم في التطبيق موقع GitHub في المتصفح. يتلقى GitHub عندها طلب ويب عاديًا وفق [بيان الخصوصية الخاص به](https://docs.github.com/site-policy/privacy-policies/github-privacy-statement).
+يتصل NisabBridge بموقع GitHub عندما تختار تثبيت CodexBar أو البحث عن تحديثات، وتفتح الروابط في التطبيق وفي NisabBridge، مثل سياسة الخصوصية والدعم، موقع GitHub في المتصفح. يتلقى GitHub عندها طلب ويب عاديًا وفق [بيان الخصوصية الخاص به](https://docs.github.com/site-policy/privacy-policies/github-privacy-statement).
 
 CodexBar تطبيق منفصل لمطوّر آخر، ويتصل بخدمات الذكاء الاصطناعي وفق شروطه وشروطها.
 
@@ -106,6 +146,8 @@ CodexBar تطبيق منفصل لمطوّر آخر، ويتصل بخدمات ا�
 - سجل الحدود: نحو 30 يومًا.
 - التنبيهات: نحو 90 يومًا.
 - التكلفة: حتى 365 يومًا، وتُستبدل مع كل مزامنة.
+- سجلات أجهزة Mac وiPhone وiPad الخاصة بالوصول عن بُعد: حتى يمر 90 يومًا من دون تحديثها. ولا يحذف جهاز Mac سجله الخاص أبدًا.
+- طلب المزامنة: يُحفظ آخر طلب فقط، حتى يستبدله الطلب التالي أو تحذفه. ويتجاهل جهاز Mac أي طلب مضى عليه أكثر من 5 دقائق.
 - غير ذلك: حتى يُستبدل أو تحذفه.
 
 تُحذف البيانات القديمة أثناء عمل NisabBridge.
@@ -113,10 +155,22 @@ CodexBar تطبيق منفصل لمطوّر آخر، ويتصل بخدمات ا�
 ## خياراتك
 
 - **إيقاف الإشعارات** من تطبيق الإعدادات في أي وقت.
+- **إيقاف الوصول عن بُعد:** في إعدادات NisabBridge على جهاز Mac، أوقف «السماح بالوصول عن بُعد من iPhone أو iPad». يتوقف جهاز Mac هذا عن البحث عن الطلبات، لكنه يستمر في المزامنة من نفسه، وتظل أجهزتك تعرض بياناتك.
+- **منع جهاز من قراءة بياناتك:** احذف Nisab منه، أو سجّل الخروج من iCloud عليه. لا يكفي زر «إزالة من القائمة» في إعدادات NisabBridge، فهو يحذف سجل الجهاز فقط: يظل الجهاز قادرًا على قراءة بياناتك، ويعود إلى القائمة عند فتح Nisab عليه.
 - **إيقاف المزامنة:** اختر «إنهاء Nisab Bridge» (Quit Nisab Bridge) من قائمته على جهاز Mac، ثم احذف NisabBridge من مجلد التطبيقات، لأنه يُفتح مجددًا عند تسجيل الدخول إذا أنهيته فقط.
-- **حذف بيانات iCloud:** أوقف المزامنة أولًا. ثم افتح الإعدادات على iPhone، واضغط اسمك، ثم iCloud، ثم التخزين. اختر Nisab واحذف بياناته.
-- **حذف النسخة الموجودة على الجهاز:** احذف تطبيق Nisab، أو استخدم «مسح البيانات المؤقتة» في إعداداته. وتعود هذه البيانات ما دامت بيانات iCloud موجودة.
-- **حذف الملفات من جهاز Mac:** احذف المجلد `NisabBridge` من `~/Library/Application Support`.
+- **مسح النسخة الموجودة على الجهاز:** استخدم «مسح البيانات المؤقتة» في إعدادات التطبيق. وتعود هذه البيانات ما دامت بيانات iCloud موجودة.
+
+### حذف كل البيانات
+
+اتبع هذا الترتيب، لأن NisabBridge والتطبيق يحفظان سجلات جديدة عند فتحهما.
+
+1. **أوقف المزامنة** على كل جهاز Mac عليه NisabBridge، كما هو موضّح أعلاه. لا تحذف هذه الخطوة أي بيانات.
+2. **أغلق Nisab** على كل جهاز iPhone وiPad، ولا تفتحه مجددًا.
+3. **احذف بيانات iCloud:** على iPhone، افتح الإعدادات، واضغط اسمك، ثم iCloud، ثم التخزين (أو إدارة تخزين الحساب). اختر Nisab واحذف بياناته. تمسح هذه الخطوة كل السجلات المذكورة في هذه الصفحة، لجميع أجهزتك، ولا يمكن التراجع عنها.
+4. **احذف تطبيق Nisab** من كل جهاز iPhone وiPad. تمسح هذه الخطوة النسخة الموجودة على ذلك الجهاز والميزانية الشهرية وإعدادات التطبيق.
+5. **احذف الملفات من كل جهاز Mac:** احذف المجلد `NisabBridge` من `~/Library/Application Support`، والملف `com.SamuraiStudios.NisabBridge.plist` من `~/Library/Preferences`. تمسح هذه الخطوة بيانات CodexBar المحفوظة والقراءات المحفوظة لحساب التنبيهات وإعدادات NisabBridge والمعرّف العشوائي لجهاز Mac.
+
+قد تظل نسخة أقدم موجودة في النسخ الاحتياطية لأجهزتك، مثل نسخ iCloud الاحتياطي أو Time Machine، حتى تحذفها.
 
 ## الأطفال
 
