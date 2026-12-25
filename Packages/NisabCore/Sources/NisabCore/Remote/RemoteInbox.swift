@@ -27,6 +27,7 @@ public actor RemoteInbox {
     private let store: any RemoteStore
     private let handled: any HandledRequestStorage
     private let now: @Sendable () -> Date
+    private var lastCheck: Task<String?, any Error>?
 
     public init(store: any RemoteStore, handled: any HandledRequestStorage, now: @escaping @Sendable () -> Date = Date.init) {
         self.store = store
@@ -35,6 +36,16 @@ public actor RemoteInbox {
     }
 
     public func takeNewRequest() async throws -> String? {
+        let previous = lastCheck
+        let check = Task {
+            _ = await previous?.result
+            return try await fetchNewRequest()
+        }
+        lastCheck = check
+        return try await check.value
+    }
+
+    private func fetchNewRequest() async throws -> String? {
         guard let record = try await store.fetch(recordName: CloudRecords.RemoteRequest.syncRecordName) else { return nil }
         let request = try CloudRecords.remoteRequest(from: record)
         guard request.id != handled.load() else { return nil }
