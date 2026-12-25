@@ -62,9 +62,9 @@ struct DeletionRig {
         app = makeApp()
     }
 
-    func makeApp() -> App {
+    func makeApp(readWidget: (@Sendable () async -> UsageSnapshot?)? = nil) -> App {
         let context = container.mainContext
-        let publisher = WidgetSnapshotPublisher(store: widgetFile, reload: {})
+        let publisher = WidgetSnapshotPublisher(store: widgetFile, read: readWidget, reload: {})
         let snapshots = SnapshotRepository(store: cloud, context: context, now: { t0 }, widgetPublisher: publisher)
         let costs = CostRepository(store: cloud, context: context, now: { t0 })
         let history = HistoryRepository(store: cloud, context: context, now: { t0 })

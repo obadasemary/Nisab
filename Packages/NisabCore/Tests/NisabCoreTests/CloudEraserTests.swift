@@ -80,10 +80,19 @@ struct CloudEraserTests {
     @Test func waitsWhenICloudIsBusyAndCarriesOn() async throws {
         store.seed(CloudRecords.Alert.type, ["alert-1"])
         store.failListsOnce(with: Self.busy(2))
-        store.failDeletes([Self.busy(3), Self.busy(120)])
+        store.failDeletes([Self.busy(3), Self.busy(90)])
         try await eraser.erase(eraser.recordNames())
         #expect(store.names.isEmpty)
-        #expect(waits.all == [.seconds(2), .seconds(3), .seconds(30)])
+        #expect(waits.all == [.seconds(2), .seconds(3), .seconds(90)])
+    }
+
+    @Test func neverTriesBeforeICloudAllows() async throws {
+        store.seed(CloudRecords.Alert.type, ["alert-1"])
+        let names = try await eraser.recordNames()
+        store.failDeletes([Self.busy(600)])
+        await #expect(throws: CKError.self) { try await eraser.erase(names) }
+        #expect(store.deleteCalls.count == 1)
+        #expect(waits.all.isEmpty)
     }
 
     @Test func givesUpWhenICloudStaysBusy() async throws {
@@ -167,8 +176,10 @@ struct CloudEraserTests {
         store.republish(CloudRecords.Alert.type, "alert-2")
         store.refuse(["alert-2"])
         store.listOnlyOnce("alert-2")
-        await #expect(throws: CKError.self) { try await eraser.erase(names) }
+        let found = Log<[String]>()
+        await #expect(throws: CKError.self) { try await eraser.erase(names, found: { found.add($0) }) }
         #expect(store.names == ["alert-2"])
+        #expect(found.all.first == ["alert-2"])
     }
 
     @Test func nothingToDeleteIsASuccess() async throws {

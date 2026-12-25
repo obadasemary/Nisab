@@ -10,6 +10,7 @@ final class FakeEraseStore: CloudEraseStore {
         var listFailure: (any Error)?
         var deleteFailure: (any Error)?
         var republishes = false
+        var refused: Set<String> = []
         var hidesFromLists = false
         var held = false
         var waiting: [CheckedContinuation<Void, Never>] = []
@@ -28,6 +29,8 @@ final class FakeEraseStore: CloudEraseStore {
 
     func failLists(with error: (any Error)?) { state.withLock { $0.listFailure = error } }
     func failDeletes(with error: (any Error)?) { state.withLock { $0.deleteFailure = error } }
+    func refuse(_ names: Set<String>) { state.withLock { $0.refused = names } }
+    func add(_ name: String) { state.withLock { _ = $0.names.insert(name) } }
     func hideFromLists() { state.withLock { $0.hidesFromLists = true } }
     func keepRepublishing() { state.withLock { $0.republishes = true } }
     func holdDeletes() { state.withLock { $0.held = true } }
@@ -63,8 +66,9 @@ final class FakeEraseStore: CloudEraseStore {
         }
         try state.withLock { s in
             if let error = s.deleteFailure { throw error }
-            s.deleted += names
-            if !s.republishes { s.names.subtract(names) }
+            s.deleted += names.filter { !s.refused.contains($0) }
+            if !s.republishes { s.names.subtract(Set(names).subtracting(s.refused)) }
+            if !s.refused.isDisjoint(with: names) { throw CKError(.serverRejectedRequest) }
         }
     }
 }

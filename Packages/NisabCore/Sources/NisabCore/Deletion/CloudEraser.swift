@@ -24,7 +24,7 @@ public struct CloudEraser: Sendable {
     private static let passes = 3
     private static let batchSize = 100
     private static let attempts = 5
-    private static let longestWait = 30.0
+    private static let longestWait = 120.0
 
     private let store: any CloudEraseStore
     private let knownNames: Set<String>
@@ -58,8 +58,10 @@ public struct CloudEraser: Sendable {
         return try await retrying { try await store.existingRecordNames(among: candidates) }.sorted()
     }
 
-    /// Returns only after a check finds no record left.
-    public func erase(_ names: [String], progress: @Sendable (Double) async -> Void = { _ in }) async throws {
+    /// Returns only after a check finds no record left. `found` gets the names each check still finds.
+    public func erase(
+        _ names: [String], progress: @Sendable (Double) async -> Void = { _ in }, found: @Sendable ([String]) async -> Void = { _ in }
+    ) async throws {
         var remaining = names
         var seen = Set(names)
         var failure: (any Error)?
@@ -77,8 +79,9 @@ public struct CloudEraser: Sendable {
                 }
             }
             remaining = try await existing(andAlso: seen)
-            seen.formUnion(remaining)
             if remaining.isEmpty { return }
+            seen.formUnion(remaining)
+            await found(remaining)
         }
         throw failure ?? CloudEraseError.recordsLeft
     }
@@ -88,8 +91,8 @@ public struct CloudEraser: Sendable {
             do {
                 return try await work()
             } catch let error as CKError {
-                guard !Self.stopsEverything(error), let wait = error.retryAfterSeconds else { throw error }
-                try await sleep(.seconds(min(wait, Self.longestWait)))
+                guard !Self.stopsEverything(error), let wait = error.retryAfterSeconds, wait <= Self.longestWait else { throw error }
+                try await sleep(.seconds(wait))
             }
         }
         return try await work()

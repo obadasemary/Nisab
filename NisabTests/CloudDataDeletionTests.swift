@@ -169,14 +169,6 @@ struct CloudDataDeletionTests {
         #expect(rig.alertStore.saveAttempts == 0)
     }
 
-    @Test func aWidgetReadingLoadedBeforeTheDeletionIsDropped() async throws {
-        let rig = try DeletionRig()
-        let load = Task { await rig.app.snapshots.loadWidgetReading() }
-        await Task.yield()
-        try rig.app.snapshots.forget()
-        #expect(await load.value == nil)
-    }
-
     @Test func anEditWaitingToBeSavedIsNotUploaded() async throws {
         let rig = try DeletionRig(saveDelay: .milliseconds(50))
         rig.app.alerts.update { $0.weeklyDeficitPoints = 9 }

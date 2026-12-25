@@ -33,6 +33,7 @@ final class CloudDataDeletion {
         }
     }
 
+    static let foundNamesKey = "cloudDataDeletionNames"
     private static let logger = Logger(subsystem: "com.SamuraiStudios.Nisab", category: "deletion")
 
     private(set) var state: State
@@ -88,9 +89,11 @@ final class CloudDataDeletion {
             let eraser = CloudEraser(store: store, knownNames: knownNames())
             let names = try await eraser.recordNames()
             try alerts.forgetSettings()
+            remember(names)
             Mark.started.save(in: defaults)
-            try await eraser.erase(names) { [weak self] in await self?.show($0) }
+            try await eraser.erase(names, progress: { [weak self] in await self?.show($0) }, found: { [weak self] in await self?.remember($0) })
             try await forgetCopies()
+            defaults.removeObject(forKey: Self.foundNamesKey)
             Mark.finished.save(in: defaults)
             return .deleted
         } catch CloudEraseError.recordsLeft {
@@ -106,10 +109,19 @@ final class CloudDataDeletion {
         self.progress = progress
     }
 
+    private func remember(_ names: [String]) {
+        defaults.set(rememberedNames.union(names).sorted(), forKey: Self.foundNamesKey)
+    }
+
+    private var rememberedNames: Set<String> {
+        Set(defaults.stringArray(forKey: Self.foundNamesKey) ?? [])
+    }
+
     private func knownNames() -> Set<String> {
         let devices = [DeviceRegistration(defaults: defaults)?.id, UIDevice.current.identifierForVendor?.uuidString].compactMap(\.self)
         let alertKeys = alerts.days.flatMap(\.events).map(\.key)
-        return Set(devices.map { CloudRecords.RemoteDevice.prefix + $0 })
+        return rememberedNames
+            .union(devices.map { CloudRecords.RemoteDevice.prefix + $0 })
             .union(costs.histories.keys.map { CloudRecords.CostHistory.recordName(provider: $0) })
             .union(alertKeys.flatMap { [CloudRecords.Alert.prefix + $0, CloudRecords.AlertState.prefix + $0] })
     }
@@ -120,7 +132,7 @@ final class CloudDataDeletion {
         try history.forget()
         try alerts.forgetHistory()
         remote.forget()
-        await snapshots.widgetPublisher?.finishPendingWork()
         await forgetOthers?()
+        guard await snapshots.loadWidgetReading() == nil else { throw CocoaError(.fileWriteUnknown) }
     }
 }

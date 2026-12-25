@@ -58,7 +58,7 @@ struct NisabApp: App {
                 guard scenePhase == .active else { return }
                 await live.alerts.refresh()
             }
-            .task(id: RegistrationKey(isActive: scenePhase == .active && !demoMode.isOn, hasHeartbeat: live.repository.heartbeat != nil)) {
+            .task(id: registrationKey) {
                 guard scenePhase == .active, !demoMode.isOn else { return }
                 await live.remote.registerDevice(.current(now: .now))
             }
@@ -106,6 +106,15 @@ struct NisabApp: App {
         .environment(session.permission)
         .environment(session.remote)
         .modelContainer(session.container)
+    }
+
+    private var registrationKey: RegistrationKey {
+        let live = demoMode.live
+        return RegistrationKey(
+            isActive: scenePhase == .active && !demoMode.isOn,
+            hasHeartbeat: live.repository.heartbeat != nil,
+            isDeleting: live.deletion?.state == .deleting
+        )
     }
 
     private var reconcileKey: ReconcileKey {
@@ -168,6 +177,7 @@ struct NisabApp: App {
 private struct RegistrationKey: Equatable {
     let isActive: Bool
     let hasHeartbeat: Bool
+    let isDeleting: Bool
 }
 
 private struct PermissionKey: Equatable {

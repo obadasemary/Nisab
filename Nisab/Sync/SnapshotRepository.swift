@@ -73,6 +73,7 @@ final class SnapshotRepository {
 
     func loadWidgetReading() async -> UsageSnapshot? {
         let startGeneration = generation
+        await widgetPublisher?.finishPendingWork()
         let reading = await widgetPublisher?.savedReading()
         return generation == startGeneration ? reading : nil
     }
