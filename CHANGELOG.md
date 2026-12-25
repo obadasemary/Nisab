@@ -2,6 +2,15 @@
 
 All notable changes to Nisab are documented in this file. Each section is a TestFlight build, newest first. A heading is `<version>.<build>`: `## 0.1.1` is version 0.1, build 1. Builds made before this repository was public have no tag here.
 
+## 0.1.13
+- Sync Now on the Limits tab asks your Mac for new numbers from your iPhone or iPad, while the Mac is awake and online. It needs NisabBridge 0.1.13.
+- When the Mac doesn't answer or takes too long, Sync Now stops waiting and says so.
+- Settings can delete your Nisab data from iCloud, for all your devices. Quit NisabBridge and delete Nisab on your other devices first, or they can upload again.
+- NisabBridge lists the iPhones and iPads that opened Nisab, and has a switch that stops them from asking the Mac to sync.
+- NisabBridge is available in Arabic.
+- Settings has links to the privacy policy and support.
+- You can share an image of the sample data. It is marked as a sample.
+
 ## 0.1.12
 - The first build made from the public repository. The app works the same as in build 11.
 
