@@ -66,7 +66,7 @@ This only checks that it compiles. To run the helper, sign it with your own team
 
 ## Adding a language
 
-Open an issue first. These steps use Brazilian Portuguese, `pt-BR`. Nisab saves only the language code, without the script or region, so a language that needs them, such as Brazilian Portuguese or Simplified Chinese, first needs a change in `SavedLanguage`.
+Open an issue first. These steps use Brazilian Portuguese, `pt-BR`. Use the code that the string catalogs use, with the script or region if the language needs one, such as `zh-Hans`. Nisab saves and compares the whole code.
 
 1. Add the language to `LANGUAGES` in `Scripts/translations.py`, with its plural forms from [CLDR](https://www.unicode.org/cldr/charts/latest/supplemental/language_plural_rules.html) and a number that uses each form.
 2. Add `pt-BR` to `knownRegions` in `Nisab.xcodeproj/project.pbxproj` and to `CFBundleLocalizations` in `NisabNotificationService/Info.plist`. Without the second one, alerts stay in English.

@@ -59,6 +59,41 @@ struct SavedLanguageTests {
         #expect(Self.language(in: nil, bundleLanguage: bundleLanguage) == bundleLanguage)
     }
 
+    @Test(arguments: ["en", "ar", "es", "fr", "tr", "de"])
+    func plainLanguagesAreSavedAndReadAsBefore(_ code: String) throws {
+        try Self.withDefaults { defaults in
+            SavedLanguage.save(choice: "\(code)-US", resolved: code, in: defaults)
+            #expect(defaults.string(forKey: SavedLanguage.key) == code)
+            #expect(Self.language(in: defaults, bundleLanguage: "en") == code)
+        }
+        try Self.withDefaults { defaults in
+            defaults.set(code, forKey: SavedLanguage.key)
+            #expect(Self.language(in: defaults, bundleLanguage: "en") == code)
+        }
+    }
+
+    @Test(arguments: [("pt-BR", "pt-BR"), ("pt-PT", "pt-PT"), ("zh-Hans", "zh-Hans"), ("zh-Hant", "zh-Hant"), ("zh-Hans-CN", "zh-Hans"), ("ar-EG", "ar")])
+    func savesTheTranslationWithItsScriptAndRegion(_ resolved: String, _ saved: String) throws {
+        let translations = ["en", "ar", "pt-BR", "pt-PT", "zh-Hans", "zh-Hant"]
+        try Self.withDefaults { defaults in
+            SavedLanguage.save(choice: resolved, resolved: resolved, translations: translations, in: defaults)
+            #expect(defaults.string(forKey: SavedLanguage.key) == saved)
+        }
+    }
+
+    @Test(arguments: [
+        ("zh-Hans", "en_TW", "Hans"), ("zh-Hans", "zh_Hant_TW", "Hans"), ("zh-Hant", "en_US", "Hant"), ("zh-Hant", "zh_Hans_CN", "Hant"),
+    ])
+    func savedScriptWinsOverTheDevices(_ language: String, _ device: String, _ script: String) throws {
+        let base = Locale(identifier: device)
+        try Self.withDefaults { defaults in
+            SavedLanguage.save(choice: language, resolved: language, translations: ["en", "zh-Hans", "zh-Hant"], in: defaults)
+            let locale = SavedLanguage.locale(in: defaults, bundleLanguage: "en", base: base)
+            #expect(locale.language.script?.identifier == script)
+            #expect(locale.region == base.region)
+        }
+    }
+
     @Test func noLanguageAtAllIsEnglish() {
         #expect(Self.language(in: nil, bundleLanguage: nil) == "en")
     }
