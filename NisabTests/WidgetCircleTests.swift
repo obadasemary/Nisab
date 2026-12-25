@@ -27,7 +27,7 @@ struct WidgetCircleTests {
         }
     }
 
-    @Test(arguments: translations, [Sample.noUsage, .unavailable, .noData, .oldReading])
+    @Test(arguments: translations, [Sample.noUsage, .unavailable, .noData, .oldReading, .longCountdown])
     func translatedTextStaysClearOfTheRing(language: String, sample: Sample) throws {
         let image = try render(sample.content(), language: language)
         let whole = CGRect(x: 0, y: 0, width: image.width, height: image.height)
@@ -46,15 +46,17 @@ struct WidgetCircleTests {
     }
 
     enum Sample {
-        case noUsage, unavailable, noData, oldReading
+        case noUsage, unavailable, noData, oldReading, longCountdown
 
         @MainActor func content() throws -> WidgetContent {
             let now = WidgetTestData.now
+            let reset = ISO8601DateFormatter().string(from: now.addingTimeInterval(86_340))
             return switch self {
             case .noUsage: try WidgetCircleTests.content(usage: "{}")
             case .unavailable: try WidgetCircleTests.content(usage: "{}", selected: ["gemini"])
             case .noData: WidgetContent(snapshot: nil, now: now)
             case .oldReading: try WidgetCircleTests.content(usage: #"{"primary":{"usedPercent":0}}"#, at: now.addingTimeInterval(-86_400))
+            case .longCountdown: try WidgetCircleTests.content(usage: #"{"primary":{"usedPercent":0,"resetsAt":"\#(reset)"}}"#)
             }
         }
     }
