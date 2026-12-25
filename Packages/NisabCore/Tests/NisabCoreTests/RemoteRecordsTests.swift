@@ -3,6 +3,12 @@ import Foundation
 import Testing
 @testable import NisabCore
 
+private final class SavedRecord: CKRecord, @unchecked Sendable {
+    static let savedAt = Date(timeIntervalSince1970: 1_793_210_400)
+
+    override var modificationDate: Date? { Self.savedAt }
+}
+
 struct RemoteRecordsTests {
     private let date = Date(timeIntervalSince1970: 1_793_214_000)
 
@@ -58,6 +64,23 @@ struct RemoteRecordsTests {
     @Test func everyRequestUsesTheSameRecord() {
         let names = ["1", "2"].map { CloudRecords.record(RemoteRequest(id: $0, sentAt: date)).recordID.recordName }
         #expect(names == ["remote-request-sync", "remote-request-sync"])
+    }
+
+    @Test func requestAgeIgnoresThePhoneClock() throws {
+        let record = SavedRecord(recordType: "RemoteRequest", recordID: CKRecord.ID(recordName: "remote-request-sync"))
+        record["requestID"] = "r1"
+        record["requestedAt"] = date
+        #expect(try CloudRecords.remoteRequest(from: record).sentAt == SavedRecord.savedAt)
+    }
+
+    @Test func newestFirstSkipsUnreadableRecords() {
+        let records = [("old", -60.0), ("broken", 0), ("new", -30)].map { id, age in
+            CloudRecords.record(RemoteDevice(
+                id: id, name: "iPhone", model: "iPhone", system: "iOS 26.3", appVersion: "1", updatedAt: date.addingTimeInterval(age)
+            ))
+        }
+        records[1]["updatedAt"] = nil
+        #expect(RemoteDevice.newestFirst(records).map(\.id) == ["new", "old"])
     }
 
     @Test(arguments: ["requestID", "requestedAt"]) func requestMissingFieldIsReported(field: String) {

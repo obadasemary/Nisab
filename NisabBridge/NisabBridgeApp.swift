@@ -26,6 +26,7 @@ struct NisabBridgeApp: App {
     @AppStorage("showMenuBarItem") private var showMenuBarItem = true
     @State private var model: BridgeModel
     @State private var setup: SetupModel
+    @State private var remote: RemoteAccessModel
     @State private var showsChecklist: Bool
     @State private var updates = BridgeUpdates()
     private let presentSetupAtLaunch: Bool
@@ -35,6 +36,7 @@ struct NisabBridgeApp: App {
     init() {
         CoreStrings.load()
         let model = BridgeModel()
+        let remote = RemoteAccessModel(bridge: model)
         let defaults = UserDefaults.standard
         let stored = defaults.object(forKey: "setupCompleted") as? Bool
         let completed = MacSetupInputs.setupCompleted(stored: stored) {
@@ -53,10 +55,12 @@ struct NisabBridgeApp: App {
         if inApplications {
             Self.updateLoginItem(defaults.object(forKey: Self.openAtLoginKey) as? Bool ?? true, model: model)
             model.start()
+            remote.start()
         }
         presentSetupAtLaunch = !completed || !inApplications
         _showsChecklist = State(initialValue: presentSetupAtLaunch)
         _model = State(initialValue: model)
+        _remote = State(initialValue: remote)
         _setup = State(initialValue: SetupModel(bridge: model, relocator: relocator, inApplications: inApplications, completed: completed))
     }
 
@@ -79,7 +83,7 @@ struct NisabBridgeApp: App {
         return Window("Nisab Bridge", id: Self.statusWindowID) {
             windowContent.displayLanguage()
         }
-        .defaultSize(width: 480, height: 355)
+        .defaultSize(width: 480, height: 520)
         .windowResizability(.contentMinSize)
         .restorationBehavior(.disabled)
         .defaultLaunchBehavior(presentSetupAtLaunch ? .presented : .suppressed)
@@ -91,7 +95,7 @@ struct NisabBridgeApp: App {
                 setupWindow
             } else {
                 BridgeSettings(
-                    model: model, updates: updates, showMenuBarItem: $showMenuBarItem,
+                    model: model, updates: updates, remote: remote, showMenuBarItem: $showMenuBarItem,
                     showSetup: { showsChecklist = true }
                 )
             }

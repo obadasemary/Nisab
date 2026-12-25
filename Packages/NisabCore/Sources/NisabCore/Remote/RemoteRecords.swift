@@ -47,6 +47,12 @@ public struct RemoteDevice: Sendable, Equatable, Identifiable {
     }
 }
 
+extension RemoteDevice {
+    public static func newestFirst(_ records: [CKRecord]) -> [RemoteDevice] {
+        records.compactMap { try? CloudRecords.remoteDevice(from: $0) }.sorted { $0.updatedAt > $1.updatedAt }
+    }
+}
+
 extension CloudRecords {
     private static let syncCommand = "sync"
 

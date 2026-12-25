@@ -1,6 +1,36 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "A device shows up after Nisab is opened on it. Older versions of Nisab have to be updated first." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يظهر الجهاز بعد فتح Nisab عليه. يجب تحديث الإصدارات الأقدم من Nisab أولًا."
+          }
+        }
+      }
+    },
+    "Add an iPhone or iPad…" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إضافة iPhone أو iPad…"
+          }
+        }
+      }
+    },
+    "Allow remote access from your iPhone or iPad" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "السماح بالوصول عن بُعد من iPhone أو iPad"
+          }
+        }
+      }
+    },
     "CLI path" : {
       "localizations" : {
         "ar" : {
@@ -71,6 +101,26 @@
         }
       }
     },
+    "Couldn’t load the devices" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تعذّر تحميل الأجهزة"
+          }
+        }
+      }
+    },
+    "Couldn’t remove the device" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تعذّرت إزالة الجهاز"
+          }
+        }
+      }
+    },
     "Details" : {
       "localizations" : {
         "ar" : {
@@ -97,6 +147,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "الوصول الكامل إلى القرص"
+          }
+        }
+      }
+    },
+    "How to get Nisab" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "كيفية الحصول على Nisab"
+          }
+        }
+      }
+    },
+    "Install Nisab on it." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ثبّت Nisab عليه."
           }
         }
       }
@@ -137,6 +207,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "آخر خطأ"
+          }
+        }
+      }
+    },
+    "Last opened %@" : {
+      "comment" : "Mac settings: when Nisab was last opened on a device, such as 5 minutes ago or yesterday",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "آخر فتح %@"
           }
         }
       }
@@ -205,6 +286,16 @@
         }
       }
     },
+    "No paired devices" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا توجد أجهزة مقترنة"
+          }
+        }
+      }
+    },
     "None" : {
       "localizations" : {
         "ar" : {
@@ -241,6 +332,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "حسنًا"
+          }
+        }
+      }
+    },
+    "Open Nisab. It finds this Mac by itself." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "افتح Nisab، وسيعثر على جهاز Mac هذا تلقائيًا."
           }
         }
       }
@@ -285,6 +386,16 @@
         }
       }
     },
+    "Remove from List" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إزالة من القائمة"
+          }
+        }
+      }
+    },
     "Settings…" : {
       "localizations" : {
         "ar" : {
@@ -321,6 +432,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "الإظهار في شريط القوائم"
+          }
+        }
+      }
+    },
+    "Sign in to the same iCloud account as this Mac." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سجّل الدخول إلى حساب iCloud نفسه المستخدم على جهاز Mac هذا."
           }
         }
       }
@@ -366,6 +487,36 @@
         }
       }
     },
+    "These devices opened Nisab with your iCloud account. Removing one only clears it from this list. It can still read your data, and it comes back when Nisab is opened there. To stop it, sign out of iCloud or delete Nisab on that device." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "فتحت هذه الأجهزة Nisab بحسابك على iCloud. إزالة جهاز تمسحه من هذه القائمة فقط. يظل قادرًا على قراءة بياناتك، ويعود إلى القائمة عند فتح Nisab عليه. لإيقافه، سجّل الخروج من iCloud أو احذف Nisab على ذلك الجهاز."
+          }
+        }
+      }
+    },
+    "They can ask this Mac to sync, and nothing else." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يمكنهما طلب المزامنة من جهاز Mac هذا، ولا شيء غير ذلك."
+          }
+        }
+      }
+    },
+    "Try Again" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إعادة المحاولة"
+          }
+        }
+      }
+    },
     "Version" : {
       "localizations" : {
         "ar" : {
@@ -393,6 +544,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "لديك أحدث إصدار"
+          }
+        }
+      }
+    },
+    "iPhone and iPad" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أجهزة iPhone وiPad"
           }
         }
       }

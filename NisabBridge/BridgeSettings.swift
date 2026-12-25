@@ -6,6 +6,7 @@ struct BridgeSettings: View {
     @AppStorage(NisabBridgeApp.openAtLoginKey) private var openAtLogin = true
     let model: BridgeModel
     let updates: BridgeUpdates
+    let remote: RemoteAccessModel
     @Binding var showMenuBarItem: Bool
     let showSetup: () -> Void
 
@@ -22,6 +23,7 @@ struct BridgeSettings: View {
                 Toggle("Show in menu bar", isOn: $showMenuBarItem)
                     .toggleStyle(.switch)
             }
+            RemoteAccessSection(model: remote)
             Section {
                 LabeledContent("Full Disk Access") {
                     Button("Open Settings") {
@@ -53,6 +55,10 @@ struct BridgeSettings: View {
         }
         .formStyle(.grouped)
         .frame(minWidth: 480, minHeight: 355)
+        .onAppear(perform: remote.settingsOpened)
+        .onReceive(NotificationCenter.default.publisher(for: NSWindow.didBecomeKeyNotification)) { _ in
+            Task { await remote.loadDevices() }
+        }
     }
 
     private var lastSync: Text {

@@ -16,7 +16,7 @@ public actor RemoteMacPublisher {
 
     private static let day: TimeInterval = 86_400
     private static let retryInterval: TimeInterval = 300
-    private static let retention: TimeInterval = 90 * day
+    public static let retention: TimeInterval = 90 * day
 
     private let store: any RemoteStore
     private let id: String
