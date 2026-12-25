@@ -3,8 +3,6 @@ import SwiftUI
 
 struct ShareToolbarButton: View {
     @Environment(DemoMode.self) private var demoMode
-    @Environment(SnapshotRepository.self) private var repository
-    @Environment(CostRepository.self) private var costs
     @Environment(CostPreferences.self) private var preferences
 
     let colorScheme: ColorScheme
@@ -20,18 +18,17 @@ struct ShareToolbarButton: View {
         )
     }
 
-    var body: some View {
-        if !demoMode.isOn {
-            liveButton
-        }
+    @MainActor
+    static func shareImage(session: AppSession, date: Date, range: CostRange, colorScheme: ColorScheme) -> ShareImage? {
+        shareSnapshot(snapshot: session.repository.snapshot, costs: session.costs, now: session.sampleDate ?? date, range: range)
+            .map { ShareImage(snapshot: $0, colorScheme: colorScheme, isSample: session.sampleDate != nil) }
     }
 
-    @ViewBuilder
-    private var liveButton: some View {
-        if let snapshot = Self.shareSnapshot(snapshot: repository.snapshot, costs: costs, now: .now, range: preferences.range) {
+    var body: some View {
+        if let image = Self.shareImage(session: demoMode.activeSession, date: .now, range: preferences.range, colorScheme: colorScheme) {
             ShareLink(
-                item: ShareImage(snapshot: snapshot, colorScheme: colorScheme),
-                preview: SharePreview(snapshot.previewTitle, image: Image(systemName: "chart.bar.fill"))
+                item: image,
+                preview: SharePreview(image.previewTitle, image: Image(systemName: "chart.bar.fill"))
             ) {
                 Label("Share", systemImage: "square.and.arrow.up")
             }

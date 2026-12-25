@@ -1164,6 +1164,16 @@
         }
       }
     },
+    "Nisab is not affiliated with OpenAI, Anthropic or Cursor." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تطبيق Nisab مستقل، ولا يتبع OpenAI أو Anthropic أو Cursor."
+          }
+        }
+      }
+    },
     "Nisab shows the AI usage limits from your Mac." : {
       "localizations" : {
         "ar" : {
@@ -1389,6 +1399,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "يتجدد الاشتراك في %@"
+          }
+        }
+      }
+    },
+    "Privacy Policy" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "سياسة الخصوصية"
           }
         }
       }
@@ -1632,6 +1652,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "تُحفظ على هذا الجهاز فقط."
+          }
+        }
+      }
+    },
+    "Support" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "الدعم"
           }
         }
       }

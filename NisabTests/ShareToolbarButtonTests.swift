@@ -97,4 +97,27 @@ private final class ShareToolbarBundleToken {}
         if range == .today { #expect(share.rangeText == "Today") }
     }
 
+    @Test func sharesTheSampleWithItsMark() throws {
+        let session = try AppSession.demo(now: now)
+
+        let image = try #require(ShareToolbarButton.shareImage(session: session, date: now.addingTimeInterval(86_400), range: .month, colorScheme: .light))
+
+        #expect(image.isSample)
+        #expect(image.snapshot.subscriptions.map(\.providerKey).sorted() == ["claude", "codex", "cursor"])
+        #expect(image.snapshot == ShareToolbarButton.shareSnapshot(snapshot: session.repository.snapshot, costs: session.costs, now: now))
+        #expect(image.previewTitle == "Sample data")
+    }
+
+    @Test func sharesRealDataWithoutTheMark() throws {
+        let sample = try AppSession.demo(now: now)
+        let live = AppSession(
+            container: sample.container, repository: sample.repository, costs: sample.costs, history: sample.history,
+            alerts: sample.alerts, budget: sample.budget, permission: sample.permission, sampleDate: nil
+        )
+
+        let image = try #require(ShareToolbarButton.shareImage(session: live, date: now, range: .month, colorScheme: .light))
+
+        #expect(!image.isSample)
+        #expect(image.previewTitle == image.snapshot.previewTitle)
+    }
 }
