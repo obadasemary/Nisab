@@ -4,7 +4,7 @@ See your Codex, Claude and Cursor usage limits on your iPhone and iPad, and get 
 
 Nisab has two parts: an app for iPhone and iPad, and a small Mac helper called NisabBridge. The helper reads the numbers that [CodexBar](https://github.com/steipete/CodexBar) already collects on your Mac and saves them to your own iCloud. The app reads them from there.
 
-The name: *nisab* (نصاب) is the threshold at which a rule starts to apply.
+The name: ***Nisab*** **(نِصَابٌ)** is the threshold at which a rule starts to apply.
 
 ## What you get
 
