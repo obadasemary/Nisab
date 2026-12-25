@@ -16,7 +16,7 @@ jobs:
   package:
     name: Package tests and SwiftLint
     runs-on: macos-26
-    timeout-minutes: 20
+    timeout-minutes: 30
     env:
       DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer
     steps:
@@ -40,6 +40,18 @@ jobs:
           -only-testing:NisabCoreTests/WireTextTests -resultBundlePath "$RUNNER_TEMP/arabic.xcresult" -quiet
       - name: Build the Mac helper
         run: xcodebuild build -project Nisab.xcodeproj -scheme NisabBridge -destination 'platform=macOS' CODE_SIGNING_ALLOWED=NO -quiet
+      - name: App tests
+        run: >-
+          xcodebuild test -project Nisab.xcodeproj -scheme Nisab -destination 'platform=iOS Simulator,name=iPhone 17 Pro,OS=26.2'
+          -resultBundlePath "$RUNNER_TEMP/app.xcresult" -quiet CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY=- DEVELOPMENT_TEAM=
+      - name: App tests in Arabic
+        run: |
+          xcodebuild test -project Nisab.xcodeproj -scheme Nisab -destination 'platform=iOS Simulator,name=iPhone 17 Pro,OS=26.2' \
+            -testLanguage ar -testRegion EG -only-testing:NisabTests/ArabicAppTests \
+            -resultBundlePath "$RUNNER_TEMP/app-arabic.xcresult" -quiet CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY=- DEVELOPMENT_TEAM=
+          passed=$(xcrun xcresulttool get test-results summary --path "$RUNNER_TEMP/app-arabic.xcresult" | jq .passedTests)
+          echo "$passed Arabic app tests passed"
+          [[ "$passed" -gt 0 ]] || { echo "::error::No Arabic app test ran"; exit 1; }
       - name: Build the Mac helper with another team and ID prefix
         run: |
           printf '%s\n' 'DEVELOPMENT_TEAM = ABCDE12345' 'NISAB_ID_PREFIX = com.example' > Config/Signing.local.xcconfig
@@ -56,7 +68,7 @@ jobs:
       - name: Show the failed tests
         if: failure()
         run: |
-          for results in "$RUNNER_TEMP/tests.xcresult" "$RUNNER_TEMP/arabic.xcresult"; do
+          for results in "$RUNNER_TEMP"/{tests,arabic,app,app-arabic}.xcresult; do
             if [[ -d "$results" ]]; then xcrun xcresulttool get test-results summary --path "$results"; fi
           done
 
