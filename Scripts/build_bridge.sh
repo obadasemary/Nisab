@@ -32,6 +32,7 @@ FEED="$(setting NISAB_UPDATE_FEED)"
 UPDATES_ITSELF=yes
 if [ "$ID" = com.SamuraiStudios.NisabBridge ]; then
   [ -n "$UPDATE_KEY" ] || fail "NISAB_UPDATE_KEY is empty, so this release could never update itself"
+  [ -n "$FEED" ] || fail "NISAB_UPDATE_FEED is empty, so this release could never update itself"
 elif [ -z "$UPDATE_KEY" ] || [ -z "$FEED" ] || [ "$FEED" = https://raw.githubusercontent.com/obadasemary/Nisab/updates/appcast.xml ]; then
   UPDATES_ITSELF=no
 elif [ -z "${NISAB_DOWNLOAD_PREFIX:-}" ]; then
