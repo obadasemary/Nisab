@@ -1187,7 +1187,7 @@
       "localizations" : {
         "ar" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "تنزيل التحديث"
           }
         }
@@ -1197,7 +1197,7 @@
       "localizations" : {
         "ar" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "سينزّل Nisab Bridge التحديث الآن، ثم يثبّته عند اختيار «إعادة الفتح للتحديث» أو عند إنهاء Nisab Bridge."
           }
         }
@@ -1207,7 +1207,7 @@
       "localizations" : {
         "ar" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "اختر «إعادة الفتح للتحديث» لتثبيت التحديث الآن. ويُثبَّت أيضًا عند إنهاء Nisab Bridge."
           }
         }
@@ -1218,7 +1218,7 @@
       "localizations" : {
         "ar" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "إعادة الفتح للتحديث"
           }
         }
@@ -1229,7 +1229,7 @@
       "localizations" : {
         "ar" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "الإصدار %@ جاهز للتثبيت"
           }
         }
@@ -1239,7 +1239,7 @@
       "localizations" : {
         "ar" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "الإخفاء من شريط الأيقونات"
           }
         }
@@ -1249,7 +1249,7 @@
       "localizations" : {
         "ar" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "يظل الاختصار ⌘Q يعمل عندما تكون إحدى نوافذ Nisab Bridge في المقدمة."
           }
         }
