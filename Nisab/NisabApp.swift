@@ -113,7 +113,7 @@ struct NisabApp: App {
         return RegistrationKey(
             isActive: scenePhase == .active && !demoMode.isOn,
             hasHeartbeat: live.repository.heartbeat != nil,
-            isDeleting: live.deletion?.state == .deleting
+            endedDeletions: live.deletion?.endedRuns
         )
     }
 
@@ -177,7 +177,7 @@ struct NisabApp: App {
 private struct RegistrationKey: Equatable {
     let isActive: Bool
     let hasHeartbeat: Bool
-    let isDeleting: Bool
+    let endedDeletions: Int?
 }
 
 private struct PermissionKey: Equatable {

@@ -29,12 +29,16 @@ public struct CloudEraser: Sendable {
     private let store: any CloudEraseStore
     private let knownNames: Set<String>
 
+    private let found: @Sendable ([String]) async -> Void
     private let sleep: @Sendable (Duration) async throws -> Void
 
+    /// `found` gets every listed name before it is checked, so that the caller can keep it for a retry.
     public init(
         store: any CloudEraseStore, knownNames: Set<String> = [],
-        sleep: @escaping @Sendable (Duration) async throws -> Void = { try await Task.sleep(for: $0) }
+        sleep: @escaping @Sendable (Duration) async throws -> Void = { try await Task.sleep(for: $0) },
+        found: @escaping @Sendable ([String]) async -> Void = { _ in }
     ) {
+        self.found = found
         self.store = store
         self.knownNames = knownNames.union(Self.fixedNames)
         self.sleep = sleep
@@ -46,22 +50,21 @@ public struct CloudEraser: Sendable {
     }
 
     private func existing(andAlso others: Set<String>) async throws -> [String] {
-        var names = knownNames.union(others)
+        var listed: Set<String> = []
         for type in Self.recordTypes {
             do {
-                names.formUnion(try await retrying { try await store.recordNames(ofType: type) })
+                listed.formUnion(try await retrying { try await store.recordNames(ofType: type) })
             } catch let error as CKError where error.code == .unknownItem {
                 continue
             }
         }
-        let candidates = names.sorted()
+        if !listed.isEmpty { await found(listed.sorted()) }
+        let candidates = knownNames.union(others).union(listed).sorted()
         return try await retrying { try await store.existingRecordNames(among: candidates) }.sorted()
     }
 
-    /// Returns only after a check finds no record left. `found` gets the names each check still finds.
-    public func erase(
-        _ names: [String], progress: @Sendable (Double) async -> Void = { _ in }, found: @Sendable ([String]) async -> Void = { _ in }
-    ) async throws {
+    /// Returns only after a check finds no record left.
+    public func erase(_ names: [String], progress: @Sendable (Double) async -> Void = { _ in }) async throws {
         var remaining = names
         var seen = Set(names)
         var failure: (any Error)?
@@ -81,7 +84,6 @@ public struct CloudEraser: Sendable {
             remaining = try await existing(andAlso: seen)
             if remaining.isEmpty { return }
             seen.formUnion(remaining)
-            await found(remaining)
         }
         throw failure ?? CloudEraseError.recordsLeft
     }

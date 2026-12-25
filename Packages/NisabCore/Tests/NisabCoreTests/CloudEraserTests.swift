@@ -176,10 +176,19 @@ struct CloudEraserTests {
         store.republish(CloudRecords.Alert.type, "alert-2")
         store.refuse(["alert-2"])
         store.listOnlyOnce("alert-2")
-        let found = Log<[String]>()
-        await #expect(throws: CKError.self) { try await eraser.erase(names, found: { found.add($0) }) }
+        await #expect(throws: CKError.self) { try await eraser.erase(names) }
         #expect(store.names == ["alert-2"])
-        #expect(found.all.first == ["alert-2"])
+    }
+
+    @Test func namesAreReportedEvenIfTheirCheckFails() async throws {
+        store.seed(CloudRecords.Alert.type, ["alert-1"])
+        let found = Log<[String]>()
+        let eraser = CloudEraser(store: store, found: { found.add($0) })
+        let names = try await eraser.recordNames()
+        store.republish(CloudRecords.Alert.type, "alert-2")
+        store.failChecks(with: CKError(.networkFailure))
+        await #expect(throws: CKError.self) { try await eraser.erase(names) }
+        #expect(found.all == [["alert-1"], ["alert-2"]])
     }
 
     @Test func nothingToDeleteIsASuccess() async throws {
@@ -227,6 +236,7 @@ private final class FakeEraseStore: CloudEraseStore {
         var nextListFailure: (any Error)?
         var listingFailures: [String: any Error] = [:]
         var deleteFailures: [(any Error)?] = []
+        var checkFailure: (any Error)?
         var refused: Set<String> = []
         var hidden: Set<String> = []
         var listedOnce: Set<String> = []
@@ -246,6 +256,7 @@ private final class FakeEraseStore: CloudEraseStore {
     func failListing(_ type: String, with error: any Error) { state.withLock { $0.listingFailures[type] = error } }
     func failListsOnce(with error: any Error) { state.withLock { $0.nextListFailure = error } }
     func failDeletes(_ errors: [(any Error)?]) { state.withLock { $0.deleteFailures = errors } }
+    func failChecks(with error: any Error) { state.withLock { $0.checkFailure = error } }
     func refuse(_ names: Set<String>) { state.withLock { $0.refused = names } }
     func hideFromListing(_ names: Set<String>) { state.withLock { $0.hidden = names } }
     func listOnlyOnce(_ name: String) { state.withLock { _ = $0.listedOnce.insert(name) } }
@@ -267,7 +278,10 @@ private final class FakeEraseStore: CloudEraseStore {
     }
 
     func existingRecordNames(among names: [String]) async throws -> Set<String> {
-        state.withLock { s in Set(names).intersection(s.records.keys) }
+        try state.withLock { s in
+            if let error = s.checkFailure { throw error }
+            return Set(names).intersection(s.records.keys)
+        }
     }
 
     func delete(_ names: [String]) async throws {

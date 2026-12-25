@@ -150,9 +150,11 @@ struct CloudDataDeletionTests {
         let run = Task { await rig.app.deletion.run() }
         while !rig.erase.isHolding { await Task.yield() }
         #expect(rig.awake.value)
+        #expect(rig.app.deletion.endedRuns == 0)
         rig.erase.releaseDeletes()
         await run.value
         #expect(!rig.awake.value)
+        #expect(rig.app.deletion.endedRuns == 1)
         #expect(rig.app.deletion.progress == 1)
     }
 

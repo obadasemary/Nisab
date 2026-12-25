@@ -38,6 +38,8 @@ final class CloudDataDeletion {
 
     private(set) var state: State
     private(set) var progress = 0.0
+    /// Changes only once uploads are allowed again, so that nothing on its way is cancelled at the start.
+    private(set) var endedRuns = 0
     @ObservationIgnored var forgetOthers: (() async -> Void)?
 
     @ObservationIgnored private let store: any CloudEraseStore
@@ -78,6 +80,7 @@ final class CloudDataDeletion {
         keepAwake(false)
         alerts.resumeUploads()
         remote.resumeUploads()
+        endedRuns += 1
     }
 
     private func delete() async -> State {
@@ -86,12 +89,12 @@ final class CloudDataDeletion {
                 await alerts.finishUploads()
                 await remote.finishUploads()
             }
-            let eraser = CloudEraser(store: store, knownNames: knownNames())
+            let eraser = CloudEraser(store: store, knownNames: knownNames(), found: { [weak self] in await self?.remember($0) })
             let names = try await eraser.recordNames()
             try alerts.forgetSettings()
             remember(names)
             Mark.started.save(in: defaults)
-            try await eraser.erase(names, progress: { [weak self] in await self?.show($0) }, found: { [weak self] in await self?.remember($0) })
+            try await eraser.erase(names) { [weak self] in await self?.show($0) }
             try await forgetCopies()
             defaults.removeObject(forKey: Self.foundNamesKey)
             Mark.finished.save(in: defaults)
