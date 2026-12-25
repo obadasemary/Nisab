@@ -29,7 +29,7 @@ struct DeletionRetryTests {
         await reopened.deletion.run()
         #expect(reopened.deletion.state == .deleted)
         #expect(rig.erase.names.isEmpty)
-        #expect(rig.defaults.stringArray(forKey: CloudDataDeletion.foundNamesKey) == nil)
+        #expect(reopened.log.names(for: "A").isEmpty)
     }
 
     @Test func aWidgetCopyThatCannotBeRemovedIsNotASuccess() async throws {

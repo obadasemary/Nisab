@@ -55,6 +55,7 @@ struct CloudDataDeletionTests {
 
         rig.cloud.seed(CloudRecords.record(try DeletionRig.snapshot(at: t0 + 100)))
         rig.cloud.seed(CloudRecords.record(DeletionRig.heartbeat(at: t0 + 100)))
+        await rig.remoteStore.seed(CloudRecords.record(DeletionRig.heartbeat(at: t0 + 100)))
         await rig.open(app, at: 120)
         await rig.open(app, at: 180)
 
@@ -134,10 +135,10 @@ struct CloudDataDeletionTests {
     @Test func otherLocalCopiesGoBeforeItReportsSuccess() async throws {
         let rig = try DeletionRig()
         var stateThen: CloudDataDeletion.State?
-        var markThen: CloudDataDeletion.Mark?
+        var markThen: DeletionLog.Mark?
         rig.app.deletion.forgetOthers = {
             stateThen = rig.app.deletion.state
-            markThen = CloudDataDeletion.Mark(defaults: rig.defaults)
+            markThen = rig.app.log.mark(for: "A")
         }
         await rig.app.deletion.run()
         #expect(stateThen == .deleting)
@@ -150,11 +151,11 @@ struct CloudDataDeletionTests {
         let run = Task { await rig.app.deletion.run() }
         while !rig.erase.isHolding { await Task.yield() }
         #expect(rig.awake.value)
-        #expect(rig.app.deletion.endedRuns == 0)
+        #expect(rig.app.deletion.uploadRound == 0)
         rig.erase.releaseDeletes()
         await run.value
         #expect(!rig.awake.value)
-        #expect(rig.app.deletion.endedRuns == 1)
+        #expect(rig.app.deletion.uploadRound == 1)
         #expect(rig.app.deletion.progress == 1)
     }
 
@@ -242,6 +243,7 @@ struct CloudDataDeletionTests {
         #expect(rig.app.deletion.state == .failed(.unfinished))
 
         let reopened = rig.makeApp()
+        await reopened.deletion.checkAccount()
         #expect(reopened.deletion.state == .failed(.unfinished))
         await rig.open(reopened, at: 7_200)
         #expect(rig.alertStore.saveAttempts == 0)
@@ -256,7 +258,9 @@ struct CloudDataDeletionTests {
         await reopened.deletion.run()
         #expect(reopened.deletion.state == .deleted)
         #expect(try rig.cachedRows() == 0)
-        #expect(rig.makeApp().deletion.state == .idle)
+        let last = rig.makeApp()
+        await last.deletion.checkAccount()
+        #expect(last.deletion.state == .idle)
     }
 
     @Test func aMacStillPublishingIsNotASuccess() async throws {

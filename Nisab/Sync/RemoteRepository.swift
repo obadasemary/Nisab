@@ -33,6 +33,7 @@ final class RemoteRepository {
     @ObservationIgnored private let store: (any RemoteStore)?
     @ObservationIgnored private let snapshots: SnapshotRepository
     @ObservationIgnored private let defaults: UserDefaults?
+    @ObservationIgnored private let deletions: DeletionLog?
     @ObservationIgnored private let now: @Sendable () -> Date
     @ObservationIgnored private let sleep: @Sendable (Duration) async throws -> Void
     @ObservationIgnored private let answerLimit: Duration
@@ -44,6 +45,7 @@ final class RemoteRepository {
         store: (any RemoteStore)?,
         snapshots: SnapshotRepository,
         defaults: UserDefaults?,
+        deletions: DeletionLog? = nil,
         answerLimit: Duration = .seconds(30),
         now: @escaping @Sendable () -> Date = RemoteRepository.steadyClock(),
         sleep: @escaping @Sendable (Duration) async throws -> Void = { try await Task.sleep(for: $0) }
@@ -51,6 +53,7 @@ final class RemoteRepository {
         self.store = store
         self.snapshots = snapshots
         self.defaults = defaults
+        self.deletions = deletions
         self.answerLimit = answerLimit
         self.now = now
         self.sleep = sleep
@@ -58,6 +61,7 @@ final class RemoteRepository {
     }
 
     var isWaiting: Bool { wait != nil }
+    var registeredDeviceID: String? { defaults.flatMap(DeviceRegistration.init(defaults:))?.id }
 
     func refresh() async {
         guard let store else { return }
@@ -110,7 +114,7 @@ final class RemoteRepository {
     func registerDevice(_ device: RemoteDevice?) async {
         guard let store, let defaults, let device else { return }
         let registration = DeviceRegistration(device)
-        guard registration.isDue(after: DeviceRegistration(defaults: defaults)), macPublishedSinceDeletion(defaults) else { return }
+        guard registration.isDue(after: DeviceRegistration(defaults: defaults)), await allowsUploads(to: store) else { return }
         do {
             try await upload {
                 try await store.save(CloudRecords.record(device))
@@ -155,14 +159,11 @@ final class RemoteRepository {
         }
     }
 
-    private func macPublishedSinceDeletion(_ defaults: UserDefaults) -> Bool {
-        switch CloudDataDeletion.Mark(defaults: defaults) {
-        case .none: return true
-        case .started: return false
-        case .finished:
+    private func allowsUploads(to store: any RemoteStore) async -> Bool {
+        guard let deletions else { return true }
+        return await deletions.allowsUploads { [snapshots] in
             guard snapshots.heartbeat != nil else { return false }
-            CloudDataDeletion.Mark.remove(from: defaults)
-            return true
+            return (try? await store.fetch(recordName: CloudRecords.Heartbeat.recordName)) != nil
         }
     }
 

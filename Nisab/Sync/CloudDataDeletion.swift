@@ -13,36 +13,18 @@ final class CloudDataDeletion {
         case failed(Failure)
     }
 
-    /// Stays until a Mac publishes again, so that this device does not put its own record back.
-    enum Mark: String {
-        case started, finished
-
-        private static let key = "cloudDataDeletion"
-
-        init?(defaults: UserDefaults) {
-            guard let mark = defaults.string(forKey: Self.key).flatMap(Self.init(rawValue:)) else { return nil }
-            self = mark
-        }
-
-        func save(in defaults: UserDefaults) {
-            defaults.set(rawValue, forKey: Self.key)
-        }
-
-        static func remove(from defaults: UserDefaults) {
-            defaults.removeObject(forKey: key)
-        }
-    }
-
-    static let foundNamesKey = "cloudDataDeletionNames"
     private static let logger = Logger(subsystem: "com.SamuraiStudios.Nisab", category: "deletion")
 
     private(set) var state: State
     private(set) var progress = 0.0
-    /// Changes only once uploads are allowed again, so that nothing on its way is cancelled at the start.
-    private(set) var endedRuns = 0
+    /// Changes when a deletion ends or another account signs in. Never at the start, which would cancel uploads on their way.
+    private(set) var uploadRound = 0
     @ObservationIgnored var forgetOthers: (() async -> Void)?
 
-    @ObservationIgnored private let store: any CloudEraseStore
+    @ObservationIgnored private let store: (_ owner: String) -> any CloudEraseStore
+    @ObservationIgnored private let log: DeletionLog
+    @ObservationIgnored private var stateAccount: String?
+    @ObservationIgnored private var confirmation: Task<String?, Never>?
     @ObservationIgnored private let uploadLimit: Duration
     @ObservationIgnored private let keepAwake: (Bool) -> Void
     @ObservationIgnored private let snapshots: SnapshotRepository
@@ -50,14 +32,14 @@ final class CloudDataDeletion {
     @ObservationIgnored private let history: HistoryRepository
     @ObservationIgnored private let alerts: AlertsRepository
     @ObservationIgnored private let remote: RemoteRepository
-    @ObservationIgnored private let defaults: UserDefaults
 
     init(
-        store: any CloudEraseStore, snapshots: SnapshotRepository, costs: CostRepository, history: HistoryRepository,
-        alerts: AlertsRepository, remote: RemoteRepository, defaults: UserDefaults, uploadLimit: Duration = .seconds(30),
-        keepAwake: @escaping (Bool) -> Void = { UIApplication.shared.isIdleTimerDisabled = $0 }
+        store: @escaping (_ owner: String) -> any CloudEraseStore, log: DeletionLog, snapshots: SnapshotRepository,
+        costs: CostRepository, history: HistoryRepository, alerts: AlertsRepository, remote: RemoteRepository,
+        uploadLimit: Duration = .seconds(30), keepAwake: @escaping (Bool) -> Void = { UIApplication.shared.isIdleTimerDisabled = $0 }
     ) {
         self.store = store
+        self.log = log
         self.uploadLimit = uploadLimit
         self.keepAwake = keepAwake
         self.snapshots = snapshots
@@ -65,8 +47,26 @@ final class CloudDataDeletion {
         self.history = history
         self.alerts = alerts
         self.remote = remote
-        self.defaults = defaults
-        state = Mark(defaults: defaults) == .started ? .failed(.unfinished) : .idle
+        state = .idle
+    }
+
+    /// Shows an unfinished deletion only to the account that started it.
+    func checkAccount() async {
+        guard state != .deleting, !log.isEmpty || stateAccount != nil, let account = try? await log.currentAccount(), state != .deleting else { return }
+        let isSameAccount = stateAccount == account
+        if !isSameAccount { uploadRound += 1 }
+        stateAccount = account
+        if log.mark(for: account) == .started {
+            if state == .failed(.recordsLeft), isSameAccount { return }
+            state = .failed(.unfinished)
+        } else if !isSameAccount {
+            state = .idle
+        }
+    }
+
+    /// The answer to the confirmation counts only for the account that was signed in when it appeared.
+    func willConfirm() {
+        confirmation = Task { [log] in try? await log.currentAccount() }
     }
 
     func run() async {
@@ -80,51 +80,63 @@ final class CloudDataDeletion {
         keepAwake(false)
         alerts.resumeUploads()
         remote.resumeUploads()
-        endedRuns += 1
+        uploadRound += 1
     }
 
     private func delete() async -> State {
+        let confirmed = await confirmation?.value
+        let mustMatch = confirmation != nil
+        confirmation = nil
+        guard let account = try? await log.currentAccount() else { return .failed(.notStarted) }
+        stateAccount = account
+        guard !mustMatch || confirmed == account else { return failure(for: account) }
         do {
             try await firstAnswer(within: uploadLimit) { [alerts, remote] in
                 await alerts.finishUploads()
                 await remote.finishUploads()
             }
-            let eraser = CloudEraser(store: store, knownNames: knownNames(), found: { [weak self] in await self?.remember($0) })
+            let eraser = eraser(for: account)
             let names = try await eraser.recordNames()
             try alerts.forgetSettings()
-            remember(names)
-            Mark.started.save(in: defaults)
+            log.start(account, names: names)
             try await eraser.erase(names) { [weak self] in await self?.show($0) }
             try await forgetCopies()
-            defaults.removeObject(forKey: Self.foundNamesKey)
-            Mark.finished.save(in: defaults)
+            log.finish(account)
             return .deleted
         } catch CloudEraseError.recordsLeft {
             return .failed(.recordsLeft)
         } catch {
             let error = error as NSError
             Self.logger.error("Deletion stopped: \(error.domain, privacy: .public) \(error.code)")
-            return .failed(Mark(defaults: defaults) == .started ? .unfinished : .notStarted)
+            return await failureNow(after: account)
         }
+    }
+
+    private func failure(for account: String) -> State {
+        .failed(log.mark(for: account) == .started ? .unfinished : .notStarted)
+    }
+
+    private func failureNow(after account: String) async -> State {
+        guard let current = try? await log.currentAccount(), current != account else { return failure(for: account) }
+        stateAccount = current
+        return log.mark(for: account) == .started && log.mark(for: current) != .started ? .idle : failure(for: current)
     }
 
     private func show(_ progress: Double) {
         self.progress = progress
     }
 
-    private func remember(_ names: [String]) {
-        defaults.set(rememberedNames.union(names).sorted(), forKey: Self.foundNamesKey)
-    }
-
-    private var rememberedNames: Set<String> {
-        Set(defaults.stringArray(forKey: Self.foundNamesKey) ?? [])
+    private func eraser(for account: String) -> CloudEraser {
+        let bound = AccountBoundEraseStore(store: store(account), owner: account) { [log] in try await log.currentAccount() }
+        return CloudEraser(store: bound, knownNames: knownNames().union(log.names(for: account)), found: { [log] in
+            await log.add($0, for: account)
+        })
     }
 
     private func knownNames() -> Set<String> {
-        let devices = [DeviceRegistration(defaults: defaults)?.id, UIDevice.current.identifierForVendor?.uuidString].compactMap(\.self)
+        let devices = [remote.registeredDeviceID, UIDevice.current.identifierForVendor?.uuidString].compactMap(\.self)
         let alertKeys = alerts.days.flatMap(\.events).map(\.key)
-        return rememberedNames
-            .union(devices.map { CloudRecords.RemoteDevice.prefix + $0 })
+        return Set(devices.map { CloudRecords.RemoteDevice.prefix + $0 })
             .union(costs.histories.keys.map { CloudRecords.CostHistory.recordName(provider: $0) })
             .union(alertKeys.flatMap { [CloudRecords.Alert.prefix + $0, CloudRecords.AlertState.prefix + $0] })
     }

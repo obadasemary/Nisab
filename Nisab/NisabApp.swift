@@ -1,3 +1,4 @@
+import CloudKit
 import NisabCore
 import SwiftData
 import SwiftUI
@@ -56,6 +57,7 @@ struct NisabApp: App {
             }
             .task(id: scenePhase) {
                 guard scenePhase == .active else { return }
+                await live.deletion?.checkAccount()
                 await live.alerts.refresh()
             }
             .task(id: registrationKey) {
@@ -65,6 +67,9 @@ struct NisabApp: App {
             .task(id: PermissionKey(isActive: scenePhase == .active, setupCompleted: setupProgress.setupCompleted && !demoMode.isOn)) {
                 guard scenePhase == .active else { return }
                 await live.permission.activate(setupCompleted: setupProgress.setupCompleted && !demoMode.isOn)
+            }
+            .onReceive(NotificationCenter.default.publisher(for: .CKAccountChanged).receive(on: RunLoop.main)) { _ in
+                Task { await live.deletion?.checkAccount() }
             }
             .onChange(of: scenePhase, initial: true) { _, phase in
                 guard phase == .active else { return }
@@ -113,7 +118,7 @@ struct NisabApp: App {
         return RegistrationKey(
             isActive: scenePhase == .active && !demoMode.isOn,
             hasHeartbeat: live.repository.heartbeat != nil,
-            endedDeletions: live.deletion?.endedRuns
+            uploadRound: live.deletion?.uploadRound
         )
     }
 
@@ -177,7 +182,7 @@ struct NisabApp: App {
 private struct RegistrationKey: Equatable {
     let isActive: Bool
     let hasHeartbeat: Bool
-    let endedDeletions: Int?
+    let uploadRound: Int?
 }
 
 private struct PermissionKey: Equatable {

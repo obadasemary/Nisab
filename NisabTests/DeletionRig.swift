@@ -21,9 +21,12 @@ struct DeletionRig {
         let alerts: AlertsRepository
         let remote: RemoteRepository
         let deletion: CloudDataDeletion
+        let log: DeletionLog
     }
 
     let erase: FakeEraseStore
+    let otherErase = FakeEraseStore([CloudRecords.Snapshot.recordName, CloudRecords.AlertSettings.recordName, "other-1"])
+    let account = FakeAccount()
     let cloud = FakeCloudStore()
     let alertStore = FakeAlertStore()
     let remoteStore = FakeRemoteStore()
@@ -68,16 +71,19 @@ struct DeletionRig {
         let snapshots = SnapshotRepository(store: cloud, context: context, now: { t0 }, widgetPublisher: publisher)
         let costs = CostRepository(store: cloud, context: context, now: { t0 })
         let history = HistoryRepository(store: cloud, context: context, now: { t0 })
-        let alerts = AlertsRepository(store: alertStore, context: context, saveDelay: saveDelay, defaults: defaults) { t0 }
-        let remote = RemoteRepository(store: remoteStore, snapshots: snapshots, defaults: defaults)
+        let log = DeletionLog(defaults: defaults) { [account] in try account.current() }
+        let alerts = AlertsRepository(store: alertStore, context: context, saveDelay: saveDelay, defaults: defaults, deletions: log) { t0 }
+        let remote = RemoteRepository(store: remoteStore, snapshots: snapshots, defaults: defaults, deletions: log)
+        let signedIn = SignedInEraseStore(account: account, stores: ["A": erase, "B": otherErase])
         let deletion = CloudDataDeletion(
-            store: erase, snapshots: snapshots, costs: costs, history: history, alerts: alerts, remote: remote, defaults: defaults,
+            store: { _ in signedIn }, log: log, snapshots: snapshots, costs: costs, history: history, alerts: alerts, remote: remote,
             uploadLimit: uploadLimit, keepAwake: { awake.value = $0 }
         )
-        return App(snapshots: snapshots, costs: costs, history: history, alerts: alerts, remote: remote, deletion: deletion)
+        return App(snapshots: snapshots, costs: costs, history: history, alerts: alerts, remote: remote, deletion: deletion, log: log)
     }
 
     func open(_ app: App, at seconds: TimeInterval) async {
+        await app.deletion.checkAccount()
         await app.remote.registerDevice(Self.device(at: seconds))
         await receivePush(app)
         await app.remote.refresh()

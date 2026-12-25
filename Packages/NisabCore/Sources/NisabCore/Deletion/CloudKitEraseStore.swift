@@ -3,9 +3,17 @@ import Foundation
 
 public final class CloudKitEraseStore: CloudEraseStore {
     private let database: CKDatabase
+    private let zone: CKRecordZone.ID
 
-    public init(containerIdentifier: String = CloudRecords.container) {
+    /// Every request names the zone's owner, so iCloud refuses it when another account is signed in.
+    public init(owner: String, containerIdentifier: String = CloudRecords.container) {
+        zone = CKRecordZone.ID(zoneName: CKRecordZone.ID.defaultZoneName, ownerName: owner)
         database = CKContainer(identifier: containerIdentifier).privateCloudDatabase
+    }
+
+    /// A new container each time, because one container keeps the first answer.
+    public static func currentUser(containerIdentifier: String = CloudRecords.container) async throws -> String {
+        try await CKContainer(identifier: containerIdentifier).userRecordID().recordName
     }
 
     private func bounded<Value: Sendable>(_ work: (CKDatabase) async throws -> Value) async throws -> Value {
@@ -19,7 +27,7 @@ public final class CloudKitEraseStore: CloudEraseStore {
         try await bounded { database in
             let query = CKQuery(recordType: type, predicate: NSPredicate(value: true))
             return try await Self.collect {
-                let page = try await database.records(matching: query, desiredKeys: [])
+                let page = try await database.records(matching: query, inZoneWith: zone, desiredKeys: [])
                 return (page.matchResults.map(\.0.recordName), page.queryCursor)
             } next: { cursor in
                 let page = try await database.records(continuingMatchFrom: cursor, desiredKeys: [])
@@ -29,11 +37,11 @@ public final class CloudKitEraseStore: CloudEraseStore {
     }
 
     public func existingRecordNames(among names: [String]) async throws -> Set<String> {
-        try await bounded { try await CloudKitAlertStore(database: $0).existingRecordNames(among: names) }
+        try await bounded { try await CloudKitAlertStore(database: $0).existingRecordNames(among: names, in: zone) }
     }
 
     public func delete(_ names: [String]) async throws {
-        let ids = names.map { CKRecord.ID(recordName: $0) }
+        let ids = names.map { CKRecord.ID(recordName: $0, zoneID: zone) }
         try await bounded { database in
             let (_, results) = try await database.modifyRecords(saving: [], deleting: ids, savePolicy: .allKeys, atomically: false)
             try Self.check(results, for: ids)

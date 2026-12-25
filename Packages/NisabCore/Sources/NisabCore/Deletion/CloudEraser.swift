@@ -9,6 +9,41 @@ public protocol CloudEraseStore: Sendable {
 
 public enum CloudEraseError: Error, Equatable {
     case recordsLeft
+    case accountChanged
+}
+
+/// Asks who is signed in before every request, and stops when it is not the owner any more.
+public struct AccountBoundEraseStore: CloudEraseStore {
+    private let store: any CloudEraseStore
+    private let owner: String
+    private let account: @Sendable () async throws -> String
+
+    public init(store: any CloudEraseStore, owner: String, account: @escaping @Sendable () async throws -> String) {
+        self.store = store
+        self.owner = owner
+        self.account = account
+    }
+
+    public func recordNames(ofType type: String) async throws -> [String] {
+        try await checkAccount()
+        return try await store.recordNames(ofType: type)
+    }
+
+    public func existingRecordNames(among names: [String]) async throws -> Set<String> {
+        try await checkAccount()
+        let existing = try await store.existingRecordNames(among: names)
+        try await checkAccount()
+        return existing
+    }
+
+    public func delete(_ names: [String]) async throws {
+        try await checkAccount()
+        try await store.delete(names)
+    }
+
+    private func checkAccount() async throws {
+        guard try await account() == owner else { throw CloudEraseError.accountChanged }
+    }
 }
 
 public struct CloudEraser: Sendable {
@@ -101,7 +136,7 @@ public struct CloudEraser: Sendable {
     }
 
     private static func stopsEverything(_ error: any Error) -> Bool {
-        guard let error = error as? CKError else { return error is CancellationError }
+        guard let error = error as? CKError else { return error is CancellationError || error as? CloudEraseError == .accountChanged }
         return [.networkUnavailable, .networkFailure, .notAuthenticated, .operationCancelled].contains(error.code)
     }
 }

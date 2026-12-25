@@ -22,6 +22,9 @@ struct AppSession {
 
     static func live(container: ModelContainer, defaults: UserDefaults) -> Self {
         let context = container.mainContext
+        let deletions = DeletionLog(defaults: defaults) {
+            try await firstAnswer(within: .seconds(15)) { try await CloudKitEraseStore.currentUser() }
+        }
         let alertStore = CloudKitAlertStore()
         let registrar = PushRegistrar(store: alertStore) { UIApplication.shared.registerForRemoteNotifications() }
         let repository = SnapshotRepository(
@@ -29,8 +32,8 @@ struct AppSession {
         )
         let costs = CostRepository(store: CloudKitStore(), context: context)
         let history = HistoryRepository(store: CloudKitStore(), context: context)
-        let alerts = AlertsRepository(store: alertStore, context: context, defaults: defaults)
-        let remote = RemoteRepository(store: CloudKitRemoteStore(), snapshots: repository, defaults: defaults)
+        let alerts = AlertsRepository(store: alertStore, context: context, defaults: defaults, deletions: deletions)
+        let remote = RemoteRepository(store: CloudKitRemoteStore(), snapshots: repository, defaults: defaults, deletions: deletions)
         return Self(
             container: container,
             repository: repository,
@@ -42,7 +45,8 @@ struct AppSession {
             remote: remote,
             sampleDate: nil,
             deletion: CloudDataDeletion(
-                store: CloudKitEraseStore(), snapshots: repository, costs: costs, history: history, alerts: alerts, remote: remote, defaults: defaults
+                store: { CloudKitEraseStore(owner: $0) }, log: deletions, snapshots: repository, costs: costs, history: history,
+                alerts: alerts, remote: remote
             )
         )
     }

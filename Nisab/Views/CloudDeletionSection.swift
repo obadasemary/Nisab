@@ -9,7 +9,10 @@ struct CloudDeletionSection: View {
 
     var body: some View {
         Section {
-            Button("Delete data from iCloud", role: .destructive) { isConfirming = true }
+            Button("Delete data from iCloud", role: .destructive) {
+                deletion.willConfirm()
+                isConfirming = true
+            }
                 .disabled(isClearing || deletion.state == .deleting)
                 .alert("Delete all Nisab data from iCloud?", isPresented: $isConfirming) {
                     Button("Delete", role: .destructive) {

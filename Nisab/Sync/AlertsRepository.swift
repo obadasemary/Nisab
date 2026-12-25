@@ -24,6 +24,7 @@ final class AlertsRepository {
     @ObservationIgnored private let retryDelay: Duration
     @ObservationIgnored private let now: @Sendable () -> Date
     @ObservationIgnored private let defaults: UserDefaults?
+    @ObservationIgnored private let deletions: DeletionLog?
     @ObservationIgnored private var revision = 0
     @ObservationIgnored private var generation = 0
     @ObservationIgnored private var isPaused = false
@@ -38,10 +39,12 @@ final class AlertsRepository {
         saveDelay: Duration = .seconds(1),
         retryDelay: Duration = .seconds(30),
         defaults: UserDefaults? = UserDefaults(suiteName: NisabApp.appGroup) ?? .standard,
+        deletions: DeletionLog? = nil,
         now: @escaping @Sendable () -> Date = Date.init
     ) {
         self.store = store
         self.defaults = defaults
+        self.deletions = deletions
         self.context = context
         self.saveDelay = saveDelay
         self.retryDelay = retryDelay
@@ -66,6 +69,7 @@ final class AlertsRepository {
             saveNow()
             await waitForSaves()
         }
+        let mayUploadCache = await deletions?.allowsUploads() ?? true
         async let alertRecords = store.fetchAlerts(firedAfter: cutoff)
         async let settingsRecord = store.fetch(recordName: CloudRecords.AlertSettings.recordName)
         var failure: (any Error)?
@@ -78,7 +82,7 @@ final class AlertsRepository {
                 if let record {
                     try adoptIfNewer(CloudRecords.alertSettings(from: record))
                 } else {
-                    uploadCachedSettings = try markCleanCacheDirty()
+                    uploadCachedSettings = try mayUploadCache && markCleanCacheDirty()
                 }
             }
             AlertSettingsMirror.write(settings, to: defaults)
@@ -184,7 +188,6 @@ final class AlertsRepository {
     }
 
     private func markCleanCacheDirty() throws -> Bool {
-        guard defaults.flatMap(CloudDataDeletion.Mark.init(defaults:)) == nil else { return false }
         guard let row = try CachedAlertSettings.current(in: context), !row.isDirty, row.settings != nil else { return false }
         row.isDirty = true
         try context.save()

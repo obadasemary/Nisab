@@ -72,3 +72,37 @@ final class FakeEraseStore: CloudEraseStore {
         }
     }
 }
+
+/// Reaches the records of whoever is signed in, like a private database.
+struct SignedInEraseStore: CloudEraseStore {
+    let account: FakeAccount
+    let stores: [String: FakeEraseStore]
+
+    func recordNames(ofType type: String) async throws -> [String] {
+        try await store().recordNames(ofType: type)
+    }
+
+    func existingRecordNames(among names: [String]) async throws -> Set<String> {
+        try await store().existingRecordNames(among: names)
+    }
+
+    func delete(_ names: [String]) async throws {
+        try await store().delete(names)
+    }
+
+    private func store() throws -> FakeEraseStore {
+        guard let store = stores[try account.current()] else { throw CKError(.notAuthenticated) }
+        return store
+    }
+}
+
+final class FakeAccount: Sendable {
+    private let name = Mutex<String?>("A")
+
+    func signIn(_ account: String?) { name.withLock { $0 = account } }
+
+    func current() throws -> String {
+        guard let account = name.withLock(\.self) else { throw CKError(.notAuthenticated) }
+        return account
+    }
+}
