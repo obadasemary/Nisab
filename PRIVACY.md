@@ -1,6 +1,6 @@
 # Nisab privacy policy
 
-Last updated: PUBLISH_DATE · [العربية](#سياسة-الخصوصية)
+Last updated: December 25, 2026 · [العربية](#سياسة-الخصوصية)
 
 This policy covers the Nisab app for iPhone and iPad, and NisabBridge, its Mac helper.
 
@@ -85,7 +85,7 @@ Nisab is not made for children and does not knowingly collect data from anyone.
 
 ## Changes and contact
 
-Changes appear on this page with a new date. Questions: SUPPORT_EMAIL
+Changes appear on this page with a new date. Questions: nisab.support@gmail.com
 
 ---
 
@@ -93,7 +93,7 @@ Changes appear on this page with a new date. Questions: SUPPORT_EMAIL
 
 # سياسة الخصوصية
 
-آخر تحديث: PUBLISH_DATE
+آخر تحديث: 25 ديسمبر 2026
 
 تشمل هذه السياسة تطبيق Nisab على iPhone وiPad، وتطبيق NisabBridge المساعد على Mac.
 
@@ -178,6 +178,6 @@ CodexBar تطبيق منفصل لمطوّر آخر، ويتصل بخدمات ا�
 
 ## التغييرات والتواصل
 
-تظهر التغييرات في هذه الصفحة بتاريخ جديد. للأسئلة: SUPPORT_EMAIL
+تظهر التغييرات في هذه الصفحة بتاريخ جديد. للأسئلة: nisab.support@gmail.com
 
 </div>

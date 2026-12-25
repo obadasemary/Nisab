@@ -2,7 +2,7 @@
 
 [العربية](#دعم-nisab)
 
-**Email:** SUPPORT_EMAIL
+**Email:** nisab.support@gmail.com
 
 You can also [open an issue](https://github.com/obadasemary/Nisab/issues/new/choose). Issues are public and need a GitHub account. Hide your email address in screenshots.
 
@@ -40,7 +40,7 @@ Nisab is independent and not affiliated with OpenAI, Anthropic, Cursor or CodexB
 
 # دعم Nisab
 
-**البريد الإلكتروني:** SUPPORT_EMAIL
+**البريد الإلكتروني:** nisab.support@gmail.com
 
 ويمكنك أيضًا [فتح بلاغ على GitHub](https://github.com/obadasemary/Nisab/issues/new/choose). البلاغات علنية وتحتاج إلى حساب GitHub. أخفِ بريدك الإلكتروني في الصور.
 
