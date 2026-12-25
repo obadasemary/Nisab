@@ -549,7 +549,7 @@
       "localizations" : {
         "ar" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "إلغاء"
           }
         }
@@ -822,7 +822,7 @@
       "localizations" : {
         "ar" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "حذف"
           }
         }
@@ -832,7 +832,7 @@
       "localizations" : {
         "ar" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "هل تريد حذف كل بيانات Nisab من iCloud؟"
           }
         }
@@ -842,7 +842,7 @@
       "localizations" : {
         "ar" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "حذف البيانات من iCloud"
           }
         }
@@ -852,7 +852,7 @@
       "localizations" : {
         "ar" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "جارٍ الحذف… اترك Nisab مفتوحًا حتى ينتهي."
           }
         }
@@ -934,7 +934,7 @@
       "localizations" : {
         "ar" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "أنهِ Nisab Bridge أولًا على كل جهاز Mac، واحذف Nisab من أجهزة iPhone وiPad الأخرى. وحتى تفعل ذلك، ستحتفظ هذه الأجهزة بنسخها وقد ترفع البيانات من جديد."
           }
         }
@@ -1352,7 +1352,7 @@
       "localizations" : {
         "ar" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "لم يُحذف أي شيء. تأكد من اتصالك بالإنترنت ومن تسجيل الدخول إلى iCloud، ثم حاول مرة أخرى."
           }
         }
@@ -1690,7 +1690,7 @@
       "localizations" : {
         "ar" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "ما زالت بعض البيانات في iCloud. أنهِ Nisab Bridge على كل جهاز Mac، واحذف Nisab من أجهزتك الأخرى، ثم حاول مرة أخرى."
           }
         }
@@ -1782,7 +1782,7 @@
       "localizations" : {
         "ar" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "لم يكتمل الحذف. حاول مرة أخرى بعد بضع دقائق. إذا تكرر ذلك، فتأكد من اتصالك بالإنترنت ومن تسجيل الدخول إلى iCloud، وأنهِ Nisab Bridge على كل جهاز Mac."
           }
         }
@@ -1792,7 +1792,7 @@
       "localizations" : {
         "ar" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "سيُحذف من iCloud الاستخدام والتكلفة والسجل والتنبيهات وإعدادات التنبيهات وقائمة الأجهزة، لجميع أجهزتك، وستُمسح النسخة الموجودة على هذا الجهاز. لا يمكن التراجع عن ذلك.\n\nأنهِ Nisab Bridge أولًا على كل جهاز Mac، واحذف Nisab من أجهزتك الأخرى، وإلا فقد تُرفع بياناتك من جديد."
           }
         }
@@ -2002,7 +2002,7 @@
       "localizations" : {
         "ar" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "حُذفت بيانات Nisab من iCloud، ومُسحت النسخة الموجودة على هذا الجهاز."
           }
         }
