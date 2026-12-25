@@ -28,6 +28,7 @@ final class CloudDataDeletion {
     @ObservationIgnored private var confirmedAccount: String?
     @ObservationIgnored private var isConfirming = false
     @ObservationIgnored private var missedCheck = false
+    @ObservationIgnored private var newestLookup = 0
     @ObservationIgnored private let uploadLimit: Duration
     @ObservationIgnored private let keepAwake: (Bool) -> Void
     @ObservationIgnored private let snapshots: SnapshotRepository
@@ -53,22 +54,35 @@ final class CloudDataDeletion {
         state = .idle
     }
 
-    /// Shows an unfinished deletion only to the account that started it.
+    /// Shows an unfinished deletion only to the account that started it. Lookups can overlap, and only the newest one counts.
     func checkAccount() async {
         guard state != .deleting else {
             missedCheck = true
             return
         }
-        guard !log.isEmpty || stateAccount != nil else { return }
+        guard hasAccountState else { return }
+        let lookup = nextLookup()
         let current = try? await log.currentAccount()
         guard state != .deleting else {
             missedCheck = true
             return
         }
+        guard lookup == newestLookup else { return }
         guard let account = current else {
             hide()
             return
         }
+        show(for: account)
+    }
+
+    private var hasAccountState: Bool { !log.isEmpty || stateAccount != nil }
+
+    private func nextLookup() -> Int {
+        newestLookup += 1
+        return newestLookup
+    }
+
+    private func show(for account: String) {
         let isSameAccount = stateAccount == account
         if isSameAccount, let hiddenState { state = hiddenState }
         hiddenState = nil
@@ -97,15 +111,14 @@ final class CloudDataDeletion {
         defer { isConfirming = false }
         var expected: String?
         if case .failed = state { expected = stateAccount }
+        let lookup = nextLookup()
         guard let account = try? await log.currentAccount() else {
             hiddenState = nil
             state = .failed(.notStarted)
             return false
         }
-        guard expected == nil || expected == account else {
-            await checkAccount()
-            return false
-        }
+        if lookup == newestLookup, hasAccountState { show(for: account) }
+        guard expected == nil || expected == account else { return false }
         confirmedAccount = account
         return true
     }
@@ -113,6 +126,7 @@ final class CloudDataDeletion {
     func run() async {
         guard state != .deleting, let confirmed = confirmedAccount else { return }
         confirmedAccount = nil
+        newestLookup += 1
         missedCheck = false
         hiddenState = nil
         progress = 0

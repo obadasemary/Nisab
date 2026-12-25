@@ -71,7 +71,7 @@ struct DeletionRig {
         let snapshots = SnapshotRepository(store: cloud, context: context, now: { t0 }, widgetPublisher: publisher)
         let costs = CostRepository(store: cloud, context: context, now: { t0 })
         let history = HistoryRepository(store: cloud, context: context, now: { t0 })
-        let log = DeletionLog(defaults: defaults) { [account] in try account.current() }
+        let log = DeletionLog(defaults: defaults) { [account] in try await account.answer() }
         let alerts = AlertsRepository(
             store: alertStore, context: context, saveDelay: saveDelay, retryDelay: .never, defaults: defaults, deletions: log
         ) { t0 }
