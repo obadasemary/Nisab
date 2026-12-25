@@ -62,7 +62,7 @@ struct WidgetFeedTests {
         stalled.seed(CloudRecords.record(try WidgetTestData.snapshot(at: WidgetTestData.now.addingTimeInterval(60))))
         defer { stalled.releaseFetches() }
         let release = Task {
-            try await Task.sleep(for: .seconds(3))
+            try await Task.sleep(for: .seconds(60))
             stalled.releaseFetches()
         }
         defer { release.cancel() }
@@ -70,9 +70,8 @@ struct WidgetFeedTests {
             try await stalled.fetch(recordName: CloudRecords.Snapshot.recordName).map(CloudRecords.snapshot)
         })
 
-        let start = ContinuousClock.now
         #expect(await feed.snapshot() == cached)
-        #expect(start.duration(to: .now) < .seconds(2))
+        #expect(stalled.isHoldingFetches)
         #expect(store.saves.isEmpty)
     }
 

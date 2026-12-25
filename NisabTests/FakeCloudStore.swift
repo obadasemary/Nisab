@@ -26,6 +26,8 @@ final class FakeCloudStore: CloudStore {
 
     var fetchCount: Int { gate.withLock { $0.count } }
 
+    var isHoldingFetches: Bool { gate.withLock { $0.held } }
+
     var historyCalls: [HistoryRequest] { historyRequests.withLock { $0 } }
 
     func holdFetches() {

@@ -108,10 +108,9 @@ struct RemoteRepositoryTests {
         let rig = try await Rig()
         await rig.store.stall()
         let remote = rig.makeRemote(answerLimit: .milliseconds(50))
-        let started = ContinuousClock.now
         await remote.syncNow()
         #expect(remote.status == Self.notSent)
-        #expect(ContinuousClock.now - started < .seconds(2))
+        #expect(await rig.store.endedStalls == 0)
     }
 
     @Test func offlineTapIsNotSent() async throws {
