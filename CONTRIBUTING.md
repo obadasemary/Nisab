@@ -148,7 +148,7 @@ The workflow runs in the `testflight` environment, which accepts only `v*` tags 
 
 ## Releasing NisabBridge
 
-For the maintainer. NisabBridge updates itself with [Sparkle](https://sparkle-project.org). It reads a signed appcast from the `updates` branch, and downloads the DMG from the GitHub release. The updater is off in Debug builds, while `NISAB_UPDATE_KEY` is empty, and in a build with another bundle ID that still uses the maintainer's feed. Those builds only open the release page. To give your own copy updates, set `NISAB_UPDATE_FEED` and `NISAB_UPDATE_KEY` in `Config/Signing.local.xcconfig`.
+For the maintainer. NisabBridge updates itself with [Sparkle](https://sparkle-project.org). It reads a signed appcast from the `updates` branch, and downloads the DMG from the GitHub release. The updater is off in Debug builds, while `NISAB_UPDATE_KEY` is empty, and in a build with another bundle ID that still uses the maintainer's feed. Those builds only open the release page. To give your own copy updates, set `NISAB_UPDATE_FEED` and `NISAB_UPDATE_KEY` in `Config/Signing.local.xcconfig`, and run the release script with `NISAB_DOWNLOAD_PREFIX` set to the address of the folder that will hold your DMG, ending in `/`.
 
 1. In a pull request, raise both `MARKETING_VERSION` and `CURRENT_PROJECT_VERSION` of the `NisabBridge` target. Sparkle compares the build number, so it must go up every time.
 2. After the merge, run `Scripts/build_bridge.sh` on that commit. It needs a Developer ID Application certificate, the `nisab-notary` profile, and the update key in the login keychain. It makes `build/NisabBridge.dmg` and `build/appcast.xml`, and stops if a signature, an entitlement or the build number is wrong.

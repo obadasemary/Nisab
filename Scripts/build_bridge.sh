@@ -14,6 +14,25 @@ DMG="$BUILD_DIR/NisabBridge.dmg"
 APPCAST="$BUILD_DIR/appcast.xml"
 export NISAB_PACKAGES="$BUILD_DIR/packages"
 
+fail() {
+  echo "$1" >&2
+  exit 1
+}
+
+SETTINGS="$(xcodebuild -showBuildSettings -project Nisab.xcodeproj -scheme NisabBridge -configuration Release \
+  -destination 'generic/platform=macOS' -clonedSourcePackagesDirPath "$NISAB_PACKAGES" -json |
+  jq '.[] | select(.target == "NisabBridge") | .buildSettings')"
+setting() { jq -r --arg name "$1" '.[$name] // ""' <<< "$SETTINGS"; }
+ID="$(setting PRODUCT_BUNDLE_IDENTIFIER)"
+NISAB_CONTAINER="$(setting NISAB_ICLOUD_CONTAINER)"
+export NISAB_CONTAINER
+[ -n "$ID" ] && [ -n "$NISAB_CONTAINER" ] || fail "Could not read the build settings"
+if [ -z "$(setting NISAB_UPDATE_KEY)" ]; then
+  [ "$ID" != com.SamuraiStudios.NisabBridge ] || fail "NISAB_UPDATE_KEY is empty, so this release could never update itself"
+elif [ "$ID" != com.SamuraiStudios.NisabBridge ] && [ -z "${NISAB_DOWNLOAD_PREFIX:-}" ]; then
+  fail "Set NISAB_DOWNLOAD_PREFIX to the address of the folder that will hold your DMG"
+fi
+
 rm -rf "$ARCHIVE" "$EXPORT_DIR" "$ZIP" "$DMG" "$APPCAST"
 mkdir -p "$BUILD_DIR"
 
@@ -36,8 +55,7 @@ Scripts/check_bridge_signature.sh "$APP"
 TEAM="$(codesign -dvv "$APP" 2>&1 | sed -n 's/^TeamIdentifier=//p')"
 IDENTITY="$(security find-identity -v -p codesigning | grep "Developer ID Application: .*($TEAM)" | head -1 | awk '{print $2}')" || true
 if [ -z "$IDENTITY" ]; then
-  echo "The login keychain has no Developer ID Application certificate for team $TEAM, which the DMG needs" >&2
-  exit 1
+  fail "The login keychain has no Developer ID Application certificate for team $TEAM, which the DMG needs"
 fi
 
 ditto -c -k --keepParent "$APP" "$ZIP"

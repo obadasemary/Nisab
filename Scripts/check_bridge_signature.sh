@@ -27,7 +27,13 @@ for part in "$APP" "$APP/Contents/Frameworks/NisabCore.framework" "$SPARKLE" "$S
   if grep -q get-task-allow <<< "$(entitlements "$part")"; then fail "$part can be debugged"; fi
 done
 
-KEYS="$(entitlements "$APP" | plutil -convert json -o - - | jq -r 'keys | join(" ")')"
+RIGHTS="$(entitlements "$APP" | plutil -convert json -o - -)"
+KEYS="$(jq -r 'keys | join(" ")' <<< "$RIGHTS")"
 EXPECTED="com.apple.application-identifier com.apple.developer.icloud-container-environment com.apple.developer.icloud-container-identifiers com.apple.developer.icloud-services com.apple.developer.team-identifier"
 [ "$KEYS" = "$EXPECTED" ] || fail "The app's entitlements changed: $KEYS"
+CONTAINER="${NISAB_CONTAINER:-iCloud.com.SamuraiStudios.Nisab}"
+ENVIRONMENT="$(jq -r '.["com.apple.developer.icloud-container-environment"]' <<< "$RIGHTS")"
+[ "$ENVIRONMENT" = Production ] || fail "The app uses the $ENVIRONMENT iCloud environment instead of Production"
+CONTAINERS="$(jq -r '.["com.apple.developer.icloud-container-identifiers"] | join(" ")' <<< "$RIGHTS")"
+[ "$CONTAINERS" = "$CONTAINER" ] || fail "The app uses the iCloud container $CONTAINERS instead of $CONTAINER"
 echo "Signed by $TEAM: the app and every program inside it"

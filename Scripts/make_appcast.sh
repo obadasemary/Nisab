@@ -22,6 +22,11 @@ BUILD="$(info CFBundleVersion)"
 ID="$(info CFBundleIdentifier)"
 MINIMUM="$(info LSMinimumSystemVersion)"
 FEED="$(info SUFeedURL)"
+PREFIX="${NISAB_DOWNLOAD_PREFIX:-}"
+if [ -z "$PREFIX" ]; then
+  [ "$ID" = com.SamuraiStudios.NisabBridge ] || fail "Set NISAB_DOWNLOAD_PREFIX to the address of the folder that will hold your DMG"
+  PREFIX="https://github.com/obadasemary/Nisab/releases/download/bridge-v$VERSION/"
+fi
 
 STATUS="$(curl -sSL -o "$OUTPUT.published" -w '%{http_code}' "$FEED")" || fail "Could not read the published appcast at $FEED"
 case "$STATUS" in
@@ -39,7 +44,7 @@ FOLDER="$(mktemp -d)"
 trap 'rm -rf "${FOLDER:?}"' EXIT
 cp "$DMG" "$FOLDER/NisabBridge.dmg"
 "$BIN/generate_appcast" "${KEY[@]}" --maximum-deltas 0 \
-  --download-url-prefix "${NISAB_DOWNLOAD_PREFIX:-https://github.com/obadasemary/Nisab/releases/download/bridge-v$VERSION/}" "$FOLDER"
+  --download-url-prefix "$PREFIX" "$FOLDER"
 
 FEED_FILE="$FOLDER/appcast.xml"
 value() { xmllint --xpath "string(//*[local-name()='$1'])" "$FEED_FILE"; }

@@ -174,13 +174,55 @@ import Testing
         #expect(log.shown == [false])
     }
 
-    @Test func tryingAgainKeepsTheWindowAndCanBeCancelled() {
+    @Test func tryingAgainKeepsTheWindowUntilTheNextCheck() {
         flow.check()
         flow.fail(sparkleError(2001)) { [log] in log.acknowledged += 1 }
-        flow.retry { [log] in log.cancelled += 1 }
+        flow.retry()
+        flow.dismissed()
         #expect(flow.step == .checking)
+        #expect(flow.checksNext)
         #expect(log.acknowledged == 1)
         #expect(log.hidden == 0)
+        #expect(log.shown == [true, true, true])
+
+        flow.check()
+        #expect(!flow.checksNext)
+        #expect(log.shown == [true, true, true])
+    }
+
+    @Test func closingCancelsTheNextCheck() {
+        flow.checkNext()
+        flow.close()
+        #expect(!flow.checksNext)
+        #expect(flow.step == .idle)
+        #expect(log.hidden == 1)
+    }
+
+    @Test(arguments: [BridgeUpdateFlow.Choice.later, .skip, .install])
+    func anOfferReplacesTheNextCheck(_ choice: BridgeUpdateFlow.Choice) {
+        flow.checkNext()
+        find("0.1.15")
+        #expect(!flow.checksNext)
+        flow.choose(choice)
+        #expect(!flow.checksNext)
+        #expect(log.choices == [choice])
+    }
+
+    @Test func aResultOrAnErrorReplacesTheNextCheck() {
+        flow.checkNext()
+        flow.finish(.upToDate)
+        #expect(!flow.checksNext)
+        flow.close()
+
+        flow.checkNext()
+        flow.fail(sparkleError(2001))
+        #expect(!flow.checksNext)
+    }
+
+    @Test func aCheckThatTakesOverReplacesTheNextCheck() {
+        flow.checkNext()
+        flow.check { [log] in log.cancelled += 1 }
+        #expect(!flow.checksNext)
         flow.close()
         #expect(log.cancelled == 1)
     }

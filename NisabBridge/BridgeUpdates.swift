@@ -19,7 +19,6 @@ final class BridgeUpdates {
     @ObservationIgnored private var updater: SPUUpdater?
     @ObservationIgnored private var driver: UpdateDriver?
     @ObservationIgnored private var manualCheck: Task<Void, Never>?
-    @ObservationIgnored private var checksNext = false
     @ObservationIgnored private var installerRetries = 0
     @ObservationIgnored private let logger = Logger(subsystem: "com.SamuraiStudios.NisabBridge", category: "updates")
 
@@ -51,9 +50,7 @@ final class BridgeUpdates {
         guard !flow.isBusy else { return flow.show(true) }
         guard inApplications else { return flow.finish(.notInApplications) }
         guard let updater else { return checkByHand() }
-        checksNext = updater.sessionInProgress
-        flow.check { [weak self] in self?.checksNext = false }
-        if !checksNext { updater.checkForUpdates() }
+        startCheck(updater)
     }
 
     func retry() {
@@ -62,8 +59,7 @@ final class BridgeUpdates {
             flow.close()
             return check()
         }
-        checksNext = true
-        flow.retry { [weak self] in self?.checksNext = false }
+        flow.retry()
     }
 
     func setChecksAutomatically(_ enabled: Bool) {
@@ -83,20 +79,19 @@ final class BridgeUpdates {
 
     fileprivate func cycleFinished() {
         bridge.resumeSyncing()
-        guard checksNext else {
-            installerRetries = 0
-            return
-        }
-        checksNext = false
-        flow.dismissed()
-        check()
+        if !flow.checksNext { installerRetries = 0 }
+        startNextCheck()
+    }
+
+    fileprivate func startNextCheck() {
+        guard flow.checksNext, let updater else { return }
+        startCheck(updater)
     }
 
     fileprivate func waitForOldInstaller(then retry: @escaping () -> Void) -> Bool {
         guard installerRetries < 3 else { return false }
         installerRetries += 1
-        checksNext = true
-        flow.check { [weak self] in self?.checksNext = false }
+        flow.checkNext()
         Task {
             try? await Task.sleep(for: .seconds(1))
             retry()
@@ -112,6 +107,12 @@ final class BridgeUpdates {
         flow.finishSync()
         let finished = await bridge.pauseSyncing()
         logger.notice("Restarting for an update, sync \(finished ? "finished" : "cut off", privacy: .public)")
+    }
+
+    private func startCheck(_ updater: SPUUpdater) {
+        guard !updater.sessionInProgress else { return flow.checkNext() }
+        flow.check()
+        updater.checkForUpdates()
     }
 
     private func checkByHand() {
@@ -150,9 +151,8 @@ private final class UpdateDriver: NSObject, SPUUserDriver, SPUUpdaterDelegate {
 
     func showUpdateFound(with item: SUAppcastItem, state: SPUUserUpdateState, reply: @escaping (SPUUserUpdateChoice) -> Void) {
         if item.isInformationOnlyUpdate {
-            reply(.dismiss)
             let page = item.infoURL ?? BridgeUpdateSource.releasePage
-            return flow.finish(.availableOnPage(version: item.displayVersionString, page: page))
+            return flow.finish(.availableOnPage(version: item.displayVersionString, page: page)) { reply(.dismiss) }
         }
         flow.found(item.displayVersionString, userInitiated: state.userInitiated) { choice in
             switch choice {
@@ -235,5 +235,9 @@ private final class UpdateDriver: NSObject, SPUUserDriver, SPUUpdaterDelegate {
 
     func updater(_ updater: SPUUpdater, didFinishUpdateCycleFor updateCheck: SPUUpdateCheck, error: (any Error)?) {
         owner?.cycleFinished()
+    }
+
+    func updater(_ updater: SPUUpdater, willScheduleUpdateCheckAfterDelay delay: TimeInterval) {
+        owner?.startNextCheck()
     }
 }

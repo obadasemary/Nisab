@@ -26,6 +26,7 @@ public final class BridgeUpdateFlow {
 
     public private(set) var step = Step.idle
     public private(set) var offeredVersion: String?
+    public private(set) var checksNext = false
 
     @ObservationIgnored public var show: (_ inFront: Bool) -> Void = { _ in }
     @ObservationIgnored public var hide: () -> Void = {}
@@ -49,17 +50,23 @@ public final class BridgeUpdateFlow {
     }
 
     public func check(cancel: (() -> Void)? = nil) {
-        clearHandlers()
+        clearPending()
         self.cancel = cancel
+        guard step != .checking else { return }
         step = .checking
         show(true)
+    }
+
+    public func checkNext() {
+        check()
+        checksNext = true
     }
 
     public func found(_ version: String, userInitiated: Bool, reply: @escaping (Choice) -> Void) {
         let isAskedFor = userInitiated || step == .checking
         offeredVersion = version
         guard isAskedFor || defaults.string(forKey: Self.announcedKey) != version else { return reply(.later) }
-        clearHandlers()
+        clearPending()
         self.reply = reply
         defaults.set(version, forKey: Self.announcedKey)
         step = .available(version: version)
@@ -67,7 +74,7 @@ public final class BridgeUpdateFlow {
     }
 
     public func finish(_ result: Step, acknowledge: (() -> Void)? = nil) {
-        clearHandlers()
+        clearPending()
         self.acknowledge = acknowledge
         if result == .upToDate { offeredVersion = nil }
         let isAskedFor = step == .checking || step == .idle
@@ -88,7 +95,7 @@ public final class BridgeUpdateFlow {
 
     public func choose(_ choice: Choice) {
         guard let reply else { return }
-        clearHandlers()
+        clearPending()
         switch choice {
         case .install:
             step = .downloading(received: 0, expected: 0)
@@ -102,7 +109,7 @@ public final class BridgeUpdateFlow {
     }
 
     public func downloadStarted(cancel: @escaping () -> Void) {
-        clearHandlers()
+        clearPending()
         self.cancel = cancel
         step = .downloading(received: 0, expected: 0)
     }
@@ -118,7 +125,7 @@ public final class BridgeUpdateFlow {
     }
 
     public func prepare() {
-        clearHandlers()
+        clearPending()
         step = .preparing
     }
 
@@ -131,7 +138,8 @@ public final class BridgeUpdateFlow {
     }
 
     public func dismissed() {
-        clearHandlers()
+        guard !checksNext else { return }
+        clearPending()
         guard isBusy else { return }
         step = .idle
         hide()
@@ -140,22 +148,24 @@ public final class BridgeUpdateFlow {
     public func close() {
         guard canClose else { return }
         let actions = (reply, cancel, acknowledge)
+        clearPending()
         dismissed()
         actions.0?(.later)
         actions.1?()
         actions.2?()
     }
 
-    public func retry(cancel: @escaping () -> Void) {
+    public func retry() {
         let acknowledge = acknowledge
-        check(cancel: cancel)
+        checkNext()
         acknowledge?()
     }
 
-    private func clearHandlers() {
+    private func clearPending() {
         reply = nil
         cancel = nil
         acknowledge = nil
+        checksNext = false
     }
 }
 
