@@ -63,7 +63,7 @@ Old entries are removed while NisabBridge is running.
 
 - **Turn off notifications** in the Settings app at any time.
 - **Turn off remote access:** in the NisabBridge settings on your Mac, turn off "Allow remote access from your iPhone or iPad". That Mac stops looking for requests. It still syncs by itself, and your devices still show your data.
-- **Stop a device from reading your data:** delete Nisab on it, or sign it out of iCloud. "Remove from List" in the NisabBridge settings is not enough. It only deletes the device record: the device can still read your data, and it comes back to the list when Nisab is opened there.
+- **Stop a device from reading your data:** delete Nisab on it, or sign it out of iCloud. If you only sign it out, the copy already on it stays until you delete Nisab or clear the local cache. "Remove from List" in the NisabBridge settings is not enough. It only deletes the device record: the device can still read your data, and it comes back to the list when Nisab is opened there.
 - **Stop syncing:** choose Quit Nisab Bridge in its menu on your Mac, and delete NisabBridge from Applications. It opens again at login if you only quit it.
 - **Clear the copy on a device:** use Clear local cache in the app's settings. It fills again while the iCloud data exists.
 
@@ -72,10 +72,10 @@ Old entries are removed while NisabBridge is running.
 Follow this order, because NisabBridge and the app save new records when they are open.
 
 1. **Stop syncing** on every Mac that has NisabBridge, as above. This deletes no data.
-2. **Close Nisab** on every iPhone and iPad, and don't open it again.
-3. **Delete the iCloud data:** on your iPhone, open Settings, tap your name, then iCloud, then Storage (or Manage Account Storage). Choose Nisab and delete its data. This erases every record described on this page, for all your devices. It can't be undone.
-4. **Delete the Nisab app** from every iPhone and iPad. This erases the copy on that device, your monthly budget and the app's settings.
-5. **Delete the files on each Mac:** delete the folder `NisabBridge` in `~/Library/Application Support`, and the file `com.SamuraiStudios.NisabBridge.plist` in `~/Library/Preferences`. This erases the saved CodexBar answers, the readings kept there to work out alerts, the NisabBridge settings and the Mac's random ID.
+2. **Delete Nisab from every device except one** iPhone or iPad, and from any Mac that runs the iPhone app. A device that still has Nisab can save its alert settings and its device record again.
+3. **Delete the iCloud data:** on that last device, open Nisab, tap Settings, then Delete data from iCloud. Keep Nisab open until it says the data was deleted, which can take a few minutes. This erases every record described on this page, for all your devices. It can't be undone.
+4. **Delete Nisab from the last device.** Deleting the app erases the copy on that device, your monthly budget and the app's settings.
+5. **Delete the files on each Mac:** delete the folder `NisabBridge` in `~/Library/Application Support`, the folder `com.SamuraiStudios.NisabBridge` in `~/Library/Caches/CloudKit`, and the file `com.SamuraiStudios.NisabBridge.plist` in `~/Library/Preferences`. If the iPhone app ran on that Mac, also delete the folder `group.com.SamuraiStudios.Nisab` in `~/Library/Group Containers`. This erases the saved CodexBar answers, the readings kept there to work out alerts, copies of your cost data, the NisabBridge settings and the Mac's random ID.
 
 Backups you made of a device or a Mac, such as iCloud Backup or Time Machine, can still hold an older copy until you delete them.
 
@@ -156,7 +156,7 @@ CodexBar تطبيق منفصل لمطوّر آخر، ويتصل بخدمات ا�
 
 - **إيقاف الإشعارات** من تطبيق الإعدادات في أي وقت.
 - **إيقاف الوصول عن بُعد:** في إعدادات NisabBridge على جهاز Mac، أوقف «السماح بالوصول عن بُعد من iPhone أو iPad». يتوقف جهاز Mac هذا عن البحث عن الطلبات، لكنه يستمر في المزامنة من نفسه، وتظل أجهزتك تعرض بياناتك.
-- **منع جهاز من قراءة بياناتك:** احذف Nisab منه، أو سجّل الخروج من iCloud عليه. لا يكفي زر «إزالة من القائمة» في إعدادات NisabBridge، فهو يحذف سجل الجهاز فقط: يظل الجهاز قادرًا على قراءة بياناتك، ويعود إلى القائمة عند فتح Nisab عليه.
+- **منع جهاز من قراءة بياناتك:** احذف Nisab منه، أو سجّل الخروج من iCloud عليه. إذا سجّلت الخروج فقط، فستبقى النسخة الموجودة عليه حتى تحذف Nisab أو تمسح البيانات المؤقتة. لا يكفي زر «إزالة من القائمة» في إعدادات NisabBridge، فهو يحذف سجل الجهاز فقط: يظل الجهاز قادرًا على قراءة بياناتك، ويعود إلى القائمة عند فتح Nisab عليه.
 - **إيقاف المزامنة:** اختر «إنهاء Nisab Bridge» (Quit Nisab Bridge) من قائمته على جهاز Mac، ثم احذف NisabBridge من مجلد التطبيقات، لأنه يُفتح مجددًا عند تسجيل الدخول إذا أنهيته فقط.
 - **مسح النسخة الموجودة على الجهاز:** استخدم «مسح البيانات المؤقتة» في إعدادات التطبيق. وتعود هذه البيانات ما دامت بيانات iCloud موجودة.
 
@@ -165,10 +165,10 @@ CodexBar تطبيق منفصل لمطوّر آخر، ويتصل بخدمات ا�
 اتبع هذا الترتيب، لأن NisabBridge والتطبيق يحفظان سجلات جديدة عند فتحهما.
 
 1. **أوقف المزامنة** على كل جهاز Mac عليه NisabBridge، كما هو موضّح أعلاه. لا تحذف هذه الخطوة أي بيانات.
-2. **أغلق Nisab** على كل جهاز iPhone وiPad، ولا تفتحه مجددًا.
-3. **احذف بيانات iCloud:** على iPhone، افتح الإعدادات، واضغط اسمك، ثم iCloud، ثم التخزين (أو إدارة تخزين الحساب). اختر Nisab واحذف بياناته. تمسح هذه الخطوة كل السجلات المذكورة في هذه الصفحة، لجميع أجهزتك، ولا يمكن التراجع عنها.
-4. **احذف تطبيق Nisab** من كل جهاز iPhone وiPad. تمسح هذه الخطوة النسخة الموجودة على ذلك الجهاز والميزانية الشهرية وإعدادات التطبيق.
-5. **احذف الملفات من كل جهاز Mac:** احذف المجلد `NisabBridge` من `~/Library/Application Support`، والملف `com.SamuraiStudios.NisabBridge.plist` من `~/Library/Preferences`. تمسح هذه الخطوة بيانات CodexBar المحفوظة والقراءات المحفوظة لحساب التنبيهات وإعدادات NisabBridge والمعرّف العشوائي لجهاز Mac.
+2. **احذف Nisab من كل أجهزتك ما عدا جهاز iPhone أو iPad واحدًا**، ومن أي جهاز Mac يعمل عليه تطبيق iPhone. أي جهاز يبقى عليه Nisab قد يحفظ إعدادات التنبيهات وسجل الجهاز من جديد.
+3. **احذف بيانات iCloud:** على ذلك الجهاز الأخير، افتح Nisab، واضغط الإعدادات، ثم «حذف البيانات من iCloud». اترك Nisab مفتوحًا حتى يخبرك بأن البيانات حُذفت، وقد يستغرق ذلك بضع دقائق. تمسح هذه الخطوة كل السجلات المذكورة في هذه الصفحة، لجميع أجهزتك، ولا يمكن التراجع عنها.
+4. **احذف Nisab من الجهاز الأخير.** حذف التطبيق يمسح النسخة الموجودة على الجهاز والميزانية الشهرية وإعدادات التطبيق.
+5. **احذف الملفات من كل جهاز Mac:** احذف المجلد `NisabBridge` من `~/Library/Application Support`، والمجلد `com.SamuraiStudios.NisabBridge` من `~/Library/Caches/CloudKit`، والملف `com.SamuraiStudios.NisabBridge.plist` من `~/Library/Preferences`. وإذا كان تطبيق iPhone يعمل على جهاز Mac هذا، فاحذف أيضًا المجلد `group.com.SamuraiStudios.Nisab` من `~/Library/Group Containers`. تمسح هذه الخطوة بيانات CodexBar المحفوظة والقراءات المحفوظة لحساب التنبيهات ونسخ بيانات التكلفة وإعدادات NisabBridge والمعرّف العشوائي لجهاز Mac.
 
 قد تظل نسخة أقدم موجودة في النسخ الاحتياطية لأجهزتك، مثل نسخ iCloud الاحتياطي أو Time Machine، حتى تحذفها.
 
