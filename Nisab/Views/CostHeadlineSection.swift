@@ -66,10 +66,10 @@ struct CostContent: View {
     let measure: CostMeasure
 
     var body: some View {
-        CostHeadlineSection(model: model).cardColumn(.leading)
-        CostOverviewSection(lines: model.overview).cardColumn(.leading)
-        CostShareSection(lines: model.shares, providers: model.providers, measure: measure).cardColumn(.trailing)
-        if !model.tokenTypes.isEmpty { CostTokenTypesSection(lines: model.tokenTypes).cardColumn(.trailing) }
-        CostBreakdownSection(model: model).cardColumn(.trailing)
+        CostHeadlineSection(model: model).scrollSection("headline").cardColumn(.leading)
+        CostOverviewSection(lines: model.overview).scrollSection("overview").cardColumn(.leading)
+        CostShareSection(lines: model.shares, providers: model.providers, measure: measure).scrollSection("shares").cardColumn(.trailing)
+        if !model.tokenTypes.isEmpty { CostTokenTypesSection(lines: model.tokenTypes).scrollSection("tokenTypes").cardColumn(.trailing) }
+        CostBreakdownSection(model: model).scrollSection("breakdown").cardColumn(.trailing)
     }
 }

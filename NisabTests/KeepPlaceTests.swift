@@ -1,0 +1,186 @@
+import Foundation
+import SwiftUI
+import Testing
+import UIKit
+@testable import Nisab
+
+@Suite(.serialized) @MainActor struct KeepPlaceTests {
+    @Test func listKeepsItsPlaceWhenTheWidthChanges() async throws {
+        let screen = try ScreenHost { LimitsView() }
+        defer { screen.close() }
+        let list = try #require(await screen.listScrollView())
+        list.contentOffset.y += 150
+        await screen.settle()
+        let scrolled = screen.distanceFromTop(list)
+        #expect(scrolled > 100)
+
+        await screen.resize(isWide: true)
+        #expect(screen.navigationControllers.count == 2)
+        #expect(await screen.listScrollView() === list)
+        #expect(abs(screen.distanceFromTop(list) - scrolled) < 60)
+
+        await screen.resize(isWide: false)
+        #expect(screen.navigationControllers.count == 1)
+        #expect(await screen.listScrollView() === list)
+        #expect(abs(screen.distanceFromTop(list) - scrolled) < 60)
+    }
+
+    @Test func swipedProviderAndBackSurviveFolding() async throws {
+        let screen = try ScreenHost { LimitsView() }
+        defer { screen.close() }
+        screen.router.select("claude", in: .limits)
+        try #require(await screen.waitUntil { screen.navigationControllers.first?.viewControllers.count == 2 })
+        screen.router.notePaged("codex", in: .limits)
+
+        await screen.resize(isWide: true)
+        #expect(screen.router.limitsPath == ["codex"])
+        #expect(await screen.waitUntil { screen.navigationControllers.first?.viewControllers.count == 1 })
+
+        await screen.resize(isWide: false)
+        #expect(await screen.waitUntil { screen.navigationControllers.first?.viewControllers.count == 2 })
+        #expect(screen.router.limitsPath == ["codex"])
+        let navigation = try #require(screen.navigationControllers.first)
+        #expect(navigation.topViewController?.navigationItem.title == "Codex")
+
+        navigation.popViewController(animated: false)
+        #expect(await screen.waitUntil { screen.router.limitsPath.isEmpty })
+        #expect(navigation.viewControllers.count == 1)
+        #expect(navigation.topViewController?.navigationItem.largeTitleDisplayMode != .never)
+    }
+
+    @Test func detailsReturnToTheSectionThatWasAtTheTop() async throws {
+        let screen = try ScreenHost { LimitsView() }
+        defer { screen.close() }
+        screen.router.select("codex", in: .limits)
+        try #require(await screen.waitUntil { screen.navigationControllers.first?.viewControllers.count == 2 })
+        screen.router.places(in: .limits).save("costStats", in: .details("codex"), isWide: false)
+
+        await screen.resize(isWide: true)
+        #expect(await screen.waitUntil { screen.detailDistanceFromTop.map { $0 > 50 } ?? false })
+
+        await screen.resize(isWide: false)
+        #expect(await screen.waitUntil { screen.detailDistanceFromTop.map { $0 > 50 } ?? false })
+
+        screen.router.openLimits(provider: "codex")
+        await screen.settle()
+        let distance = try #require(screen.detailDistanceFromTop)
+        #expect(abs(distance) <= 1)
+    }
+
+    @Test func costReturnsToTheSectionThatWasAtTheTop() async throws {
+        let screen = try ScreenHost { CostView() }
+        defer { screen.close() }
+        await screen.resize(isWide: true)
+        try #require(await screen.waitUntil { screen.detailDistanceFromTop != nil })
+        screen.router.places(in: .cost).save("breakdown", in: .cost, isWide: true)
+
+        await screen.resize(isWide: false)
+        #expect(await screen.waitUntil { screen.detailDistanceFromTop.map { $0 > 50 } ?? false })
+    }
+
+    @Test func listFillsTheWindowOnAnIPhone() async throws {
+        let screen = try ScreenHost { LimitsView() }
+        defer { screen.close() }
+        try #require(await screen.waitUntil { screen.navigationControllers.count == 1 })
+        let view = try #require(screen.navigationControllers.first?.view)
+        #expect(view.convert(view.bounds, to: nil) == screen.window.bounds)
+    }
+}
+
+@MainActor
+private final class ScreenHost {
+    let window: UIWindow
+    let router = AppRouter()
+    private let defaults: UserDefaults
+    private let suite = UUID().uuidString
+
+    init(@ViewBuilder content: () -> some View) throws {
+        let session = try AppSession.demo(now: Date(timeIntervalSince1970: 1_798_000_000))
+        let mode = DemoMode(live: session, router: router)
+        mode.start()
+        let sample = mode.activeSession
+        defaults = try #require(UserDefaults(suiteName: suite))
+        let view = content()
+            .environment(mode)
+            .environment(router)
+            .environment(SetupProgress(defaults: defaults))
+            .environment(CostPreferences(defaults: defaults))
+            .environment(sample.repository)
+            .environment(sample.costs)
+            .environment(sample.history)
+            .environment(sample.remote)
+            .environment(sample.budget)
+        let scene = try #require(UIApplication.shared.connectedScenes.first as? UIWindowScene)
+        window = UIWindow(windowScene: scene)
+        window.rootViewController = UIHostingController(rootView: view)
+        layout(isWide: false)
+        window.makeKeyAndVisible()
+    }
+
+    var navigationControllers: [UINavigationController] {
+        window.rootViewController.map(Self.navigationControllers) ?? []
+    }
+
+    var detailDistanceFromTop: CGFloat? {
+        navigationControllers.last?.topViewController?.view.flatMap(visibleScrollView).map(distanceFromTop)
+    }
+
+    func listScrollView() async -> UIScrollView? {
+        var found: UIScrollView?
+        _ = await waitUntil {
+            found = navigationControllers.first?.viewControllers.first?.view.flatMap { Self.scrollViews(in: $0).first { $0.contentSize.height > $0.bounds.height } }
+            return found != nil
+        }
+        return found
+    }
+
+    func distanceFromTop(_ scrollView: UIScrollView) -> CGFloat {
+        scrollView.contentOffset.y + scrollView.adjustedContentInset.top
+    }
+
+    func resize(isWide: Bool) async {
+        layout(isWide: isWide)
+        await settle()
+    }
+
+    func settle() async {
+        window.layoutIfNeeded()
+        try? await Task.sleep(for: .milliseconds(300))
+    }
+
+    func waitUntil(_ condition: () -> Bool) async -> Bool {
+        for _ in 0..<100 {
+            window.layoutIfNeeded()
+            if condition() { return true }
+            try? await Task.sleep(for: .milliseconds(50))
+        }
+        return condition()
+    }
+
+    func close() {
+        window.isHidden = true
+        window.rootViewController = nil
+        defaults.removePersistentDomain(forName: suite)
+    }
+
+    private func layout(isWide: Bool) {
+        window.traitOverrides.horizontalSizeClass = isWide ? .regular : .compact
+        window.frame = CGRect(x: 0, y: 0, width: isWide ? 744 : 402, height: 480)
+    }
+
+    private static func navigationControllers(in controller: UIViewController) -> [UINavigationController] {
+        if let navigation = controller as? UINavigationController { return [navigation] }
+        return controller.children.flatMap(navigationControllers)
+    }
+
+    private func visibleScrollView(in view: UIView) -> UIScrollView? {
+        Self.scrollViews(in: view).first {
+            let frame = $0.convert($0.bounds, to: nil)
+            return $0.contentSize.height > $0.bounds.height + 1 && window.bounds.contains(CGPoint(x: frame.midX, y: frame.midY))
+        }
+    }
+
+    private static func scrollViews(in view: UIView) -> [UIScrollView] {
+        (view as? UIScrollView).map { [$0] + view.subviews.flatMap(scrollViews) } ?? view.subviews.flatMap(scrollViews)
+    }
+}

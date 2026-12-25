@@ -24,10 +24,11 @@ struct DemoBar: View {
 
 private struct DemoBarInset: ViewModifier {
     @Environment(DemoMode.self) private var demoMode
+    let isShown: Bool
 
     func body(content: Content) -> some View {
-        content.safeAreaInset(edge: .top, spacing: demoMode.isOn ? 8 : 0) {
-            if demoMode.isOn {
+        content.safeAreaInset(edge: .top, spacing: isShown && demoMode.isOn ? 8 : 0) {
+            if isShown, demoMode.isOn {
                 DemoBar(exit: demoMode.stop)
             }
         }
@@ -36,10 +37,11 @@ private struct DemoBarInset: ViewModifier {
 
 private struct DemoBarRow: ViewModifier {
     @Environment(DemoMode.self) private var demoMode
+    let isShown: Bool
 
     func body(content: Content) -> some View {
         VStack(spacing: 0) {
-            if demoMode.isOn {
+            if isShown, demoMode.isOn {
                 DemoBar(exit: demoMode.stop)
             }
             content
@@ -48,11 +50,11 @@ private struct DemoBarRow: ViewModifier {
 }
 
 extension View {
-    func demoBar() -> some View {
-        modifier(DemoBarInset())
+    func demoBar(isShown: Bool = true) -> some View {
+        modifier(DemoBarInset(isShown: isShown))
     }
 
-    func demoBarAbovePanes() -> some View {
-        modifier(DemoBarRow())
+    func demoBarAbovePanes(isShown: Bool) -> some View {
+        modifier(DemoBarRow(isShown: isShown))
     }
 }

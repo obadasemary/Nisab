@@ -20,7 +20,7 @@ struct ProviderPagerView: View {
             let data = ProviderPageData(snapshot: repository.snapshot, costs: costs, now: demoMode.displayDate(at: context.date))
             TabView(selection: $selection) {
                 ForEach(data.snapshot?.providers ?? [], id: \.provider) { usage in
-                    ProviderPageView(provider: usage.provider, data: data)
+                    ProviderPageView(provider: usage.provider, data: data, places: router.places(in: tab), isWide: false)
                         .tag(usage.provider)
                 }
             }

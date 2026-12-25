@@ -8,13 +8,13 @@ struct ProviderCostSections: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
-            CostStatsSection(stats: cost.stats, notes: cost.notes)
-            CostDailyChartSection(daily: cost.daily, accent: accent)
+            CostStatsSection(stats: cost.stats, notes: cost.notes).scrollSection("costStats")
+            CostDailyChartSection(daily: cost.daily, accent: accent).scrollSection("costChart")
             if !cost.windows.isEmpty {
-                CostWindowsSection(windows: cost.windows)
+                CostWindowsSection(windows: cost.windows).scrollSection("costWindows")
             }
             if let topModel = cost.topModel {
-                CostTopModelSection(text: topModel)
+                CostTopModelSection(text: topModel).scrollSection("costModel")
             }
         }
     }

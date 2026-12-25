@@ -76,11 +76,7 @@ struct LimitsView: View {
 
     var body: some View {
         GeometryReader { proxy in
-            if let listWidth = listWidth(available: proxy.size.width) {
-                split(listWidth: listWidth)
-            } else {
-                stack
-            }
+            panes(listWidth: listWidth(available: proxy.size.width))
         }
         .onChange(of: providerOrder) { _, providers in
             if let selected = router.limitsPath.first, !providers.contains(selected) {
@@ -102,29 +98,26 @@ struct LimitsView: View {
         return PaneWidths.list(available: available, isAccessibilitySize: dynamicTypeSize.isAccessibilitySize)
     }
 
-    private var stack: some View {
-        NavigationStack(path: Bindable(router).limitsPath) {
-            list(selected: nil)
-                .demoBar()
+    private func panes(listWidth: CGFloat?) -> some View {
+        let isWide = listWidth != nil
+        let selected = isWide ? router.limitsSelection(providers: providerOrder) : nil
+        return ProviderSplitView(listWidth: listWidth, path: router.listPathBinding(in: .limits, isWide: isWide)) {
+            list(selected: selected)
+                .demoBar(isShown: !isWide)
                 .navigationTitle("Limits")
                 .toolbar {
-                    ToolbarItem(placement: .topBarTrailing) { ShareToolbarButton(colorScheme: colorScheme) }
+                    if !isWide {
+                        ToolbarItem(placement: .topBarTrailing) { ShareToolbarButton(colorScheme: colorScheme) }
+                    }
                 }
                 .navigationDestination(for: String.self) { provider in
                     ProviderPagerView(initialProvider: provider, tab: .limits)
                         .id(router.openCount)
                 }
-        }
-    }
-
-    private func split(listWidth: CGFloat) -> some View {
-        let selected = router.limitsSelection(providers: providerOrder)
-        return ProviderSplitView(listWidth: listWidth) {
-            list(selected: selected)
-                .navigationTitle("Limits")
         } detail: {
             if let selected {
-                ProviderPane(provider: selected, showsStaleBanner: false)
+                ProviderPane(provider: selected, tab: .limits, showsStaleBanner: false)
+                    .id(router.openCount(in: .limits))
                     .navigationTitle(ProviderCardModel.title(for: selected))
                     .navigationBarTitleDisplayMode(.inline)
                     .toolbar {
@@ -132,8 +125,7 @@ struct LimitsView: View {
                     }
             }
         }
-        .demoBarAbovePanes()
-        .onAppear { router.adoptPaged(in: .limits, providers: providerOrder) }
+        .onChange(of: isWide, initial: true) { router.setWide(isWide, in: .limits, providers: providerOrder) }
     }
 
     private func list(selected: String?) -> some View {
@@ -223,7 +215,7 @@ struct LimitsView: View {
                     now: now,
                     isDimmed: repository.isStale,
                     isSelected: usage.provider == selected,
-                    onSelect: selected == nil ? nil : { router.select(usage.provider, in: .limits) }
+                    onSelect: selected == nil ? nil : { router.select(usage.provider, in: .limits, shown: selected) }
                 )
             }
         }

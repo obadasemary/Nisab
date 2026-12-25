@@ -77,17 +77,19 @@ struct ProviderDetailView: View {
     let now: Date
     let staleMessage: String?
     let showsStaleBanner: Bool
+    let places: ScrollPlaces
+    let isWide: Bool
 
     var body: some View {
         let model = ProviderDetailModel(usage, credits: credits, now: now)
         let card = ProviderCardModel(usage, remembered: remembered, now: now)
-        ScrollView {
+        PlacedScrollView(.details(usage.provider), places: places, isWide: isWide) {
             CardColumnsLayout(stacks: dynamicTypeSize.isAccessibilitySize) {
                 if showsStaleBanner, let staleMessage {
                     StaleBanner(message: staleMessage)
                 }
                 VStack(alignment: .leading, spacing: 16) {
-                    DetailHeaderSection(header: model.header)
+                    DetailHeaderSection(header: model.header).scrollSection("header")
                     if let failure = card.failure {
                         VStack(alignment: .leading, spacing: 14) {
                             ProviderCardReadingView(model: card, provider: usage.provider)
@@ -95,15 +97,17 @@ struct ProviderDetailView: View {
                             ProviderErrorDisclosure(details: failure.details)
                         }
                         .cardBackground()
+                        .scrollSection("reading")
                     }
                     if !model.windows.isEmpty {
                         DetailWindowsSection(windows: model.windows, accent: ProviderStyle.accent(usage.provider))
+                            .scrollSection("windows")
                     }
                     if !pace.isEmpty {
-                        QuotaPaceSection(series: pace, accent: ProviderStyle.accent(usage.provider))
+                        QuotaPaceSection(series: pace, accent: ProviderStyle.accent(usage.provider)).scrollSection("pace")
                     }
                     if let renews = model.renews {
-                        DetailRenewalSection(text: renews)
+                        DetailRenewalSection(text: renews).scrollSection("renewal")
                     }
                 }
                 .opacity(staleMessage == nil ? 1 : StaleBanner.dimmedOpacity)
@@ -120,6 +124,7 @@ struct ProviderDetailView: View {
                 if !model.credits.isEmpty {
                     DetailCreditsSection(credits: model.credits, providerName: model.header.title, now: now)
                         .opacity(staleMessage == nil ? 1 : StaleBanner.dimmedOpacity)
+                        .scrollSection("credits")
                         .cardColumn(.trailing)
                 }
             }

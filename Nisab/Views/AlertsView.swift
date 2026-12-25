@@ -13,11 +13,7 @@ struct AlertsView: View {
 
     var body: some View {
         GeometryReader { proxy in
-            if let listWidth = listWidth(available: proxy.size.width) {
-                split(listWidth: listWidth)
-            } else {
-                stack
-            }
+            panes(listWidth: listWidth(available: proxy.size.width))
         }
         .task {
             await permission.requestIfNeeded()
@@ -33,10 +29,11 @@ struct AlertsView: View {
         return PaneWidths.list(available: available, isAccessibilitySize: dynamicTypeSize.isAccessibilitySize)
     }
 
-    private var stack: some View {
-        NavigationStack(path: Bindable(router).alertsPath) {
-            list(onSelect: nil)
-                .demoBar()
+    private func panes(listWidth: CGFloat?) -> some View {
+        let isWide = listWidth != nil
+        return ProviderSplitView(listWidth: listWidth, path: router.listPathBinding(in: .alerts, isWide: isWide)) {
+            list(onSelect: isWide ? { router.select($0, in: .alerts, shown: router.alertsSelection()) } : nil)
+                .demoBar(isShown: !isWide)
                 .navigationTitle("Alerts")
                 .navigationDestination(for: String.self) { provider in
                     if snapshotProviders.contains(provider) {
@@ -46,18 +43,12 @@ struct AlertsView: View {
                         noData(provider)
                     }
                 }
-        }
-    }
-
-    private func split(listWidth: CGFloat) -> some View {
-        ProviderSplitView(listWidth: listWidth) {
-            list { router.select($0, in: .alerts) }
-                .navigationTitle("Alerts")
         } detail: {
             if let provider = router.alertsSelection() {
                 Group {
                     if snapshotProviders.contains(provider) {
-                        ProviderPane(provider: provider)
+                        ProviderPane(provider: provider, tab: .alerts)
+                            .id(router.openCount(in: .alerts))
                     } else {
                         noData(provider)
                     }
@@ -68,8 +59,7 @@ struct AlertsView: View {
                 ContentUnavailableView("Choose an alert to see its provider.", systemImage: "bell")
             }
         }
-        .demoBarAbovePanes()
-        .onAppear { router.adoptPaged(in: .alerts, providers: snapshotProviders) }
+        .onChange(of: isWide, initial: true) { router.setWide(isWide, in: .alerts, providers: snapshotProviders) }
     }
 
     private func list(onSelect: ((String) -> Void)?) -> some View {

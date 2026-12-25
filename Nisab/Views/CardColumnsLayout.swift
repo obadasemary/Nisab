@@ -10,8 +10,12 @@ struct CardColumnsLayout: Layout {
 
     var stacks: Bool
 
+    static func usesColumns(width: CGFloat, stacks: Bool) -> Bool {
+        width >= minimumWidth && !stacks
+    }
+
     static func frames(columns: [CardColumn], width: CGFloat, stacks: Bool, height: (Int, CGFloat) -> CGFloat) -> [CGRect] {
-        let usesColumns = width >= minimumWidth && !stacks
+        let usesColumns = usesColumns(width: width, stacks: stacks)
         let half = (width - spacing) / 2
         var frames: [CGRect] = []
         var leadingY: CGFloat = 0
