@@ -3,14 +3,16 @@ import Foundation
 @testable import NisabCore
 
 actor FakeRemoteStore: RemoteStore {
+    enum Call { case fetch, save }
+
     private(set) var records: [String: CKRecord] = [:]
     private(set) var savedTypes: [String] = []
     private(set) var fetchCount = 0
     private var saveFailure: (any Error)?
     private var fetchFailure: (any Error)?
     private var queryFailure: (any Error)?
-    private var holdsNextSave = false
-    private var heldSave: CheckedContinuation<Void, Never>?
+    private var callToHold: Call?
+    private var heldCall: CheckedContinuation<Void, Never>?
     private var holdWaiter: CheckedContinuation<Void, Never>?
 
     func seed(_ record: CKRecord) {
@@ -29,24 +31,26 @@ actor FakeRemoteStore: RemoteStore {
         queryFailure = error
     }
 
-    func holdNextSave() {
-        holdsNextSave = true
+    func holdNext(_ call: Call) {
+        callToHold = call
     }
 
-    func waitUntilSaveIsHeld() async {
-        if heldSave != nil { return }
+    func waitUntilHeld() async {
+        if heldCall != nil { return }
         await withCheckedContinuation { holdWaiter = $0 }
     }
 
-    func releaseSave() {
-        heldSave?.resume()
-        heldSave = nil
+    func release() {
+        heldCall?.resume()
+        heldCall = nil
     }
 
     func fetch(recordName: String) async throws -> CKRecord? {
         fetchCount += 1
+        let record = records[recordName]
+        await holdIfAsked(.fetch)
         if let fetchFailure { throw fetchFailure }
-        return records[recordName]
+        return record
     }
 
     func records(ofType type: String, updatedAfter date: Date) async throws -> [CKRecord] {
@@ -58,14 +62,7 @@ actor FakeRemoteStore: RemoteStore {
     }
 
     func save(_ record: CKRecord) async throws {
-        if holdsNextSave {
-            holdsNextSave = false
-            await withCheckedContinuation { continuation in
-                heldSave = continuation
-                holdWaiter?.resume()
-                holdWaiter = nil
-            }
-        }
+        await holdIfAsked(.save)
         if let saveFailure { throw saveFailure }
         savedTypes.append(record.recordType)
         records[record.recordID.recordName] = record
@@ -73,6 +70,16 @@ actor FakeRemoteStore: RemoteStore {
 
     func delete(recordNames: [String]) async throws {
         for name in recordNames { records[name] = nil }
+    }
+
+    private func holdIfAsked(_ call: Call) async {
+        guard callToHold == call else { return }
+        callToHold = nil
+        await withCheckedContinuation { continuation in
+            heldCall = continuation
+            holdWaiter?.resume()
+            holdWaiter = nil
+        }
     }
 
     private func matching(_ type: String, _ isIncluded: (Date) -> Bool) throws -> [CKRecord] {

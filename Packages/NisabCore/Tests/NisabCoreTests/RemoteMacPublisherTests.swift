@@ -85,12 +85,12 @@ struct RemoteMacPublisherTests {
     }
 
     @Test func overlappingSavesKeepTheLastOne() async throws {
-        await store.holdNextSave()
+        await store.holdNext(.save)
         async let first = publisher.publishIfNeeded(allowsSync: true, lastRequestID: nil)
-        await store.waitUntilSaveIsHeld()
+        await store.waitUntilHeld()
         async let second = publisher.publishIfNeeded(allowsSync: false, lastRequestID: nil)
         try await Task.sleep(for: .milliseconds(100))
-        await store.releaseSave()
+        await store.release()
         #expect(await [first, second] == [.saved, .saved])
         #expect(await store.records["remote-mac-a"]?["commands"] as? String == "")
     }

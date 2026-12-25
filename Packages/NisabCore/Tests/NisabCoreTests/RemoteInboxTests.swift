@@ -51,6 +51,21 @@ struct RemoteInboxTests {
         #expect(try await inbox().takeNewRequest() == "r2")
     }
 
+    @Test func overlappingChecksNeverRepeatARequest() async throws {
+        let inbox = inbox()
+        await seed("r1")
+        #expect(try await inbox.takeNewRequest() == "r1")
+        await store.holdNext(.fetch)
+        async let late = inbox.takeNewRequest()
+        await store.waitUntilHeld()
+        await seed("r2")
+        async let next = inbox.takeNewRequest()
+        try await Task.sleep(for: .milliseconds(100))
+        await store.release()
+        #expect(try await [late, next] == [nil, "r2"])
+        #expect(try await inbox.takeNewRequest() == nil)
+    }
+
     @Test func failedFetchTakesNothing() async throws {
         await seed("r1")
         await store.failFetches(with: CKError(.networkFailure))
