@@ -232,16 +232,15 @@ struct RemoteRepositoryTests {
         #expect(rig.sleeper.slept.count == 24)
     }
 
-    @Test func stalledMacsDoNotHideNewNumbers() async throws {
+    @Test func unreadableMacsDoNotHideNewNumbers() async throws {
         let rig = try await Rig()
-        let remote = rig.makeRemote(answerLimit: .milliseconds(50))
-        await remote.syncNow()
-        try #require(remote.isWaiting)
-        await rig.store.stall()
+        await rig.remote.syncNow()
+        try #require(rig.remote.isWaiting)
+        await rig.store.failQueries(with: CKError(.serverRejectedRequest))
         try rig.seedReading(at: t0 + 30)
-        await remote.follow()
-        #expect(remote.status == .idle)
-        #expect(!remote.isWaiting)
+        await rig.followOnce()
+        #expect(rig.remote.status == .idle)
+        #expect(!rig.remote.isWaiting)
         #expect(rig.snapshots.snapshot?.generatedAt == t0 + 30)
     }
 
