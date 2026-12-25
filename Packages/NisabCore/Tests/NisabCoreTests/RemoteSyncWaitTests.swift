@@ -89,6 +89,8 @@ struct RemoteSyncWaitTests {
     @Test func onlyAskingAndSyncingContinue() {
         #expect(!RemoteSyncWait.Step.asking.isFinal)
         #expect(!RemoteSyncWait.Step.syncing(macName: "Mac").isFinal)
-        #expect([RemoteSyncWait.Step.done, .failed, .noAnswer, .slow, .switchedOff, .unreachable].allSatisfy(\.isFinal))
+        for step in [RemoteSyncWait.Step.done, .failed, .noAnswer, .slow, .switchedOff, .unreachable] {
+            #expect(step.isFinal)
+        }
     }
 }

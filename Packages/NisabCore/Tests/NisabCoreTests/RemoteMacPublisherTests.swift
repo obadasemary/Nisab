@@ -76,6 +76,43 @@ struct RemoteMacPublisherTests {
         #expect(await publisher.publishIfNeeded(allowsSync: true, lastRequestID: "r2") == .saved)
     }
 
+    @Test func switchingBackAfterAFailedSaveIsSaved() async {
+        #expect(await publisher.publishIfNeeded(allowsSync: true, lastRequestID: nil) == .saved)
+        await store.failSaves(with: CKError(.networkFailure))
+        #expect(isFailure(await publisher.publishIfNeeded(allowsSync: false, lastRequestID: nil)))
+        await store.failSaves(with: nil)
+        #expect(await publisher.publishIfNeeded(allowsSync: true, lastRequestID: nil) == .saved)
+    }
+
+    @Test func overlappingSavesKeepTheLastOne() async throws {
+        await store.holdNextSave()
+        async let first = publisher.publishIfNeeded(allowsSync: true, lastRequestID: nil)
+        await store.waitUntilSaveIsHeld()
+        async let second = publisher.publishIfNeeded(allowsSync: false, lastRequestID: nil)
+        try await Task.sleep(for: .milliseconds(100))
+        await store.releaseSave()
+        #expect(await [first, second] == [.saved, .saved])
+        #expect(await store.records["remote-mac-a"]?["commands"] as? String == "")
+    }
+
+    @Test func unsavedRequestWaitsAsLongAsCloudKitAsks() async {
+        await store.failSaves(with: CKError(.requestRateLimited, userInfo: [CKErrorRetryAfterKey: 500.0]))
+        #expect(isFailure(await publisher.publishIfNeeded(allowsSync: true, lastRequestID: "r1")))
+        await store.failSaves(with: nil)
+        clock.advance(by: 499)
+        #expect(await publisher.publishIfNeeded(allowsSync: true, lastRequestID: "r1") == .notNeeded)
+        clock.advance(by: 1)
+        #expect(await publisher.publishIfNeeded(allowsSync: true, lastRequestID: "r1") == .saved)
+    }
+
+    @Test func clockSetBackDoesNotStallARetry() async {
+        await store.failSaves(with: CKError(.networkFailure))
+        #expect(isFailure(await publisher.publishIfNeeded(allowsSync: false, lastRequestID: nil)))
+        await store.failSaves(with: nil)
+        clock.advance(by: -3_600)
+        #expect(await publisher.publishIfNeeded(allowsSync: false, lastRequestID: nil) == .saved)
+    }
+
     @Test func pruneDeletesOnlyOldRecordsOnceADay() async {
         await seedMac("new", daysOld: 89)
         await seedMac("old", daysOld: 91)
