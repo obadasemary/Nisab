@@ -5,6 +5,6 @@ NISAB_ICLOUD_CONTAINER = iCloud.$(NISAB_ID_PREFIX).Nisab
 NISAB_APP_GROUP = group.$(NISAB_ID_PREFIX).Nisab
 
 NISAB_UPDATE_FEED = https:/$()/raw.githubusercontent.com/obadasemary/Nisab/updates/appcast.xml
-NISAB_UPDATE_KEY =
+NISAB_UPDATE_KEY = qiDpGWJtDgb7LD42lffk8nB4qZCAGBu3RM08Z0MpACw=
 
 #include? "Signing.local.xcconfig"

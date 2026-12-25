@@ -12,7 +12,7 @@
         },
         "ar" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "%1$@ من %2$@"
           }
         }
@@ -70,7 +70,7 @@
       "localizations" : {
         "ar" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "اطلب المساعدة من مسؤول جهاز Mac هذا، أو ثبّت التحديث يدويًا من صفحة الإصدار."
           }
         }
@@ -144,7 +144,7 @@
       "localizations" : {
         "ar" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "التحقق من التحديثات تلقائيًا"
           }
         }
@@ -154,7 +154,7 @@
       "localizations" : {
         "ar" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "تأكد من اتصالك بالإنترنت، ثم أعد المحاولة."
           }
         }
@@ -164,7 +164,7 @@
       "localizations" : {
         "ar" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "جارٍ فحص التحديث وتجهيزه…"
           }
         }
@@ -174,7 +174,7 @@
       "localizations" : {
         "ar" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "جارٍ التحقق من التحديثات…"
           }
         }
@@ -184,7 +184,7 @@
       "localizations" : {
         "ar" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "إغلاق"
           }
         },
@@ -232,7 +232,7 @@
       "localizations" : {
         "ar" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "تعذّر الاتصال بـ GitHub"
           }
         }
@@ -242,7 +242,7 @@
       "localizations" : {
         "ar" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "تعذّر تثبيت التحديث"
           }
         }
@@ -316,7 +316,7 @@
       "localizations" : {
         "ar" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "جارٍ تنزيل التحديث…"
           }
         }
@@ -326,7 +326,7 @@
       "localizations" : {
         "ar" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "جارٍ إكمال المزامنة الحالية…"
           }
         }
@@ -384,7 +384,7 @@
       "localizations" : {
         "ar" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "تثبيت وإعادة فتح"
           }
         }
@@ -394,7 +394,7 @@
       "localizations" : {
         "ar" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "جارٍ تثبيت التحديث…"
           }
         }
@@ -404,7 +404,7 @@
       "localizations" : {
         "ar" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "لا يمكنه تحديث نفسه من صورة قرص أو من مجلد التنزيلات."
           }
         }
@@ -414,7 +414,7 @@
       "localizations" : {
         "ar" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "لم يُثبَّت التحديث، وتستمر نسختك الحالية في العمل. أعد المحاولة لاحقًا."
           }
         }
@@ -554,7 +554,7 @@
       "localizations" : {
         "ar" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "لاحقًا"
           }
         }
@@ -580,7 +580,7 @@
       "localizations" : {
         "ar" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "انقل Nisab Bridge إلى مجلد التطبيقات أولًا"
           }
         }
@@ -609,7 +609,7 @@
       "localizations" : {
         "ar" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "تحديث Nisab Bridge"
           }
         }
@@ -619,7 +619,7 @@
       "localizations" : {
         "ar" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "لا يملك Nisab Bridge إذنًا لتحديث نفسه"
           }
         }
@@ -629,7 +629,7 @@
       "localizations" : {
         "ar" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "سينزّل Nisab Bridge التحديث ويثبّته ويُفتح مجددًا من تلقاء نفسه."
           }
         }
@@ -639,7 +639,7 @@
       "localizations" : {
         "ar" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "سيُفتح Nisab Bridge مجددًا من تلقاء نفسه."
           }
         }
@@ -761,7 +761,7 @@
       "localizations" : {
         "ar" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "فتح صفحة الإصدار"
           }
         }
@@ -835,7 +835,7 @@
       "localizations" : {
         "ar" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "ملاحظات الإصدار"
           }
         }
@@ -909,7 +909,7 @@
       "localizations" : {
         "ar" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "عرض خطوات الإعداد"
           }
         }
@@ -951,7 +951,7 @@
       "localizations" : {
         "ar" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "تخطي هذا الإصدار"
           }
         }
@@ -1058,7 +1058,7 @@
       "localizations" : {
         "ar" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "تعذّر التحقق من سلامة هذا التحديث"
           }
         }
@@ -1084,7 +1084,7 @@
       "localizations" : {
         "ar" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "أعد المحاولة، أو نزّل أحدث إصدار من صفحة الإصدار."
           }
         }
@@ -1094,7 +1094,7 @@
       "localizations" : {
         "ar" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "أعد المحاولة، أو ثبّت التحديث يدويًا من صفحة الإصدار."
           }
         }
@@ -1105,7 +1105,7 @@
       "localizations" : {
         "ar" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "التحديث إلى %@…"
           }
         }
@@ -1155,7 +1155,7 @@
         },
         "ar" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "يتطلب الإصدار %1$@ نظام %2$@ أو أحدث"
           }
         }
@@ -1181,7 +1181,7 @@
       "localizations" : {
         "ar" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "تستمر نسختك الحالية في العمل."
           }
         }
