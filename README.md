@@ -50,7 +50,7 @@ If you are already testing Nisab through TestFlight, open the app and wait for t
 
 ### Updates
 
-From version 0.1.14, NisabBridge looks for a new version about once a day and asks before it installs it. It then reopens by itself. To check now, choose **Check for Updates…** in its menu. You can turn the daily check off in **Settings…**.
+From version 0.1.14, NisabBridge looks for a new version about once a day and asks before it downloads it. It installs the update when you choose **Restart to Update**, and then reopens by itself, or when you quit NisabBridge. To check now, choose **Check for Updates…** in its menu. You can turn the daily check off in **Settings…**.
 
 Version 0.1.13 and older can't update themselves. Download the new version once from the [release page](https://github.com/obadasemary/Nisab/releases/latest), choose **Quit Nisab Bridge** in the menu, drag the new copy to Applications, click **Replace** and open it. CodexBar updates itself.
 
