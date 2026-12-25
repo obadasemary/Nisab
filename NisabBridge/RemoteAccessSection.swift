@@ -7,7 +7,7 @@ struct RemoteAccessSection: View {
 
     var body: some View {
         Section {
-            Toggle(isOn: Binding(get: { model.isAllowed }, set: model.setAllowed)) {
+            Toggle(isOn: Binding(get: { model.isAllowed }, set: { model.setAllowed($0) })) {
                 Text("Allow remote access from your iPhone or iPad")
                 Text("They can ask this Mac to sync, and nothing else.")
             }
