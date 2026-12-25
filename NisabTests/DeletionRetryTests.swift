@@ -12,7 +12,7 @@ struct DeletionRetryTests {
         let rig = try DeletionRig(names: foundLate ? [CloudRecords.Snapshot.recordName] : [CloudRecords.Snapshot.recordName, left])
         rig.erase.refuse([left])
         rig.erase.holdDeletes()
-        let run = Task { await rig.app.deletion.run() }
+        let run = Task { await rig.app.deletion.confirmAndRun() }
         while !rig.erase.isHolding { await Task.yield() }
         rig.erase.add(left)
         rig.erase.releaseDeletes()
@@ -21,12 +21,12 @@ struct DeletionRetryTests {
 
         rig.erase.hideFromLists()
         let reopened = rig.makeApp()
-        await reopened.deletion.run()
+        await reopened.deletion.confirmAndRun()
         #expect(reopened.deletion.state == .failed(.unfinished))
         #expect(rig.erase.names == [left])
 
         rig.erase.refuse([])
-        await reopened.deletion.run()
+        await reopened.deletion.confirmAndRun()
         #expect(reopened.deletion.state == .deleted)
         #expect(rig.erase.names.isEmpty)
         #expect(reopened.log.names(for: "A").isEmpty)
@@ -38,11 +38,11 @@ struct DeletionRetryTests {
         if isDamaged { try Data("damaged".utf8).write(to: rig.widgetFile.url) }
         let folder = rig.widgetFile.url.deletingLastPathComponent().path
         try FileManager.default.setAttributes([.posixPermissions: 0o555], ofItemAtPath: folder)
-        await rig.app.deletion.run()
+        await rig.app.deletion.confirmAndRun()
         #expect(rig.app.deletion.state == .failed(.unfinished))
 
         try FileManager.default.setAttributes([.posixPermissions: 0o755], ofItemAtPath: folder)
-        await rig.app.deletion.run()
+        await rig.app.deletion.confirmAndRun()
         #expect(rig.app.deletion.state == .deleted)
         #expect(!FileManager.default.fileExists(atPath: rig.widgetFile.url.path))
     }

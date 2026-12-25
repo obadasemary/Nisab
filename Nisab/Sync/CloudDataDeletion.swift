@@ -24,7 +24,9 @@ final class CloudDataDeletion {
     @ObservationIgnored private let store: (_ owner: String) -> any CloudEraseStore
     @ObservationIgnored private let log: DeletionLog
     @ObservationIgnored private var stateAccount: String?
-    @ObservationIgnored private var confirmation: Task<String?, Never>?
+    @ObservationIgnored private var confirmedAccount: String?
+    @ObservationIgnored private var isConfirming = false
+    @ObservationIgnored private var missedCheck = false
     @ObservationIgnored private let uploadLimit: Duration
     @ObservationIgnored private let keepAwake: (Bool) -> Void
     @ObservationIgnored private let snapshots: SnapshotRepository
@@ -52,11 +54,18 @@ final class CloudDataDeletion {
 
     /// Shows an unfinished deletion only to the account that started it.
     func checkAccount() async {
-        guard state != .deleting, !log.isEmpty || stateAccount != nil else { return }
+        guard state != .deleting else {
+            missedCheck = true
+            return
+        }
+        guard !log.isEmpty || stateAccount != nil else { return }
         let current = try? await log.currentAccount()
-        guard state != .deleting else { return }
+        guard state != .deleting else {
+            missedCheck = true
+            return
+        }
         guard let account = current else {
-            if state == .failed(.unfinished) || state == .failed(.recordsLeft) { state = .idle }
+            if state != .failed(.notStarted) { state = .idle }
             return
         }
         let isSameAccount = stateAccount == account
@@ -70,38 +79,47 @@ final class CloudDataDeletion {
         }
     }
 
-    /// The answer to the confirmation counts only for the account that was signed in when it appeared,
+    /// Asks who is signed in before the user is asked to confirm. The answer counts only for that account,
     /// and "try again" only for the account whose deletion failed.
-    func willConfirm() {
+    func confirm() async -> Bool {
+        guard state != .deleting, !isConfirming else { return false }
+        isConfirming = true
+        defer { isConfirming = false }
         var expected: String?
         if case .failed = state { expected = stateAccount }
-        confirmation = Task { [log, expected] in
-            guard let account = try? await log.currentAccount(), expected == nil || expected == account else { return nil }
-            return account
+        guard let account = try? await log.currentAccount() else {
+            state = .failed(.notStarted)
+            return false
         }
+        guard expected == nil || expected == account else {
+            await checkAccount()
+            return false
+        }
+        confirmedAccount = account
+        return true
     }
 
     func run() async {
-        guard state != .deleting else { return }
+        guard state != .deleting, let confirmed = confirmedAccount else { return }
+        confirmedAccount = nil
+        missedCheck = false
         progress = 0
         state = .deleting
         keepAwake(true)
         alerts.pauseUploads()
         remote.pauseUploads()
-        state = await delete()
+        state = await delete(for: confirmed)
         keepAwake(false)
         alerts.resumeUploads()
         remote.resumeUploads()
         uploadRound += 1
+        if missedCheck { await checkAccount() }
     }
 
-    private func delete() async -> State {
-        let confirmed = await confirmation?.value
-        let mustMatch = confirmation != nil
-        confirmation = nil
+    private func delete(for confirmed: String) async -> State {
         guard let account = try? await log.currentAccount() else { return .failed(.notStarted) }
         stateAccount = account
-        guard !mustMatch || confirmed == account else { return failure(for: account) }
+        guard confirmed == account else { return failure(for: account) }
         do {
             try await firstAnswer(within: uploadLimit) { [alerts, remote] in
                 await alerts.finishUploads()

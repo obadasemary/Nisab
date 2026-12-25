@@ -10,8 +10,7 @@ struct CloudDeletionSection: View {
     var body: some View {
         Section {
             Button("Delete data from iCloud", role: .destructive) {
-                deletion.willConfirm()
-                isConfirming = true
+                Task { isConfirming = await deletion.confirm() }
             }
                 .disabled(isClearing || deletion.state == .deleting)
                 .alert("Delete all Nisab data from iCloud?", isPresented: $isConfirming) {

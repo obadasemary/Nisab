@@ -122,3 +122,10 @@ struct DeletionRig {
         Heartbeat(lastSeenAt: date, macName: "Studio", helperVersion: "0.1.13", lastError: nil)
     }
 }
+
+extension CloudDataDeletion {
+    func confirmAndRun() async {
+        guard await confirm() else { return }
+        await run()
+    }
+}

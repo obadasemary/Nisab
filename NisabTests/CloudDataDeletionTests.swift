@@ -12,7 +12,7 @@ struct CloudDataDeletionTests {
         let rig = try DeletionRig()
         #expect(try rig.cachedRows() == 7)
 
-        await rig.app.deletion.run()
+        await rig.app.deletion.confirmAndRun()
 
         #expect(rig.app.deletion.state == .deleted)
         #expect(rig.erase.names.isEmpty)
@@ -32,7 +32,7 @@ struct CloudDataDeletionTests {
 
     @Test func nothingUploadsAgainUntilAMacPublishes() async throws {
         let rig = try DeletionRig()
-        await rig.app.deletion.run()
+        await rig.app.deletion.confirmAndRun()
 
         await rig.open(rig.app, at: 7_200)
         await rig.receivePush(rig.app)
@@ -49,7 +49,7 @@ struct CloudDataDeletionTests {
 
     @Test func setsUpAgainLikeANewInstall() async throws {
         let rig = try DeletionRig()
-        await rig.app.deletion.run()
+        await rig.app.deletion.confirmAndRun()
         let app = rig.makeApp()
         await rig.open(app, at: 60)
 
@@ -77,7 +77,7 @@ struct CloudDataDeletionTests {
         rig.app.alerts.update { $0.weeklyDeficitPoints = 9 }
         await rig.alertStore.waitUntilSaveSuspended()
 
-        let run = Task { await rig.app.deletion.run() }
+        let run = Task { await rig.app.deletion.confirmAndRun() }
         while rig.app.deletion.state != .deleting { await Task.yield() }
         for _ in 0..<50 { await Task.yield() }
         #expect(rig.erase.listCount == 0)
@@ -95,7 +95,7 @@ struct CloudDataDeletionTests {
         let registering = Task { await rig.app.remote.registerDevice(DeletionRig.device(at: 7_200)) }
         while await !rig.remoteStore.isHolding { await Task.yield() }
 
-        let run = Task { await rig.app.deletion.run() }
+        let run = Task { await rig.app.deletion.confirmAndRun() }
         while rig.app.deletion.state != .deleting { await Task.yield() }
         for _ in 0..<50 { await Task.yield() }
         #expect(rig.erase.listCount == 0)
@@ -112,7 +112,7 @@ struct CloudDataDeletionTests {
         rig.alertStore.suspendSaves()
         rig.app.alerts.update { $0.weeklyDeficitPoints = 9 }
         await rig.alertStore.waitUntilSaveSuspended()
-        await rig.app.deletion.run()
+        await rig.app.deletion.confirmAndRun()
         #expect(rig.app.deletion.state == .failed(.notStarted))
         #expect(rig.erase.listCount == 0)
         #expect(try rig.cachedRows() == 7)
@@ -126,7 +126,7 @@ struct CloudDataDeletionTests {
         let alert = CloudRecords.Alert.prefix + DeletionRig.alert.key
         let rig = try DeletionRig(names: [device, cost, alert])
         rig.erase.hideFromLists()
-        await rig.app.deletion.run()
+        await rig.app.deletion.confirmAndRun()
         #expect(rig.app.deletion.state == .deleted)
         #expect(Set(rig.erase.deleted) == [device, cost, alert])
         #expect(rig.erase.names.isEmpty)
@@ -140,7 +140,7 @@ struct CloudDataDeletionTests {
             stateThen = rig.app.deletion.state
             markThen = rig.app.log.mark(for: "A")
         }
-        await rig.app.deletion.run()
+        await rig.app.deletion.confirmAndRun()
         #expect(stateThen == .deleting)
         #expect(markThen == .started)
     }
@@ -148,7 +148,7 @@ struct CloudDataDeletionTests {
     @Test func keepsTheScreenOnOnlyWhileDeleting() async throws {
         let rig = try DeletionRig()
         rig.erase.holdDeletes()
-        let run = Task { await rig.app.deletion.run() }
+        let run = Task { await rig.app.deletion.confirmAndRun() }
         while !rig.erase.isHolding { await Task.yield() }
         #expect(rig.awake.value)
         #expect(rig.app.deletion.uploadRound == 0)
@@ -162,7 +162,7 @@ struct CloudDataDeletionTests {
     @Test func anUnfinishedDeletionNeverUploadsTheSettingsAgain() async throws {
         let rig = try DeletionRig()
         rig.erase.failDeletes(with: CKError(.networkFailure))
-        await rig.app.deletion.run()
+        await rig.app.deletion.confirmAndRun()
         rig.alertStore.settingsRecordToReturn = CloudRecords.record(AlertSettings(weeklyDeficitPoints: 20, updatedAt: t0 + 10))
         await rig.app.alerts.refresh()
         #expect(rig.app.alerts.settings.weeklyDeficitPoints == 20)
@@ -174,6 +174,7 @@ struct CloudDataDeletionTests {
 
     @Test func anEditWaitingToBeSavedIsNotUploaded() async throws {
         let rig = try DeletionRig(saveDelay: .milliseconds(50))
+        #expect(await rig.app.deletion.confirm())
         rig.app.alerts.update { $0.weeklyDeficitPoints = 9 }
         await rig.app.deletion.run()
         try await Task.sleep(for: .milliseconds(120))
@@ -189,7 +190,7 @@ struct CloudDataDeletionTests {
         let refresh = Task { await rig.app.alerts.refresh() }
         await rig.alertStore.waitUntilFetchSuspended()
 
-        await rig.app.deletion.run()
+        await rig.app.deletion.confirmAndRun()
         rig.alertStore.resumeFetches()
         await refresh.value
         rig.alertStore.settingsRecordToReturn = nil
@@ -203,7 +204,7 @@ struct CloudDataDeletionTests {
     @Test func blocksEditsAndRequestsWhileDeleting() async throws {
         let rig = try DeletionRig()
         rig.erase.holdDeletes()
-        let run = Task { await rig.app.deletion.run() }
+        let run = Task { await rig.app.deletion.confirmAndRun() }
         while !rig.erase.isHolding { await Task.yield() }
 
         await rig.app.alerts.refresh()
@@ -211,7 +212,7 @@ struct CloudDataDeletionTests {
         await rig.app.alerts.flushPendingSave()
         await rig.app.remote.syncNow()
         await rig.app.remote.registerDevice(DeletionRig.device(at: 7_200))
-        await rig.app.deletion.run()
+        await rig.app.deletion.confirmAndRun()
         #expect(rig.app.deletion.state == .deleting)
 
         rig.erase.releaseDeletes()
@@ -225,7 +226,7 @@ struct CloudDataDeletionTests {
         let rig = try DeletionRig(saveDelay: .never)
         rig.app.alerts.update { $0.weeklyDeficitPoints = 9 }
         rig.erase.failLists(with: CKError(.networkUnavailable))
-        await rig.app.deletion.run()
+        await rig.app.deletion.confirmAndRun()
 
         #expect(rig.app.deletion.state == .failed(.notStarted))
         #expect(rig.erase.deleted.isEmpty)
@@ -239,7 +240,7 @@ struct CloudDataDeletionTests {
     @Test func aPartialDeletionSaysSoAndCanBeFinished() async throws {
         let rig = try DeletionRig()
         rig.erase.failDeletes(with: CKError(.networkFailure))
-        await rig.app.deletion.run()
+        await rig.app.deletion.confirmAndRun()
         #expect(rig.app.deletion.state == .failed(.unfinished))
 
         let reopened = rig.makeApp()
@@ -250,12 +251,12 @@ struct CloudDataDeletionTests {
         #expect(await rig.remoteStore.saved.isEmpty)
 
         rig.erase.failLists(with: CKError(.networkUnavailable))
-        await reopened.deletion.run()
+        await reopened.deletion.confirmAndRun()
         #expect(reopened.deletion.state == .failed(.unfinished))
 
         rig.erase.failLists(with: nil)
         rig.erase.failDeletes(with: nil)
-        await reopened.deletion.run()
+        await reopened.deletion.confirmAndRun()
         #expect(reopened.deletion.state == .deleted)
         #expect(try rig.cachedRows() == 0)
         let last = rig.makeApp()
@@ -266,7 +267,7 @@ struct CloudDataDeletionTests {
     @Test func aMacStillPublishingIsNotASuccess() async throws {
         let rig = try DeletionRig()
         rig.erase.keepRepublishing()
-        await rig.app.deletion.run()
+        await rig.app.deletion.confirmAndRun()
         #expect(rig.app.deletion.state == .failed(.recordsLeft))
     }
 

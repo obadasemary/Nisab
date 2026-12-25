@@ -9,7 +9,7 @@ struct DeletionAccountTests {
     private static func unfinishedRig() async throws -> DeletionRig {
         let rig = try DeletionRig()
         rig.erase.failDeletes(with: CKError(.networkFailure))
-        await rig.app.deletion.run()
+        await rig.app.deletion.confirmAndRun()
         #expect(rig.app.deletion.state == .failed(.unfinished))
         rig.erase.failDeletes(with: nil)
         return rig
@@ -44,7 +44,7 @@ struct DeletionAccountTests {
         let rig = try await Self.unfinishedRig()
         rig.account.signIn("B")
         await rig.app.deletion.checkAccount()
-        await rig.app.deletion.run()
+        await rig.app.deletion.confirmAndRun()
         #expect(rig.app.deletion.state == .deleted)
         #expect(rig.otherErase.names.isEmpty)
         #expect(!rig.erase.names.isEmpty)
@@ -52,7 +52,7 @@ struct DeletionAccountTests {
         rig.account.signIn("A")
         await rig.app.deletion.checkAccount()
         #expect(rig.app.deletion.state == .failed(.unfinished))
-        await rig.app.deletion.run()
+        await rig.app.deletion.confirmAndRun()
         #expect(rig.app.deletion.state == .deleted)
         #expect(rig.erase.names.isEmpty)
     }
@@ -60,7 +60,7 @@ struct DeletionAccountTests {
     @Test func aSwitchDuringTheDeletionStopsIt() async throws {
         let rig = try DeletionRig(names: Set((0..<150).map { "history-\($0)" }))
         rig.erase.holdDeletes()
-        let run = Task { await rig.app.deletion.run() }
+        let run = Task { await rig.app.deletion.confirmAndRun() }
         while !rig.erase.isHolding { await Task.yield() }
         rig.account.signIn("B")
         rig.erase.releaseDeletes()
@@ -79,7 +79,7 @@ struct DeletionAccountTests {
     @Test func signingOutDuringTheDeletionStopsIt() async throws {
         let rig = try DeletionRig(names: Set((0..<150).map { "history-\($0)" }))
         rig.erase.holdDeletes()
-        let run = Task { await rig.app.deletion.run() }
+        let run = Task { await rig.app.deletion.confirmAndRun() }
         while !rig.erase.isHolding { await Task.yield() }
         rig.account.signIn(nil)
         rig.erase.releaseDeletes()
@@ -90,8 +90,7 @@ struct DeletionAccountTests {
 
     @Test func aConfirmationCountsOnlyForItsAccount() async throws {
         let rig = try DeletionRig()
-        rig.app.deletion.willConfirm()
-        while rig.account.lookupCount == 0 { await Task.yield() }
+        #expect(await rig.app.deletion.confirm())
         rig.account.signIn("B")
         await rig.app.deletion.run()
         #expect(rig.app.deletion.state == .failed(.notStarted))
@@ -99,9 +98,54 @@ struct DeletionAccountTests {
         #expect(rig.erase.deleted.isEmpty)
         #expect(try rig.cachedRows() == 7)
 
-        rig.app.deletion.willConfirm()
-        await rig.app.deletion.run()
+        await rig.app.deletion.confirmAndRun()
         #expect(rig.app.deletion.state == .deleted)
+    }
+
+    @Test func nothingRunsWithoutAConfirmation() async throws {
+        let rig = try DeletionRig()
+        await rig.app.deletion.run()
+        #expect(rig.app.deletion.state == .idle)
+        #expect(rig.erase.listCount == 0)
+
+        await rig.app.deletion.confirmAndRun()
+        let lists = rig.erase.listCount
+        await rig.app.deletion.run()
+        #expect(rig.erase.listCount == lists)
+    }
+
+    @Test func anUnknownAccountIsNotAskedToConfirm() async throws {
+        let rig = try DeletionRig()
+        rig.account.signIn(nil)
+        #expect(await !rig.app.deletion.confirm())
+        #expect(rig.app.deletion.state == .failed(.notStarted))
+    }
+
+    @Test(arguments: ["B", nil])
+    func theSuccessMessageBelongsToItsAccount(next: String?) async throws {
+        let rig = try DeletionRig()
+        await rig.app.deletion.confirmAndRun()
+        #expect(rig.app.deletion.state == .deleted)
+        rig.account.signIn(next)
+        await rig.app.deletion.checkAccount()
+        #expect(rig.app.deletion.state == .idle)
+    }
+
+    @Test func aCheckDuringTheDeletionCountsAtItsEnd() async throws {
+        let rig = try DeletionRig(names: Set((0..<150).map { "history-\($0)" }))
+        rig.erase.holdDeletes()
+        let run = Task { await rig.app.deletion.confirmAndRun() }
+        while !rig.erase.isHolding { await Task.yield() }
+        rig.account.signIn(nil)
+        await rig.app.deletion.checkAccount()
+        #expect(rig.app.deletion.state == .deleting)
+        rig.erase.releaseDeletes()
+        await run.value
+        #expect(rig.app.deletion.state == .idle)
+
+        rig.account.signIn("A")
+        await rig.app.deletion.checkAccount()
+        #expect(rig.app.deletion.state == .failed(.unfinished))
     }
 
     @Test func theMessageHidesWhileTheAccountIsUnknown() async throws {
@@ -118,13 +162,11 @@ struct DeletionAccountTests {
     @Test func tryingAgainNeverDeletesAnotherAccount() async throws {
         let rig = try await Self.unfinishedRig()
         rig.account.signIn("B")
-        rig.app.deletion.willConfirm()
-        await rig.app.deletion.run()
-        #expect(rig.app.deletion.state == .failed(.notStarted))
+        #expect(await !rig.app.deletion.confirm())
+        #expect(rig.app.deletion.state == .idle)
         #expect(rig.otherErase.deleted.isEmpty)
 
-        rig.app.deletion.willConfirm()
-        await rig.app.deletion.run()
+        await rig.app.deletion.confirmAndRun()
         #expect(rig.app.deletion.state == .deleted)
         #expect(rig.otherErase.names.isEmpty)
     }
@@ -132,7 +174,7 @@ struct DeletionAccountTests {
     @Test func anUnknownAccountDeletesNothing() async throws {
         let rig = try DeletionRig()
         rig.account.signIn(nil)
-        await rig.app.deletion.run()
+        await rig.app.deletion.confirmAndRun()
         #expect(rig.app.deletion.state == .failed(.notStarted))
         #expect(rig.erase.listCount == 0)
         #expect(rig.erase.deleted.isEmpty)
@@ -151,7 +193,7 @@ struct DeletionAccountTests {
 
     @Test func aMacOfAnotherAccountDoesNotCount() async throws {
         let rig = try DeletionRig()
-        await rig.app.deletion.run()
+        await rig.app.deletion.confirmAndRun()
         rig.account.signIn("B")
         rig.cloud.seed(CloudRecords.record(DeletionRig.heartbeat(at: .now)))
         await rig.app.snapshots.refresh()
