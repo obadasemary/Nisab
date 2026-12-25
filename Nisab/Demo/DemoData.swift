@@ -9,12 +9,13 @@ struct DemoData: Sendable {
     let alerts: [AlertEvent]
     let settings: AlertSettings
 
-    init(now: Date, calendar: Calendar = .current) {
-        snapshot = Self.snapshot(at: now, anchor: now)
-        heartbeat = Heartbeat(lastSeenAt: now, macName: "Sample Mac", helperVersion: "1.0", lastError: nil, cliVersion: "0.18.0")
+    init(now: Date, calendar: Calendar = .current, locale: Locale = DisplayLocale.current) {
+        let labels = Labels(locale: locale)
+        snapshot = Self.snapshot(at: now, anchor: now, labels: labels)
+        heartbeat = Heartbeat(lastSeenAt: now, macName: labels.mac, helperVersion: "1.0", lastError: nil, cliVersion: "0.18.0")
         history = (0...96).flatMap { hour in
             let date = now.addingTimeInterval(Double(hour - 96) * 3600)
-            return Self.snapshot(at: date, anchor: now).providers.map { HistoryPoint($0, capturedAt: date) }
+            return Self.snapshot(at: date, anchor: now, labels: labels).providers.map { HistoryPoint($0, capturedAt: date) }
         }
         costs = ["codex", "claude", "cursor"].enumerated().map {
             Self.cost(provider: $0.element, index: $0.offset, now: now, calendar: calendar)
@@ -22,9 +23,23 @@ struct DemoData: Sendable {
         settings = AlertSettings(updatedAt: now)
         alerts = (1...3).flatMap { daysAgo in
             let date = now.addingTimeInterval(-Double(daysAgo) * 86400)
-            let snapshot = Self.snapshot(at: date, anchor: date, alert: true)
+            let snapshot = Self.snapshot(at: date, anchor: date, labels: labels, alert: true)
             return AlertRules.evaluate(snapshot, previous: [:], settings: AlertSettings())
                 .filter { $0.event.kind == .sessionThreshold }.map(\.event)
+        }
+    }
+
+    private struct Labels {
+        let mac: String
+        let plan: String
+        let accountTitle: String
+        let account: String
+
+        init(locale: Locale) {
+            mac = String(localized: LocalizedStringResource("Sample Mac", locale: locale, comment: "The name of the Mac in the sample data"))
+            plan = String(localized: LocalizedStringResource("Sample plan", locale: locale, comment: "The name of the subscription in the sample data"))
+            accountTitle = String(localized: LocalizedStringResource("Account", locale: locale))
+            account = String(localized: LocalizedStringResource("Sample account", locale: locale, comment: "The name of the account in the sample data"))
         }
     }
 
@@ -40,8 +55,16 @@ struct DemoData: Sendable {
         let updatedAt: Date
         let primary: RateWindow?
         let secondary: RateWindow
-        let identity = Identity(loginMethod: "Sample plan", accountOrganization: "Sample workspace")
-        let details = [DetailSection(title: "Plan", rows: [DetailRow(label: "Account", value: "Sample account")])]
+        let identity: Identity
+        let details: [DetailSection]
+
+        init(updatedAt: Date, primary: RateWindow?, secondary: RateWindow, labels: Labels) {
+            self.updatedAt = updatedAt
+            self.primary = primary
+            self.secondary = secondary
+            identity = Identity(loginMethod: labels.plan, accountOrganization: "Sample workspace")
+            details = [DetailSection(title: "Plan", rows: [DetailRow(label: labels.accountTitle, value: labels.account)])]
+        }
     }
 
     private struct Paces: Encodable {
@@ -49,7 +72,7 @@ struct DemoData: Sendable {
         let secondary: Pace?
     }
 
-    private static func snapshot(at date: Date, anchor: Date, alert: Bool = false) -> UsageSnapshot {
+    private static func snapshot(at date: Date, anchor: Date, labels: Labels, alert: Bool = false) -> UsageSnapshot {
         let readings = ["codex", "claude", "cursor"].enumerated().map { index, provider in
             let sessionReset = anchor.addingTimeInterval(2 * 3600)
             let weeklyReset = anchor.addingTimeInterval(72 * 3600)
@@ -63,7 +86,7 @@ struct DemoData: Sendable {
                 resetsAt: weeklyReset, windowMinutes: 10080
             )
             return Reading(
-                provider: provider, usage: Usage(updatedAt: date, primary: primary, secondary: secondary),
+                provider: provider, usage: Usage(updatedAt: date, primary: primary, secondary: secondary, labels: labels),
                 pace: Paces(primary: primary.flatMap { LocalPace.estimate($0, now: date) }, secondary: LocalPace.estimate(secondary, now: date)),
                 resetCredits: provider == "codex" ? ResetCredits(available: 2, nextExpiresAt: anchor.addingTimeInterval(5 * 86400)) : nil
             )
@@ -73,7 +96,7 @@ struct DemoData: Sendable {
             encoder.dateEncodingStrategy = .iso8601
             encoder.outputFormatting = [.sortedKeys]
             return try UsageSnapshot(
-                generatedAt: date, cliVersion: "0.18.0", macName: "Sample Mac", usageJSON: encoder.encode(readings)
+                generatedAt: date, cliVersion: "0.18.0", macName: labels.mac, usageJSON: encoder.encode(readings)
             )
         } catch {
             preconditionFailure("Invalid sample usage: \(error)")
