@@ -123,41 +123,56 @@ struct RemoteSyncQueueTests {
 
     @Test func requestsBeforeTheStartShareOneSync() {
         var queue = RemoteSyncQueue()
-        #expect(queue.add(at: now))
-        #expect(!queue.add(at: now.addingTimeInterval(30)))
-        #expect(queue.start(at: now.addingTimeInterval(40)))
-        #expect(queue.add(at: now.addingTimeInterval(41)))
+        let firstAdd = queue.add(at: now)
+        #expect(firstAdd)
+        let secondAdd = queue.add(at: now.addingTimeInterval(30))
+        #expect(!secondAdd)
+        let started = queue.start(at: now.addingTimeInterval(40))
+        #expect(started)
+        let thirdAdd = queue.add(at: now.addingTimeInterval(41))
+        #expect(thirdAdd)
     }
 
     @Test func nextSyncStartsAMinuteAfterTheLast() {
         var queue = RemoteSyncQueue()
         #expect(queue.startDelay(at: now) == 0)
-        #expect(queue.add(at: now))
-        #expect(queue.start(at: now))
+        let firstAdd = queue.add(at: now)
+        #expect(firstAdd)
+        let started = queue.start(at: now)
+        #expect(started)
         #expect(queue.startDelay(at: now.addingTimeInterval(20)) == 40)
     }
 
     @Test func syncThatCouldNotStartIsDropped() {
         var queue = RemoteSyncQueue()
-        #expect(queue.add(at: now))
-        #expect(!queue.start(at: now.addingTimeInterval(601)))
+        let firstAdd = queue.add(at: now)
+        #expect(firstAdd)
+        let started = queue.start(at: now.addingTimeInterval(601))
+        #expect(!started)
         #expect(queue.startDelay(at: now.addingTimeInterval(601)) == 0)
-        #expect(queue.add(at: now.addingTimeInterval(602)))
+        let secondAdd = queue.add(at: now.addingTimeInterval(602))
+        #expect(secondAdd)
     }
 
     @Test func newerRequestKeepsTheSharedSyncWanted() {
         var queue = RemoteSyncQueue()
-        #expect(queue.add(at: now))
-        #expect(!queue.add(at: now.addingTimeInterval(500)))
-        #expect(queue.start(at: now.addingTimeInterval(700)))
+        let firstAdd = queue.add(at: now)
+        #expect(firstAdd)
+        let secondAdd = queue.add(at: now.addingTimeInterval(500))
+        #expect(!secondAdd)
+        let started = queue.start(at: now.addingTimeInterval(700))
+        #expect(started)
     }
 
     @Test func switchingOffDropsAWaitingSync() {
         var queue = RemoteSyncQueue()
-        #expect(queue.add(at: now))
+        let firstAdd = queue.add(at: now)
+        #expect(firstAdd)
         queue.drop()
-        #expect(!queue.start(at: now.addingTimeInterval(1)))
-        #expect(queue.add(at: now.addingTimeInterval(2)))
+        let started = queue.start(at: now.addingTimeInterval(1))
+        #expect(!started)
+        let secondAdd = queue.add(at: now.addingTimeInterval(2))
+        #expect(secondAdd)
     }
 }
 #endif
