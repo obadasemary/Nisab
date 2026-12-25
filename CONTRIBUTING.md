@@ -94,7 +94,7 @@ If you cannot test something on a real iPhone or iPad, say so in the pull reques
 ## Pull requests
 
 - Add or update tests for any change in behaviour.
-- Keep the tests passing and SwiftLint clean. GitHub runs the package tests, SwiftLint and the translation check, and builds the Mac helper with the maintainer's IDs and with made-up ones, on every pull request; run the app tests yourself.
+- Keep the tests passing and SwiftLint clean. On every pull request, GitHub runs the package tests, the app tests on an iPhone Simulator in English and Arabic, SwiftLint and the translation check, and builds the Mac helper with the maintainer's IDs and with made-up ones. It does not run the iPad tests.
 - Write a commit message that says what changed and why.
 - Say in the pull request if you change the CloudKit schema. It has to be deployed before a release.
 - Nisab reads the official CodexBar. Please do not add a fork of it or a copy of its binary.
