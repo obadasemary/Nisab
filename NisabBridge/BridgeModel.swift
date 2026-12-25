@@ -276,11 +276,19 @@ final class BridgeModel {
     }
 }
 
-private extension BridgeModel {
+extension BridgeModel {
     static func macName() -> String {
         Host.current().localizedName ?? ProcessInfo.processInfo.hostName
     }
 
+    func syncForRemote(ifStillWanted: () -> Bool) async {
+        while let activeCycle { await activeCycle.value }
+        guard let scheduler, ifStillWanted() else { return }
+        _ = startCycle(scheduler, includingCost: true)
+    }
+}
+
+private extension BridgeModel {
     static func helperBuild() -> String {
         "\(BridgeVersion.current) (\(BridgeVersion.build)) \(executableModifiedTime())"
     }

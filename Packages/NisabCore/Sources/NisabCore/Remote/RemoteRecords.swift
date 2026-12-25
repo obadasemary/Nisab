@@ -47,6 +47,12 @@ public struct RemoteDevice: Sendable, Equatable, Identifiable {
     }
 }
 
+extension RemoteDevice {
+    public static func newestFirst(_ records: [CKRecord]) -> [RemoteDevice] {
+        records.compactMap { try? CloudRecords.remoteDevice(from: $0) }.sorted { $0.updatedAt > $1.updatedAt }
+    }
+}
+
 extension CloudRecords {
     private static let syncCommand = "sync"
 
@@ -96,8 +102,12 @@ extension CloudRecords {
         let requestedAt = try field("requestedAt", in: record, as: Date.self)
         return try NisabCore.RemoteRequest(
             id: field("requestID", in: record, as: String.self),
-            sentAt: record.modificationDate ?? requestedAt
+            sentAt: requestDate(savedAt: record.modificationDate, requestedAt: requestedAt)
         )
+    }
+
+    static func requestDate(savedAt: Date?, requestedAt: Date) -> Date {
+        savedAt ?? requestedAt
     }
 
     public static func remoteMac(from record: CKRecord) throws -> NisabCore.RemoteMac {
