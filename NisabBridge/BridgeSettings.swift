@@ -33,7 +33,7 @@ struct BridgeSettings: View {
                     Button("Quit Nisab Bridge") { NSApplication.shared.terminate(nil) }
                 }
             }
-            RemoteAccessSection(model: remote)
+            RemoteAccessSection(model: remote, isRestarting: updates.flow.isRestarting)
             Section {
                 LabeledContent("Full Disk Access") {
                     Button("Open Settings") {

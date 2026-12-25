@@ -50,6 +50,8 @@ public final class BridgeUpdateFlow {
         if case .ready = step { true } else { false }
     }
 
+    public var isRestarting: Bool { step == .finishingSync || step == .installing }
+
     public var canClose: Bool {
         switch step {
         case .preparing, .finishingSync, .installing: false
