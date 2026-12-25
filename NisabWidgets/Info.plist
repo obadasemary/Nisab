@@ -25,5 +25,9 @@
 		<key>NSExtensionPointIdentifier</key>
 		<string>com.apple.widgetkit-extension</string>
 	</dict>
+	<key>NisabAppGroup</key>
+	<string>$(NISAB_APP_GROUP)</string>
+	<key>NisabCloudContainer</key>
+	<string>$(NISAB_ICLOUD_CONTAINER)</string>
 </dict>
 </plist>

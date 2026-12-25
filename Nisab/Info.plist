@@ -28,7 +28,7 @@
 			<key>CFBundleTypeRole</key>
 			<string>Viewer</string>
 			<key>CFBundleURLName</key>
-			<string>com.SamuraiStudios.Nisab.provider</string>
+			<string>$(PRODUCT_BUNDLE_IDENTIFIER).provider</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
 				<string>nisab</string>
@@ -71,5 +71,9 @@
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
+	<key>NisabAppGroup</key>
+	<string>$(NISAB_APP_GROUP)</string>
+	<key>NisabCloudContainer</key>
+	<string>$(NISAB_ICLOUD_CONTAINER)</string>
 </dict>
 </plist>

@@ -20,7 +20,7 @@ public enum CloudRecordError: Error, Equatable, LocalizedError {
 }
 
 public enum CloudRecords {
-    public static let container = "iCloud.com.SamuraiStudios.Nisab"
+    public static let container = BuildIdentifier.cloudContainer.required()
     public static let schemaVersion = 1
 
     public enum Snapshot {

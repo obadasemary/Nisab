@@ -28,5 +28,7 @@
 	<true/>
 	<key>NSPrincipalClass</key>
 	<string>NSApplication</string>
+	<key>NisabCloudContainer</key>
+	<string>$(NISAB_ICLOUD_CONTAINER)</string>
 </dict>
 </plist>
