@@ -20,7 +20,7 @@ def plural(**forms):
     return {"variations": {"plural": {form: unit(value) for form, value in forms.items()}}}
 
 
-def entry(arabic=None, english=None, spanish=None, french=None, turkish=None, german=None, **fields):
+def entry(arabic=None, english=None, spanish=None, french=None, turkish=None, german=None, portuguese=None, **fields):
     localizations = {}
     if arabic is not None:
         localizations["ar"] = arabic
@@ -32,6 +32,8 @@ def entry(arabic=None, english=None, spanish=None, french=None, turkish=None, ge
         localizations["tr"] = turkish
     if german is not None:
         localizations["de"] = german
+    if portuguese is not None:
+        localizations["pt-BR"] = portuguese
     if english is not None:
         localizations["en"] = unit(english)
     return {**fields, "localizations": localizations}
@@ -42,6 +44,7 @@ SPANISH_DAYS = dict(one="%lld día", many="%lld de días", other="%lld días")
 FRENCH_DAYS = dict(one="%lld jour", many="%lld de jours", other="%lld jours")
 TURKISH_DAYS = dict(one="%lld gün", other="%lld gün")
 GERMAN_DAYS = dict(one="%lld Tag", other="%lld Tage")
+PORTUGUESE_DAYS = dict(one="%lld dia", many="%lld de dias", other="%lld dias")
 
 
 class KeyProblemsTests(unittest.TestCase):
@@ -270,6 +273,60 @@ class GermanTests(unittest.TestCase):
                 found.add(key)
                 self.assertNotIn("ß", text, key)
         self.assertEqual(found, self.CAPITALS)
+
+
+class BrazilianPortugueseTests(unittest.TestCase):
+    EUROPEAN = re.compile(
+        r"\b(?:ecrãs?|ficheiros?|definições|partilh\w+|telemóve\w+|utiliza\w+|descarreg\w+|descargas|aplicaç\w+|"
+        r"eliminar?|procurar|registad\w+|contacto|controlo|equipa|facto)\b|\ba \w+[aei]r…", re.IGNORECASE
+    )
+
+    def portuguese_texts(self):
+        for name in translations.catalog_paths():
+            for key, item in translations.load(name)["strings"].items():
+                for value in translations.units(item.get("localizations", {}).get("pt-BR", {})).values():
+                    yield key, value["value"]
+
+    def test_good_text_passes(self):
+        self.assertEqual(key_problems("Done", entry(portuguese=unit("OK")), "pt-BR"), [])
+        self.assertEqual(key_problems("%lld days", entry(portuguese=plural(**PORTUGUESE_DAYS)), "pt-BR"), [])
+
+    def test_every_form_exists_and_keeps_the_number(self):
+        for forms, text in [
+            (dict(one="%lld dia", other="%lld dias"), "missing plural forms: many"),
+            (dict(PORTUGUESE_DAYS, two="%lld dias"), "does not have: two"),
+            (dict(PORTUGUESE_DAYS, one="último dia"), "one: placeholders"),
+        ]:
+            problems = key_problems("%lld days", entry(portuguese=plural(**forms)), "pt-BR")
+            self.assertEqual(len(problems), 1, problems)
+            self.assertIn(text, problems[0])
+
+    def test_the_reader_is_always_voce(self):
+        informal = re.compile(r"\b(?:tu|te|ti|contigo|teus?|tuas?|podes|tens|estás|queres)\b", re.IGNORECASE)
+        self.assertRegex("Abre o teu Mac", informal)
+        for key, text in self.portuguese_texts():
+            self.assertNotRegex(text, informal, key)
+
+    def test_no_european_words(self):
+        for text in ["Abrir Definições", "Partilhar", "A sincronizar…", "Descarregar"]:
+            self.assertRegex(text, self.EUROPEAN)
+        for key, text in self.portuguese_texts():
+            self.assertNotRegex(text, self.EUROPEAN, key)
+
+    def test_no_article_stands_before_a_value(self):
+        article = re.compile(
+            rf"\b(?:os?|as?|uns|uma?s?|d[oa]s?|n[oa]s?|aos?|às?|pel[oa]s?|seus?|suas?)\s(?:{translations.PLACEHOLDER.pattern})", re.IGNORECASE
+        )
+        self.assertRegex("Inicie sessão no %@", article)
+        safe = {"Allow access for %@ on your Mac", "Version %@ needs %@ or later"}
+        for key, text in self.portuguese_texts():
+            if key not in safe:
+                self.assertNotRegex(text, article, key)
+
+    def test_no_straight_quotes_or_three_dots(self):
+        for key, text in self.portuguese_texts():
+            self.assertNotRegex(text, "[\"']|\\.\\.\\.", key)
+            self.assertEqual(text.count("“"), text.count("”"), key)
 
 
 class LanguageListTests(unittest.TestCase):

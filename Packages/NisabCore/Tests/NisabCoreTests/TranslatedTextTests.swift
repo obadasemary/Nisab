@@ -163,7 +163,7 @@ struct TranslatedTextTests {
     static let compactGroup = "The same in a small widget"
 
     @Test func findsTheLanguagesOfTheCatalog() {
-        #expect(Set(TranslatedLanguage.codes).isSuperset(of: ["ar", "es", "fr", "tr", "de"]))
+        #expect(Set(TranslatedLanguage.codes).isSuperset(of: ["ar", "es", "fr", "tr", "de", "pt-BR"]))
     }
 
     @Test(arguments: TranslatedLanguage.codes)
@@ -183,12 +183,13 @@ struct TranslatedTextTests {
         ("fr", 0, "0 jour"), ("fr", 1, "1 jour"), ("fr", 2, "2 jours"), ("fr", 100, "100 jours"),
         ("tr", 0, "0 gün"), ("tr", 1, "1 gün"), ("tr", 2, "2 gün"), ("tr", 100, "100 gün"),
         ("de", 0, "0 Tage"), ("de", 1, "1 Tag"), ("de", 2, "2 Tage"), ("de", 100, "100 Tage"),
+        ("pt-BR", 0, "0 dia"), ("pt-BR", 1, "1 dia"), ("pt-BR", 2, "2 dias"), ("pt-BR", 100, "100 dias"),
     ])
     func countsUseTheFormsOfTheLanguage(_ code: String, _ days: Int, _ text: String) {
         #expect(ShareRange.days(days).text(locale: TranslatedLanguage.locale(code)) == text)
     }
 
-    @Test(arguments: [("es", "de días"), ("fr", "de jours")])
+    @Test(arguments: [("es", "de días"), ("fr", "de jours"), ("pt-BR", "de dias")])
     func wholeMillionsUseTheirOwnForm(_ code: String, _ ending: String) {
         #expect(ShareRange.days(1_000_000).text(locale: TranslatedLanguage.locale(code)).hasSuffix(ending))
     }
@@ -197,6 +198,7 @@ struct TranslatedTextTests {
         ("es", "es_ES"), ("es", "es_MX"), ("es", "es_US"), ("fr", "fr_FR"), ("fr", "fr_CA"), ("fr", "fr_CH"),
         ("tr", "tr_TR"), ("tr", "tr_CY"), ("tr", "en_US"),
         ("de", "de_DE"), ("de", "de_AT"), ("de", "de_CH"),
+        ("pt-BR", "pt_BR"), ("pt-BR", "pt_PT"), ("pt-BR", "pt_US"), ("pt-BR", "en_US"),
     ])
     func moneyAndPercentagesAreTheSameInEveryRegion(_ language: String, _ identifier: String) {
         let locale = DisplayLocale.make(language: language, base: Locale(identifier: identifier))
@@ -228,6 +230,28 @@ struct TranslatedTextTests {
         #expect(weekly.title(locale: locale) == "Codex: Wochenlimit")
         #expect(weekly.body(locale: locale) == "Nutzung 7% über dem Solltempo. Limit wird in 2\u{A0}Tg.\u{A0}3\u{A0}Std. erreicht.")
         #expect(ShareRange.since(dayKey: "2026-11-03").text(locale: locale) == "Seit 3. Nov.")
+    }
+
+    @Test(arguments: ["pt_BR", "pt_PT", "en_PT", "en_US"])
+    func brazilianPortugueseTextsReadAsSentences(_ region: String) {
+        let locale = DisplayLocale.make(language: "pt-BR", base: Locale(identifier: region))
+        let session = AlertMessage(provider: "codex", windowName: "session", fact: .used(percent: 80, resetsIn: .hours(1, minutes: 20)))
+        let weekly = AlertMessage(provider: "codex", windowName: "weekly", fact: .aheadOfPace(percent: 7, runsOutIn: .days(2, hours: 3)))
+        #expect(session.title(locale: locale) == "Codex: limite de sessão")
+        #expect(session.body(locale: locale) == "80% usado. Redefinição em 1\u{A0}h\u{A0}20\u{A0}min")
+        #expect(weekly.title(locale: locale) == "Codex: limite semanal")
+        #expect(weekly.body(locale: locale) == "Uso 7% acima do ritmo. O limite se esgota em 2\u{A0}d\u{A0}3\u{A0}h")
+        #expect(ShareRange.days(0).text(locale: locale) == "0 dia")
+        #expect(ShareRange.days(2).text(locale: locale) == "2 dias")
+    }
+
+    @Test(arguments: [
+        (["pt-BR", "en"], "pt-BR"), (["pt", "en"], "pt-BR"), (["pt-AO", "en"], "pt-BR"),
+        (["pt-PT", "en"], "en"), (["pt-PT", "fr", "en"], "fr"), (["pt-PT"], "pt-BR"),
+    ])
+    func portugueseDevicesGetWhatTheSystemPicks(_ preferences: [String], _ expected: String) {
+        let translations = CoreStrings.bundle.localizations.filter { $0 != "Base" }
+        #expect(Bundle.preferredLocalizations(from: translations, forPreferences: preferences).first == expected)
     }
 
     @Test(.enabled(if: ProcessInfo.processInfo.environment["NISAB_SENTENCES_DIR"] != nil), arguments: TranslatedLanguage.codes)

@@ -404,6 +404,7 @@
 				fr,
 				tr,
 				de,
+				"pt-BR",
 			);
 			mainGroup = B71A0000000000000000A001;
 			packageReferences = (

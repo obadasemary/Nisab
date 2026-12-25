@@ -59,6 +59,13 @@ LANGUAGES = {
         single_form_keys=SINGLE_FORM_KEYS | DURATION_KEYS,
         note="The form for 2 is used for every number except 1.",
     ),
+    "pt-BR": Language(
+        name="Brazilian Portuguese",
+        forms={"one": 1, "many": 1_000_000, "other": 2},
+        forms_without_number=set(),
+        single_form_keys=SINGLE_FORM_KEYS | DURATION_KEYS,
+        note="The form for 1 is also used for 0, the form for 1000000 for whole millions, and the form for 2 for every other number.",
+    ),
 }
 PROJECT = "Nisab.xcodeproj/project.pbxproj"
 ALERT_EXTENSION = "NisabNotificationService/Info.plist"
