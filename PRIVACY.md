@@ -16,7 +16,7 @@ NisabBridge reads usage data that the CodexBar app produces on your Mac, and sav
 - **Your Mac:** its name, app versions, the last sync time and the last error, with email addresses removed.
 - **Remote access:** three small records, described below.
 
-The app keeps a copy on your iPhone or iPad so it works offline. Your monthly budget stays on that device.
+The app keeps a copy on your iPhone or iPad so it works offline. Your monthly budget stays on that device. If you delete your iCloud data from the app, it also keeps a scrambled form of your iCloud account ID on that device, to know which account the deletion belongs to.
 
 If CodexBar returns data that NisabBridge can't fully read, NisabBridge keeps that answer in a file on your Mac for about 30 days, to help find the problem. It can include your account email. It is never sent anywhere unless you send it yourself.
 
@@ -71,7 +71,7 @@ Old entries are removed while NisabBridge is running.
 
 Follow this order, because NisabBridge and the app save new records when they are open.
 
-1. **Stop syncing** on every Mac that has NisabBridge, as above. This deletes no data.
+1. **Stop syncing** on every Mac that has NisabBridge, as above. This deletes no data. Then wait a few minutes, so that iCloud lists the last records it saved.
 2. **Delete Nisab from every device except one** iPhone or iPad, and from any Mac that runs the iPhone app. A device that still has Nisab can save its alert settings and its device record again.
 3. **Delete the iCloud data:** on that last device, open Nisab, tap Settings, then Delete data from iCloud. Keep Nisab open until it says the data was deleted, which can take a few minutes. This erases every record described on this page, for all your devices. It can't be undone.
 4. **Delete Nisab from the last device.** Deleting the app erases the copy on that device, your monthly budget and the app's settings.
@@ -109,7 +109,7 @@ Changes appear on this page with a new date. Questions: nisab.support@gmail.com
 - **جهاز Mac:** اسمه وإصدارات التطبيقات ووقت آخر مزامنة وآخر خطأ، بعد حذف عناوين البريد الإلكتروني.
 - **الوصول عن بُعد:** ثلاثة سجلات صغيرة، موضّحة أدناه.
 
-يحتفظ التطبيق بنسخة على iPhone أو iPad ليعمل من دون إنترنت. وتبقى الميزانية الشهرية على ذلك الجهاز.
+يحتفظ التطبيق بنسخة على iPhone أو iPad ليعمل من دون إنترنت. وتبقى الميزانية الشهرية على ذلك الجهاز. وإذا حذفت بيانات iCloud من التطبيق، فإنه يحتفظ أيضًا على ذلك الجهاز ببصمة رقمية لمعرّف حسابك على iCloud، ليعرف الحساب الذي يخصه الحذف.
 
 إذا أرسل CodexBar بيانات لا يستطيع NisabBridge قراءتها كاملة، يحفظها في ملف على جهاز Mac لنحو 30 يومًا للمساعدة على معرفة السبب. قد يتضمن الملف بريد حسابك. لا يُرسل الملف إلى أي جهة إلا إذا أرسلته بنفسك.
 
@@ -164,7 +164,7 @@ CodexBar تطبيق منفصل لمطوّر آخر، ويتصل بخدمات ا�
 
 اتبع هذا الترتيب، لأن NisabBridge والتطبيق يحفظان سجلات جديدة عند فتحهما.
 
-1. **أوقف المزامنة** على كل جهاز Mac عليه NisabBridge، كما هو موضّح أعلاه. لا تحذف هذه الخطوة أي بيانات.
+1. **أوقف المزامنة** على كل جهاز Mac عليه NisabBridge، كما هو موضّح أعلاه. لا تحذف هذه الخطوة أي بيانات. ثم انتظر بضع دقائق حتى تظهر آخر السجلات المحفوظة في iCloud.
 2. **احذف Nisab من كل أجهزتك ما عدا جهاز iPhone أو iPad واحدًا**، ومن أي جهاز Mac يعمل عليه تطبيق iPhone. أي جهاز يبقى عليه Nisab قد يحفظ إعدادات التنبيهات وسجل الجهاز من جديد.
 3. **احذف بيانات iCloud:** على ذلك الجهاز الأخير، افتح Nisab، واضغط الإعدادات، ثم «حذف البيانات من iCloud». اترك Nisab مفتوحًا حتى يخبرك بأن البيانات حُذفت، وقد يستغرق ذلك بضع دقائق. تمسح هذه الخطوة كل السجلات المذكورة في هذه الصفحة، لجميع أجهزتك، ولا يمكن التراجع عنها.
 4. **احذف Nisab من الجهاز الأخير.** حذف التطبيق يمسح النسخة الموجودة على الجهاز والميزانية الشهرية وإعدادات التطبيق.
