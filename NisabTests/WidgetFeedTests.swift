@@ -10,7 +10,7 @@ struct WidgetFeedTests {
     @Test func fetchSavesAndBuildsTimeline() async throws {
         let snapshot = try WidgetTestData.snapshot()
         let store = Store()
-        let feed = WidgetFeed(store: store, fetch: { snapshot })
+        let feed = WidgetFeed(store: store, timeout: .never, fetch: { snapshot })
         let result = await feed.timeline(providerIdentifiers: ["codex"], maximumProviderCount: 1, now: WidgetTestData.now)
         let schedule = WidgetTimeline(snapshot: snapshot, providerIdentifiers: ["codex"], maximumProviderCount: 1, now: WidgetTestData.now)
 
@@ -25,7 +25,7 @@ struct WidgetFeedTests {
         let snapshot = try UsageSnapshot(generatedAt: WidgetTestData.now, cliVersion: "test", macName: "Example", usageJSON: Data(
             #"[{"provider":"claude","usage":{"primary":{"usedPercent":32},"extraRateWindows":[{"id":"extra","title":"Extra","window":{"usedPercent":10}}]}}]"#.utf8
         ))
-        let feed = WidgetFeed(store: Store(), fetch: { snapshot })
+        let feed = WidgetFeed(store: Store(), timeout: .never, fetch: { snapshot })
         let detailed = await feed.timeline(providerIdentifiers: [], maximumProviderCount: 6, isDetailed: true, now: WidgetTestData.now)
         #expect(detailed.entries.allSatisfy { $0.content.providers.first?.windows.count == 2 })
         let plain = await feed.timeline(providerIdentifiers: [], maximumProviderCount: 6, now: WidgetTestData.now)
@@ -36,7 +36,7 @@ struct WidgetFeedTests {
         let cached = try WidgetTestData.snapshot()
         let store = Store(cached)
         for error in [CocoaError(.fileReadUnknown), CKError(.networkUnavailable), CKError(.accountTemporarilyUnavailable)] as [any Error] {
-            let feed = WidgetFeed(store: store, fetch: { throw error })
+            let feed = WidgetFeed(store: store, timeout: .never, fetch: { throw error })
             #expect(await feed.snapshot() == cached)
         }
         #expect(store.load() == cached)
@@ -46,11 +46,11 @@ struct WidgetFeedTests {
     @Test func accountWithoutAReadingRemovesTheSavedOne() async throws {
         let cached = try WidgetTestData.snapshot()
         let emptyStore = Store(cached)
-        #expect(await WidgetFeed(store: emptyStore, fetch: { nil }).snapshot() == nil)
+        #expect(await WidgetFeed(store: emptyStore, timeout: .never, fetch: { nil }).snapshot() == nil)
         #expect(emptyStore.load() == nil)
 
         let signedOutStore = Store(cached)
-        #expect(await WidgetFeed(store: signedOutStore, fetch: { throw CKError(.notAuthenticated) }).snapshot() == nil)
+        #expect(await WidgetFeed(store: signedOutStore, timeout: .never, fetch: { throw CKError(.notAuthenticated) }).snapshot() == nil)
         #expect(signedOutStore.load() == nil)
     }
 
@@ -62,7 +62,7 @@ struct WidgetFeedTests {
         stalled.seed(CloudRecords.record(try WidgetTestData.snapshot(at: WidgetTestData.now.addingTimeInterval(60))))
         defer { stalled.releaseFetches() }
         let release = Task {
-            try await Task.sleep(for: .seconds(60))
+            try await Task.sleep(for: .longerThanTheSuite)
             stalled.releaseFetches()
         }
         defer { release.cancel() }
@@ -78,7 +78,7 @@ struct WidgetFeedTests {
     @Test func olderFetchReplacesTheSavedReading() async throws {
         let older = try WidgetTestData.snapshot(at: WidgetTestData.now.addingTimeInterval(-3600))
         let store = Store(try WidgetTestData.snapshot())
-        let feed = WidgetFeed(store: store, fetch: { older })
+        let feed = WidgetFeed(store: store, timeout: .never, fetch: { older })
 
         #expect(await feed.snapshot() == older)
         #expect(store.load() == older)

@@ -56,6 +56,6 @@ actor FakeRemoteStore: RemoteStore {
     }
 
     private static func neverAnswer() async {
-        await Task.detached { try? await Task.sleep(for: .seconds(20)) }.value
+        await Task.detached { try? await Task.sleep(for: .longerThanTheSuite) }.value
     }
 }

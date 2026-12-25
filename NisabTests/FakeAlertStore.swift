@@ -16,6 +16,7 @@ final class FakeAlertStore: AlertStore {
         var savedSettings: [AlertSettings] = []
         var saveAttempts = 0
         var saveFailure: (any Error)?
+        var nextSaveFailure: (any Error)?
         var fetchFailure: (any Error)?
         var savesSuspended = false
         var fetchesSuspended = false
@@ -53,6 +54,10 @@ final class FakeAlertStore: AlertStore {
 
     func failSaves(with error: any Error) {
         state.withLock { $0.saveFailure = error }
+    }
+
+    func failNextSave(with error: any Error) {
+        state.withLock { $0.nextSaveFailure = error }
     }
 
     func stopFailingSaves() {
@@ -152,6 +157,10 @@ final class FakeAlertStore: AlertStore {
             if !suspended { continuation.resume() }
         }
         try state.withLock { s in
+            if let error = s.nextSaveFailure {
+                s.nextSaveFailure = nil
+                throw error
+            }
             if let error = s.saveFailure { throw error }
             for record in records where record.recordType == CloudRecords.AlertSettings.type {
                 s.savedSettings.append(CloudRecords.alertSettings(from: record))

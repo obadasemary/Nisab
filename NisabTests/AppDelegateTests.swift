@@ -49,6 +49,7 @@ struct AppDelegateTests {
 
     @Test func remoteNotificationAwaitsRefreshBeforeCompleting() async {
         let delegate = AppDelegate()
+        delegate.refreshDeadline = .never
         let (entered, enteredContinuation) = AsyncStream.makeStream(of: Void.self)
         let (completed, completedContinuation) = AsyncStream.makeStream(of: UIBackgroundFetchResult.self)
         var enteredIterator = entered.makeAsyncIterator()

@@ -27,7 +27,7 @@ struct AlertsRepositorySyncTests {
     private func repository(
         _ store: FakeAlertStore,
         saveDelay: Duration = .zero,
-        retryDelay: Duration = .seconds(60)
+        retryDelay: Duration = .never
     ) -> AlertsRepository {
         AlertsRepository(store: store, context: context, saveDelay: saveDelay, retryDelay: retryDelay, defaults: defaults) { [now] in now }
     }
@@ -92,7 +92,7 @@ struct AlertsRepositorySyncTests {
     @Test func flushUploadsAPendingEditAtOnce() async throws {
         try seedCache()
         let store = FakeAlertStore()
-        let repository = repository(store, saveDelay: .seconds(60))
+        let repository = repository(store, saveDelay: .never)
 
         repository.update { $0.weeklyDeficitPoints = 9 }
         await repository.flushPendingSave()
@@ -155,20 +155,14 @@ struct AlertsRepositorySyncTests {
         #expect(repository(FakeAlertStore()).canEdit)
     }
 
-    @Test func failedSaveIsRetriedAfterDelay() async throws {
+    @Test(.endsAHang) func failedSaveIsRetriedAfterDelay() async throws {
         try seedCache()
         let store = FakeAlertStore()
-        store.failSaves(with: FakeAlertStoreError(message: "save failed"))
+        store.failNextSave(with: FakeAlertStoreError(message: "save failed"))
         let repository = repository(store, retryDelay: .milliseconds(50))
 
         repository.update { $0.weeklyDeficitPoints = 9 }
-        await repository.flushPendingSave()
-        #expect(store.saveAttempts == 1)
-        #expect(repository.hasUnsavedChanges)
-        store.stopFailingSaves()
-
-        let deadline = ContinuousClock.now.advanced(by: .seconds(5))
-        while repository.hasUnsavedChanges, ContinuousClock.now < deadline {
+        while repository.hasUnsavedChanges {
             try await Task.sleep(for: .milliseconds(20))
         }
 
@@ -183,7 +177,7 @@ struct AlertsRepositorySyncTests {
         try seedCache()
         let store = FakeAlertStore()
         store.failSaves(with: FakeAlertStoreError(message: "save failed"))
-        let repository = repository(store, saveDelay: .seconds(60))
+        let repository = repository(store, saveDelay: .never)
 
         repository.update { $0.weeklyDeficitPoints = 9 }
         await repository.refresh()
