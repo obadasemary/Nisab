@@ -1,0 +1,19 @@
+<?xml version="1.0" standalone="yes"?><!-- sparkle-sign-warning:
+IMPORTANT: This file was signed by Sparkle. Any modifications to this file requires re-signing this file with generate_appcast or sign_update! The signed signature will be embedded at the end of this file.
+--><rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0">
+    <channel>
+        <title>NisabBridge</title>
+        <sparkle:bundleIdentifier>com.SamuraiStudios.NisabBridge</sparkle:bundleIdentifier>
+        <item>
+            <title>0.1.14</title>
+            <pubDate>Fri, 25 Dec 2026 20:23:04 +0300</pubDate>
+            <sparkle:version>14</sparkle:version>
+            <sparkle:shortVersionString>0.1.14</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+            <enclosure url="https://github.com/obadasemary/Nisab/releases/download/bridge-v0.1.14/NisabBridge.dmg" length="3318599" type="application/octet-stream" sparkle:edSignature="n44oFv6l1Bw+kFLC7CySFqcenCxBIhZOhLMvbHsYBSGofLIZ8AgWeGWhyufIaJNRIwlJl2B01rYkOkTELCvOBA=="></enclosure>
+        </item>
+    </channel>
+</rss><!-- sparkle-signatures:
+edSignature: wju9y1M7oWuAMyxgmK9Lo7xzPt5XD7AlHYo4NInqjZS+jggVObGRV/Qg6yMe4Bk543Tlhakknh+9A/ot892qAQ==
+length: 1144
+-->
