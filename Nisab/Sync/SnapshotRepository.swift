@@ -12,6 +12,12 @@ final class SnapshotRepository {
         case error(String)
     }
 
+    enum RefreshResult {
+        case answered
+        case superseded
+        case failed
+    }
+
     static let notAuthenticatedMessage = String(localized: "Sign in to iCloud in Settings to sync from your Mac", locale: DisplayLocale.current)
 
     private(set) var snapshot: UsageSnapshot?
@@ -26,6 +32,7 @@ final class SnapshotRepository {
     @ObservationIgnored private let now: @Sendable () -> Date
     @ObservationIgnored private var lastRequest = 0
     @ObservationIgnored private var oldestAcceptedRequest = 0
+    @ObservationIgnored private var lastAnsweredRequest = 0
 
     init(
         store: any CloudStore,
@@ -74,23 +81,31 @@ final class SnapshotRepository {
         state = .loaded
     }
 
-    func refresh() async {
+    @discardableResult
+    func refresh() async -> RefreshResult {
         lastRequest += 1
         let request = lastRequest
         do {
             async let snapshotFetch = store.fetch(recordName: CloudRecords.Snapshot.recordName)
             async let heartbeatFetch = store.fetch(recordName: CloudRecords.Heartbeat.recordName)
             let snapshotRecord = try await snapshotFetch
-            guard accept(request) else { return }
+            guard accept(request) else { return resultOfNewerRefresh(than: request) }
             if snapshotRecord == nil { widgetPublisher?.remove() }
             let heartbeatRecord = try await heartbeatFetch
-            guard accept(request) else { return }
+            guard accept(request) else { return resultOfNewerRefresh(than: request) }
             lastFetchAt = now()
             try apply(snapshotRecord: snapshotRecord, heartbeatRecord: heartbeatRecord)
+            lastAnsweredRequest = request
+            return .answered
         } catch {
-            guard request >= oldestAcceptedRequest else { return }
+            guard request >= oldestAcceptedRequest else { return resultOfNewerRefresh(than: request) }
             handleFailure(error, request: request)
+            return .failed
         }
+    }
+
+    private func resultOfNewerRefresh(than request: Int) -> RefreshResult {
+        lastAnsweredRequest > request ? .answered : .superseded
     }
 
     private func accept(_ request: Int) -> Bool {

@@ -83,6 +83,9 @@ struct SettingsView: View {
                 LabeledContent("Last seen", value: lastSeen(now: demoMode.displayDate(at: context.date)))
             }
             LabeledContent("Helper version", value: repository.heartbeat?.helperVersion ?? unknown)
+            if let value = SyncNowModel.settingsValue(session.remote.availability, isSample: session.sampleDate != nil) {
+                LabeledContent("Sync from this device", value: value)
+            }
             codexBarRows
             LabeledContent("Last error") {
                 VStack(alignment: .trailing, spacing: 2) {

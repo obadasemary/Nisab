@@ -195,6 +195,8 @@ PLACES = {
     "PhoneSetup.swift": ("Setup", "First screen, the hint under the steps"),
     "DemoBar.swift": ("Setup", "Bar at the top while sample data is on"),
     "LimitsView.swift": ("Limits", "Limits tab"),
+    "SyncNowHeader.swift": ("Limits", "Top of the Limits tab, or Settings for this device's sync"),
+    "RemoteRepository.swift": ("Limits", "Top of the Limits tab, when a sync request fails"),
     "WindowLabel.swift": ("Limits", "Beside the bar of a limit"),
     "WindowBarView.swift": ("Limits", "Under the bar of a limit"),
     "CountdownFormatter.swift": ("Limits", "Time left, under the bar of a limit"),

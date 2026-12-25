@@ -2401,6 +2401,97 @@
           }
         }
       }
+    },
+    "Sync Now" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "المزامنة الآن"
+          }
+        }
+      }
+    },
+    "Asking your Mac to sync…" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "جارٍ طلب المزامنة من جهاز Mac…"
+          }
+        }
+      }
+    },
+    "%@ is syncing…" : {
+      "comment" : "The name of the Mac",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "جارٍ المزامنة على %@…"
+          }
+        }
+      }
+    },
+    "Your Mac didn’t answer. It may be asleep or offline. It syncs again when it’s back." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لم يستجب جهاز Mac. قد يكون في وضع السكون أو غير متصل بالإنترنت. سيزامن من جديد عند عودته."
+          }
+        }
+      }
+    },
+    "Your Mac is still working on it. New numbers will show up here." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ما زال جهاز Mac يعمل على المزامنة. ستظهر الأرقام الجديدة هنا."
+          }
+        }
+      }
+    },
+    "Couldn’t send the request. Check your internet connection." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تعذّر إرسال الطلب. تحقق من اتصالك بالإنترنت."
+          }
+        }
+      }
+    },
+    "Sync from this device" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "المزامنة من هذا الجهاز"
+          }
+        }
+      }
+    },
+    "Off on your Mac" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "متوقفة على جهاز Mac"
+          }
+        }
+      }
+    },
+    "Update Nisab Bridge" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حدّث Nisab Bridge"
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

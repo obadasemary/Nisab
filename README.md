@@ -9,6 +9,7 @@ The name: *nisab* (نصاب) is the threshold at which a rule starts to apply.
 ## What you get
 
 - **Limits:** session and weekly limits for each provider, with reset times and pace.
+- **Sync Now:** ask your Mac for new numbers from your iPhone or iPad, while the Mac is awake and online. It needs a NisabBridge version later than 0.1.12.
 - **Cost:** today, or up to 180 days, in money or tokens, with a monthly budget and a token heatmap.
 - **Alerts:** notifications for weekly pace, running out before a reset, and session limits, with quiet hours.
 - **Widgets:** your limits on the home screen and the Lock Screen.
@@ -53,7 +54,7 @@ NisabBridge doesn't update itself. Choose **Check for Updates…** in its menu a
 
 ### Something isn't working
 
-- **The numbers are old.** The Mac has to be awake and online for new numbers to arrive. When it is asleep, the app shows the last numbers and marks them as out of date. Click **Sync Now** in the NisabBridge menu.
+- **The numbers are old.** The Mac has to be awake and online for new numbers to arrive. When it is asleep, the app shows the last numbers and marks them as out of date. While the Mac is awake, tap **Sync Now** at the top of Limits, or click **Sync Now** in the NisabBridge menu. If the button isn't in the app, look at **Sync from this device** in the app's Settings.
 - **The app doesn't find the Mac.** Check that both devices use the same iCloud account.
 - **One provider shows an error.** Open CodexBar on the Mac and check that provider there first.
 
@@ -72,6 +73,7 @@ There is no Nisab server. Everything is kept in the private CloudKit database of
 | Cost | Spend and tokens by day and by model. Project names and folder paths are removed first |
 | Alerts | The alerts that were sent, and your alert settings |
 | Mac status | Your Mac's name, app versions, the last sync time and the last error, with email addresses removed |
+| Devices | iPhone or iPad, app and system version, and when Nisab was last opened, plus the last sync request |
 
 - NisabBridge does not ask for or store your provider passwords. CodexBar handles those sign-ins.
 - Nisab has no analytics and no ads.

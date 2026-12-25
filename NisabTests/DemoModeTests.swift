@@ -40,6 +40,7 @@ struct DemoModeTests {
         #expect(restored.alerts === fixture.live.alerts)
         #expect(restored.budget === fixture.live.budget)
         #expect(restored.permission === fixture.live.permission)
+        #expect(restored.remote === fixture.live.remote)
         #expect(restored.repository.snapshot == nil)
     }
 
@@ -229,9 +230,10 @@ struct DemoModeTests {
             }
             let store = FakeCloudStore()
             let registrations = registrations
+            let repository = SnapshotRepository(store: store, context: context)
             live = AppSession(
                 container: container,
-                repository: SnapshotRepository(store: store, context: context),
+                repository: repository,
                 costs: CostRepository(store: store, context: context),
                 history: HistoryRepository(store: store, context: context),
                 alerts: AlertsRepository(store: FakeAlertStore(), context: context, defaults: defaults),
@@ -240,6 +242,7 @@ struct DemoModeTests {
                     registrations.count += 1
                     return true
                 },
+                remote: RemoteRepository(store: FakeRemoteStore(), snapshots: repository, defaults: defaults),
                 sampleDate: nil
             )
             mode = DemoMode(live: live, router: router, now: { now })

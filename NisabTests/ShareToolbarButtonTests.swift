@@ -112,7 +112,7 @@ private final class ShareToolbarBundleToken {}
         let sample = try AppSession.demo(now: now)
         let live = AppSession(
             container: sample.container, repository: sample.repository, costs: sample.costs, history: sample.history,
-            alerts: sample.alerts, budget: sample.budget, permission: sample.permission, sampleDate: nil
+            alerts: sample.alerts, budget: sample.budget, permission: sample.permission, remote: sample.remote, sampleDate: nil
         )
 
         let image = try #require(ShareToolbarButton.shareImage(session: live, date: now, range: .month, colorScheme: .light))

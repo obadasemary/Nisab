@@ -56,6 +56,21 @@ struct ArabicAppTests {
         #expect(message.contains("نوفمبر الساعة "))
     }
 
+    @Test func syncNowTexts() throws {
+        func message(_ status: RemoteRepository.Status) throws -> String {
+            try #require(SyncNowModel(availability: .on, status: status, isSample: false).message)
+        }
+        let syncing = try message(.syncing(macName: "Studio (2)"))
+        #expect(syncing.contains("\u{2068}Studio (2)\u{2069}"))
+        #expect(syncing.withoutIsolates == "جارٍ المزامنة على Studio (2)…")
+        #expect(try message(.asking) == "جارٍ طلب المزامنة من جهاز Mac…")
+        #expect(try message(.noAnswer) == "لم يستجب جهاز Mac. قد يكون في وضع السكون أو غير متصل بالإنترنت. سيزامن من جديد عند عودته.")
+        #expect(try message(.slow) == "ما زال جهاز Mac يعمل على المزامنة. ستظهر الأرقام الجديدة هنا.")
+        #expect(SyncNowModel.settingsValue(.on, isSample: false) == "مفعّلة")
+        #expect(SyncNowModel.settingsValue(.off, isSample: false) == "متوقفة على جهاز Mac")
+        #expect(SyncNowModel.settingsValue(.needsUpdate, isSample: false) == "حدّث Nisab Bridge")
+    }
+
     @Test func alertHistoryRow() {
         let event = AlertEvent(
             key: "claude.session", firedAt: now, provider: "claude", kind: .sessionThreshold, threshold: 80,

@@ -112,7 +112,7 @@ struct WidgetIntegrationTests {
         while fixture.cloud.fetchCount < 4 { await Task.yield() }
         fixture.cloud.failFetches(with: CKError(.networkUnavailable))
         fixture.cloud.releaseFetches()
-        await refresh.value
+        _ = await refresh.value
         await clear.value
         await fixture.publisher.finishPendingWork()
 
@@ -166,7 +166,7 @@ struct WidgetIntegrationTests {
         await store.waitForFirstRequest()
         await repository.refresh()
         await store.releaseFirstHeartbeat()
-        await earlier.value
+        _ = await earlier.value
         await fixture.publisher.finishPendingWork()
 
         #expect(repository.snapshot == later)
@@ -183,7 +183,7 @@ struct WidgetIntegrationTests {
         await store.waitForFirstRequest()
         await repository.refresh()
         await store.releaseFirstHeartbeat()
-        await earlier.value
+        _ = await earlier.value
         await fixture.publisher.finishPendingWork()
 
         #expect(repository.state == .error(SnapshotRepository.notAuthenticatedMessage))
@@ -280,14 +280,14 @@ struct WidgetIntegrationTests {
             let context = container.mainContext
             context.insert(CachedSnapshot(cached))
             try context.save()
+            let repository = SnapshotRepository(store: cloud, context: context, widgetPublisher: publisher)
             let session = AppSession(
-                container: container,
-                repository: SnapshotRepository(store: cloud, context: context, widgetPublisher: publisher),
+                container: container, repository: repository,
                 costs: CostRepository(store: cloud, context: context),
                 history: HistoryRepository(store: cloud, context: context),
                 alerts: AlertsRepository(store: FakeAlertStore(), context: context, defaults: nil),
-                budget: BudgetStore(monthlyBudget: 0),
-                permission: NotificationPermission(),
+                budget: BudgetStore(monthlyBudget: 0), permission: NotificationPermission(),
+                remote: RemoteRepository(store: nil, snapshots: repository, defaults: nil),
                 sampleDate: nil
             )
             mode = DemoMode(live: session, router: AppRouter())

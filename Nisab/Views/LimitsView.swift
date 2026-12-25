@@ -63,6 +63,7 @@ struct LimitsView: View {
     @Environment(SnapshotRepository.self) private var repository
     @Environment(CostRepository.self) private var costs
     @Environment(HistoryRepository.self) private var history
+    @Environment(RemoteRepository.self) private var remote
     @Environment(DemoMode.self) private var demoMode
     @Environment(AppRouter.self) private var router
     @Environment(SetupProgress.self) private var setupProgress
@@ -88,6 +89,10 @@ struct LimitsView: View {
         .task(id: scenePhase) {
             guard scenePhase == .active, !demoMode.isOn else { return }
             await refreshWhileActive()
+        }
+        .task(id: scenePhase == .active && remote.isWaiting) {
+            guard scenePhase == .active, remote.isWaiting else { return }
+            await remote.follow()
         }
     }
 
@@ -139,6 +144,7 @@ struct LimitsView: View {
         }
         .refreshable {
             await repository.refresh()
+            startRemoteRefresh()
             await costs.refresh(providers: providerOrder, force: true)
             await history.refresh(usages: repository.snapshot?.providers ?? [], force: true)
         }
@@ -156,6 +162,7 @@ struct LimitsView: View {
         let clock = ContinuousClock()
         while !Task.isCancelled {
             await repository.refresh()
+            startRemoteRefresh()
             await costs.refresh(providers: providerOrder)
             startHistoryRefresh()
 
@@ -168,6 +175,11 @@ struct LimitsView: View {
                 return
             }
         }
+    }
+
+    private func startRemoteRefresh() {
+        let remote = remote
+        Task { await remote.refresh() }
     }
 
     private func startHistoryRefresh() {
@@ -215,8 +227,10 @@ struct LimitsView: View {
         let formatter = RelativeDateTimeFormatter()
         formatter.locale = DisplayLocale.current
         let relative = formatter.localizedString(for: snapshot.generatedAt, relativeTo: now)
-        return Text("Updated \(relative) from \(snapshot.macName)", comment: "Time since the update, such as 5 minutes ago, then the name of the Mac")
-            .font(.subheadline)
-            .foregroundStyle(.secondary)
+        return SyncNowHeader(
+            title: Text("Updated \(relative) from \(snapshot.macName)", comment: "Time since the update, such as 5 minutes ago, then the name of the Mac"),
+            model: SyncNowModel(availability: remote.availability, status: remote.status, isSample: demoMode.isOn),
+            onSync: { Task { await remote.syncNow() } }
+        )
     }
 }
