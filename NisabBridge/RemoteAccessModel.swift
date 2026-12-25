@@ -112,6 +112,10 @@ final class RemoteAccessModel {
     private func run(_ checker: RemoteChecker) async {
         var lastReport: RemoteChecker.Report?
         while !Task.isCancelled {
+            guard !bridge.isPaused else {
+                try? await Task.sleep(for: .seconds(5))
+                continue
+            }
             let report = await checker.check(allowsSync: isAllowed) { [weak self] in await self?.requestTaken() }
             guard let report else { return }
             log(report, after: lastReport)

@@ -23,12 +23,13 @@ final class BridgeAppDelegate: NSObject, NSApplicationDelegate {
 struct NisabBridgeApp: App {
     @NSApplicationDelegateAdaptor(BridgeAppDelegate.self) private var appDelegate
     @Environment(\.openWindow) private var openWindow
+    @Environment(\.dismissWindow) private var dismissWindow
     @AppStorage("showMenuBarItem") private var showMenuBarItem = true
     @State private var model: BridgeModel
     @State private var setup: SetupModel
     @State private var remote: RemoteAccessModel
     @State private var showsChecklist: Bool
-    @State private var updates = BridgeUpdates()
+    @State private var updates: BridgeUpdates
     private let presentSetupAtLaunch: Bool
     private static let statusWindowID = "status"
     static let openAtLoginKey = "openAtLogin"
@@ -52,20 +53,24 @@ struct NisabBridgeApp: App {
             apps: AppRelocationWorkspace(bundleIdentifier: identifier)
         )
         let inApplications = !Self.registersLoginItem || relocator.isInstalled(Bundle.main.bundleURL)
+        let updates = BridgeUpdates(bridge: model, inApplications: inApplications)
         if inApplications {
             Self.updateLoginItem(defaults.object(forKey: Self.openAtLoginKey) as? Bool ?? true, model: model)
             model.start()
             remote.start()
+            updates.start()
         }
         presentSetupAtLaunch = !completed || !inApplications
         _showsChecklist = State(initialValue: presentSetupAtLaunch)
         _model = State(initialValue: model)
         _remote = State(initialValue: remote)
+        _updates = State(initialValue: updates)
         _setup = State(initialValue: SetupModel(bridge: model, relocator: relocator, inApplications: inApplications, completed: completed))
     }
 
     var body: some Scene {
         statusWindow
+        updateWindow
         MenuBarExtra("Nisab Bridge", systemImage: "text.alignleft", isInserted: $showMenuBarItem) {
             BridgeMenu(model: model, updates: updates, showSettings: showSettings(using:))
                 .displayLanguage()
@@ -76,7 +81,7 @@ struct NisabBridgeApp: App {
     private var statusWindow: some Scene {
         appDelegate.reopenStatus = { [setup, openWindow, checklist = $showsChecklist] in
             if setup.completed, setup.inApplications { checklist.wrappedValue = false }
-            NSApplication.shared.setActivationPolicy(.regular)
+            DockPresence.opened(Self.statusWindowID)
             openWindow(id: Self.statusWindowID)
             NSApplication.shared.activate()
         }
@@ -87,6 +92,33 @@ struct NisabBridgeApp: App {
         .windowResizability(.contentMinSize)
         .restorationBehavior(.disabled)
         .defaultLaunchBehavior(presentSetupAtLaunch ? .presented : .suppressed)
+    }
+
+    private var updateWindow: some Scene {
+        updates.flow.show = { [openWindow] inFront in
+            openWindow(id: BridgeUpdates.windowID)
+            if inFront { NSApplication.shared.activate() }
+        }
+        updates.flow.hide = { [flow = updates.flow, dismissWindow] in
+            Task { if !flow.isShown { dismissWindow(id: BridgeUpdates.windowID) } }
+        }
+        updates.showSetup = { [openWindow, checklist = $showsChecklist] in
+            checklist.wrappedValue = true
+            openWindow(id: Self.statusWindowID)
+            NSApplication.shared.activate()
+        }
+        return Window("Nisab Bridge Update", id: BridgeUpdates.windowID) {
+            BridgeUpdateView(updates: updates)
+                .displayLanguage()
+                .onAppear { DockPresence.opened(BridgeUpdates.windowID) }
+                .onDisappear {
+                    updates.flow.close()
+                    DockPresence.closed(BridgeUpdates.windowID)
+                }
+        }
+        .windowResizability(.contentSize)
+        .restorationBehavior(.disabled)
+        .defaultLaunchBehavior(.suppressed)
     }
 
     private var windowContent: some View {
@@ -101,23 +133,21 @@ struct NisabBridgeApp: App {
             }
         }
         .onAppear {
-            NSApplication.shared.setActivationPolicy(.regular)
+            DockPresence.opened(Self.statusWindowID)
             NSApplication.shared.activate()
         }
         .onDisappear {
-            updates.cancel()
             if setup.completed, setup.inApplications { showsChecklist = false }
-            NSApplication.shared.setActivationPolicy(.accessory)
+            DockPresence.closed(Self.statusWindowID)
         }
         .onReceive(NotificationCenter.default.publisher(for: NSWindow.didBecomeKeyNotification)) { _ in
             if setup.inApplications { model.loginItemStatus = Self.loginItemStatus() }
         }
-        .sheet(item: Bindable(updates).notice) { BridgeUpdateSheet(result: $0.result) }
     }
 
     private func showSettings(using action: OpenWindowAction) {
         if setup.completed, setup.inApplications { showsChecklist = false }
-        NSApplication.shared.setActivationPolicy(.regular)
+        DockPresence.opened(Self.statusWindowID)
         action(id: Self.statusWindowID)
         NSApplication.shared.activate()
     }

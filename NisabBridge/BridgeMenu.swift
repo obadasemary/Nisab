@@ -19,11 +19,17 @@ struct BridgeMenu: View {
             .keyboardShortcut("r")
         Button("Settings…") { showSettings(openWindow) }
             .keyboardShortcut(",")
-        Button("Check for Updates…") {
-            showSettings(openWindow)
-            updates.check()
+        if updates.flow.isReady {
+            Button { updates.flow.choose(.install) } label: {
+                Text("Restart to Update", comment: "Restarts Nisab Bridge, not the Mac")
+            }
+        } else if let version = updates.flow.offeredVersion {
+            Button { updates.check() } label: {
+                Text("Update to \(version)…", comment: "Menu bar: a version of Nisab Bridge, such as 0.2")
+            }
+        } else {
+            Button("Check for Updates…") { updates.check() }
         }
-        .disabled(updates.isChecking)
         Divider()
         Button("Quit Nisab Bridge") { NSApplication.shared.terminate(nil) }
             .keyboardShortcut("q")

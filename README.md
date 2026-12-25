@@ -114,4 +114,4 @@ xcodebuild test -scheme NisabCore -destination 'platform=macOS' -quiet
 
 Nisab reads its numbers from the original [CodexBar](https://github.com/steipete/CodexBar) by Peter Steinberger, and does not include or change it. Nisab is a separate project and is not affiliated with CodexBar, OpenAI, Anthropic or Cursor.
 
-Released under the [MIT License](LICENSE).
+Released under the [MIT License](LICENSE). NisabBridge uses [Sparkle](https://github.com/sparkle-project/Sparkle) to update itself. Its licence is in [ThirdPartyLicenses.txt](NisabBridge/ThirdPartyLicenses.txt), which is also inside the app.

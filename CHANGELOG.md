@@ -2,7 +2,10 @@
 
 All notable changes to Nisab are documented in this file. Each section is a TestFlight build, newest first. A heading is `<version>.<build>`: `## 0.1.1` is version 0.1, build 1. Builds made before this repository was public have no tag here.
 
-## Unreleased
+## 0.1.14
+- NisabBridge can update itself. It looks for a new version about once a day, and downloads it only after you agree. You can turn the daily check off in its settings. Version 0.1.13 and older can't do this, so install NisabBridge 0.1.14 by hand once.
+- When an update is ready, choose Restart to Update to install it and reopen NisabBridge. It is also installed when you quit NisabBridge.
+- NisabBridge has a switch that hides its Dock icon.
 - Nisab, its widgets, its alerts and NisabBridge are available in Spanish.
 
 ## 0.1.13

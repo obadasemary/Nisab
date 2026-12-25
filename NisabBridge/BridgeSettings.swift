@@ -4,6 +4,7 @@ import SwiftUI
 
 struct BridgeSettings: View {
     @AppStorage(NisabBridgeApp.openAtLoginKey) private var openAtLogin = true
+    @AppStorage(DockPresence.hidesIconKey) private var hidesDockIcon = false
     let model: BridgeModel
     let updates: BridgeUpdates
     let remote: RemoteAccessModel
@@ -22,6 +23,15 @@ struct BridgeSettings: View {
                 }
                 Toggle("Show in menu bar", isOn: $showMenuBarItem)
                     .toggleStyle(.switch)
+                Toggle(isOn: $hidesDockIcon) {
+                    Text("Hide Dock icon")
+                    Text("⌘Q still works while a Nisab Bridge window is in front.")
+                }
+                .toggleStyle(.switch)
+                .onChange(of: hidesDockIcon) { DockPresence.setHidden(hidesDockIcon) }
+                if hidesDockIcon, !showMenuBarItem {
+                    Button("Quit Nisab Bridge") { NSApplication.shared.terminate(nil) }
+                }
             }
             RemoteAccessSection(model: remote)
             Section {
@@ -44,9 +54,16 @@ struct BridgeSettings: View {
                     HStack {
                         Text(verbatim: DisplayText.isolated("\(BridgeVersion.current) (\(BridgeVersion.build))"))
                             .foregroundStyle(.secondary)
-                        Button(updates.isChecking ? "Checking…" : "Check for Updates", action: updates.check)
-                            .disabled(updates.isChecking)
+                        if updates.flow.isReady {
+                            Button("Restart to Update") { updates.flow.choose(.install) }
+                        } else {
+                            Button("Check for Updates", action: updates.check)
+                        }
                     }
+                }
+                if updates.installsUpdates {
+                    Toggle("Check for updates automatically", isOn: automaticChecks)
+                        .toggleStyle(.switch)
                 }
             }
             DisclosureGroup("Details") {
@@ -70,6 +87,10 @@ struct BridgeSettings: View {
             openAtLogin = enabled
             NisabBridgeApp.updateLoginItem(enabled, model: model)
         })
+    }
+
+    private var automaticChecks: Binding<Bool> {
+        Binding(get: { updates.checksAutomatically }, set: { updates.setChecksAutomatically($0) })
     }
 
     static func syncTime(_ date: Date) -> String {
