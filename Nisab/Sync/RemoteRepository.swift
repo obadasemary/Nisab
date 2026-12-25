@@ -90,7 +90,7 @@ final class RemoteRepository {
 
     func follow() async {
         while isWaiting, !Task.isCancelled {
-            let reading = try? await firstAnswer(within: answerLimit, of: read)
+            let reading = await read()
             guard !Task.isCancelled, let step = wait?.step(reading, now: now()) else { return }
             if step.isFinal { wait = nil }
             status = Self.status(after: step)
@@ -135,16 +135,23 @@ final class RemoteRepository {
         return false
     }
 
-    private func read() async throws -> RemoteSyncWait.Reading {
-        guard let store, await refreshSnapshots() else { throw CKError(.networkFailure) }
-        let macs = try await readMacs(from: store)
-        let request = try await store.fetch(recordName: CloudRecords.RemoteRequest.syncRecordName)
+    private func read() async -> RemoteSyncWait.Reading? {
+        guard let store, (try? await firstAnswer(within: answerLimit, of: refreshSnapshots)) == true else { return nil }
+        let (macs, requestID) = await readRemoteRecords(from: store)
         return RemoteSyncWait.Reading(
             snapshotAt: snapshots.snapshot?.generatedAt,
             heartbeat: snapshots.heartbeat,
             macs: macs,
-            requestID: request.flatMap { try? CloudRecords.remoteRequest(from: $0).id }
+            requestID: requestID
         )
+    }
+
+    private func readRemoteRecords(from store: any RemoteStore) async -> (macs: [RemoteMac]?, requestID: String?) {
+        async let macs = try? firstAnswer(within: answerLimit) { try await self.readMacs(from: store) }
+        async let request = try? firstAnswer(within: answerLimit) {
+            try await store.fetch(recordName: CloudRecords.RemoteRequest.syncRecordName)
+        }
+        return await (macs, request.flatMap { try? CloudRecords.remoteRequest(from: $0).id })
     }
 
     private func readMacs(from store: any RemoteStore) async throws -> [RemoteMac] {

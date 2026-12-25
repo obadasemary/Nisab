@@ -14,13 +14,15 @@ struct RemoteSyncWaitTests {
         heartbeatAt: Date? = nil,
         error: String? = nil,
         allowsSync: Bool = true,
+        readsMacs: Bool = true,
         requestID: String? = "r1",
         taken: String? = nil
     ) -> RemoteSyncWait.Reading {
-        RemoteSyncWait.Reading(
+        let mac = RemoteMac(id: "a", name: "Mac", helperVersion: "0.2", allowsSync: allowsSync, lastRequestID: taken, updatedAt: t0 - 100)
+        return RemoteSyncWait.Reading(
             snapshotAt: snapshotAt ?? t0 - 100,
             heartbeat: Heartbeat(lastSeenAt: heartbeatAt ?? t0 - 100, macName: "Mac", helperVersion: "0.2", lastError: error),
-            macs: [RemoteMac(id: "a", name: "Mac", helperVersion: "0.2", allowsSync: allowsSync, lastRequestID: taken, updatedAt: t0 - 100)],
+            macs: readsMacs ? [mac] : nil,
             requestID: requestID
         )
     }
@@ -59,6 +61,29 @@ struct RemoteSyncWaitTests {
         #expect(wait.step(reading(taken: "r1"), now: t0 + 30) == .syncing(macName: "Mac"))
         #expect(wait.step(nil, now: t0 + 419) == .syncing(macName: "Mac"))
         #expect(wait.step(nil, now: t0 + 420) == .unreachable)
+    }
+
+    @Test func unreadableMacsStillEndInAMessage() {
+        var asking = wait()
+        #expect(asking.step(reading(readsMacs: false), now: t0 + 119) == .asking)
+        #expect(asking.step(reading(readsMacs: false), now: t0 + 120) == .noAnswer)
+
+        var syncing = wait()
+        #expect(syncing.step(reading(taken: "r1"), now: t0 + 30) == .syncing(macName: "Mac"))
+        #expect(syncing.step(reading(readsMacs: false), now: t0 + 419) == .syncing(macName: "Mac"))
+        #expect(syncing.step(reading(readsMacs: false), now: t0 + 420) == .slow)
+    }
+
+    @Test func newNumbersCountWithoutTheMacs() {
+        var wait = wait()
+        #expect(wait.step(reading(snapshotAt: t0 + 30, readsMacs: false), now: t0 + 35) == .done)
+    }
+
+    @Test func anotherRequestStartsOverWithoutTheMacs() {
+        var wait = wait()
+        #expect(wait.step(reading(taken: "r1"), now: t0 + 30) == .syncing(macName: "Mac"))
+        #expect(wait.step(reading(readsMacs: false, requestID: "r2"), now: t0 + 40) == .asking)
+        #expect(wait.step(reading(readsMacs: false, requestID: "r2"), now: t0 + 160) == .noAnswer)
     }
 
     @Test func noAnswerAfterTwoMinutes() {

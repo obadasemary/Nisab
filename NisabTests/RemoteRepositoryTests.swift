@@ -221,6 +221,30 @@ struct RemoteRepositoryTests {
         #expect(!rig.remote.isWaiting)
     }
 
+    @Test func unreadableMacsEndInAMessage() async throws {
+        let rig = try await Rig()
+        await rig.remote.syncNow()
+        await rig.store.failQueries(with: CKError(.serverRejectedRequest))
+        rig.sleeper.allow(100)
+        await rig.remote.follow()
+        #expect(rig.remote.status == .noAnswer)
+        #expect(!rig.remote.isWaiting)
+        #expect(rig.sleeper.slept.count == 24)
+    }
+
+    @Test func stalledMacsDoNotHideNewNumbers() async throws {
+        let rig = try await Rig()
+        let remote = rig.makeRemote(answerLimit: .milliseconds(50))
+        await remote.syncNow()
+        try #require(remote.isWaiting)
+        await rig.store.stall()
+        try rig.seedReading(at: t0 + 30)
+        await remote.follow()
+        #expect(remote.status == .idle)
+        #expect(!remote.isWaiting)
+        #expect(rig.snapshots.snapshot?.generatedAt == t0 + 30)
+    }
+
     @Test func turningItOffEndsTheWait() async throws {
         let rig = try await Rig()
         await rig.remote.syncNow()
