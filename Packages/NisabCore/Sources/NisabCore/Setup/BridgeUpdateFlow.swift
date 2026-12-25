@@ -62,14 +62,14 @@ public final class BridgeUpdateFlow {
         checksNext = true
     }
 
-    public func found(_ version: String, userInitiated: Bool, reply: @escaping (Choice) -> Void) {
+    public func found(_ version: String, page: URL? = nil, userInitiated: Bool, reply: @escaping (Choice) -> Void) {
         let isAskedFor = userInitiated || step == .checking
         offeredVersion = version
         guard isAskedFor || defaults.string(forKey: Self.announcedKey) != version else { return reply(.later) }
         clearPending()
         self.reply = reply
         defaults.set(version, forKey: Self.announcedKey)
-        step = .available(version: version)
+        step = page.map { .availableOnPage(version: version, page: $0) } ?? .available(version: version)
         show(isAskedFor)
     }
 

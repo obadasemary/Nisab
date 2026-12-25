@@ -150,11 +150,9 @@ private final class UpdateDriver: NSObject, SPUUserDriver, SPUUpdaterDelegate {
     }
 
     func showUpdateFound(with item: SUAppcastItem, state: SPUUserUpdateState, reply: @escaping (SPUUserUpdateChoice) -> Void) {
-        if item.isInformationOnlyUpdate {
-            let page = item.infoURL ?? BridgeUpdateSource.releasePage
-            return flow.finish(.availableOnPage(version: item.displayVersionString, page: page)) { reply(.dismiss) }
-        }
-        flow.found(item.displayVersionString, userInitiated: state.userInitiated) { choice in
+        if state.userInitiated, !flow.isBusy { return reply(.dismiss) }
+        let page = item.isInformationOnlyUpdate ? item.infoURL ?? BridgeUpdateSource.releasePage : nil
+        flow.found(item.displayVersionString, page: page, userInitiated: state.userInitiated) { choice in
             switch choice {
             case .install: reply(.install)
             case .later: reply(.dismiss)
@@ -180,6 +178,7 @@ private final class UpdateDriver: NSObject, SPUUserDriver, SPUUpdaterDelegate {
 
     func showUpdaterError(_ error: any Error, acknowledgement: @escaping () -> Void) {
         owner?.syncAgain()
+        guard flow.isBusy else { return acknowledgement() }
         if (error as NSError).code == Int(SUError.resumeAppcastError.rawValue), owner?.waitForOldInstaller(then: acknowledgement) == true { return }
         flow.fail(error, acknowledge: acknowledgement)
     }

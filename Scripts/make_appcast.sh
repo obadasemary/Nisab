@@ -27,6 +27,7 @@ if [ -z "$PREFIX" ]; then
   [ "$ID" = com.SamuraiStudios.NisabBridge ] || fail "Set NISAB_DOWNLOAD_PREFIX to the address of the folder that will hold your DMG"
   PREFIX="https://github.com/obadasemary/Nisab/releases/download/bridge-v$VERSION/"
 fi
+[[ "$PREFIX" == */ ]] || fail "NISAB_DOWNLOAD_PREFIX must end in /"
 
 STATUS="$(curl -sSL -o "$OUTPUT.published" -w '%{http_code}' "$FEED")" || fail "Could not read the published appcast at $FEED"
 case "$STATUS" in

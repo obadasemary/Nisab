@@ -67,6 +67,17 @@ import Testing
         #expect(log.shown == [true, true])
     }
 
+    @Test func anUpdateToGetFromAPageIsAnnouncedOnce() throws {
+        let page = try #require(URL(string: "https://example.com/release"))
+        for _ in 0..<2 {
+            flow.found("0.1.15", page: page, userInitiated: false) { [log] in log.choices.append($0) }
+            if log.choices.isEmpty { #expect(flow.step == .availableOnPage(version: "0.1.15", page: page)) }
+            flow.close()
+        }
+        #expect(log.shown == [false])
+        #expect(log.choices == [.later, .later])
+    }
+
     @Test func skippingRemovesTheOffer() {
         find("0.1.15")
         flow.choose(.skip)
