@@ -56,10 +56,10 @@ import UIKit
         screen.router.places(in: .limits).save("costStats", in: .details("codex"), isWide: false)
 
         await screen.resize(isWide: true)
-        #expect(await screen.waitUntil { screen.detailDistanceFromTop.map { $0 > 50 } ?? false })
+        #expect(await screen.waitUntil { (screen.detailDistanceFromTop ?? 0) > 50 }, "wide details: \(screen.detailState)")
 
         await screen.resize(isWide: false)
-        #expect(await screen.waitUntil { screen.detailDistanceFromTop.map { $0 > 50 } ?? false })
+        #expect(await screen.waitUntil { (screen.detailDistanceFromTop ?? 0) > 50 }, "narrow details: \(screen.detailState)")
 
         screen.router.openLimits(provider: "codex")
         await screen.settle()
@@ -75,7 +75,7 @@ import UIKit
         screen.router.places(in: .cost).save("breakdown", in: .cost, isWide: true)
 
         await screen.resize(isWide: false)
-        #expect(await screen.waitUntil { screen.detailDistanceFromTop.map { $0 > 50 } ?? false })
+        #expect(await screen.waitUntil { (screen.detailDistanceFromTop ?? 0) > 50 }, "narrow Cost: \(screen.detailState)")
     }
 
     @Test func listFillsTheWindowOnAnIPhone() async throws {
@@ -123,6 +123,13 @@ private final class ScreenHost {
 
     var detailDistanceFromTop: CGFloat? {
         navigationControllers.last?.topViewController?.view.flatMap(visibleScrollView).map(distanceFromTop)
+    }
+
+    var detailState: String {
+        guard let view = navigationControllers.last?.topViewController?.view else { return "no page" }
+        return Self.scrollViews(in: view)
+            .map { "\(type(of: $0)) offset \($0.contentOffset) content \($0.contentSize) bounds \($0.bounds.size) inset \($0.adjustedContentInset.top)" }
+            .joined(separator: "; ")
     }
 
     func listScrollView() async -> UIScrollView? {

@@ -3,6 +3,7 @@ import SwiftUI
 struct PlacedScrollView<Content: View>: View {
     @State private var positions = SectionPositions()
     @State private var hasAppeared = false
+    @State private var pending: String?
     private let screen: ScrollPlaces.Screen
     private let places: ScrollPlaces
     private let isWide: Bool
@@ -21,7 +22,11 @@ struct PlacedScrollView<Content: View>: View {
                 content.coordinateSpace(.named(SectionPositions.space))
             }
             .onPreferenceChange(SectionPositionsKey.self) { [positions] in positions.values = $0 }
+            .onScrollGeometryChange(for: ScrollLayout.self) { ScrollLayout($0) } action: { _, _ in
+                scrollToPending(with: reader)
+            }
             .onScrollPhaseChange { _, phase, context in
+                if phase == .tracking || phase == .interacting { pending = nil }
                 guard phase == .idle else { return }
                 save(scrolled: context.geometry.contentOffset.y + context.geometry.contentInsets.top)
             }
@@ -31,6 +36,12 @@ struct PlacedScrollView<Content: View>: View {
                 restore(with: reader)
             }
             .onChange(of: isWide) { restore(with: reader) }
+            .task(id: pending) {
+                guard pending != nil else { return }
+                scrollToPending(with: reader)
+                try? await Task.sleep(for: .seconds(1))
+                if !Task.isCancelled { pending = nil }
+            }
         }
     }
 
@@ -41,7 +52,25 @@ struct PlacedScrollView<Content: View>: View {
 
     private func restore(with reader: ScrollViewProxy) {
         guard let section = places.restore(in: screen, isWide: isWide) else { return }
+        pending = section
         reader.scrollTo(section, anchor: .top)
+    }
+
+    private func scrollToPending(with reader: ScrollViewProxy) {
+        guard let pending else { return }
+        reader.scrollTo(pending, anchor: .top)
+    }
+}
+
+private struct ScrollLayout: Equatable {
+    let contentSize: CGSize
+    let containerSize: CGSize
+    let topInset: CGFloat
+
+    init(_ geometry: ScrollGeometry) {
+        contentSize = geometry.contentSize
+        containerSize = geometry.containerSize
+        topInset = geometry.contentInsets.top
     }
 }
 
