@@ -7,13 +7,13 @@ public struct MacSetup: Equatable, Sendable {
         case done
         case waiting
         case working(Double?)
-        case needsAction(message: String, button: String)
+        case needsAction(message: SetupText, button: SetupText)
     }
 
     public enum InstallProgress: Equatable, Sendable {
         case idle
         case running(Double)
-        case failed(String)
+        case failed(SetupText)
     }
 
     public enum CodexReading: Equatable, Sendable {
@@ -37,7 +37,7 @@ public struct MacSetup: Equatable, Sendable {
 
     public init(inApplications: Bool, iCloudAvailable: Bool?, codexBarFound: Bool, install: InstallProgress, codex: CodexReading) {
         let states: [State] = [
-            inApplications ? .done : .needsAction(message: SetupText.moveToApplications, button: SetupText.moveAndReopen),
+            inApplications ? .done : .needsAction(message: .moveToApplications, button: .moveAndReopen),
             Self.iCloudState(iCloudAvailable),
             Self.codexBarState(found: codexBarFound, install: install),
             Self.codexState(codex),
@@ -57,7 +57,7 @@ public struct MacSetup: Equatable, Sendable {
     private static func iCloudState(_ available: Bool?) -> State {
         switch available {
         case true: .done
-        case false: .needsAction(message: SetupText.signInToICloud, button: SetupText.openSystemSettings)
+        case false: .needsAction(message: .signInToICloud, button: .openSystemSettings)
         case nil: .working(nil)
         }
     }
@@ -65,9 +65,9 @@ public struct MacSetup: Equatable, Sendable {
     private static func codexBarState(found: Bool, install: InstallProgress) -> State {
         guard !found else { return .done }
         switch install {
-        case .idle: return .needsAction(message: SetupText.codexBarIntroduction, button: SetupText.installCodexBar)
+        case .idle: return .needsAction(message: .codexBarIntroduction, button: .installCodexBar)
         case let .running(progress): return .working(progress)
-        case let .failed(message): return .needsAction(message: message, button: SetupText.tryAgain)
+        case let .failed(message): return .needsAction(message: message, button: .tryAgain)
         }
     }
 
@@ -75,7 +75,7 @@ public struct MacSetup: Equatable, Sendable {
         switch reading {
         case .unknown: .working(nil)
         case .healthy: .done
-        case .failed: .needsAction(message: SetupText.signInToCodexOnThisMac, button: SetupText.checkAgain)
+        case .failed: .needsAction(message: .signInToCodexOnThisMac, button: .checkAgain)
         }
     }
 }

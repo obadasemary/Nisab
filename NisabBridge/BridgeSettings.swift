@@ -1,4 +1,5 @@
 import AppKit
+import NisabCore
 import SwiftUI
 
 struct BridgeSettings: View {
@@ -16,7 +17,7 @@ struct BridgeSettings: View {
                 if let error = model.loginItemError {
                     Text(error).foregroundStyle(.red).textSelection(.enabled)
                 } else if openAtLogin, model.loginItemStatus == .needsApproval {
-                    Text(model.loginItemStatus.text).foregroundStyle(.secondary)
+                    Text(model.loginItemStatus.text()).foregroundStyle(.secondary)
                 }
                 Toggle("Show in menu bar", isOn: $showMenuBarItem)
                     .toggleStyle(.switch)
@@ -33,14 +34,13 @@ struct BridgeSettings: View {
                 }
                 LabeledContent("Last sync") {
                     HStack {
-                        Text(model.lastPush.map(Self.syncTime) ?? "Not synced yet")
-                            .foregroundStyle(.secondary)
+                        lastSync.foregroundStyle(.secondary)
                         Button("Sync Now") { model.syncNow() }
                     }
                 }
                 LabeledContent("Version") {
                     HStack {
-                        Text("\(BridgeVersion.current) (\(BridgeVersion.build))")
+                        Text(verbatim: DisplayText.isolated("\(BridgeVersion.current) (\(BridgeVersion.build))"))
                             .foregroundStyle(.secondary)
                         Button(updates.isChecking ? "Checking…" : "Check for Updates", action: updates.check)
                             .disabled(updates.isChecking)
@@ -55,6 +55,10 @@ struct BridgeSettings: View {
         .frame(minWidth: 480, minHeight: 355)
     }
 
+    private var lastSync: Text {
+        model.lastPush.map { Text(verbatim: Self.syncTime($0)) } ?? Text("Not synced yet")
+    }
+
     private var loginPreference: Binding<Bool> {
         Binding(get: { openAtLogin }, set: { enabled in
             openAtLogin = enabled
@@ -65,7 +69,7 @@ struct BridgeSettings: View {
     static func syncTime(_ date: Date) -> String {
         date.formatted(.verbatim(
             "\(hour: .twoDigits(clock: .twentyFourHour, hourCycle: .zeroBased)):\(minute: .twoDigits)",
-            timeZone: .current, calendar: .current
+            locale: DisplayLocale.current, timeZone: .current, calendar: DisplayLocale.current.displayCalendar()
         ))
     }
 }

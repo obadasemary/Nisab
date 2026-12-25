@@ -8,7 +8,9 @@ private extension String {
     var withoutIsolates: String {
         String(unicodeScalars.filter { !["\u{200F}", "\u{2068}", "\u{2069}"].contains($0) }.map(Character.init))
     }
+}
 
+extension String {
     var hasArabic: Bool { unicodeScalars.contains(where: Self.isArabic) }
 
     var startsWithArabic: Bool { unicodeScalars.first.map(Self.isArabic) == true }

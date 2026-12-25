@@ -14,6 +14,14 @@ xcodebuild build -quiet \
   -derivedDataPath "$DERIVED_DATA" \
   ARCHS=arm64 CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY=- DEVELOPMENT_TEAM=
 
+xcodebuild build -quiet \
+  -project Nisab.xcodeproj \
+  -scheme NisabBridge \
+  -configuration Debug \
+  -destination 'generic/platform=macOS' \
+  -derivedDataPath "$DERIVED_DATA" \
+  ARCHS=arm64 CODE_SIGNING_ALLOWED=NO
+
 sync_catalog() {
   local catalog="$1"
   shift
@@ -70,14 +78,18 @@ require_shared_table() {
 APP="$INTERMEDIATES/Nisab.build/Debug-iphonesimulator/Nisab.build"
 WIDGETS="$INTERMEDIATES/Nisab.build/Debug-iphonesimulator/NisabWidgets.build"
 CORE="$INTERMEDIATES/NisabCore.build/Debug-iphonesimulator/NisabCore.build"
+CORE_MAC="$INTERMEDIATES/NisabCore.build/Debug/NisabCore.build"
+BRIDGE="$INTERMEDIATES/Nisab.build/Debug/NisabBridge.build"
 
 require_shared_table "$APP" "$WIDGETS"
-sync_catalog Packages/NisabCore/Sources/NisabCore/Localizable.xcstrings "$CORE"
+sync_catalog Packages/NisabCore/Sources/NisabCore/Localizable.xcstrings "$CORE" "$CORE_MAC"
 sync_catalog Nisab/Localizable.xcstrings "$APP"
+sync_catalog NisabBridge/Localizable.xcstrings "$BRIDGE"
 sync_catalog NisabWidgets/Localizable.xcstrings "$WIDGETS"
 sync_catalog Shared/Shared.xcstrings "$APP" "$WIDGETS"
 perl -0pi -e 's/\{\n\n\s*\}/{}/g' \
   Packages/NisabCore/Sources/NisabCore/Localizable.xcstrings \
   Nisab/Localizable.xcstrings \
+  NisabBridge/Localizable.xcstrings \
   NisabWidgets/Localizable.xcstrings \
   Shared/Shared.xcstrings

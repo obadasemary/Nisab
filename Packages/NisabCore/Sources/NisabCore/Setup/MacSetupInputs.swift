@@ -22,11 +22,11 @@ public enum MacSetupInputs {
         if error is CancellationError { return .idle }
         switch error as? InstallError {
         case .alreadyInstalled:
-            return codexBarFound ? .idle : .failed(SetupText.codexBarUnavailable)
+            return codexBarFound ? .idle : .failed(.codexBarUnavailable)
         case let error?:
             return .failed(error.message)
         case nil:
-            return .failed(SetupText.codexBarInstallFailed)
+            return .failed(.codexBarInstallFailed)
         }
     }
 

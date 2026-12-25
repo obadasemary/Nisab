@@ -29,6 +29,13 @@ struct HelperErrorTests {
         #expect(error.details(locale: Self.english) == nil)
     }
 
+    @Test func fullTextIsTranslatedOnlyWhenKnown() {
+        let arabic = Locale(identifier: "ar")
+        #expect(HelperError.other("exit 3: boom").fullText(locale: arabic) == "exit 3: boom")
+        #expect(HelperError.timedOut.fullText(locale: arabic) == HelperError.timedOut.text(locale: arabic))
+        #expect(HelperError.timedOut.fullText(locale: Self.english) == "timedOut")
+    }
+
     @Test func unknownHelperErrorMovesToDetails() {
         let error = HelperError.other("exit 3: boom")
         let arabic = Locale(identifier: "ar")

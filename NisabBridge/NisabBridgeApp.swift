@@ -33,6 +33,7 @@ struct NisabBridgeApp: App {
     static let openAtLoginKey = "openAtLogin"
 
     init() {
+        CoreStrings.load()
         let model = BridgeModel()
         let defaults = UserDefaults.standard
         let stored = defaults.object(forKey: "setupCompleted") as? Bool
@@ -63,6 +64,7 @@ struct NisabBridgeApp: App {
         statusWindow
         MenuBarExtra("Nisab Bridge", systemImage: "text.alignleft", isInserted: $showMenuBarItem) {
             BridgeMenu(model: model, updates: updates, showSettings: showSettings(using:))
+                .displayLanguage()
         }
         .menuBarExtraStyle(.menu)
     }
@@ -75,7 +77,7 @@ struct NisabBridgeApp: App {
             NSApplication.shared.activate()
         }
         return Window("Nisab Bridge", id: Self.statusWindowID) {
-            windowContent
+            windowContent.displayLanguage()
         }
         .defaultSize(width: 480, height: 355)
         .windowResizability(.contentMinSize)
@@ -178,5 +180,12 @@ struct NisabBridgeApp: App {
         case .notFound: .notFound
         @unknown default: .unknown
         }
+    }
+}
+
+extension View {
+    func displayLanguage() -> some View {
+        environment(\.locale, DisplayLocale.current)
+            .environment(\.layoutDirection, DisplayLocale.current.isArabic ? .rightToLeft : .leftToRight)
     }
 }

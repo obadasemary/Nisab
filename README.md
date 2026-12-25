@@ -14,7 +14,7 @@ The name: *nisab* (نصاب) is the threshold at which a rule starts to apply.
 - **Widgets:** your limits on the home screen and the Lock Screen.
 - **Demo mode:** try the app with sample data before you set anything up.
 - **Share:** a usage image with no account details in it.
-- **Languages:** the app, its widgets and its alerts are in English and Arabic. NisabBridge is in English.
+- **Languages:** the app, its widgets, its alerts and NisabBridge are in English and Arabic. NisabBridge needs a version later than 0.1.12 for Arabic.
 
 <img src="docs/images/limits.png" width="260" alt="The Limits screen in Nisab, with sample data">
 

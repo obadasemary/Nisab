@@ -13,7 +13,10 @@ public struct BridgeUpdateChecker: Sendable {
 
     private static let releasesURL = URL(string: "https://api.github.com/repos/obadasemary/Nisab/releases?per_page=100")!
     private static let limit = Int(ReleaseDownloadRules.releaseLimit)
-    private static let oversized = "The GitHub response exceeded 2 MB."
+    private static var oversized: String {
+        Self.text(LocalizedStringResource("The GitHub response exceeded 2 MB.", bundle: .core))
+    }
+
     private let fetch: Fetch
 
     public init() {
@@ -28,7 +31,10 @@ public struct BridgeUpdateChecker: Sendable {
         do {
             let (data, statusCode) = try await fetch(Self.releasesURL)
             if statusCode == 404 { return .noRelease }
-            guard (200..<300).contains(statusCode) else { return .failed(detail: "GitHub returned HTTP \(statusCode).") }
+            guard (200..<300).contains(statusCode) else {
+                let code = String(statusCode)
+                return .failed(detail: Self.text(LocalizedStringResource("GitHub returned HTTP \(code).", bundle: .core, comment: "An error code such as 503")))
+            }
             guard data.count <= Self.limit else { return .failed(detail: Self.oversized) }
             return try Self.compareReleases(data, runningVersion: runningVersion)
         } catch {
@@ -40,12 +46,18 @@ public struct BridgeUpdateChecker: Sendable {
         let releases = try JSONDecoder().decode([BridgeRelease].self, from: data)
         guard let latest = releases.compactMap(\.candidate).max(by: { $0.version < $1.version }) else { return .noRelease }
         guard let pageURL = URL(string: latest.page), isGitHubPage(pageURL) else {
-            return .failed(detail: "The release page is not a valid GitHub URL.")
+            return .failed(detail: Self.text(LocalizedStringResource("The release page is not a valid GitHub URL.", bundle: .core)))
         }
         guard let running = BridgeVersion(runningVersion) else {
-            return .failed(detail: "The installed version could not be read.")
+            return .failed(detail: Self.text(LocalizedStringResource("The installed version could not be read.", bundle: .core)))
         }
         return running < latest.version ? .available(version: latest.version.text, pageURL: pageURL) : .upToDate
+    }
+
+    private static func text(_ resource: LocalizedStringResource) -> String {
+        var resource = resource
+        resource.locale = DisplayLocale.current
+        return String(localized: resource)
     }
 
     private static func isGitHubPage(_ url: URL) -> Bool {

@@ -70,10 +70,10 @@ struct BridgeUpdateSheet: View {
 
     private var title: String {
         switch result {
-        case .upToDate: "You have the latest version"
-        case .available(let version, _): "Version \(version) is available"
-        case .noRelease: "No Nisab Bridge release is published yet"
-        case .failed: "Couldn’t check for updates"
+        case .upToDate: String(localized: "You have the latest version", locale: DisplayLocale.current)
+        case .available(let version, _): String(localized: "Version \(version) is available", locale: DisplayLocale.current, comment: "A version of Nisab Bridge, such as 0.2")
+        case .noRelease: String(localized: "No Nisab Bridge release is published yet", locale: DisplayLocale.current)
+        case .failed: String(localized: "Couldn’t check for updates", locale: DisplayLocale.current)
         }
     }
 }

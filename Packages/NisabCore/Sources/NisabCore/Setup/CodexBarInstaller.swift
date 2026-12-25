@@ -7,14 +7,14 @@ import Synchronization
 public enum InstallError: Error, Equatable, Sendable {
     case alreadyInstalled, alreadyRunning, offline, releaseUnreadable, notVerified, couldNotCopy
 
-    public var message: String {
+    public var message: SetupText {
         switch self {
-        case .alreadyInstalled: "CodexBar is already installed"
-        case .alreadyRunning: "CodexBar is already being installed"
-        case .offline: "Check your internet connection and try again"
-        case .releaseUnreadable: "CodexBar's download page could not be read. Try again later"
-        case .notVerified: "The download could not be verified, so nothing was installed"
-        case .couldNotCopy: "Nisab could not save CodexBar in Applications"
+        case .alreadyInstalled: .codexBarAlreadyInstalled
+        case .alreadyRunning: .codexBarAlreadyInstalling
+        case .offline: .offline
+        case .releaseUnreadable: .downloadPageUnreadable
+        case .notVerified: .downloadNotVerified
+        case .couldNotCopy: .codexBarNotSaved
         }
     }
 }

@@ -10,7 +10,7 @@ struct SetupView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 18) {
-            Text(complete ? SetupText.macSetupComplete : SetupText.macSetupTitle)
+            Text((complete ? SetupText.macSetupComplete : .macSetupTitle).text())
                 .font(.title2.weight(.semibold))
                 .accessibilityAddTraits(.isHeader)
 
@@ -28,7 +28,7 @@ struct SetupView: View {
                     .accessibilityHidden(true)
             }
 
-            DisclosureGroup(SetupText.details, isExpanded: $showDetails) {
+            DisclosureGroup(SetupText.details.text(), isExpanded: $showDetails) {
                 Grid(alignment: .leading, horizontalSpacing: 12, verticalSpacing: 8) {
                     StatusView(model: status, showsActions: true)
                 }
@@ -48,18 +48,18 @@ private struct SetupRowView: View {
         switch row.state {
         case .done:
             content(icon: "checkmark.circle.fill", tint: .green) {
-                Text(SetupText.stepDone).foregroundStyle(.secondary)
+                Text(SetupText.stepDone.text()).foregroundStyle(.secondary)
             }
             .accessibilityElement(children: .ignore)
             .accessibilityLabel(title)
-            .accessibilityValue(SetupText.stepDone)
+            .accessibilityValue(SetupText.stepDone.text())
         case .waiting:
             content(icon: "circle", tint: .secondary) {
-                Text(SetupText.stepWaiting).foregroundStyle(.secondary)
+                Text(SetupText.stepWaiting.text()).foregroundStyle(.secondary)
             }
             .accessibilityElement(children: .ignore)
             .accessibilityLabel(title)
-            .accessibilityValue(SetupText.stepWaiting)
+            .accessibilityValue(SetupText.stepWaiting.text())
         case .working(let progress):
             content(icon: "circle.dotted", tint: .accentColor) {
                 if let progress {
@@ -76,27 +76,27 @@ private struct SetupRowView: View {
             .accessibilityLabel(title)
             .accessibilityValue(progress.map(percent) ?? workingLabel)
         case .needsAction(let message, let button):
-            content(icon: "circle", tint: .accentColor, message: message) {
-                Button(button, action: action).buttonStyle(.borderedProminent)
+            content(icon: "circle", tint: .accentColor, message: message.text()) {
+                Button(button.text(), action: action).buttonStyle(.borderedProminent)
             }
             .accessibilityRepresentation {
                 Button(action: action) {
-                    Text("\(title), \(message), \(button)")
+                    Text(verbatim: DisplayText.joined([title, message.text(), button.text()], .comma))
                 }
             }
         }
     }
 
     private var workingLabel: String {
-        row.step == .applications ? SetupText.stepMoving : SetupText.stepChecking
+        (row.step == .applications ? SetupText.stepMoving : .stepChecking).text()
     }
 
     private var title: String {
         switch row.step {
-        case .applications: SetupText.applicationsStep
-        case .iCloud: SetupText.iCloudStep
-        case .codexBar: SetupText.codexBarStep
-        case .codex: SetupText.codexStep
+        case .applications: SetupText.applicationsStep.text()
+        case .iCloud: "iCloud"
+        case .codexBar: "CodexBar"
+        case .codex: "Codex"
         }
     }
 
@@ -143,5 +143,5 @@ private struct SetupProgressStyle: ProgressViewStyle {
 }
 
 private func percent(_ fraction: Double) -> String {
-    fraction.formatted(.percent.precision(.fractionLength(0)))
+    fraction.formatted(.percent.precision(.fractionLength(0)).locale(DisplayLocale.current))
 }

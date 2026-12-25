@@ -41,6 +41,10 @@ public enum HelperError: Sendable, Equatable {
         }
     }
 
+    public func fullText(locale: Locale = DisplayLocale.current) -> String {
+        details(locale: locale) ?? text(locale: locale)
+    }
+
     public func details(locale: Locale = DisplayLocale.current) -> String? {
         guard case let .other(text) = self, locale.language.languageCode != .english else { return nil }
         return text

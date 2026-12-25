@@ -31,7 +31,7 @@ import Testing
 
     @Test func moveToApplicationsNamesOneAction() {
         #expect(setup(inApplications: false).steps[0].state == .needsAction(
-            message: "Move Nisab Bridge to your Applications folder", button: "Move and reopen"
+            message: .moveToApplications, button: .moveAndReopen
         ))
     }
 
@@ -44,7 +44,7 @@ import Testing
 
     @Test func unavailableICloudNamesOneAction() {
         #expect(setup(iCloudAvailable: false).steps[1].state == .needsAction(
-            message: "Sign in to iCloud on this Mac, with the same account as your iPhone", button: "Open System Settings"
+            message: .signInToICloud, button: .openSystemSettings
         ))
     }
 
@@ -57,13 +57,13 @@ import Testing
 
     @Test func missingCodexBarOffersInstall() {
         #expect(setup(codexBarFound: false).steps[2].state == .needsAction(
-            message: "Nisab reads your limits from CodexBar, a free app", button: "Install CodexBar"
+            message: .codexBarIntroduction, button: .installCodexBar
         ))
     }
 
     @Test func installFailureShowsMessageAndRetry() {
-        #expect(setup(codexBarFound: false, install: .failed("Check your internet connection and try again")).steps[2].state == .needsAction(
-            message: "Check your internet connection and try again", button: "Try again"
+        #expect(setup(codexBarFound: false, install: .failed(.offline)).steps[2].state == .needsAction(
+            message: .offline, button: .tryAgain
         ))
     }
 
@@ -74,14 +74,14 @@ import Testing
         #expect(value.steps[3].state == .waiting)
     }
 
-    @Test(arguments: [MacSetup.InstallProgress.idle, .running(0.5), .failed("Failed")])
+    @Test(arguments: [MacSetup.InstallProgress.idle, .running(0.5), .failed(.codexBarInstallFailed)])
     func foundCodexBarOverridesInstallProgress(install: MacSetup.InstallProgress) {
         #expect(setup(install: install).steps[2].state == .done)
         #expect(setup(install: install).isComplete)
     }
 
     @Test func signedOutCodexNamesOneAction() {
-        #expect(setup(codex: .failed).steps[3].state == .needsAction(message: "Open Codex on this Mac and sign in", button: "Check again"))
+        #expect(setup(codex: .failed).steps[3].state == .needsAction(message: .signInToCodexOnThisMac, button: .checkAgain))
     }
 
     @Test func completeWhenAllDone() {

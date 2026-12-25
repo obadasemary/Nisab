@@ -15,6 +15,13 @@ swiftlint lint --strict
 
 Use `xcodebuild` for these tests. Plain `swift test` does not compile the string catalog, so one test stops it.
 
+Text the Mac helper sends to iCloud must be the same English on every Mac. GitHub also runs those tests as an Arabic Mac:
+
+```sh
+(cd Packages/NisabCore && xcodebuild test -scheme NisabCore -destination 'platform=macOS' \
+  -testLanguage ar -testRegion SA -only-testing:NisabCoreTests/WireTextTests -quiet)
+```
+
 Visible text lives in string catalogs (`.xcstrings`). After you change it, run `Scripts/sync_strings.sh`. Then commit the catalogs with your change.
 
 New text also needs Arabic. Write it in the catalog and mark it `needs_review`. Counts need all six Arabic plural forms. Then check it:

@@ -33,12 +33,17 @@ jobs:
       - name: Package tests
         working-directory: Packages/NisabCore
         run: xcodebuild test -scheme NisabCore -destination 'platform=macOS' -resultBundlePath "$RUNNER_TEMP/tests.xcresult" -quiet
+      - name: Text sent to iCloud, on an Arabic Mac
+        working-directory: Packages/NisabCore
+        run: >-
+          xcodebuild test -scheme NisabCore -destination 'platform=macOS' -testLanguage ar -testRegion SA
+          -only-testing:NisabCoreTests/WireTextTests -resultBundlePath "$RUNNER_TEMP/arabic.xcresult" -quiet
       - name: Show the failed tests
         if: failure()
         run: |
-          if [[ -d "$RUNNER_TEMP/tests.xcresult" ]]; then
-            xcrun xcresulttool get test-results summary --path "$RUNNER_TEMP/tests.xcresult"
-          fi
+          for results in "$RUNNER_TEMP/tests.xcresult" "$RUNNER_TEMP/arabic.xcresult"; do
+            if [[ -d "$results" ]]; then xcrun xcresulttool get test-results summary --path "$results"; fi
+          done
 
   translations:
     name: Translations
