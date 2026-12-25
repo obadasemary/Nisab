@@ -123,7 +123,7 @@ If you cannot test something on a real iPhone or iPad, say so in the pull reques
 
 ## Releasing the iPhone app
 
-For the maintainer. Pushing a build tag archives the iPhone app and uploads it to TestFlight through `.github/workflows/release.yml`. The Mac helper is still built locally with `Scripts/build_bridge.sh`, and its releases use `bridge-v` tags. The download link in the app opens the latest GitHub release, so only a helper release may be marked as latest.
+For the maintainer. Pushing a build tag archives the iPhone app and uploads it to TestFlight through `.github/workflows/release.yml`. The Mac helper is built locally, as described [below](#releasing-nisabbridge), and its releases use `bridge-v` tags. The download link in the app opens the latest GitHub release, so only a helper release may be marked as latest.
 
 1. In a pull request, raise `CURRENT_PROJECT_VERSION` and add the build's section to `CHANGELOG.md`.
 2. After the merge, tag that commit on `main` and push the tag. For version 0.1, build 10:
@@ -145,6 +145,24 @@ The workflow runs in the `testflight` environment, which accepts only `v*` tags 
 | `ASC_KEY_P8` | The full text of that key's `AuthKey_<id>.p8` file |
 | `DEV_CERT_P12_BASE64` | An Apple Development certificate with its private key, exported as a password-protected `.p12` and encoded with `base64` |
 | `DEV_CERT_PASSWORD` | The password of that `.p12` |
+
+## Releasing NisabBridge
+
+For the maintainer. NisabBridge updates itself with [Sparkle](https://sparkle-project.org). It reads a signed appcast from the `updates` branch, and downloads the DMG from the GitHub release. The updater is off in Debug builds, while `NISAB_UPDATE_KEY` is empty, and in a build with another bundle ID that still uses the maintainer's feed. Those builds only open the release page. To give your own copy updates, set `NISAB_UPDATE_FEED` and `NISAB_UPDATE_KEY` in `Config/Signing.local.xcconfig`.
+
+1. In a pull request, raise both `MARKETING_VERSION` and `CURRENT_PROJECT_VERSION` of the `NisabBridge` target. Sparkle compares the build number, so it must go up every time.
+2. After the merge, run `Scripts/build_bridge.sh` on that commit. It needs a Developer ID Application certificate, the `nisab-notary` profile, and the update key in the login keychain. It makes `build/NisabBridge.dmg` and `build/appcast.xml`, and stops if a signature, an entitlement or the build number is wrong.
+3. Publish a GitHub release tagged `bridge-v<version>` with the DMG, and mark it as latest. Version 0.1.13 and older look for that tag and a `.dmg` file.
+4. Download the DMG from the release page and check that it opens.
+5. Copy `build/appcast.xml` to the `updates` branch as `appcast.xml`, without changing it, and push. Macs are offered the version from then on. To stop offering it, push the previous appcast again.
+
+The private update key never goes in the repository or on GitHub. If you change the Sparkle settings, the Sparkle version or these scripts, run:
+
+```sh
+Scripts/test_update_security.sh
+```
+
+It uses a small stand-in app, a local server and throwaway keys. It checks that a good update installs, and that a wrong key, a changed DMG, a changed appcast, another app's appcast and an update for a newer macOS are all refused. It also checks that no request carries a cookie.
 
 ## Test data
 
