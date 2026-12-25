@@ -32,8 +32,10 @@ struct DeletionRetryTests {
         #expect(reopened.log.names(for: "A").isEmpty)
     }
 
-    @Test func aWidgetCopyThatCannotBeRemovedIsNotASuccess() async throws {
+    @Test(arguments: [false, true])
+    func aWidgetCopyThatCannotBeRemovedIsNotASuccess(isDamaged: Bool) async throws {
         let rig = try DeletionRig()
+        if isDamaged { try Data("damaged".utf8).write(to: rig.widgetFile.url) }
         let folder = rig.widgetFile.url.deletingLastPathComponent().path
         try FileManager.default.setAttributes([.posixPermissions: 0o555], ofItemAtPath: folder)
         await rig.app.deletion.run()
@@ -42,7 +44,7 @@ struct DeletionRetryTests {
         try FileManager.default.setAttributes([.posixPermissions: 0o755], ofItemAtPath: folder)
         await rig.app.deletion.run()
         #expect(rig.app.deletion.state == .deleted)
-        #expect(rig.widgetFile.load() == nil)
+        #expect(!FileManager.default.fileExists(atPath: rig.widgetFile.url.path))
     }
 
     @Test func aWidgetReadingLoadedBeforeTheDeletionIsDropped() async throws {

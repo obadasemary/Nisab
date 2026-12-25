@@ -104,6 +104,31 @@ struct DeletionAccountTests {
         #expect(rig.app.deletion.state == .deleted)
     }
 
+    @Test func theMessageHidesWhileTheAccountIsUnknown() async throws {
+        let rig = try await Self.unfinishedRig()
+        rig.account.signIn(nil)
+        await rig.app.deletion.checkAccount()
+        #expect(rig.app.deletion.state == .idle)
+
+        rig.account.signIn("A")
+        await rig.app.deletion.checkAccount()
+        #expect(rig.app.deletion.state == .failed(.unfinished))
+    }
+
+    @Test func tryingAgainNeverDeletesAnotherAccount() async throws {
+        let rig = try await Self.unfinishedRig()
+        rig.account.signIn("B")
+        rig.app.deletion.willConfirm()
+        await rig.app.deletion.run()
+        #expect(rig.app.deletion.state == .failed(.notStarted))
+        #expect(rig.otherErase.deleted.isEmpty)
+
+        rig.app.deletion.willConfirm()
+        await rig.app.deletion.run()
+        #expect(rig.app.deletion.state == .deleted)
+        #expect(rig.otherErase.names.isEmpty)
+    }
+
     @Test func anUnknownAccountDeletesNothing() async throws {
         let rig = try DeletionRig()
         rig.account.signIn(nil)

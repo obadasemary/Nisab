@@ -41,6 +41,8 @@ final class WidgetSnapshotPublisher {
         enqueue(.remove)
     }
 
+    var hasFile: Bool { store.exists }
+
     @concurrent nonisolated
     func savedReading() async -> UsageSnapshot? {
         await read()

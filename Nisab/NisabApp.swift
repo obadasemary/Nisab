@@ -141,8 +141,8 @@ struct NisabApp: App {
         let permission = demoMode.live.permission
         appDelegate.onRemoteRegistration = { permission.remoteRegistrationFailed = !$0 }
         demoMode.live.deletion?.forgetOthers = { [setupProgress] in
-            await scheduler.forget()
             setupProgress.reset()
+            await scheduler.forget()
         }
         appDelegate.onAlertReceived = {
             async let snapshotRefresh = repository.refresh()

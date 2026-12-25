@@ -78,6 +78,11 @@ final class SnapshotRepository {
         return generation == startGeneration ? reading : nil
     }
 
+    func hasWidgetCopy() async -> Bool {
+        await widgetPublisher?.finishPendingWork()
+        return widgetPublisher?.hasFile ?? false
+    }
+
     func useWidgetReading(_ reading: UsageSnapshot) {
         guard snapshot.map({ $0.generatedAt < reading.generatedAt }) ?? true else { return }
         try? saveReadings(from: reading)

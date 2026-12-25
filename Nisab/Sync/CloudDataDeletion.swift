@@ -52,7 +52,13 @@ final class CloudDataDeletion {
 
     /// Shows an unfinished deletion only to the account that started it.
     func checkAccount() async {
-        guard state != .deleting, !log.isEmpty || stateAccount != nil, let account = try? await log.currentAccount(), state != .deleting else { return }
+        guard state != .deleting, !log.isEmpty || stateAccount != nil else { return }
+        let current = try? await log.currentAccount()
+        guard state != .deleting else { return }
+        guard let account = current else {
+            if state == .failed(.unfinished) || state == .failed(.recordsLeft) { state = .idle }
+            return
+        }
         let isSameAccount = stateAccount == account
         if !isSameAccount { uploadRound += 1 }
         stateAccount = account
@@ -64,9 +70,15 @@ final class CloudDataDeletion {
         }
     }
 
-    /// The answer to the confirmation counts only for the account that was signed in when it appeared.
+    /// The answer to the confirmation counts only for the account that was signed in when it appeared,
+    /// and "try again" only for the account whose deletion failed.
     func willConfirm() {
-        confirmation = Task { [log] in try? await log.currentAccount() }
+        var expected: String?
+        if case .failed = state { expected = stateAccount }
+        confirmation = Task { [log, expected] in
+            guard let account = try? await log.currentAccount(), expected == nil || expected == account else { return nil }
+            return account
+        }
     }
 
     func run() async {
@@ -148,6 +160,6 @@ final class CloudDataDeletion {
         try alerts.forgetHistory()
         remote.forget()
         await forgetOthers?()
-        guard await snapshots.loadWidgetReading() == nil else { throw CocoaError(.fileWriteUnknown) }
+        guard await !snapshots.hasWidgetCopy() else { throw CocoaError(.fileWriteUnknown) }
     }
 }
