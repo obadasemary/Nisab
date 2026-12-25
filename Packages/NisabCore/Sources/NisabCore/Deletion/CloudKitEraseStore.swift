@@ -16,7 +16,7 @@ public final class CloudKitEraseStore: CloudEraseStore {
         try await CKContainer(identifier: containerIdentifier).userRecordID().recordName
     }
 
-    private func bounded<Value: Sendable>(_ work: (CKDatabase) async throws -> Value) async throws -> Value {
+    private func bounded<Value: Sendable>(_ work: @Sendable (CKDatabase) async throws -> Value) async throws -> Value {
         let configuration = CKOperation.Configuration()
         configuration.timeoutIntervalForRequest = 60
         configuration.timeoutIntervalForResource = 120

@@ -8,7 +8,7 @@ struct ShareCardView: View {
     let snapshot: ShareSnapshot
     let isSample: Bool
 
-    static func sampleMark(locale: Locale) -> String {
+    nonisolated static func sampleMark(locale: Locale) -> String {
         String(localized: "Sample data", locale: locale)
     }
 
