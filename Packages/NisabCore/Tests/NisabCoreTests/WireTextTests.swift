@@ -4,11 +4,10 @@ import Foundation
 import Testing
 @testable import NisabCore
 
-private let arabic = DisplayLocale.make(language: "ar", base: Locale(identifier: "ar_SA"))
 private let now = Date(timeIntervalSince1970: 1_793_214_000)
 
-private func inArabic<T>(_ body: () async throws -> T) async rethrows -> T {
-    try await DisplayLocale.$testOverride.withValue(arabic, operation: body)
+private func displaying<T>(_ language: String, _ body: () async throws -> T) async rethrows -> T {
+    try await DisplayLocale.$testOverride.withValue(TranslatedLanguage.locale(language), operation: body)
 }
 
 private func window(used: Double, resetsIn seconds: Int, minutes: Int) -> String {
@@ -17,7 +16,8 @@ private func window(used: Double, resetsIn seconds: Int, minutes: Int) -> String
 }
 
 struct WireTextTests {
-    @Test func alertsStayInEnglish() async throws {
+    @Test(arguments: TranslatedLanguage.codes)
+    func alertsStayInEnglish(_ language: String) async throws {
         let json = """
         [{"provider": "codex", "usage": {
             "primary": \(window(used: 85, resetsIn: 4_800, minutes: 300)),
@@ -27,7 +27,7 @@ struct WireTextTests {
           }}}]
         """
         let snapshot = try UsageSnapshot(generatedAt: now, cliVersion: "0.88.2", macName: "Studio", usageJSON: Data(json.utf8))
-        let events = await inArabic { AlertRules.evaluate(snapshot, previous: [:], settings: .defaults).filter(\.notifies).map(\.event) }
+        let events = await displaying(language) { AlertRules.evaluate(snapshot, previous: [:], settings: .defaults).filter(\.notifies).map(\.event) }
 
         #expect(events.map(\.title) == ["Codex weekly", "Codex weekly", "Codex session"])
         #expect(events.map(\.body) == [
@@ -40,29 +40,32 @@ struct WireTextTests {
         }
     }
 
-    @Test(arguments: [
-        (CLIRunnerError.notFound("CodexBar") as any Error, "CodexBar is not installed on this Mac"),
+    static let errors: [(any Error, String)] = [
+        (CLIRunnerError.notFound("CodexBar"), "CodexBar is not installed on this Mac"),
         (CLIRunnerError.timedOut, "timedOut"),
         (
             NSError(domain: NSCocoaErrorDomain, code: 4, userInfo: [NSLocalizedDescriptionKey: "الملف غير موجود."]),
             "Error Domain=NSCocoaErrorDomain Code=4"
         ),
-    ])
-    func heartbeatStaysInEnglish(_ error: any Error, _ text: String) async throws {
+    ]
+
+    @Test(arguments: TranslatedLanguage.codes, errors)
+    func heartbeatStaysInEnglish(_ language: String, _ sample: (error: any Error, text: String)) async throws {
         let store = FakeCloudStore()
         let config = SyncEngineConfig(macName: "Studio", helperVersion: "0.1", cliVersion: "unknown")
-        let engine = SyncEngine(cli: FakeCLI([.failure(error)]), store: store, config: config, now: { now })
+        let engine = SyncEngine(cli: FakeCLI([.failure(sample.error)]), store: store, config: config, now: { now })
 
-        await inArabic { _ = await engine.runCycle() }
+        await displaying(language) { _ = await engine.runCycle() }
 
         let record = try #require(store.records[CloudRecords.Heartbeat.recordName])
-        #expect(record["lastError"] as? String == text)
+        #expect(record["lastError"] as? String == sample.text)
         #expect(record["lastSeenAt"] as? Date == now)
         #expect(record["cliVersion"] as? String == "0.82.0")
     }
 
-    @Test func theAppItselfIsInArabicHere() async {
-        await inArabic { #expect(HelperError.timedOut.text() != "timedOut") }
+    @Test(arguments: TranslatedLanguage.codes)
+    func theAppItselfIsTranslatedHere(_ language: String) async {
+        await displaying(language) { #expect(HelperError.timedOut.text() != "timedOut") }
     }
 
     @Test(.enabled(if: ProcessInfo.processInfo.arguments.contains("-AppleLanguages")))

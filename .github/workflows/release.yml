@@ -56,7 +56,7 @@ jobs:
         run: Scripts/check_release_tag.sh "$TAG"
       - name: Switch to the tag
         run: git checkout --detach "refs/tags/$TAG"
-      - name: Check the Arabic text
+      - name: Check the translations
         run: python3 Scripts/translations.py check
       - name: Install signing credentials
         env:

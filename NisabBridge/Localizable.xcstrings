@@ -8,6 +8,12 @@
             "state" : "translated",
             "value" : "يظهر الجهاز بعد فتح Nisab عليه. يجب تحديث الإصدارات الأقدم من Nisab أولًا."
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un dispositivo aparece después de abrir Nisab en él. Las versiones anteriores de Nisab deben actualizarse primero."
+          }
         }
       }
     },
@@ -17,6 +23,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "إضافة iPhone أو iPad…"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conectar un iPhone o iPad…"
           }
         }
       }
@@ -28,6 +40,12 @@
             "state" : "translated",
             "value" : "السماح بالوصول عن بُعد من iPhone أو iPad"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permitir el acceso remoto desde tu iPhone o iPad"
+          }
         }
       }
     },
@@ -37,6 +55,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "مسار أداة CodexBar"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ruta de la herramienta de CodexBar"
           }
         }
       }
@@ -48,6 +72,12 @@
             "state" : "translated",
             "value" : "إلغاء"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancelar"
+          }
         }
       }
     },
@@ -57,6 +87,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "التحقق من التحديثات"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buscar actualizaciones"
           }
         }
       }
@@ -68,6 +104,12 @@
             "state" : "translated",
             "value" : "التحقق من التحديثات…"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buscar actualizaciones…"
+          }
         }
       }
     },
@@ -77,6 +119,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "جارٍ التحقق…"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buscando…"
           }
         }
       }
@@ -88,6 +136,12 @@
             "state" : "translated",
             "value" : "خطأ التكلفة"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Error de gasto"
+          }
         }
       }
     },
@@ -97,6 +151,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "تعذّر التحقق من التحديثات"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudieron buscar actualizaciones"
           }
         }
       }
@@ -108,6 +168,12 @@
             "state" : "translated",
             "value" : "تعذّر تحميل الأجهزة"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudieron cargar los dispositivos"
+          }
         }
       }
     },
@@ -117,6 +183,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "تعذّرت إزالة الجهاز"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudo eliminar el dispositivo"
           }
         }
       }
@@ -128,6 +200,12 @@
             "state" : "translated",
             "value" : "التفاصيل"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Detalles"
+          }
         }
       }
     },
@@ -137,6 +215,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "تنزيل"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Descargar"
           }
         }
       }
@@ -148,6 +232,12 @@
             "state" : "translated",
             "value" : "الوصول الكامل إلى القرص"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Acceso total al disco"
+          }
         }
       }
     },
@@ -157,6 +247,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "كيفية الحصول على Nisab"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cómo obtener Nisab"
           }
         }
       }
@@ -168,6 +264,12 @@
             "state" : "translated",
             "value" : "ثبّت Nisab عليه."
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Instala Nisab en el dispositivo."
+          }
         }
       }
     },
@@ -177,6 +279,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "آخر تنبيه"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Última alerta"
           }
         }
       }
@@ -188,6 +296,12 @@
             "state" : "translated",
             "value" : "آخر خطأ في التنبيهات"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Último error de alertas"
+          }
         }
       }
     },
@@ -198,6 +312,12 @@
             "state" : "translated",
             "value" : "آخر إرسال للتكلفة"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Último envío de gasto"
+          }
         }
       }
     },
@@ -207,6 +327,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "آخر خطأ"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Último error"
           }
         }
       }
@@ -219,6 +345,12 @@
             "state" : "translated",
             "value" : "آخر فتح %@"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abierto por última vez %@"
+          }
         }
       }
     },
@@ -229,6 +361,12 @@
             "state" : "translated",
             "value" : "آخر إرسال"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Último envío"
+          }
         }
       }
     },
@@ -238,6 +376,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "آخر مزامنة"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Última sincronización"
           }
         }
       }
@@ -250,6 +394,12 @@
             "state" : "translated",
             "value" : "آخر مزامنة الساعة %@"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Última sincronización: %@"
+          }
         }
       }
     },
@@ -260,6 +410,12 @@
             "state" : "translated",
             "value" : "الفتح عند تسجيل الدخول"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abrir al iniciar sesión"
+          }
         }
       }
     },
@@ -269,6 +425,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "لم يحدث بعد"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nunca"
           }
         }
       }
@@ -283,6 +445,12 @@
             "state" : "translated",
             "value" : "لم يُنشر أي إصدار من Nisab Bridge بعد"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aún no se ha publicado ninguna versión de Nisab Bridge"
+          }
         }
       }
     },
@@ -292,6 +460,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "لا توجد أجهزة مقترنة"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No hay dispositivos enlazados"
           }
         }
       }
@@ -303,6 +477,12 @@
             "state" : "translated",
             "value" : "لا يوجد"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No hay"
+          }
         }
       }
     },
@@ -312,6 +492,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "غير موجود"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se encuentra"
           }
         }
       }
@@ -323,6 +509,12 @@
             "state" : "translated",
             "value" : "لم تتم المزامنة بعد"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aún sin sincronizar"
+          }
         }
       }
     },
@@ -332,6 +524,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "حسنًا"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OK"
           }
         }
       }
@@ -343,6 +541,12 @@
             "state" : "translated",
             "value" : "افتح Nisab، وسيعثر على جهاز Mac هذا تلقائيًا."
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abre Nisab. Encontrará tu Mac automáticamente."
+          }
         }
       }
     },
@@ -352,6 +556,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "فتح الإعدادات"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abrir Ajustes del Sistema"
           }
         }
       }
@@ -363,6 +573,12 @@
             "state" : "translated",
             "value" : "الفتح عند تسجيل الدخول"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abrir al iniciar sesión"
+          }
         }
       }
     },
@@ -372,6 +588,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "إنهاء"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salir"
           }
         }
       }
@@ -383,6 +605,12 @@
             "state" : "translated",
             "value" : "إنهاء Nisab Bridge"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salir de Nisab Bridge"
+          }
         }
       }
     },
@@ -392,6 +620,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "إزالة من القائمة"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eliminar de la lista"
           }
         }
       }
@@ -403,6 +637,12 @@
             "state" : "translated",
             "value" : "الإعدادات…"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajustes…"
+          }
         }
       }
     },
@@ -412,6 +652,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "خطوات الإعداد"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pasos de configuración"
           }
         }
       }
@@ -423,6 +669,12 @@
             "state" : "translated",
             "value" : "عرض"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostrar"
+          }
         }
       }
     },
@@ -433,6 +685,12 @@
             "state" : "translated",
             "value" : "الإظهار في شريط القوائم"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostrar en la barra de menús"
+          }
         }
       }
     },
@@ -442,6 +700,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "سجّل الدخول إلى حساب iCloud نفسه المستخدم على جهاز Mac هذا."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inicia sesión con la misma cuenta de iCloud que en tu Mac."
           }
         }
       }
@@ -454,6 +718,12 @@
             "state" : "translated",
             "value" : "لم تُقرأ تكلفة: %@"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Omitidos: %@"
+          }
         }
       }
     },
@@ -463,6 +733,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "الحالة"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estado"
           }
         }
       }
@@ -474,6 +750,12 @@
             "state" : "translated",
             "value" : "المزامنة الآن"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sincronizar ahora"
+          }
         }
       }
     },
@@ -483,6 +765,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "المزامنة الآن"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sincronizar ahora"
           }
         }
       }
@@ -494,6 +782,12 @@
             "state" : "translated",
             "value" : "فتحت هذه الأجهزة Nisab بحسابك على iCloud. إزالة جهاز تمسحه من هذه القائمة فقط. يظل قادرًا على قراءة بياناتك، ويعود إلى القائمة عند فتح Nisab عليه. لإيقافه، سجّل الخروج من iCloud أو احذف Nisab على ذلك الجهاز."
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estos dispositivos abrieron Nisab con tu cuenta de iCloud. Si eliminas uno, solo se quita de esta lista. Aún podrá leer tus datos y volverá a aparecer cuando se abra Nisab en él. Para impedirlo, cierra la sesión de iCloud o elimina Nisab en ese dispositivo."
+          }
         }
       }
     },
@@ -503,6 +797,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "يمكنهما طلب المزامنة من جهاز Mac هذا، ولا شيء غير ذلك."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pueden pedirle a tu Mac que sincronice, y nada más."
           }
         }
       }
@@ -514,6 +814,12 @@
             "state" : "translated",
             "value" : "إعادة المحاولة"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reintentar"
+          }
         }
       }
     },
@@ -523,6 +829,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "الإصدار"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Versión"
           }
         }
       }
@@ -535,6 +847,12 @@
             "state" : "translated",
             "value" : "يتوفر الإصدار %@"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La versión %@ está disponible"
+          }
         }
       }
     },
@@ -545,6 +863,12 @@
             "state" : "translated",
             "value" : "لديك أحدث إصدار"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tienes la versión más reciente"
+          }
         }
       }
     },
@@ -554,6 +878,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "أجهزة iPhone وiPad"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iPhone y iPad"
           }
         }
       }

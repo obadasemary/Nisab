@@ -24,13 +24,13 @@ Text the Mac helper sends to iCloud must be the same English on every Mac. GitHu
 
 Visible text lives in string catalogs (`.xcstrings`). After you change it, run `Scripts/sync_strings.sh`. Then commit the catalogs with your change.
 
-New text also needs Arabic. Write it in the catalog and mark it `needs_review`. Counts need all six Arabic plural forms. Then check it:
+New text also needs every language Nisab has, today Arabic and Spanish. Write it in the catalog and mark it `needs_review`. Counts need all the plural forms of the language: six in Arabic, three in Spanish. Then check it:
 
 ```sh
 python3 Scripts/translations.py check --allow-unreviewed
 ```
 
-On GitHub the same check stays red until the maintainer has read the new Arabic and approved it.
+On GitHub the same check stays red until the maintainer has approved the new text with `python3 Scripts/translations.py approve <language>`. `python3 Scripts/translations.py page <language> --out <file>` writes a page with every text beside the English, to read before that. The check reads only the mark in the catalog. It does not prove who read the text.
 
 Run the app's tests in the Simulator:
 
@@ -63,6 +63,28 @@ xcodebuild build -project Nisab.xcodeproj -scheme NisabBridge \
 ```
 
 This only checks that it compiles. To run the helper, sign it with your own team as described below.
+
+## Adding a language
+
+Open an issue first. These steps use French, `fr`:
+
+1. Add the language to `LANGUAGES` in `Scripts/translations.py`, with its plural forms from [CLDR](https://www.unicode.org/cldr/charts/latest/supplemental/language_plural_rules.html) and a number that uses each form.
+2. Add `fr` to `knownRegions` in `Nisab.xcodeproj/project.pbxproj` and to `CFBundleLocalizations` in `NisabNotificationService/Info.plist`. Without the second one, alerts stay in English.
+3. Translate the six catalogs and mark the text `needs_review`. `python3 Scripts/translations.py check --allow-unreviewed` lists what is missing. Use Apple's own words for system screens, such as Full Disk Access. Provider, model, plan and product names stay as they are.
+4. Run the package tests and the app tests. They cover every language in the catalogs without a new test: alerts, counts, dates, percentages, the round widget and the English text sent to iCloud.
+5. Look at every tab, the setup, the widgets and the share image in the new language, on an iPhone and an iPad, also at the largest text size. The widget and share image tests write pictures of every size:
+
+   ```sh
+   TEST_RUNNER_NISAB_WIDGET_SAMPLE_DIR=/tmp/widgets TEST_RUNNER_NISAB_SHARE_SAMPLE_DIR=/tmp/share \
+     xcodebuild test -project Nisab.xcodeproj -scheme Nisab \
+     -destination 'platform=iOS Simulator,name=iPhone 17 Pro' -testLanguage fr -testRegion FR \
+     '-only-testing:NisabTests/WidgetImageTests/writesSamplesWhenAsked()' \
+     '-only-testing:NisabTests/ShareImageTests/writesSampleWhenAsked()' \
+     CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY=- DEVELOPMENT_TEAM=
+   ```
+6. Add the language to the README and the changelog.
+
+Nisab saves only the language code, without the script or region. A language that needs them, such as Brazilian Portuguese or Simplified Chinese, needs a change in `SavedLanguage` first.
 
 ## Running the apps with your own team
 
@@ -113,7 +135,7 @@ For the maintainer. Pushing a build tag archives the iPhone app and uploads it t
    ```
 3. Approve the waiting **Release** run in the Actions tab. The upload doesn't start before that.
 
-The workflow stops before archiving if the tag is lightweight, is not on `main`, does not match the version and build of the `Nisab` target, has no section in `CHANGELOG.md`, or holds Arabic text that is missing or not approved yet. To retry a tag, re-run the failed job, or start a new run from the tag itself, because the environment refuses runs that start from a branch: `gh workflow run release.yml --ref v0.1.10 -f tag=v0.1.10`. App Store Connect rejects a build number it already has.
+The workflow stops before archiving if the tag is lightweight, is not on `main`, does not match the version and build of the `Nisab` target, has no section in `CHANGELOG.md`, or holds translated text that is missing or not approved yet. To retry a tag, re-run the failed job, or start a new run from the tag itself, because the environment refuses runs that start from a branch: `gh workflow run release.yml --ref v0.1.10 -f tag=v0.1.10`. App Store Connect rejects a build number it already has.
 
 The workflow runs in the `testflight` environment, which accepts only `v*` tags and needs the maintainer's approval for each run. These secrets are stored in that environment, not in the repository. Without them, as in a fork, the workflow stops at its first step:
 

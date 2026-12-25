@@ -227,6 +227,7 @@ private struct StressProvider {
     func writesSampleWhenAsked() throws {
         let path = try #require(ProcessInfo.processInfo.environment["NISAB_SHARE_SAMPLE_DIR"])
         let directory = URL(fileURLWithPath: path, isDirectory: true)
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         let fixture = try Fixture.fixtureSnapshot()
         let samples = [
             ("share-light.png", fixture, ColorScheme.light),

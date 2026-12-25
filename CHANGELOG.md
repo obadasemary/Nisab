@@ -2,6 +2,9 @@
 
 All notable changes to Nisab are documented in this file. Each section is a TestFlight build, newest first. A heading is `<version>.<build>`: `## 0.1.1` is version 0.1, build 1. Builds made before this repository was public have no tag here.
 
+## Unreleased
+- Nisab, its widgets, its alerts and NisabBridge are available in Spanish.
+
 ## 0.1.13
 - Sync Now on the Limits tab asks your Mac for new numbers from your iPhone or iPad, while the Mac is awake and online. It needs NisabBridge 0.1.13.
 - When the Mac doesn't answer or takes too long, Sync Now stops waiting and says so.

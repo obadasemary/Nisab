@@ -23,7 +23,7 @@ struct WidgetCircle: View {
                 let reason = provider.error?.message(locale: locale) ?? String(localized: LocalizedStringResource("No limits reported", table: "Shared", locale: locale))
                 (isUnavailable ? Text("Unavailable", tableName: "Shared") : Text("No usage", tableName: "Shared"))
                     .font(.caption2)
-                    .padding(.horizontal, locale.isArabic ? 10 : 0)
+                    .padding(.horizontal, locale.language.languageCode == .english ? 0 : 8)
                     .accessibilityLabel(Text(verbatim: DisplayText.joined([provider.title, reason], .comma, locale: locale)))
             } else {
                 Text("Open Nisab", tableName: "Shared")
@@ -76,6 +76,8 @@ struct WidgetCircle: View {
         Group {
             if let readingDate {
                 Text(readingDate.formatted(.display(locale: locale).hour().minute()))
+                    .minimumScaleFactor(0.7)
+                    .frame(maxWidth: locale.language.languageCode == .english ? nil : 44)
             } else if let reset = window.resetsAt, reset.timeIntervalSince(date) > 60 {
                 Text(CountdownFormatter.short(reset, now: date, locale: locale))
             }
