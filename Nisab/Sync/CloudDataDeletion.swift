@@ -24,6 +24,7 @@ final class CloudDataDeletion {
     @ObservationIgnored private let store: (_ owner: String) -> any CloudEraseStore
     @ObservationIgnored private let log: DeletionLog
     @ObservationIgnored private var stateAccount: String?
+    @ObservationIgnored private var hiddenState: State?
     @ObservationIgnored private var confirmedAccount: String?
     @ObservationIgnored private var isConfirming = false
     @ObservationIgnored private var missedCheck = false
@@ -65,10 +66,12 @@ final class CloudDataDeletion {
             return
         }
         guard let account = current else {
-            if state != .failed(.notStarted) { state = .idle }
+            hide()
             return
         }
         let isSameAccount = stateAccount == account
+        if isSameAccount, let hiddenState { state = hiddenState }
+        hiddenState = nil
         if !isSameAccount { uploadRound += 1 }
         stateAccount = account
         if log.mark(for: account) == .started {
@@ -77,6 +80,13 @@ final class CloudDataDeletion {
         } else if !isSameAccount {
             state = .idle
         }
+    }
+
+    /// The result comes back when the same account is confirmed.
+    private func hide() {
+        guard state != .idle, state != .failed(.notStarted) else { return }
+        hiddenState = state
+        state = .idle
     }
 
     /// Asks who is signed in before the user is asked to confirm. The answer counts only for that account,
@@ -103,6 +113,7 @@ final class CloudDataDeletion {
         guard state != .deleting, let confirmed = confirmedAccount else { return }
         confirmedAccount = nil
         missedCheck = false
+        hiddenState = nil
         progress = 0
         state = .deleting
         keepAwake(true)

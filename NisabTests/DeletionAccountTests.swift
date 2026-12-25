@@ -131,6 +131,24 @@ struct DeletionAccountTests {
         #expect(rig.app.deletion.state == .idle)
     }
 
+    @Test func theSuccessMessageComesBackToItsAccount() async throws {
+        let rig = try DeletionRig()
+        await rig.app.deletion.confirmAndRun()
+        rig.account.signIn(nil)
+        await rig.app.deletion.checkAccount()
+        await rig.app.deletion.checkAccount()
+        #expect(rig.app.deletion.state == .idle)
+        rig.account.signIn("A")
+        await rig.app.deletion.checkAccount()
+        #expect(rig.app.deletion.state == .deleted)
+
+        rig.account.signIn(nil)
+        await rig.app.deletion.checkAccount()
+        rig.account.signIn("B")
+        await rig.app.deletion.checkAccount()
+        #expect(rig.app.deletion.state == .idle)
+    }
+
     @Test func aCheckDuringTheDeletionCountsAtItsEnd() async throws {
         let rig = try DeletionRig(names: Set((0..<150).map { "history-\($0)" }))
         rig.erase.holdDeletes()
