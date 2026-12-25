@@ -254,7 +254,7 @@ struct WidgetIntegrationTests {
     @Test func embeddedWidgetVersionMatchesHost() throws {
         let plugIns = try #require(Bundle.main.builtInPlugInsURL)
         let widget = try #require(Bundle(url: plugIns.appending(path: "NisabWidgets.appex")))
-        #expect(widget.bundleIdentifier == "com.SamuraiStudios.Nisab.Widgets")
+        #expect(try widget.bundleIdentifier == #require(Bundle.main.bundleIdentifier) + ".Widgets")
         for key in ["CFBundleShortVersionString", "CFBundleVersion"] {
             let appValue = try #require(Bundle.main.object(forInfoDictionaryKey: key) as? String)
             #expect(widget.object(forInfoDictionaryKey: key) as? String == appValue)

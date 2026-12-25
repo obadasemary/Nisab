@@ -66,22 +66,35 @@ This only checks that it compiles. To run the helper, sign it with your own team
 
 ## Running the apps with your own team
 
-Real syncing between a Mac and an iPhone or iPad uses CloudKit and push notifications, which need a paid Apple Developer account. The IDs in this repository belong to the maintainer's team, so replace them with your own:
+Real syncing between a Mac and an iPhone or iPad uses CloudKit and push notifications, which need a paid Apple Developer account. The IDs in this repository belong to the maintainer's team, so use your own:
 
-1. In `Nisab.xcodeproj`, change the team and the `com.SamuraiStudios` bundle IDs of all targets. The IDs of the widgets and the notification extension have to start with the app's ID.
-2. Change the iCloud container in `Nisab/Nisab.entitlements`, `NisabWidgets/NisabWidgets.entitlements` and `NisabBridge/NisabBridge.entitlements`, and the app group in the first two and in `NisabNotificationService/NisabNotificationService.entitlements`.
-3. Use the same container in `Packages/NisabCore/Sources/NisabCore/Sync/CloudRecords.swift` and the same app group in `Packages/NisabCore/Sources/NisabCore/Presentation/SavedLanguage.swift`.
+1. Create `Config/Signing.local.xcconfig` with your team ID and a prefix that you own:
+
+   ```
+   DEVELOPMENT_TEAM = ABCDE12345
+   NISAB_ID_PREFIX = com.example
+   ```
+
+   Every bundle ID, the app group `group.com.example.Nisab` and the iCloud container `iCloud.com.example.Nisab` come from these two lines. Git ignores the file. Do not change the team or the bundle IDs in Xcode, because Xcode writes them to the project file.
+2. Check what a target will use:
+
+   ```sh
+   xcodebuild -project Nisab.xcodeproj -target Nisab -showBuildSettings \
+     | grep -E ' (DEVELOPMENT_TEAM|PRODUCT_BUNDLE_IDENTIFIER|NISAB_[A-Z_]+) ='
+   ```
+3. Build both apps from Xcode once, signed in to your Apple account, so that Xcode registers the IDs, the app group and the container for your team.
 4. Import the schema into your container. See [CloudKit/README.md](CloudKit/README.md).
-5. To export builds with `Scripts/`, change the team in `Scripts/ExportOptions.plist` and `Scripts/ExportOptionsMac.plist`.
 
-Run both apps as Debug builds, so both use the Development environment. Some tests expect the original IDs and fail after this change.
+Run both apps as Debug builds, so both use the Development environment. `Scripts/build_bridge.sh` also uses your team and IDs.
 
-Leave these changes out of your pull request. If you cannot test something on a real iPhone or iPad, say so in the pull request and the maintainer will.
+The apps read the container and the app group from their Info.plist. If one is missing or not valid, the app stops when it needs the ID and names the key, instead of using another container.
+
+If you cannot test something on a real iPhone or iPad, say so in the pull request and the maintainer will.
 
 ## Pull requests
 
 - Add or update tests for any change in behaviour.
-- Keep the tests passing and SwiftLint clean. GitHub runs the package tests, SwiftLint and the translation check, and builds the Mac helper, on every pull request; run the app tests yourself.
+- Keep the tests passing and SwiftLint clean. GitHub runs the package tests, SwiftLint and the translation check, and builds the Mac helper with the maintainer's IDs and with made-up ones, on every pull request; run the app tests yourself.
 - Write a commit message that says what changed and why.
 - Say in the pull request if you change the CloudKit schema. It has to be deployed before a release.
 - Nisab reads the official CodexBar. Please do not add a fork of it or a copy of its binary.

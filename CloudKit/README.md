@@ -1,6 +1,6 @@
 # CloudKit schema and helper setup
 
-`nisab.ckdb` is the CloudKit schema. You only need this page to run the apps with your own Apple Developer team, or to release Nisab. The commands use two variables: set them to your own team and container.
+`nisab.ckdb` is the CloudKit schema. You only need this page to run the apps with your own Apple Developer team, or to release Nisab. The commands use two variables: set them to your own team and container. With `NISAB_ID_PREFIX = com.example`, the container is `iCloud.com.example.Nisab`.
 
 ```sh
 TEAM_ID=ABCDE12345
@@ -81,7 +81,7 @@ The record gets a random name, which the alert history accepts. If `cktool` says
 
 Only Release builds register a Login Item. A Debug build run from Xcode syncs to Development while it is open and never adds itself to the Login Items, so it cannot end up running next to the installed helper.
 
-1. Get the DMG from the Releases page, or build your own with `Scripts/build_bridge.sh` (it needs a Developer ID certificate and your team in `Scripts/ExportOptionsMac.plist`). Copy `NisabBridge.app` from the DMG to `/Applications`, replacing any older copy.
+1. Get the DMG from the Releases page, or build your own with `Scripts/build_bridge.sh` (it needs a Developer ID certificate and [your team](../CONTRIBUTING.md#running-the-apps-with-your-own-team)). Copy `NisabBridge.app` from the DMG to `/Applications`, replacing any older copy.
 2. `open /Applications/NisabBridge.app` once. It registers with `SMAppService.mainApp` and starts syncing to Production; `sfltool dumpbtm | grep -i nisab` shows the Login Item.
 3. The status window (open the app again) shows "Login item: Enabled". A Debug build shows "Not registered by Debug builds" there.
 4. Within six minutes the latest snapshot is in CloudKit (use `--environment development` for a Debug run):

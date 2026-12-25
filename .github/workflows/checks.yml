@@ -40,6 +40,19 @@ jobs:
           -only-testing:NisabCoreTests/WireTextTests -resultBundlePath "$RUNNER_TEMP/arabic.xcresult" -quiet
       - name: Build the Mac helper
         run: xcodebuild build -project Nisab.xcodeproj -scheme NisabBridge -destination 'platform=macOS' CODE_SIGNING_ALLOWED=NO -quiet
+      - name: Build the Mac helper with another team and ID prefix
+        run: |
+          printf '%s\n' 'DEVELOPMENT_TEAM = ABCDE12345' 'NISAB_ID_PREFIX = com.example' > Config/Signing.local.xcconfig
+          for target in Nisab NisabWidgets NisabNotificationService NisabTests NisabBridge; do
+            settings=$(xcodebuild -project Nisab.xcodeproj -target "$target" -showBuildSettings)
+            grep -qE '^ +DEVELOPMENT_TEAM = ABCDE12345$' <<< "$settings" || { echo "::error::$target does not use the local team"; exit 1; }
+            if grep -E 'KM569NM77P|SamuraiStudios' <<< "$settings"; then echo "::error::$target keeps an ID of the maintainer"; exit 1; fi
+          done
+          xcodebuild build -project Nisab.xcodeproj -scheme NisabBridge -destination 'platform=macOS' \
+            -derivedDataPath "$RUNNER_TEMP/other-team" CODE_SIGNING_ALLOWED=NO -quiet
+          info="$RUNNER_TEMP/other-team/Build/Products/Debug/NisabBridge.app/Contents/Info.plist"
+          test "$(plutil -extract CFBundleIdentifier raw "$info")" = com.example.NisabBridge
+          test "$(plutil -extract NisabCloudContainer raw "$info")" = iCloud.com.example.Nisab
       - name: Show the failed tests
         if: failure()
         run: |

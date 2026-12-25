@@ -1,7 +1,7 @@
 import Foundation
 
 public enum SavedLanguage {
-    public static let appGroup = "group.com.SamuraiStudios.Nisab"
+    public static let appGroup = BuildIdentifier.appGroup.required()
     static let key = "chosenLanguage"
 
     public static func save(choice: String?, resolved: String, in defaults: UserDefaults) {
