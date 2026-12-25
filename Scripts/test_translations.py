@@ -5,7 +5,10 @@ from pathlib import Path
 from unittest import mock
 
 import translations
-from translations import key_problems
+
+
+def key_problems(key, item, code="ar", **options):
+    return translations.entry_problems(key, item) + translations.key_problems(key, item, code, **options)
 
 
 def unit(value, state="translated"):
@@ -16,16 +19,19 @@ def plural(**forms):
     return {"variations": {"plural": {form: unit(value) for form, value in forms.items()}}}
 
 
-def entry(arabic=None, english=None, **fields):
+def entry(arabic=None, english=None, spanish=None, **fields):
     localizations = {}
     if arabic is not None:
         localizations["ar"] = arabic
+    if spanish is not None:
+        localizations["es"] = spanish
     if english is not None:
         localizations["en"] = unit(english)
     return {**fields, "localizations": localizations}
 
 
 DAYS = dict(zero="لا أيام", one="يوم", two="يومان", few="%lld أيام", many="%lld يومًا", other="%lld يوم")
+SPANISH_DAYS = dict(one="%lld día", many="%lld de días", other="%lld días")
 
 
 class KeyProblemsTests(unittest.TestCase):
@@ -76,7 +82,7 @@ class KeyProblemsTests(unittest.TestCase):
         self.assertProblem("state is new", "ALERT_BODY", entry(unit("%@", "new"), shouldTranslate=False), allow_unreviewed=True)
 
     def test_alert_keys_must_exist_in_the_app(self):
-        good = entry(unit("%@"), shouldTranslate=False)
+        good = entry(unit("%@"), spanish=unit("%@"), shouldTranslate=False)
         problems = translations.catalog_problems(translations.APP_CATALOG, {"strings": {"ALERT_TITLE": good}})
         self.assertEqual(problems, [("ALERT_BODY", "missing key")])
         both = {"strings": {"ALERT_TITLE": good, "ALERT_BODY": good}}
@@ -129,13 +135,55 @@ class KeyProblemsTests(unittest.TestCase):
         self.assertProblem("cannot read", "Done", entry({"variations": {"device": {}}}))
 
 
+class SpanishProblemsTests(unittest.TestCase):
+    def assertProblem(self, text, key, item):
+        problems = key_problems(key, item, "es")
+        self.assertEqual(len(problems), 1, problems)
+        self.assertIn(text, problems[0])
+
+    def test_good_text_passes(self):
+        self.assertEqual(key_problems("Done", entry(spanish=unit("Listo")), "es"), [])
+        self.assertEqual(key_problems("%lld days", entry(spanish=plural(**SPANISH_DAYS)), "es"), [])
+        self.assertEqual(key_problems("alert.title.session", entry(None, "%@ session", unit("%@: sesión")), "es"), [])
+        self.assertEqual(key_problems("duration.days", entry(None, "%lldd", unit("%lld d")), "es"), [])
+
+    def test_missing_text_and_forms(self):
+        self.assertProblem("no Spanish", "Done", entry(unit("تم")))
+        self.assertProblem("one, many, other", "%lld days", entry(spanish=unit("%lld días")))
+        self.assertProblem("missing plural forms: many", "%lld days", entry(spanish=plural(one="%lld día", other="%lld días")))
+        self.assertProblem("does not have: two", "%lld days", entry(spanish=plural(**SPANISH_DAYS, two="%lld días")))
+        self.assertProblem("many: placeholders", "%lld days", entry(spanish=plural(**{**SPANISH_DAYS, "many": "días"})))
+
+
+class LanguageListTests(unittest.TestCase):
+    def test_every_language_is_checked(self):
+        problems = dict.fromkeys(problem for _, problem in translations.catalog_problems("Test", {"strings": {"Done": entry()}}))
+        self.assertEqual(list(problems), [f"{code}: no {language.name}" for code, language in translations.LANGUAGES.items()])
+
+    def test_a_language_without_plural_forms_needs_one_text(self):
+        single = translations.Language("Test", {"other": 2}, set(), set())
+        with mock.patch.object(translations, "LANGUAGES", {"xx": single}):
+            item = {"localizations": {"xx": unit("%lld 日")}}
+            self.assertEqual(translations.catalog_problems("Test", {"strings": {"%lld days": item}}), [])
+
+    def test_the_project_lists_the_same_languages(self):
+        self.assertEqual(translations.project_problems(), [])
+        with mock.patch.dict(translations.LANGUAGES, {"xx": translations.LANGUAGES["es"]}):
+            self.assertEqual(len(translations.project_problems()), 2)
+        with mock.patch.dict(translations.LANGUAGES):
+            del translations.LANGUAGES["es"]
+            self.assertEqual(len(translations.project_problems()), 2)
+            waiting = {"strings": {"Done": entry(unit("تم"), spanish=unit("Listo"))}}
+            self.assertIn("es is not in LANGUAGES", translations.catalog_problems("Test", waiting)[0][1])
+
+
 class ApproveTests(unittest.TestCase):
     def test_approves_only_waiting_arabic(self):
         name = "Test.xcstrings"
         waiting = plural(**DAYS)
         waiting["variations"]["plural"]["few"]["stringUnit"]["state"] = "needs_review"
         strings = {
-            "Done": entry(unit("تم", "needs_review"), "Done"),
+            "Done": entry(unit("تم", "needs_review"), "Done", unit("Listo", "needs_review")),
             "New": entry(unit("جديد", "new")),
             "Days": entry(waiting),
             "None": {},
@@ -147,16 +195,16 @@ class ApproveTests(unittest.TestCase):
             with mock.patch.object(translations, "ROOT", Path(folder)), \
                     mock.patch.object(translations, "catalog_paths", return_value=[name]), \
                     mock.patch("builtins.print") as printed:
-                self.assertEqual(translations.approve(), 0)
+                self.assertEqual(translations.approve("ar"), 0)
             saved = json.loads(path.read_text(encoding="utf-8"))["strings"]
-        printed.assert_called_once_with("Approved 2 values")
+        printed.assert_called_once_with("Approved 2 Arabic values")
         strings["Done"]["localizations"]["ar"]["stringUnit"]["state"] = "translated"
         waiting["variations"]["plural"]["few"]["stringUnit"]["state"] = "translated"
         self.assertEqual(saved, strings)
 
 
-def row(number=1, key="Done", english="Done", arabic=None, group="Cost", place="Cost tab"):
-    return translations.Row(number, key, group, english, arabic or translations.units(unit("تم")), place)
+def row(number=1, key="Done", english="Done", translation=None, group="Cost", place="Cost tab"):
+    return translations.Row(number, key, group, english, translation or translations.units(unit("تم")), place)
 
 
 class PageTests(unittest.TestCase):
@@ -167,7 +215,7 @@ class PageTests(unittest.TestCase):
         self.assertFalse(translations.key_pattern("Done").search('"setup.state.done", defaultValue: "Done"'))
 
     def test_page_escapes_text_and_shows_every_form_with_a_number(self):
-        text = translations.render_page([row(english="<b>%lld days</b>", arabic=translations.units(plural(**DAYS)))])
+        text = translations.render_page([row(english="<b>%lld days</b>", translation=translations.units(plural(**DAYS)))], "ar")
         self.assertIn('&lt;b&gt;<bdi class="v" dir="ltr">A</bdi> days&lt;/b&gt;', text)
         for form in ["لا أيام", "يوم", "يومان", "3 أيام", "11 يومًا", "100 يوم"]:
             self.assertIn(f"<dd>{form}</dd>", text)
@@ -180,7 +228,7 @@ class PageTests(unittest.TestCase):
 
     def test_hidden_direction_marks_become_markup(self):
         sample = ("Alerts", "A & B", "\u200fحد \u2068A & B\u2069")
-        text = translations.render_page([], [sample])
+        text = translations.render_page([], "ar", [sample])
         self.assertIn("حد <bdi>A &amp; B</bdi>", text)
         self.assertIn('id="s1"', text)
         self.assertIsNone(translations.DIRECTION_CHARACTERS.search(text))
@@ -191,13 +239,13 @@ class PageTests(unittest.TestCase):
 
     def test_unsure_rows_come_first_and_link_to_their_numbers(self):
         rows = [row(7, "Day", "Day"), row(9, "Today", "Today"), row(12)]
-        text = translations.render_page(rows, [], [(["Day", "Today"], "Same word")])
+        text = translations.render_page(rows, "ar", [], [(["Day", "Today"], "Same word")])
         self.assertIn('href="#r7"', text)
         self.assertIn('href="#r9"', text)
         self.assertNotIn('href="#r12"', text)
         self.assertLess(text.index("Same word"), text.index('id="r7"'))
         with self.assertRaises(SystemExit):
-            translations.render_page(rows, [], [(["Gone"], "Doubt")])
+            translations.render_page(rows, "ar", [], [(["Gone"], "Doubt")])
 
     def test_reads_lines_with_tabs(self):
         with tempfile.TemporaryDirectory() as folder:
@@ -208,7 +256,7 @@ class PageTests(unittest.TestCase):
                 translations.read_lines(path, 3)
 
     def test_every_text_has_one_number_and_a_place_in_plain_words(self):
-        rows = translations.page_rows()
+        rows = translations.page_rows("ar")
         self.assertEqual([item.number for item in rows], list(range(1, len(rows) + 1)))
         keys = {item.key for item in rows}
         self.assertFalse(keys & {"ALERT_TITLE", "ALERT_BODY", "CodexBar", "iCloud", "Mac", "duration.short.pair"})
@@ -231,16 +279,22 @@ class PageTests(unittest.TestCase):
         self.assertNotIn(".swift", found["New text"][2])
         self.assertEqual([key for key in sorted(found, key=lambda key: found[key][0])][0], "Placed text")
         with mock.patch.object(translations, "PLACES", {}):
-            rows = translations.page_rows()
+            rows = translations.page_rows("ar")
         self.assertIn("Other", {item.group for item in rows})
-        self.assertIn(translations.GROUPS["Other"], translations.render_page(rows))
+        self.assertIn(translations.GROUPS["Other"], translations.render_page(rows, "ar"))
 
     def test_page_is_one_file_with_arabic_from_the_right(self):
-        text = translations.render_page(translations.page_rows())
+        text = translations.render_page(translations.page_rows("ar"), "ar")
         self.assertNotRegex(text, r"https?:|src=|url\(|@import|<link|<script")
-        self.assertIn('class="ar" lang="ar" dir="rtl"', text)
+        self.assertIn('class="text rtl" lang="ar" dir="rtl"', text)
         self.assertIn("prefers-color-scheme:dark", text)
         self.assertIsNone(translations.DIRECTION_CHARACTERS.search(text))
+
+    def test_every_language_has_a_page(self):
+        for code, language in translations.LANGUAGES.items():
+            text = translations.render_page([row()], code)
+            self.assertIn(f"<h1>Nisab in {language.name}</h1>", text)
+            self.assertEqual('dir="rtl"' in text, language.is_rtl)
 
     def test_catalogs_keep_their_format(self):
         for name in translations.catalog_paths():

@@ -2,6 +2,7 @@
 import argparse
 import html
 import json
+import plistlib
 import re
 import subprocess
 import sys
@@ -10,18 +11,40 @@ from itertools import groupby
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-LANGUAGE = "ar"
-FORMS = ["zero", "one", "two", "few", "many", "other"]
-FORMS_WITHOUT_NUMBER = {"zero", "one", "two"}
+SOURCE_LANGUAGE = "en"
 SINGLE_FORM_KEYS = {
     "cost.activeDays", "Top %lld by spend", "+%lld more",
     "duration.short.days", "duration.short.hours", "duration.short.minutes", "duration.short.pair",
 }
+DURATION_KEYS = {"duration.days", "duration.hours", "duration.minutes"}
+ARABIC_LETTER = re.compile("[\u0621-\u064a]")
+Language = namedtuple(
+    "Language", "name forms forms_without_number single_form_keys alert_start is_rtl note", defaults=(None, False, "")
+)
+LANGUAGES = {
+    "ar": Language(
+        name="Arabic",
+        forms={"zero": 0, "one": 1, "two": 2, "few": 3, "many": 11, "other": 100},
+        forms_without_number={"zero", "one", "two"},
+        single_form_keys=SINGLE_FORM_KEYS,
+        alert_start=ARABIC_LETTER,
+        is_rtl=True,
+        note="The form for 3 is used from 3 to 10, and the form for 11 from 11 to 99.",
+    ),
+    "es": Language(
+        name="Spanish",
+        forms={"one": 1, "many": 1_000_000, "other": 2},
+        forms_without_number={"one"},
+        single_form_keys=SINGLE_FORM_KEYS | DURATION_KEYS,
+        note="The form for 1000000 is used for whole millions, and the form for 2 for every other number.",
+    ),
+}
+PROJECT = "Nisab.xcodeproj/project.pbxproj"
+ALERT_EXTENSION = "NisabNotificationService/Info.plist"
 APP_CATALOG = "Nisab/Localizable.xcstrings"
 ALERT_KEYS = ("ALERT_TITLE", "ALERT_BODY")
 UNTRANSLATED_KEYS = {"CodexBar", "Mac", "Nisab Bridge", "iCloud"}
 DIRECTION_CHARACTERS = re.compile("[\u061c\u200e\u200f\u202a-\u202e\u2066-\u2069]")
-ARABIC_LETTER = re.compile("[\u0621-\u064a]")
 PLACEHOLDER = re.compile(r"%(?:%|(?:(\d+)\$)?([-+#0']*\d*(?:\.\d+)?(?:hh|h|ll|l|q|z|t|j|L)?[@dDiuUxXoOfFeEgGaAcCsSp]))")
 INTEGER = re.compile(r"[diuDU]$")
 
@@ -87,21 +110,21 @@ def state_problems(unit, allow_unreviewed, where=""):
     return [f"{where}state is {state}, not translated"]
 
 
-def value_problems(key, english, form, unit, allow_unreviewed):
+def value_problems(key, english, form, unit, language, allow_unreviewed):
     where = f"{form}: " if form else ""
     value = unit.get("value", "")
     if not value.strip():
-        return [f"{where}empty Arabic value"]
+        return [f"{where}empty {language.name} value"]
     problems = state_problems(unit, allow_unreviewed, where)
     if has_unknown_placeholder(value):
         problems.append(f"{where}contains a % that is not a known placeholder")
     if DIRECTION_CHARACTERS.search(value):
         problems.append(f"{where}contains a direction character")
-    if key.startswith("alert.") and not ARABIC_LETTER.match(value):
-        problems.append(f"{where}does not start with an Arabic letter")
+    if key.startswith("alert.") and language.alert_start and not language.alert_start.match(value):
+        problems.append(f"{where}does not start with an {language.name} letter")
     expected, actual = placeholders(english), placeholders(value)
     missing = expected - actual
-    if form in FORMS_WITHOUT_NUMBER:
+    if form in language.forms_without_number:
         missing = {item for item in missing if not INTEGER.search(item[1])}
     if missing or actual - expected:
         shown = ", ".join(f"%{position}${kind}" for position, kind in sorted(expected)) or "none"
@@ -109,31 +132,42 @@ def value_problems(key, english, form, unit, allow_unreviewed):
     return problems
 
 
-def key_problems(key, entry, allow_unreviewed=False):
+def entry_problems(key, entry):
     problems = ["stale key"] if entry.get("extractionState") == "stale" else []
-    localization = entry.get("localizations", {}).get(LANGUAGE)
+    if key not in ALERT_KEYS and entry.get("shouldTranslate") is False and key not in UNTRANSLATED_KEYS:
+        problems.append("may not skip translation")
+    if has_unknown_placeholder(english_text(key, entry)):
+        problems.append("English contains a % that is not a known placeholder")
+    return problems
+
+
+def key_problems(key, entry, code, allow_unreviewed=False):
+    language = LANGUAGES[code]
+    localization = entry.get("localizations", {}).get(code)
     if key in ALERT_KEYS:
         unit = units(localization or {}).get(None, {})
         if unit.get("value") != "%@":
-            return problems + ["Arabic must be exactly %@"]
-        return problems + state_problems(unit, allow_unreviewed)
+            return [f"{language.name} must be exactly %@"]
+        return state_problems(unit, allow_unreviewed)
     if entry.get("shouldTranslate") is False:
-        return problems if key in UNTRANSLATED_KEYS else problems + ["may not skip translation"]
+        return []
     if not localization:
-        return problems + ["no Arabic"]
+        return [f"no {language.name}"]
     found = units(localization)
     if not found or "substitutions" in localization:
-        return problems + ["Arabic has a shape this check cannot read"]
+        return [f"{language.name} has a shape this check cannot read"]
+    problems = []
     english = english_text(key, entry)
-    if has_unknown_placeholder(english):
-        problems.append("English contains a % that is not a known placeholder")
-    counts = has_count(placeholders(english))
-    if None not in found or (counts and key not in SINGLE_FORM_KEYS):
-        missing = [form for form in FORMS if form not in found]
+    counts = has_count(placeholders(english)) and len(language.forms) > 1
+    if None not in found or (counts and key not in language.single_form_keys):
+        missing = [form for form in language.forms if form not in found]
         if missing:
             problems.append("missing plural forms: " + ", ".join(missing))
+        unused = [form for form in found if form and form not in language.forms]
+        if unused:
+            problems.append(f"plural forms {language.name} does not have: " + ", ".join(unused))
     for form, unit in found.items():
-        problems += value_problems(key, english, form, unit, allow_unreviewed)
+        problems += value_problems(key, english, form, unit, language, allow_unreviewed)
     return problems
 
 
@@ -142,8 +176,26 @@ def catalog_problems(name, catalog, allow_unreviewed=False):
     required = ALERT_KEYS if name == APP_CATALOG else ()
     found = [(key, "missing key") for key in required if key not in strings]
     for key, entry in strings.items():
-        found += [(key, problem) for problem in key_problems(key, entry, allow_unreviewed)]
+        found += [(key, problem) for problem in entry_problems(key, entry)]
+        for code in LANGUAGES:
+            found += [(key, f"{code}: {problem}") for problem in key_problems(key, entry, code, allow_unreviewed)]
+        unknown = set(entry.get("localizations", {})) - {SOURCE_LANGUAGE, *LANGUAGES}
+        found += [(key, f"{code} is not in LANGUAGES in Scripts/translations.py") for code in sorted(unknown)]
     return found
+
+
+def list_problems(name, listed, expected):
+    missing, extra = sorted(expected - listed), sorted(listed - expected)
+    problems = [f"{name}: missing language {code}" for code in missing]
+    return problems + [f"{name}: {code} is not in LANGUAGES in Scripts/translations.py" for code in extra]
+
+
+def project_problems():
+    regions = re.search(r"knownRegions = \((.*?)\);", (ROOT / PROJECT).read_text(encoding="utf-8"), re.DOTALL)
+    regions = {region.strip().strip('"') for region in regions.group(1).split(",") if region.strip()} if regions else set()
+    extension = plistlib.loads((ROOT / ALERT_EXTENSION).read_bytes()).get("CFBundleLocalizations", [])
+    codes = {SOURCE_LANGUAGE, *LANGUAGES}
+    return list_problems(PROJECT, regions, codes | {"Base"}) + list_problems(ALERT_EXTENSION, set(extension), codes)
 
 
 def check(allow_unreviewed):
@@ -151,29 +203,32 @@ def check(allow_unreviewed):
     if APP_CATALOG not in names:
         print(f"{APP_CATALOG}: missing catalog")
         return 1
-    count = 0
+    problems = project_problems()
+    for problem in problems:
+        print(problem)
+    count = len(problems)
     for name in names:
         for key, problem in catalog_problems(name, load(name), allow_unreviewed):
             print(f"{name}: {key!r}: {problem}")
             count += 1
-    print(f"{count} problems" if count else "All Arabic text is complete.", file=sys.stderr)
+    print(f"{count} problems" if count else f"All text is complete in {', '.join(language.name for language in LANGUAGES.values())}.", file=sys.stderr)
     return 1 if count else 0
 
 
-def approve():
+def approve(code):
     count = 0
     for name in catalog_paths():
         catalog = load(name)
         changed = 0
         for entry in catalog["strings"].values():
-            for unit in units(entry.get("localizations", {}).get(LANGUAGE, {})).values():
+            for unit in units(entry.get("localizations", {}).get(code, {})).values():
                 if unit.get("state") == "needs_review":
                     unit["state"] = "translated"
                     changed += 1
         if changed:
             save(name, catalog)
         count += changed
-    print(f"Approved {count} values")
+    print(f"Approved {count} {LANGUAGES[code].name} values")
     return 0
 
 
@@ -257,7 +312,7 @@ PLACES = {
 KEY_PLACES = {
     "CodexBar %@: some data isn't readable yet.": ("Errors", "Message at the top of Limits"),
 }
-Row = namedtuple("Row", "number key group english arabic place")
+Row = namedtuple("Row", "number key group english translation place")
 
 
 def sources():
@@ -315,18 +370,18 @@ def placement(catalog, key, entry, files):
     return order, group, "; ".join(places) + "."
 
 
-def page_rows():
+def page_rows(code):
     files = sources()
     found = []
     for name in catalog_paths():
         for key, entry in load(name)["strings"].items():
-            arabic = units(entry.get("localizations", {}).get(LANGUAGE, {}))
-            has_arabic = any(ARABIC_LETTER.search(unit.get("value", "")) for unit in arabic.values())
-            if entry.get("shouldTranslate") is False or not has_arabic:
+            translation = units(entry.get("localizations", {}).get(code, {}))
+            has_text = any(re.search(r"[^\W\d_]", PLACEHOLDER.sub("", unit.get("value", ""))) for unit in translation.values())
+            if entry.get("shouldTranslate") is False or not has_text:
                 continue
             order, group, place = placement(name, key, entry, files)
             comment = entry.get("comment", "").rstrip(".")
-            found.append((order, key, group, english_text(key, entry), arabic, f"{place} {comment}." if comment else place))
+            found.append((order, key, group, english_text(key, entry), translation, f"{place} {comment}." if comment else place))
     return [Row(number, *item[1:]) for number, item in enumerate(sorted(found, key=lambda item: item[0]), 1)]
 
 
@@ -362,9 +417,9 @@ th,td{border-bottom:1px solid var(--line);padding:10px 12px 10px 0;text-align:le
 th{font-size:.85em;color:var(--dim)}
 .n{width:3.4em;font-weight:600;font-variant-numeric:tabular-nums}
 .where{width:28%;color:var(--dim);font-size:.85em}
-.ar{font-size:1.15em;line-height:1.7;text-align:right}
-td.ar{padding:10px 20px 10px 16px}
-th.ar{font-size:.85em;padding-right:20px}
+td.text{padding:10px 20px 10px 16px}
+th.text{font-size:.85em;padding-right:20px}
+.rtl{font-size:1.15em;line-height:1.7;text-align:right}
 tr:target{background:var(--box)}
 .v{font-size:.8em;font-weight:600;color:var(--dim);background:var(--box);border:1px solid var(--line);border-radius:4px;padding:0 .35em}
 dl{margin:0;display:grid;grid-template-columns:2.4em 1fr;gap:0 10px}
@@ -381,16 +436,20 @@ thead{display:none}
 table,tbody{display:block}
 tr{display:grid;grid-template-columns:3em 1fr;border-bottom:1px solid var(--line);padding:12px 0}
 td{border:0;padding:0}
-td.ar{padding:4px 0}
-td.ar,td.where{grid-column:1/-1;width:auto}
+td.text{padding:4px 0}
+td.text,td.where{grid-column:1/-1;width:auto}
 }
 """
-INTRO = """
-<p>Read the Arabic once. To change a text, answer with its number and the new wording. Texts you do not mention stay as they are.</p>
+
+
+def intro(language):
+    counts = [str(count) for count in language.forms.values()]
+    shown = f"{', '.join(counts[:-1])} and {counts[-1]}" if len(counts) > 1 else counts[0]
+    return f"""
+<p>Read the {language.name} once. To change a text, answer with its number and the new wording. Texts you do not mention stay as they are.</p>
 <p>Letters such as <bdi class="v">A</bdi> and <bdi class="v">B</bdi> stand for values the app fills in: a name, a number, a time.
-Texts that count something show their form for 0, 1, 2, 3, 11 and 100. The form for 3 is used from 3 to 10, and the form for 11 from 11 to 99.</p>
+Texts that count something show their form for {shown}. {language.note}</p>
 """
-FORM_COUNTS = {"zero": 0, "one": 1, "two": 2, "few": 3, "many": 11, "other": 100}
 
 
 def marked(text, count=None):
@@ -415,28 +474,37 @@ def visible(text):
     return DIRECTION_CHARACTERS.sub("", text)
 
 
-def arabic_cell(arabic):
-    if None in arabic:
-        return marked(arabic[None].get("value", ""))
-    forms = [(FORM_COUNTS[form], arabic[form].get("value", "")) for form in FORMS if form in arabic]
+def text_attributes(code):
+    return f'class="text rtl" lang="{code}" dir="rtl"' if LANGUAGES[code].is_rtl else f'class="text" lang="{code}"'
+
+
+def text_cell(translation, code):
+    if None in translation:
+        return marked(translation[None].get("value", ""))
+    counts = LANGUAGES[code].forms
+    forms = [(counts[form], translation[form].get("value", "")) for form in counts if form in translation]
     return "<dl>" + "".join(f"<dt>{count}</dt><dd>{marked(value, count)}</dd>" for count, value in forms) + "</dl>"
 
 
-def table(rows, has_place=True):
+def table(rows, code, has_place=True):
     place = '<th class="where">Where</th>' if has_place else ""
-    head = f'<thead><tr><th class="n">No.</th><th>English</th><th class="ar">Arabic</th>{place}</tr></thead>'
+    language = LANGUAGES[code]
+    style = "text rtl" if language.is_rtl else "text"
+    head = f'<thead><tr><th class="n">No.</th><th>English</th><th class="{style}">{language.name}</th>{place}</tr></thead>'
     return f"<table>{head}<tbody>{''.join(rows)}</tbody></table>"
 
 
-def table_row(anchor, number, english, arabic, place=None):
+def table_row(anchor, number, english, text, code, place=None):
     where = f'<td class="where">{html.escape(place)}</td>' if place else ""
     return (
         f'<tr id="{anchor}"><td class="n">{number}</td><td class="en">{english}</td>'
-        f'<td class="ar" lang="ar" dir="rtl">{arabic}</td>{where}</tr>\n'
+        f'<td {text_attributes(code)}>{text}</td>{where}</tr>\n'
     )
 
 
-def unsure_list(rows, doubts):
+def unsure_list(rows, doubts, code):
+    counts = LANGUAGES[code].forms
+    form = "few" if "few" in counts else "other"
     items = []
     for keys, doubt in doubts:
         missing = [key for key in keys if key not in {row.key for row in rows}]
@@ -445,64 +513,67 @@ def unsure_list(rows, doubts):
         pairs = {}
         for row in rows:
             if row.key in keys:
-                arabic = row.arabic.get(None)
-                shown = marked(arabic["value"]) if arabic else marked(row.arabic["few"]["value"], FORM_COUNTS["few"])
+                single = row.translation.get(None)
+                shown = marked(single["value"]) if single else marked(row.translation[form]["value"], counts[form])
                 pairs.setdefault((marked(row.english), shown), []).append(row.number)
         lines = "".join(
             f'<div class="pair"><span>{", ".join(f"""<a href="#r{number}">{number}</a>""" for number in numbers)}</span>'
-            f'<span>{english}</span><span class="ar" lang="ar" dir="rtl">{arabic}</span></div>'
-            for (english, arabic), numbers in pairs.items()
+            f'<span>{english}</span><span {text_attributes(code)}>{text}</span></div>'
+            for (english, text), numbers in pairs.items()
         )
         items.append(f"<li>{lines}<p>{html.escape(doubt)}</p></li>")
     return f'<section class="unsure"><h2>Please look at these first</h2><ul>{"".join(items)}</ul></section>' if items else ""
 
 
-def render_page(rows, samples=(), doubts=()):
+def render_page(rows, code, samples=(), doubts=()):
+    language = LANGUAGES[code]
     body, links = "", ""
     for name, content in groupby(rows, key=lambda row: row.group):
         anchor = name.lower().replace(" ", "-")
         links += f'<a href="#{anchor}">{GROUPS[name]}</a>'
-        lines = [table_row(f"r{row.number}", row.number, marked(row.english), arabic_cell(row.arabic), row.place) for row in content]
-        body += f'<h2 id="{anchor}">{GROUPS[name]}</h2>{table(lines)}'
+        lines = [table_row(f"r{row.number}", row.number, marked(row.english), text_cell(row.translation, code), code, row.place) for row in content]
+        body += f'<h2 id="{anchor}">{GROUPS[name]}</h2>{table(lines, code)}'
     if samples:
         links += '<a href="#sentences">Real sentences</a>'
         body += '<h2 id="sentences">Real sentences</h2><p>Written by the app itself, with example names and numbers.</p>'
         for name, content in groupby(enumerate(samples, 1), key=lambda item: item[1][0]):
-            lines = [table_row(f"s{number}", f"S{number}", visible(english), visible(arabic)) for number, (_, english, arabic) in content]
-            body += f"<h3>{html.escape(name)}</h3>{table(lines, has_place=False)}"
+            lines = [table_row(f"s{number}", f"S{number}", visible(english), visible(text), code) for number, (_, english, text) in content]
+            body += f"<h3>{html.escape(name)}</h3>{table(lines, code, has_place=False)}"
     return (
         '<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width,initial-scale=1">'
-        f"<title>Nisab in Arabic</title><style>{STYLE}</style></head>"
-        f"<body><h1>Nisab in Arabic</h1>{INTRO}{unsure_list(rows, doubts)}<nav>{links}</nav>{body}</body></html>\n"
+        f"<title>Nisab in {language.name}</title><style>{STYLE}</style></head>"
+        f"<body><h1>Nisab in {language.name}</h1>{intro(language)}{unsure_list(rows, doubts, code)}<nav>{links}</nav>{body}</body></html>\n"
     )
 
 
-def page(samples, doubts, out):
-    rows = page_rows()
+def page(code, samples, doubts, out):
+    rows = page_rows(code)
     sentences = read_lines(samples, 3) if samples else []
-    text = render_page(rows, sentences, read_doubts(doubts) if doubts else [])
+    text = render_page(rows, code, sentences, read_doubts(doubts) if doubts else [])
     Path(out).write_text(text, encoding="utf-8")
     print(f"Wrote {len(rows)} texts and {len(sentences)} sentences to {out}")
     return 0
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Check and review the Arabic text in the string catalogs")
+    parser = argparse.ArgumentParser(description="Check and review the translations in the string catalogs")
     commands = parser.add_subparsers(dest="command", required=True)
     check_parser = commands.add_parser("check", help="list every problem and exit 1 if there is one")
     check_parser.add_argument("--allow-unreviewed", action="store_true", help="accept text the owner has not read yet")
     page_parser = commands.add_parser("page", help="write the page the owner reads")
-    page_parser.add_argument("--samples", help="real sentences: group, English and Arabic, separated by tabs")
+    page_parser.add_argument("language", choices=LANGUAGES)
+    page_parser.add_argument("--samples", help="real sentences: group, English and translation, separated by tabs")
     page_parser.add_argument("--doubts", help="texts to read first: keys joined by ' | ', a tab, then the doubt")
     page_parser.add_argument("--out", required=True)
-    commands.add_parser("approve", help="mark all Arabic as approved; only after the owner approves")
+    approve_parser = commands.add_parser("approve", help="mark one language as approved; only after the owner approves")
+    approve_parser.add_argument("language", choices=LANGUAGES)
     arguments = parser.parse_args()
     if arguments.command == "check":
         return check(arguments.allow_unreviewed)
     if arguments.command == "page":
-        return page(arguments.samples, arguments.doubts, arguments.out)
-    return approve()
+        return page(arguments.language, arguments.samples, arguments.doubts, arguments.out)
+    return approve(arguments.language)
 
 
 if __name__ == "__main__":

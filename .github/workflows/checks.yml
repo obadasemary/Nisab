@@ -85,5 +85,5 @@ jobs:
           persist-credentials: false
       - name: Test the check
         run: python3 Scripts/test_translations.py
-      - name: Check the Arabic text
+      - name: Check the translations
         run: python3 Scripts/translations.py check

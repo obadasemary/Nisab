@@ -5,15 +5,20 @@ import Testing
 
 struct WidgetPercentTests {
     private static let english = Locale(identifier: "en_US")
-    private static let arabic = DisplayLocale.make(language: "ar", base: Locale(identifier: "ar_EG"))
+    private static let others = [("ar", "ar_EG"), ("es", "es_ES"), ("es", "es_MX")].map { language, region in
+        DisplayLocale.make(language: language, base: Locale(identifier: region))
+    }
 
-    @Test func arabicIsTheNumberAndASign() {
-        #expect(WidgetContent.WindowEntry.percentText(32, locale: Self.arabic) == "32%")
+    @Test(arguments: [english] + others)
+    func isTheNumberAndASign(_ locale: Locale) {
+        #expect(WidgetContent.WindowEntry.percentText(32, locale: locale) == "32%")
     }
 
     @Test(arguments: Array(stride(from: 0.5, through: 99.5, by: 1)) + [62.5])
-    func arabicRoundsLikeEnglish(_ used: Double) {
-        let english = WidgetContent.WindowEntry.percentText(used, locale: Self.english)
-        #expect(WidgetContent.WindowEntry.percentText(used, locale: Self.arabic) == english)
+    func roundsLikeTheSystem(_ used: Double) {
+        let system = (used / 100).formatted(.percent.precision(.fractionLength(0)).locale(Self.english))
+        for locale in [Self.english] + Self.others {
+            #expect(WidgetContent.WindowEntry.percentText(used, locale: locale) == system)
+        }
     }
 }

@@ -1,0 +1,210 @@
+import Foundation
+import Testing
+@testable import NisabCore
+
+enum TranslatedLanguage {
+    static let codes = CoreStrings.bundle.localizations.filter { $0 != "en" && $0 != "Base" }.sorted()
+
+    static func locale(_ code: String) -> Locale {
+        DisplayLocale.make(language: code, base: Locale(identifier: code))
+    }
+}
+
+struct TranslatedSentences {
+    let locale: Locale
+
+    struct Line: Sendable {
+        let group: String
+        let english: String
+        let translation: String
+    }
+
+    private static let counts = [0, 1, 2, 3, 11, 100]
+    private static let now = Date(timeIntervalSince1970: 1_800_000_000)
+    private static let english = Locale(identifier: "en_US")
+
+    var all: [Line] {
+        [
+            alertTitles, alertTexts, resetHours, countdowns, shortCountdowns, pace, resetCredits, expiries, extraUsage, extraBalance,
+            ranges, shareTitles, noModels, providerErrors, helperErrors, staleCost, quietZone,
+        ].flatMap { $0 }
+    }
+
+    private func lines<Sample>(_ group: String, _ samples: [Sample], _ text: (Sample, Locale) -> String?) -> [Line] {
+        samples.compactMap { sample in
+            guard let english = text(sample, Self.english), let translation = text(sample, locale) else { return nil }
+            return Line(group: group, english: english, translation: translation)
+        }
+    }
+
+    private var alertTitles: [Line] {
+        lines("Alert titles", ["session", "weekly", "total", "Fable only"]) { window, locale in
+            AlertMessage(provider: "codex", windowName: window, fact: .resetNewWindow).title(locale: locale)
+        }
+    }
+
+    private var alertTexts: [Line] {
+        lines("Alert texts", AlertWireSample.all.map(\.fact)) { fact, locale in
+            AlertMessage(provider: "codex", windowName: "weekly", fact: fact).body(locale: locale)
+        }
+    }
+
+    private var resetHours: [Line] {
+        lines("Alert text with a count of hours", Self.counts) { hours, locale in
+            AlertMessage(provider: "codex", windowName: "session", fact: .resetHours(hours)).body(locale: locale)
+        }
+    }
+
+    private var countdowns: [Line] {
+        let minutes = [30, 90, 150, 210, 690, 2_730]
+        let hours = [3_600, 7_200, 10_800, 39_600, 4_800]
+        let days = [1, 2, 3, 11, 100].map { $0 * 86_400 }
+        return lines("Time until a limit resets", minutes + hours + days + [183_600]) { seconds, locale in
+            CountdownFormatter.resets(Self.now.addingTimeInterval(Double(seconds)), now: Self.now, locale: locale)
+        }
+    }
+
+    private var shortCountdowns: [Line] {
+        lines(TranslatedTextTests.compactGroup, [30, 330, 10_800, 4_800, 183_600]) { seconds, locale in
+            CountdownFormatter.short(Self.now.addingTimeInterval(Double(seconds)), now: Self.now, locale: locale)
+        }
+    }
+
+    private static let paceSamples: [(delta: Int, eta: Int?)] = [(7, 183_600), (7, 7_200), (7, nil), (-12, nil), (0, nil)]
+
+    private var pace: [Line] {
+        lines("Pace line on a provider's card", Self.paceSamples) { sample, locale in
+            let pace = Pace(
+                deltaPercent: sample.delta, expectedUsedPercent: 40, etaSeconds: sample.eta, willLastToReset: sample.eta == nil, stage: .unknown, summary: ""
+            )
+            guard let text = PaceTextBuilder.text(for: pace, now: Self.now, locale: locale) else { return nil }
+            guard let detail = text.detail else { return text.headline }
+            return DisplayText.joined([text.headline, detail], .dot, locale: locale)
+        }
+    }
+
+    private static func credit(_ credits: ProviderCredits, _ locale: Locale) -> CreditsCardLine? {
+        CreditsCard.lines(details: [], credits: credits, now: Self.now, timeZone: .gmt, locale: locale).first
+    }
+
+    private static func resets(_ count: Int, days: Double) -> ProviderCredits {
+        let expiry = now.addingTimeInterval(days * 86_400)
+        return ProviderCredits(resetCredits: ResetCredits(available: count, nextExpiresAt: expiry), balance: nil, extraUsage: nil)
+    }
+
+    private static func extra(_ code: String?, limit: Double) -> ProviderCredits {
+        ProviderCredits(resetCredits: nil, balance: nil, extraUsage: .init(used: 7.5, limit: limit, balance: 12, currencyCode: code, period: nil))
+    }
+
+    private var resetCredits: [Line] {
+        lines("Limit reset credits", Self.counts.dropFirst().map { Self.resets($0, days: 1) }) { Self.credit($0, $1)?.value }
+    }
+
+    private var expiries: [Line] {
+        lines("When the next reset credit expires", [Self.resets(3, days: 2), Self.resets(3, days: 30.0 / 86_400), Self.resets(3, days: 0)]) { Self.credit($0, $1)?.secondary }
+    }
+
+    private static let extraSamples = [extra("USD", limit: 20), extra("USD", limit: 0), extra(nil, limit: 20), extra(nil, limit: 0)]
+
+    private var extraUsage: [Line] {
+        lines("Extra usage", Self.extraSamples) { Self.credit($0, $1)?.value }
+    }
+
+    private var extraBalance: [Line] {
+        lines("Balance left for extra usage", [Self.extraSamples[0], Self.extraSamples[2]]) { Self.credit($0, $1)?.secondary }
+    }
+
+    private static let shareRanges: [ShareRange] = [.today, .since(dayKey: "2026-11-03")] + Self.counts.map { .days($0) }
+
+    private var ranges: [Line] {
+        lines("Period buttons in the Cost tab", CostRange.allCases) { $0.label(locale: $1) }
+    }
+
+    private var shareTitles: [Line] {
+        lines("Title of the shared image", Self.shareRanges) { $0.previewTitle(locale: $1) }
+    }
+
+    private var noModels: [Line] {
+        lines("Shared image with no models to list", Self.shareRanges) { $0.emptyModelsText(locale: $1) }
+    }
+
+    private var providerErrors: [Line] {
+        lines(
+            "A provider that could not be read", ["not logged in", "keychain", "timed out", "exit 3"]
+        ) { error, locale in
+            ProviderErrorText.message(providerTitle: "Claude", rawError: error, locale: locale)
+        }
+    }
+
+    private var helperErrors: [Line] {
+        lines("Problem on the Mac", [HelperError.codexBarMissing, .noProviders, .timedOut, .other("Connection lost")]) {
+            $0.text(locale: $1)
+        }
+    }
+
+    private static let staleSamples: [(hours: Double, providers: [String])] = [(3, []), (30, []), (3, ["Claude", "Codex"])]
+
+    private var staleCost: [Line] {
+        lines("Old cost data", Self.staleSamples) { sample, locale in
+            CostFreshness.staleMessage(
+                capturedAt: [Self.now.addingTimeInterval(-sample.hours * 3600)], providers: sample.providers, now: Self.now, timeZone: .gmt, locale: locale
+            )
+        }
+    }
+
+    private var quietZone: [Line] {
+        lines("Note under quiet hours", ["Africa/Cairo"]) { zone, locale in
+            AlertText.quietZoneNote(storedZone: zone, current: .gmt, locale: locale)
+        }
+    }
+}
+
+struct TranslatedTextTests {
+    static let compactGroup = "The same in a small widget"
+
+    @Test func findsTheLanguagesOfTheCatalog() {
+        #expect(Set(TranslatedLanguage.codes).isSuperset(of: ["ar", "es"]))
+    }
+
+    @Test(arguments: TranslatedLanguage.codes)
+    func sentencesAreCompleteAndFitOnOneLine(_ code: String) {
+        let sentences = TranslatedSentences(locale: TranslatedLanguage.locale(code)).all
+        #expect(sentences.count > 60)
+        for line in sentences {
+            #expect(line.translation != line.english || line.group == Self.compactGroup)
+            for text in [line.group, line.english, line.translation] {
+                #expect(!text.isEmpty && !text.contains("%l") && !text.contains { $0.isNewline || $0 == "\t" })
+            }
+        }
+    }
+
+    @Test(arguments: [
+        ("es", 0, "0 días"), ("es", 1, "1 día"), ("es", 2, "2 días"), ("es", 100, "100 días"),
+    ])
+    func countsUseTheFormsOfTheLanguage(_ code: String, _ days: Int, _ text: String) {
+        #expect(ShareRange.days(days).text(locale: TranslatedLanguage.locale(code)) == text)
+    }
+
+    @Test func wholeMillionsUseTheirOwnFormInSpanish() {
+        #expect(ShareRange.days(1_000_000).text(locale: TranslatedLanguage.locale("es")).hasSuffix("de días"))
+    }
+
+    @Test(arguments: ["es_ES", "es_MX", "es_US"])
+    func moneyAndPercentagesAreTheSameInEveryRegion(_ identifier: String) {
+        let locale = DisplayLocale.make(language: "es", base: Locale(identifier: identifier))
+        let usage = ProviderCredits.ExtraUsage(used: 1_234.5, limit: 2_000, balance: nil, currencyCode: "USD", period: nil)
+        let credits = ProviderCredits(resetCredits: nil, balance: nil, extraUsage: usage)
+        let line = CreditsCard.lines(details: [], credits: credits, now: .now, timeZone: .gmt, locale: locale).first
+        #expect(line?.value.contains("$1,234.50") == true)
+        #expect(line?.value.contains("$2,000.00") == true)
+        #expect(DisplayText.percent(42, locale: locale) == "42%")
+    }
+
+    @Test(.enabled(if: ProcessInfo.processInfo.environment["NISAB_SENTENCES_DIR"] != nil), arguments: TranslatedLanguage.codes)
+    func writesSentencesWhenAsked(_ code: String) throws {
+        let folder = try #require(ProcessInfo.processInfo.environment["NISAB_SENTENCES_DIR"])
+        let file = URL(filePath: folder).appending(path: "\(code).tsv")
+        let sentences = TranslatedSentences(locale: TranslatedLanguage.locale(code)).all
+        try sentences.map { "\($0.group)\t\($0.english)\t\($0.translation)\n" }.joined().write(to: file, atomically: true, encoding: .utf8)
+    }
+}

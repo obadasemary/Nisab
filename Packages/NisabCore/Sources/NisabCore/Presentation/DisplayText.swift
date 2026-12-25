@@ -14,6 +14,10 @@ public enum DisplayText {
         return direction + parts.map { isolated($0, locale: locale) }.joined(separator: between)
     }
 
+    public static func percent(_ value: Double, locale: Locale = DisplayLocale.current) -> String {
+        value.formatted(.number.precision(.fractionLength(0)).locale(locale)) + "%"
+    }
+
     public static func isolated(_ text: String, locale: Locale = DisplayLocale.current) -> String {
         locale.isArabic ? "\u{2068}\(text)\u{2069}" : text
     }

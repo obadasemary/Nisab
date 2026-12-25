@@ -8,6 +8,12 @@
             "state" : "translated",
             "value" : "اترك هذا الحقل فارغًا لاختيار الخدمات تلقائيًا."
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Déjalo vacío para elegir los proveedores automáticamente."
+          }
         }
       }
     },
@@ -17,6 +23,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "الخدمات"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proveedores"
           }
         }
       }
@@ -28,6 +40,12 @@
             "state" : "translated",
             "value" : "تابع حدود الجلسة والأسبوع من جهاز Mac."
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Consulta los límites de sesión y semanales que lee tu Mac."
+          }
         }
       }
     },
@@ -37,6 +55,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "حدود الاستخدام"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Límites de uso"
           }
         }
       }

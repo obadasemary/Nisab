@@ -7,7 +7,9 @@ import Testing
 
 @Suite @MainActor
 struct WidgetCircleTests {
-    @Test(arguments: ["en", "ar"])
+    private nonisolated static let translations = Bundle.main.localizations.filter { $0 != "en" && $0 != "Base" }.sorted()
+
+    @Test(arguments: ["en"] + translations)
     func ringStartsAtTheTopAndRunsClockwise(language: String) throws {
         let image = try render(Self.content(usage: #"{"primary":{"usedPercent":25}}"#), language: language)
         let half = CGFloat(image.width / 2)
@@ -25,9 +27,9 @@ struct WidgetCircleTests {
         }
     }
 
-    @Test(arguments: [Sample.noUsage, .unavailable, .noData, .oldReading])
-    func arabicTextStaysClearOfTheRing(sample: Sample) throws {
-        let image = try render(sample.content(), language: "ar")
+    @Test(arguments: translations, [Sample.noUsage, .unavailable, .noData, .oldReading])
+    func translatedTextStaysClearOfTheRing(language: String, sample: Sample) throws {
+        let image = try render(sample.content(), language: language)
         let whole = CGRect(x: 0, y: 0, width: image.width, height: image.height)
         #expect(try ShareImageFixture.markedPixelCount(image, in: whole) > 100)
         #expect(try ShareImageFixture.markedPixelCount(try coveringTheInside(of: image), in: whole) == 0)

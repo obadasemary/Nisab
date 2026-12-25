@@ -213,8 +213,7 @@ extension WidgetContent.WindowEntry {
     }
 
     static func percentText(_ usedPercent: Double, locale: Locale) -> String {
-        guard locale.isArabic else { return (usedPercent / 100).formatted(.percent.precision(.fractionLength(0)).locale(locale)) }
-        return usedPercent.formatted(.number.precision(.fractionLength(0)).locale(locale)) + "%"
+        DisplayText.percent(usedPercent, locale: locale)
     }
 
     func usageText(locale: Locale = DisplayLocale.current) -> String {

@@ -143,5 +143,5 @@ private struct SetupProgressStyle: ProgressViewStyle {
 }
 
 private func percent(_ fraction: Double) -> String {
-    fraction.formatted(.percent.precision(.fractionLength(0)).locale(DisplayLocale.current))
+    DisplayText.percent(fraction * 100)
 }

@@ -63,14 +63,16 @@ struct AlertBannerTests {
         Self.expectArabic(Self.content())
     }
 
-    @Test(arguments: AlertWireSample.all)
-    func rewritesEveryShape(_ sample: AlertWireSample) {
+    @Test(arguments: TranslatedLanguage.codes, AlertWireSample.all)
+    func rewritesEveryShape(_ language: String, _ sample: AlertWireSample) {
+        let locale = TranslatedLanguage.locale(language)
         let message = AlertMessage(provider: "codex", windowName: "weekly", fact: sample.fact)
-        let result = AlertBanner.make(from: Self.content(body: sample.body, bodyArgs: [sample.body]), locale: arabic)
+        let result = AlertBanner.make(from: Self.content(body: sample.body, bodyArgs: [sample.body]), locale: locale)
 
         #expect(result.outcome == .rewritten)
-        #expect(result.content.title.withoutIsolates == message.title(locale: arabic).withoutIsolates)
-        #expect(result.content.body.withoutIsolates == message.body(locale: arabic).withoutIsolates)
+        #expect(result.content.title == message.title(locale: locale))
+        #expect(result.content.body == message.body(locale: locale))
+        #expect(result.content.body != sample.body)
     }
 
     @Test func readsTheContentWithoutArguments() {
