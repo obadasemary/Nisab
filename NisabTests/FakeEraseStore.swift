@@ -98,10 +98,14 @@ struct SignedInEraseStore: CloudEraseStore {
 
 final class FakeAccount: Sendable {
     private let name = Mutex<String?>("A")
+    private let lookups = Mutex(0)
+
+    var lookupCount: Int { lookups.withLock(\.self) }
 
     func signIn(_ account: String?) { name.withLock { $0 = account } }
 
     func current() throws -> String {
+        defer { lookups.withLock { $0 += 1 } }
         guard let account = name.withLock(\.self) else { throw CKError(.notAuthenticated) }
         return account
     }

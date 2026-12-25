@@ -91,7 +91,7 @@ struct DeletionAccountTests {
     @Test func aConfirmationCountsOnlyForItsAccount() async throws {
         let rig = try DeletionRig()
         rig.app.deletion.willConfirm()
-        for _ in 0..<50 { await Task.yield() }
+        while rig.account.lookupCount == 0 { await Task.yield() }
         rig.account.signIn("B")
         await rig.app.deletion.run()
         #expect(rig.app.deletion.state == .failed(.notStarted))
@@ -135,6 +135,24 @@ struct DeletionAccountTests {
         rig.account.signIn("A")
         await rig.app.remote.registerDevice(DeletionRig.device(at: 7_200))
         #expect(await rig.remoteStore.saved.isEmpty)
+    }
+
+    @Test(arguments: [false, true])
+    func aSlowCheckForAMacLeavesANewerDeletionAlone(newerFinishes: Bool) async throws {
+        let rig = try DeletionRig()
+        let log = rig.app.log
+        log.start("A", names: ["old"])
+        log.finish("A")
+        let gate = Gate()
+        let check = Task { await log.allowsUploads { await gate.pass(); return true } }
+        await gate.waitUntilReached()
+        log.start("A", names: ["new"])
+        if newerFinishes { log.finish("A") }
+        await gate.open()
+
+        #expect(await check.value == false)
+        #expect(log.mark(for: "A") == (newerFinishes ? .finished : .started))
+        #expect(log.names(for: "A") == (newerFinishes ? [] : ["new"]))
     }
 
     @Test func theAccountIsNotStoredInPlainText() async throws {

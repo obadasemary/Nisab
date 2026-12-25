@@ -10,6 +10,7 @@ final class DeletionLog {
     private struct Entry: Codable {
         var mark: Mark
         var names: Set<String> = []
+        var id = UUID()
     }
 
     static let key = "cloudDataDeletions"
@@ -62,7 +63,8 @@ final class DeletionLog {
         case .none: return true
         case .started: return false
         case .finished:
-            guard await macPublished(), (try? await self.account()) == account else { return false }
+            let finished = entries[Self.id(account)]?.id
+            guard await macPublished(), (try? await self.account()) == account, entries[Self.id(account)]?.id == finished else { return false }
             entries[Self.id(account)] = nil
             return true
         }
