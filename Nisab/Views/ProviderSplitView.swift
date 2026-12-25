@@ -1,11 +1,12 @@
 import SwiftUI
 
 struct ProviderSplitView<List: View, Detail: View>: View {
-    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    private let listWidth: CGFloat
     private let list: List
     private let detail: Detail
 
-    init(@ViewBuilder list: () -> List, @ViewBuilder detail: () -> Detail) {
+    init(listWidth: CGFloat, @ViewBuilder list: () -> List, @ViewBuilder detail: () -> Detail) {
+        self.listWidth = listWidth
         self.list = list()
         self.detail = detail()
     }
@@ -15,7 +16,7 @@ struct ProviderSplitView<List: View, Detail: View>: View {
             NavigationStack {
                 list.navigationBarTitleDisplayMode(.inline)
             }
-            .frame(width: dynamicTypeSize.isAccessibilitySize ? 380 : 340)
+            .frame(width: listWidth)
             Divider()
                 .ignoresSafeArea()
             NavigationStack { detail }

@@ -70,13 +70,14 @@ struct LimitsView: View {
     @Environment(\.horizontalSizeClass) private var sizeClass
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     nonisolated static let refreshInterval: Duration = .seconds(60)
 
     var body: some View {
-        ZStack {
-            if sizeClass == .regular, case .cards = screen {
-                split
+        GeometryReader { proxy in
+            if let listWidth = listWidth(available: proxy.size.width) {
+                split(listWidth: listWidth)
             } else {
                 stack
             }
@@ -96,6 +97,11 @@ struct LimitsView: View {
         }
     }
 
+    private func listWidth(available: CGFloat) -> CGFloat? {
+        guard sizeClass == .regular, case .cards = screen else { return nil }
+        return PaneWidths.list(available: available, isAccessibilitySize: dynamicTypeSize.isAccessibilitySize)
+    }
+
     private var stack: some View {
         NavigationStack(path: Bindable(router).limitsPath) {
             list(selected: nil)
@@ -111,9 +117,9 @@ struct LimitsView: View {
         }
     }
 
-    private var split: some View {
+    private func split(listWidth: CGFloat) -> some View {
         let selected = router.limitsSelection(providers: providerOrder)
-        return ProviderSplitView {
+        return ProviderSplitView(listWidth: listWidth) {
             list(selected: selected)
                 .navigationTitle("Limits")
         } detail: {

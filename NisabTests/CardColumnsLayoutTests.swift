@@ -43,6 +43,14 @@ import Testing
         #expect(frames([.leading, .trailing], width: 640).map(\.width) == [312, 312])
     }
 
+    @Test func duoPortraitKeepsOneColumn() {
+        #expect(frames([.leading, .trailing], width: 637).map(\.width) == [637, 637])
+    }
+
+    @Test func duoLandscapeUsesTwoColumns() {
+        #expect(frames([.leading, .trailing], width: 835).map(\.width) == [409.5, 409.5])
+    }
+
     @Test func accessibilityTextStacks() {
         #expect(frames([.leading, .trailing], width: 816, stacks: true).map(\.width) == [816, 816])
     }

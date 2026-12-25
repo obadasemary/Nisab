@@ -15,6 +15,7 @@ All notable changes to Nisab are documented in this file. Each section is a Test
 - The 30-day cost chart writes its numbers with a decimal point in every language, like the amounts beside it.
 - In Chinese and Japanese, budget and extra usage amounts are no longer split between “$” and the number.
 - The round Lock Screen widget keeps its text inside the ring on iPhones that show it at a smaller size.
+- In a narrow iPad window, Limits and Alerts show one screen at a time. The list and the details sit side by side only when both have enough room.
 
 ## 0.1.14
 - NisabBridge can update itself. It looks for a new version about once a day, and downloads it only after you agree. You can turn the daily check off in its settings. Version 0.1.13 and older can't do this, so install NisabBridge 0.1.14 by hand once.
