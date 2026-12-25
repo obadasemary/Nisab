@@ -28,6 +28,12 @@
             "value" : "Solde : %@"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "残高: %@"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -69,6 +75,12 @@
             "value" : "Solde : %@ crédits"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "残高: %@クレジット"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -108,6 +120,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ crédits utilisés"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@クレジット使用済み"
           }
         },
         "pt-BR" : {
@@ -157,6 +175,12 @@
             "value" : "%1$@ crédits utilisés sur %2$@"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%2$@クレジットのうち%1$@使用済み"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -204,6 +228,12 @@
             "value" : "%1$@ utilisés sur %2$@"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%2$@のうち%1$@使用済み"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -243,6 +273,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Solde : %@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "残り%@"
           }
         },
         "pt-BR" : {
@@ -286,6 +322,12 @@
             "value" : "%@ : expiration du crédit de réinitialisation"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@: リセットクレジットの有効期限"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -327,6 +369,12 @@
             "value" : "%@ a mis trop de temps à répondre"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@の応答に時間がかかりすぎました"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -366,6 +414,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ utilisés"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@使用済み"
           }
         },
         "pt-BR" : {
@@ -413,6 +467,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$@, dernier relevé des dépenses : %2$@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@: %2$@時点のコストデータ"
           }
         },
         "pt-BR" : {
@@ -538,6 +598,12 @@
                 }
               }
             }
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld回使用可能"
           }
         },
         "pt-BR" : {
@@ -713,6 +779,12 @@
             }
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "サブスクリプション%lld件"
+          }
+        },
         "pt-BR" : {
           "variations" : {
             "plural" : {
@@ -784,6 +856,12 @@
             "value" : "Utilisation de l’IA · Depuis le %@"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AI使用量 · %@以降"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -823,6 +901,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Utilisation de l’IA · Aujourd’hui"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AI使用量 · 今日"
           }
         },
         "pt-BR" : {
@@ -950,6 +1034,12 @@
             }
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AI使用量 · 過去%lld日間"
+          }
+        },
         "pt-BR" : {
           "variations" : {
             "plural" : {
@@ -1021,6 +1111,12 @@
             "value" : "Autorisez l’accès à %@ sur votre Mac"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Macで%@へのアクセスを許可してください"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1061,6 +1157,12 @@
             "value" : "C’est presque terminé. En attente du premier relevé."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "もうすぐ完了です。最初のデータを待っています。"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1099,6 +1201,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Un élément nommé NisabBridge existe déjà dans Applications"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“アプリケーション”フォルダに“NisabBridge”という項目がすでにあります"
           }
         },
         "pt-BR" : {
@@ -1142,6 +1250,12 @@
             "value" : "Applications"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "アプリケーション"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1182,6 +1296,12 @@
             "value" : "Vérifier de nouveau"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "もう一度確認"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1220,6 +1340,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vérifiez votre connexion Internet et réessayez"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "インターネット接続を確認してから、やり直してください"
           }
         },
         "pt-BR" : {
@@ -1263,6 +1389,12 @@
             "value" : "Vérification"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "確認中"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1301,6 +1433,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Fermez l’ancienne version de Nisab Bridge, puis réessayez"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "古いNisab Bridgeを終了してから、やり直してください"
           }
         },
         "pt-BR" : {
@@ -1344,6 +1482,12 @@
             "value" : "CodexBar %@ : certaines données ne sont pas encore lisibles."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CodexBar %@: 一部のデータはまだ読み取れません。"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1382,6 +1526,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "CodexBar est déjà en cours d’installation"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CodexBarはすでにインストール中です"
           }
         },
         "pt-BR" : {
@@ -1424,6 +1574,12 @@
             "value" : "CodexBar est déjà installé"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CodexBarはすでにインストールされています"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1464,6 +1620,12 @@
             "value" : "CodexBar n’a renvoyé aucun fournisseur"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CodexBarからプロバイダーが返されませんでした"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1502,6 +1664,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Impossible de lire la page de téléchargement de CodexBar. Réessayez plus tard"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CodexBarのダウンロードページを読み取れませんでした。あとでやり直してください。"
           }
         },
         "pt-BR" : {
@@ -1545,6 +1713,12 @@
             "value" : "Dernier relevé des dépenses : %@"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@時点のコストデータ"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1583,6 +1757,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Impossible de charger l’utilisation"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使用量を読み込めませんでした"
           }
         },
         "pt-BR" : {
@@ -1626,6 +1806,12 @@
             "value" : "Impossible de lire %@ sur votre Mac"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Macで%@のデータを読み取れませんでした"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1666,6 +1852,12 @@
             "value" : "Crédits"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "クレジット"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1704,6 +1896,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Détails"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "詳細"
           }
         },
         "pt-BR" : {
@@ -1747,6 +1945,12 @@
             "value" : "Désactivée dans Réglages Système"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“システム設定”で無効になっています"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1786,6 +1990,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Terminé"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "完了"
           }
         },
         "pt-BR" : {
@@ -1829,6 +2039,12 @@
             "value" : "Activée"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "有効"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1870,6 +2086,12 @@
             "value" : "Expire le %@"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "有効期限: %@"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1908,6 +2130,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Utilisation supplémentaire"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "追加の使用量"
           }
         },
         "pt-BR" : {
@@ -1951,6 +2179,12 @@
             "value" : "Échec de la synchronisation"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "失敗"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1990,6 +2224,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "GitHub a renvoyé le code HTTP %@."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GitHubからHTTP %@が返されました。"
           }
         },
         "pt-BR" : {
@@ -2032,6 +2272,12 @@
             "value" : "Installer CodexBar"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CodexBarをインストール"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2070,6 +2316,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Installez Nisab Bridge sur votre Mac. Utilisez le même compte iCloud sur les deux appareils."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MacにNisab Bridgeをインストールしてください。両方のデバイスで同じiCloudアカウントを使用してください。"
           }
         },
         "pt-BR" : {
@@ -2112,6 +2364,12 @@
             "value" : "Crédits de réinitialisation"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "リセットクレジット"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2150,6 +2408,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Noms des modèles masqués"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "モデル名は非表示"
           }
         },
         "pt-BR" : {
@@ -2192,6 +2456,12 @@
             "value" : "Placez Nisab Bridge dans votre dossier Applications"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nisab Bridgeを“アプリケーション”フォルダに移動"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2230,6 +2500,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Déplacer et rouvrir"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "移動して開き直す"
           }
         },
         "pt-BR" : {
@@ -2273,6 +2549,12 @@
             "value" : "Déplacement"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "移動中"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2311,6 +2593,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nisab n’a pas pu enregistrer CodexBar dans Applications"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CodexBarを“アプリケーション”フォルダに保存できませんでした"
           }
         },
         "pt-BR" : {
@@ -2353,6 +2641,12 @@
             "value" : "Nisab n’a pas pu installer CodexBar. Réessayez."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CodexBarをインストールできませんでした。やり直してください。"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2391,6 +2685,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Impossible de déplacer Nisab vers Applications"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nisabを“アプリケーション”フォルダに移動できませんでした"
           }
         },
         "pt-BR" : {
@@ -2433,6 +2733,12 @@
             "value" : "Nisab n’a pas pu restaurer l’ancienne copie. Réessayez pour installer celle-ci."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "古いコピーを元に戻せませんでした。このコピーをインストールするには、やり直してください。"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2471,6 +2777,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nisab n’a pas encore pu lire vos limites Codex"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Codexの制限をまだ読み取れていません"
           }
         },
         "pt-BR" : {
@@ -2513,6 +2825,12 @@
             "value" : "Nisab lit vos limites depuis CodexBar, une app gratuite"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nisabは、無料アプリのCodexBarから制限を読み取ります"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2551,6 +2869,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aucune donnée de dépenses"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "コストデータなし"
           }
         },
         "pt-BR" : {
@@ -2677,6 +3001,12 @@
             }
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "過去%lld日間に、価格がわかるモデルの使用はありません"
+          }
+        },
         "pt-BR" : {
           "variations" : {
             "plural" : {
@@ -2748,6 +3078,12 @@
             "value" : "Aucune utilisation de modèle au prix connu depuis le %@"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@以降、価格がわかるモデルの使用はありません"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2786,6 +3122,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aucune utilisation de modèle au prix connu aujourd’hui"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今日は、価格がわかるモデルの使用はありません"
           }
         },
         "pt-BR" : {
@@ -2829,6 +3171,12 @@
             "value" : "Aucun prix connu"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "価格情報なし"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2870,6 +3218,12 @@
             "value" : "Introuvable"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "見つかりません"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2908,6 +3262,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pas en USD"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "USD以外"
           }
         },
         "pt-BR" : {
@@ -2951,6 +3311,12 @@
             "value" : "Non enregistrée"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未登録"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2990,6 +3356,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Les versions Debug ne l’enregistrent pas"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "デバッグビルドでは登録されません"
           }
         },
         "pt-BR" : {
@@ -3033,6 +3405,12 @@
             "value" : "Compatible"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "互換性あり"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3071,6 +3449,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sur votre Mac, cliquez sur « Installer CodexBar » dans Nisab Bridge."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Macで、Nisab Bridgeの“CodexBarをインストール”をクリックしてください。"
           }
         },
         "pt-BR" : {
@@ -3113,6 +3497,12 @@
             "value" : "Ouvrez Codex sur ce Mac et connectez-vous"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このMacでCodexを開いて、サインインしてください"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3151,6 +3541,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ouvrez Codex sur votre Mac et connectez-vous."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MacでCodexを開いて、サインインしてください。"
           }
         },
         "pt-BR" : {
@@ -3193,6 +3589,12 @@
             "value" : "Ouvrir Réglages Système"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "システム設定を開く"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3231,6 +3633,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ouvrez la copie de CodexBar déjà présente sur ce Mac, puis vérifiez de nouveau"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このMacにすでにあるCodexBarを開いてから、もう一度確認してください"
           }
         },
         "pt-BR" : {
@@ -3274,6 +3682,12 @@
             "value" : "Partiel"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "一部のみ"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3313,6 +3727,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Envoyé à iCloud"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iCloudに送信済み"
           }
         },
         "pt-BR" : {
@@ -3356,6 +3776,12 @@
             "value" : "Le crédit de réinitialisation expire le %@."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "リセットクレジットの有効期限は%@です。"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3395,6 +3821,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Réinitialisation le %@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "リセット日: %@"
           }
         },
         "pt-BR" : {
@@ -3437,6 +3869,12 @@
             "value" : "Configurer Nisab Bridge"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nisab Bridgeを設定"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3475,6 +3913,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Configuration terminée"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "設定完了"
           }
         },
         "pt-BR" : {
@@ -3518,6 +3962,12 @@
             "value" : "Connectez-vous à %@ sur votre Mac"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Macで%@にサインインしてください"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3556,6 +4006,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Connectez-vous à iCloud sur ce Mac avec le même compte que sur votre iPhone"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このMacで、iPhoneと同じアカウントを使ってiCloudにサインインしてください"
           }
         },
         "pt-BR" : {
@@ -3599,6 +4055,12 @@
             "value" : "Depuis le %@"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@以降"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3638,6 +4100,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ignorée : la synchronisation précédente est toujours en cours"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "スキップ（前回の同期が実行中）"
           }
         },
         "pt-BR" : {
@@ -3681,6 +4149,12 @@
             "value" : "Démarrage"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "開始中"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3720,6 +4194,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Échec de la synchronisation"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "同期に失敗しました"
           }
         },
         "pt-BR" : {
@@ -3763,6 +4243,12 @@
             "value" : "Synchronisation"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "同期中"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3802,6 +4288,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Synchronisation…"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "同期中…"
           }
         },
         "pt-BR" : {
@@ -3844,6 +4336,12 @@
             "value" : "La réponse de GitHub a dépassé 2 Mo."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GitHubの応答が2 MBを超えました。"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3882,6 +4380,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Impossible de lire les données de dépenses de votre Mac."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Macからのコストデータを読み取れませんでした。"
           }
         },
         "pt-BR" : {
@@ -3925,6 +4429,12 @@
             "value" : "Il manque %@ dans les données de votre Mac."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Macからのデータに%@がありません。"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3963,6 +4473,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Le téléchargement n’a pas pu être vérifié, rien n’a donc été installé"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ダウンロードを検証できなかったため、何もインストールされませんでした"
           }
         },
         "pt-BR" : {
@@ -4005,6 +4521,12 @@
             "value" : "Impossible de lire la version installée."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "インストール済みのバージョンを読み取れませんでした。"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4045,6 +4567,12 @@
             "value" : "La page de la version n’est pas une URL GitHub valide."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "リリースページが有効なGitHubのURLではありません。"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4083,6 +4611,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Fuseau horaire utilisé : %@. Si vous modifiez ces heures, votre fuseau horaire actuel sera utilisé."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "これらの時刻は%@で表示されています。変更すると、現在の時間帯に切り替わります。"
           }
         },
         "pt-BR" : {
@@ -4180,6 +4714,12 @@
             "value" : "Top %lld des dépenses"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "コスト上位%lld件"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4218,6 +4758,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Réessayer"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "やり直す"
           }
         },
         "pt-BR" : {
@@ -4261,6 +4807,12 @@
             "value" : "Non disponible"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使用不可"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4299,6 +4851,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Inconnu"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "不明"
           }
         },
         "pt-BR" : {
@@ -4342,6 +4900,12 @@
             "value" : "À jour"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最新の状態"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4380,6 +4944,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mettez à jour Nisab sur cet appareil pour lire les données de votre Mac."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このMacのデータを読み取るには、このデバイスでNisabをアップデートしてください。"
           }
         },
         "pt-BR" : {
@@ -4423,6 +4993,12 @@
             "value" : "En attente"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "待機中"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4461,6 +5037,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Votre Mac est connecté. En attente de CodexBar."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Macが接続されました。CodexBarを待っています。"
           }
         },
         "pt-BR" : {
@@ -4511,6 +5093,12 @@
             "value" : "Utilisation %@ au-dessus du rythme"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ペースを%@超過しています。"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4559,6 +5147,12 @@
             "value" : "Utilisation %1$@ au-dessus du rythme. Limite atteinte dans %2$@"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ペースを%1$@超過しています。あと%2$@で使い切る見込みです。"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4605,6 +5199,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Limite réinitialisée. Disponible pendant %@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "リセットされました。新しい期間は残り%@です。"
           }
         },
         "pt-BR" : {
@@ -4750,6 +5350,12 @@
             }
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "リセットされました。新しい期間は%lld時間です。"
+          }
+        },
         "pt-BR" : {
           "variations" : {
             "plural" : {
@@ -4828,6 +5434,12 @@
             "value" : "Limite réinitialisée. Une nouvelle période commence"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "リセットされました。新しい期間を使用できます。"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4874,6 +5486,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "La limite sera atteinte %@ avant la réinitialisation"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "リセットの%@前に使い切る見込みです。"
           }
         },
         "pt-BR" : {
@@ -4924,6 +5542,12 @@
             "value" : "%1$@ : limite %2$@"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@: “%2$@”の制限"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4970,6 +5594,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ : limite de session"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@: セッション制限"
           }
         },
         "pt-BR" : {
@@ -5020,6 +5650,12 @@
             "value" : "%@ : limite totale"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@: 合計制限"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5066,6 +5702,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ : limite hebdomadaire"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@: 週間制限"
           }
         },
         "pt-BR" : {
@@ -5116,6 +5758,12 @@
             "value" : "%1$@ utilisé. Réinitialisation dans %2$@"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@使用済み。%2$@後にリセットされます。"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5164,6 +5812,12 @@
             "value" : "%@ utilisé. Réinitialisation en cours"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@使用済み。リセットしています…"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5210,6 +5864,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Limite atteinte. Réinitialisation dans %@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使い切りました。%@後にリセットされます。"
           }
         },
         "pt-BR" : {
@@ -5296,6 +5956,12 @@
             "value" : "%lld j"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld日"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5378,6 +6044,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld h"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld時間"
           }
         },
         "pt-BR" : {
@@ -5464,6 +6136,12 @@
             "value" : "%lld min"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld分"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5510,6 +6188,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$@ %2$@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@%2$@"
           }
         },
         "pt-BR" : {
@@ -5560,6 +6244,12 @@
             "value" : "%lldj"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld日"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5606,6 +6296,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lldh"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld時間"
           }
         },
         "pt-BR" : {
@@ -5656,6 +6352,12 @@
             "value" : "%lldm"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld分"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5702,6 +6404,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$@ %2$@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@%2$@"
           }
         },
         "pt-BR" : {
@@ -5752,6 +6460,12 @@
             "value" : "CodexBar n’est pas installé sur votre Mac"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MacにCodexBarがインストールされていません"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5798,6 +6512,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "CodexBar a mis trop de temps à répondre"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CodexBarの応答に時間がかかりすぎました"
           }
         },
         "pt-BR" : {
@@ -5848,6 +6568,12 @@
             "value" : "Un problème est survenu sur votre Mac"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Macで問題が起きました"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5886,6 +6612,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Impossible de vérifier iCloud. Vérifiez votre connexion Internet"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iCloudを確認できませんでした。インターネット接続を確認してください。"
           }
         },
         "pt-BR" : {
@@ -5929,6 +6661,12 @@
             "value" : "tient jusqu’à la réinitialisation"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "リセットまで足りる見込み"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5968,6 +6706,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "le prochain expire dans %@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "次の有効期限まであと%@"
           }
         },
         "pt-BR" : {
@@ -6011,6 +6755,12 @@
             "value" : "le prochain expire dans moins d’une minute"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "次の有効期限まであと1分未満"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6052,6 +6802,12 @@
             "value" : "maintenant"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6091,6 +6847,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "au rythme prévu"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ペースどおり"
           }
         },
         "pt-BR" : {
@@ -6141,6 +6903,12 @@
             "value" : "%@ au-dessus du rythme"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ペースを%@超過"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6187,6 +6955,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ en dessous du rythme"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ペースより%@余裕あり"
           }
         },
         "pt-BR" : {
@@ -6332,6 +7106,12 @@
             }
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld日"
+          }
+        },
         "pt-BR" : {
           "variations" : {
             "plural" : {
@@ -6410,6 +7190,12 @@
             "value" : "Aujourd’hui"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今日"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6449,6 +7235,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "réinitialisation dans %@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@後にリセット"
           }
         },
         "pt-BR" : {
@@ -6491,6 +7283,12 @@
             "value" : "réinitialisation…"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "リセット中…"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6530,6 +7328,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "limite atteinte dans %@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "あと%@で使い切る見込み"
           }
         },
         "pt-BR" : {
@@ -6664,6 +7468,12 @@
             }
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld日間"
+          }
+        },
         "pt-BR" : {
           "variations" : {
             "plural" : {
@@ -6742,6 +7552,12 @@
             "value" : "Aujourd’hui"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今日"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6781,6 +7597,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "le prochain a déjà expiré"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "次のクレジットは期限切れです"
           }
         },
         "pt-BR" : {
@@ -6828,6 +7650,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "mis à jour depuis la version %1$@ · %2$@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@からアップデート · %2$@"
           }
         },
         "pt-BR" : {
@@ -6878,6 +7706,12 @@
             "value" : "Session"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "セッション"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6926,6 +7760,12 @@
             "value" : "Total"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "合計"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6972,6 +7812,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Hebdomadaire"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "週間"
           }
         },
         "pt-BR" : {

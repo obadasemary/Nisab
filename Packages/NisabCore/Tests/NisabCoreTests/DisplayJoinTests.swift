@@ -20,6 +20,12 @@ struct DisplayJoinTests {
         #expect(DisplayText.isolated("Pro (5x)", locale: Self.arabic) == "\u{2068}Pro (5x)\u{2069}")
     }
 
+    @Test func japaneseJoinsUseItsOwnComma() {
+        let japanese = TranslatedLanguage.locale("ja")
+        #expect(DisplayText.joined(["Claude", "Codex"], .comma, locale: japanese) == "Claude、Codex")
+        #expect(DisplayText.joined(["Claude", "Codex"], .dot, locale: japanese) == "Claude · Codex")
+    }
+
     @Test func shortDurationsMatchTodayInEnglish() {
         #expect(DisplayDuration.short(AlertDuration(seconds: 183_600), locale: Self.english) == "2d 3h")
         #expect(DisplayDuration.short(AlertDuration(seconds: 4_800), locale: Self.english) == "1h 20m")

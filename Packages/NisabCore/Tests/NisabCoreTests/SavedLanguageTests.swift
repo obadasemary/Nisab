@@ -59,7 +59,7 @@ struct SavedLanguageTests {
         #expect(Self.language(in: nil, bundleLanguage: bundleLanguage) == bundleLanguage)
     }
 
-    @Test(arguments: ["en", "ar", "es", "fr", "tr", "de"])
+    @Test(arguments: ["en", "ar", "es", "fr", "tr", "de", "ja"])
     func plainLanguagesAreSavedAndReadAsBefore(_ code: String) throws {
         try Self.withDefaults { defaults in
             SavedLanguage.save(choice: "\(code)-US", resolved: code, in: defaults)

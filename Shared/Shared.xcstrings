@@ -34,6 +34,12 @@
             "value" : "%1$@ : %2$@ utilisé"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@: %2$@使用済み"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -81,6 +87,12 @@
             "value" : "%1$@, dernier relevé : %2$@"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@、最新データ: %2$@"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -119,6 +131,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aucune donnée de limite"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "制限データなし"
           }
         },
         "pt-BR" : {
@@ -161,6 +179,12 @@
             "value" : "Aucun fournisseur"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "プロバイダーなし"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -199,6 +223,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aucun fournisseur disponible"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使用できるプロバイダーがありません"
           }
         },
         "pt-BR" : {
@@ -241,6 +271,12 @@
             "value" : "Aucune donnée"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "データ\nなし"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -279,6 +315,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ouvrez\nNisab"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nisabを\n開く"
           }
         },
         "pt-BR" : {
@@ -321,6 +363,12 @@
             "value" : "Connectez votre Mac dans Nisab"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nisabを開いて接続"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -359,6 +407,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ouvrez Nisab pour connecter votre Mac"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nisabを開いてMacを接続"
           }
         },
         "pt-BR" : {
@@ -401,6 +455,12 @@
             "value" : "Fournisseur"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "プロバイダー"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -441,6 +501,12 @@
             "value" : "Non disponible"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使用不可"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -479,6 +545,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Utilisation masquée"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使用量は非表示"
           }
         },
         "pt-BR" : {

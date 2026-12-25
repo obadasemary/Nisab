@@ -38,7 +38,7 @@ struct LocalizationTests {
     @Test func alertExtensionHasEveryLanguage() throws {
         let plugIns = try #require(Bundle.main.builtInPlugInsURL)
         let service = try #require(Bundle(url: plugIns.appending(path: "NisabNotificationService.appex")))
-        #expect(Set(Self.languages).isSuperset(of: ["ar", "es", "fr", "tr", "de", "pt-BR"]))
+        #expect(Set(Self.languages).isSuperset(of: ["ar", "es", "fr", "tr", "de", "pt-BR", "ja"]))
         #expect(Set(service.localizations).isSuperset(of: Self.languages + ["en"]))
         for key in ["CFBundleShortVersionString", "CFBundleVersion"] {
             let version = try #require(service.object(forInfoDictionaryKey: key) as? String)

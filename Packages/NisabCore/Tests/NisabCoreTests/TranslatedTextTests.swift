@@ -163,7 +163,7 @@ struct TranslatedTextTests {
     static let compactGroup = "The same in a small widget"
 
     @Test func findsTheLanguagesOfTheCatalog() {
-        #expect(Set(TranslatedLanguage.codes).isSuperset(of: ["ar", "es", "fr", "tr", "de", "pt-BR"]))
+        #expect(Set(TranslatedLanguage.codes).isSuperset(of: ["ar", "es", "fr", "tr", "de", "pt-BR", "ja"]))
     }
 
     @Test(arguments: TranslatedLanguage.codes)
@@ -184,6 +184,7 @@ struct TranslatedTextTests {
         ("tr", 0, "0 gün"), ("tr", 1, "1 gün"), ("tr", 2, "2 gün"), ("tr", 100, "100 gün"),
         ("de", 0, "0 Tage"), ("de", 1, "1 Tag"), ("de", 2, "2 Tage"), ("de", 100, "100 Tage"),
         ("pt-BR", 0, "0 dia"), ("pt-BR", 1, "1 dia"), ("pt-BR", 2, "2 dias"), ("pt-BR", 100, "100 dias"),
+        ("ja", 0, "0日間"), ("ja", 1, "1日間"), ("ja", 2, "2日間"), ("ja", 100, "100日間"),
     ])
     func countsUseTheFormsOfTheLanguage(_ code: String, _ days: Int, _ text: String) {
         #expect(ShareRange.days(days).text(locale: TranslatedLanguage.locale(code)) == text)
@@ -199,6 +200,7 @@ struct TranslatedTextTests {
         ("tr", "tr_TR"), ("tr", "tr_CY"), ("tr", "en_US"),
         ("de", "de_DE"), ("de", "de_AT"), ("de", "de_CH"),
         ("pt-BR", "pt_BR"), ("pt-BR", "pt_PT"), ("pt-BR", "pt_US"), ("pt-BR", "en_US"),
+        ("ja", "ja_JP"), ("ja", "ja_US"), ("ja", "en_US"),
     ])
     func moneyAndPercentagesAreTheSameInEveryRegion(_ language: String, _ identifier: String) {
         let locale = DisplayLocale.make(language: language, base: Locale(identifier: identifier))
@@ -243,6 +245,27 @@ struct TranslatedTextTests {
         #expect(weekly.body(locale: locale) == "Uso 7% acima do ritmo. O limite se esgota em 2\u{A0}d\u{A0}3\u{A0}h")
         #expect(ShareRange.days(0).text(locale: locale) == "0 dia")
         #expect(ShareRange.days(2).text(locale: locale) == "2 dias")
+    }
+
+    @Test(arguments: ["ja_JP", "en_JP", "en_US"])
+    func japaneseTextsReadAsSentences(_ region: String) {
+        let locale = DisplayLocale.make(language: "ja", base: Locale(identifier: region))
+        let session = AlertMessage(provider: "codex", windowName: "session", fact: .used(percent: 80, resetsIn: .hours(1, minutes: 20)))
+        let weekly = AlertMessage(provider: "codex", windowName: "weekly", fact: .aheadOfPace(percent: 7, runsOutIn: .days(2, hours: 3)))
+        #expect(session.title(locale: locale) == "Codex: セッション制限")
+        #expect(session.body(locale: locale) == "80%使用済み。1時間20分後にリセットされます。")
+        #expect(weekly.title(locale: locale) == "Codex: 週間制限")
+        #expect(weekly.body(locale: locale) == "ペースを7%超過しています。あと2日3時間で使い切る見込みです。")
+        let reset = AlertMessage(provider: "codex", windowName: "session", fact: .resetHours(5))
+        #expect(reset.body(locale: locale) == "リセットされました。新しい期間は5時間です。")
+        #expect(ShareRange.since(dayKey: "2026-11-03").text(locale: locale) == "11月3日以降")
+    }
+
+    @Test func japanesePutsTheLimitBeforeTheAmount() {
+        let usage = ProviderCredits.ExtraUsage(used: 7.5, limit: 20, balance: nil, currencyCode: "USD", period: nil)
+        let credits = ProviderCredits(resetCredits: nil, balance: nil, extraUsage: usage)
+        let line = CreditsCard.lines(details: [], credits: credits, now: .now, timeZone: .gmt, locale: TranslatedLanguage.locale("ja")).first
+        #expect(line?.value == "$20.00のうち$7.50使用済み")
     }
 
     @Test(arguments: [

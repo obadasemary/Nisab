@@ -8,10 +8,18 @@ public enum DisplayText {
     public static func joined(_ parts: [String], _ separator: Separator, locale: Locale = DisplayLocale.current) -> String {
         let between = switch separator {
         case .dot: " · "
-        case .comma: locale.isArabic ? "، " : ", "
+        case .comma: comma(locale)
         }
         let direction = locale.isArabic && parts.count > 1 ? "\u{200F}" : ""
         return direction + parts.map { isolated($0, locale: locale) }.joined(separator: between)
+    }
+
+    private static func comma(_ locale: Locale) -> String {
+        switch locale.language.languageCode {
+        case .arabic: "، "
+        case .japanese: "、"
+        default: ", "
+        }
     }
 
     public static func percent(_ value: Double, locale: Locale = DisplayLocale.current) -> String {
