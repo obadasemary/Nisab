@@ -14,6 +14,12 @@
             "state" : "translated",
             "value" : "Déjalo vacío para elegir los proveedores automáticamente."
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Laissez vide pour choisir les fournisseurs automatiquement."
+          }
         }
       }
     },
@@ -29,6 +35,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Proveedores"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fournisseurs"
           }
         }
       }
@@ -46,6 +58,12 @@
             "state" : "translated",
             "value" : "Consulta los límites de sesión y semanales que lee tu Mac."
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Consultez les limites de session et hebdomadaires lues par votre Mac."
+          }
         }
       }
     },
@@ -61,6 +79,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Límites de uso"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Limites d’utilisation"
           }
         }
       }

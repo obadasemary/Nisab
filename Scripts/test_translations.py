@@ -1,4 +1,5 @@
 import json
+import re
 import tempfile
 import unittest
 from pathlib import Path
@@ -19,12 +20,14 @@ def plural(**forms):
     return {"variations": {"plural": {form: unit(value) for form, value in forms.items()}}}
 
 
-def entry(arabic=None, english=None, spanish=None, **fields):
+def entry(arabic=None, english=None, spanish=None, french=None, **fields):
     localizations = {}
     if arabic is not None:
         localizations["ar"] = arabic
     if spanish is not None:
         localizations["es"] = spanish
+    if french is not None:
+        localizations["fr"] = french
     if english is not None:
         localizations["en"] = unit(english)
     return {**fields, "localizations": localizations}
@@ -32,6 +35,7 @@ def entry(arabic=None, english=None, spanish=None, **fields):
 
 DAYS = dict(zero="لا أيام", one="يوم", two="يومان", few="%lld أيام", many="%lld يومًا", other="%lld يوم")
 SPANISH_DAYS = dict(one="%lld día", many="%lld de días", other="%lld días")
+FRENCH_DAYS = dict(one="%lld jour", many="%lld de jours", other="%lld jours")
 
 
 class KeyProblemsTests(unittest.TestCase):
@@ -153,6 +157,24 @@ class SpanishProblemsTests(unittest.TestCase):
         self.assertProblem("missing plural forms: many", "%lld days", entry(spanish=plural(one="%lld día", other="%lld días")))
         self.assertProblem("does not have: two", "%lld days", entry(spanish=plural(**SPANISH_DAYS, two="%lld días")))
         self.assertProblem("many: placeholders", "%lld days", entry(spanish=plural(**{**SPANISH_DAYS, "many": "días"})))
+
+
+class FrenchTests(unittest.TestCase):
+    def test_good_text_passes(self):
+        self.assertEqual(key_problems("Done", entry(french=unit("Terminé")), "fr"), [])
+        self.assertEqual(key_problems("%lld days", entry(french=plural(**FRENCH_DAYS)), "fr"), [])
+
+    def test_the_form_for_zero_and_one_keeps_the_number(self):
+        problems = key_problems("%lld days", entry(french=plural(**{**FRENCH_DAYS, "one": "dernier jour"})), "fr")
+        self.assertEqual(len(problems), 1, problems)
+        self.assertIn("one: placeholders", problems[0])
+
+    def test_catalogs_use_french_spacing(self):
+        wrong = re.compile("(?<![\u00a0\u202f])[;:?!%»]|«(?![\u00a0\u202f])|'")
+        for name in translations.catalog_paths():
+            for key, item in translations.load(name)["strings"].items():
+                for value in translations.units(item.get("localizations", {}).get("fr", {})).values():
+                    self.assertNotRegex(translations.PLACEHOLDER.sub("A", value["value"]), wrong, key)
 
 
 class LanguageListTests(unittest.TestCase):

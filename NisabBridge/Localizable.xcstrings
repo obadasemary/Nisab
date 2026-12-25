@@ -21,6 +21,12 @@
             "state" : "translated",
             "value" : "%1$@ de %2$@"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ sur %2$@"
+          }
         }
       }
     },
@@ -36,6 +42,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Un dispositivo aparece después de abrir Nisab en él. Las versiones anteriores de Nisab deben actualizarse primero."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un appareil apparaît une fois Nisab ouvert dessus. Les anciennes versions de Nisab doivent d’abord être mises à jour."
           }
         }
       }
@@ -53,6 +65,12 @@
             "state" : "translated",
             "value" : "Conectar un iPhone o iPad…"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajouter un iPhone ou un iPad…"
+          }
         }
       }
     },
@@ -68,6 +86,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Permitir el acceso remoto desde tu iPhone o iPad"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autoriser l’accès à distance depuis votre iPhone ou iPad"
           }
         }
       }
@@ -85,6 +109,12 @@
             "state" : "translated",
             "value" : "Pide ayuda a un administrador de tu Mac o instala la actualización manualmente desde la página de la versión."
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Demandez à un administrateur de ce Mac, ou installez la mise à jour manuellement depuis la page de la version."
+          }
         }
       }
     },
@@ -100,6 +130,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ruta de la herramienta de CodexBar"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chemin de l’outil CodexBar"
           }
         }
       }
@@ -117,6 +153,12 @@
             "state" : "translated",
             "value" : "Cancelar"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Annuler"
+          }
         }
       }
     },
@@ -132,6 +174,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Buscar actualizaciones"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rechercher les mises à jour"
           }
         }
       }
@@ -149,6 +197,12 @@
             "state" : "translated",
             "value" : "Buscar actualizaciones…"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rechercher les mises à jour…"
+          }
         }
       }
     },
@@ -164,6 +218,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Buscar actualizaciones automáticamente"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rechercher automatiquement les mises à jour"
           }
         }
       }
@@ -181,6 +241,12 @@
             "state" : "translated",
             "value" : "Comprueba tu conexión a internet y vuelve a intentarlo."
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vérifiez votre connexion Internet, puis réessayez."
+          }
         }
       }
     },
@@ -196,6 +262,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Comprobando y preparando la actualización…"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vérification et préparation de la mise à jour…"
           }
         }
       }
@@ -213,6 +285,12 @@
             "state" : "translated",
             "value" : "Buscando actualizaciones…"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recherche de mises à jour…"
+          }
         }
       }
     },
@@ -228,6 +306,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cerrar"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fermer"
           }
         }
       }
@@ -245,6 +329,12 @@
             "state" : "translated",
             "value" : "Error de gasto"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erreur de relevé des dépenses"
+          }
         }
       }
     },
@@ -260,6 +350,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No se pudieron buscar actualizaciones"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossible de rechercher les mises à jour"
           }
         }
       }
@@ -277,6 +373,12 @@
             "state" : "translated",
             "value" : "No se pudo conectar con GitHub"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossible de se connecter à GitHub"
+          }
         }
       }
     },
@@ -292,6 +394,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No se pudo instalar la actualización"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossible d’installer la mise à jour"
           }
         }
       }
@@ -309,6 +417,12 @@
             "state" : "translated",
             "value" : "No se pudieron cargar los dispositivos"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossible de charger les appareils"
+          }
         }
       }
     },
@@ -324,6 +438,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No se pudo eliminar el dispositivo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossible de supprimer l’appareil"
           }
         }
       }
@@ -341,6 +461,12 @@
             "state" : "translated",
             "value" : "Detalles"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Détails"
+          }
         }
       }
     },
@@ -356,6 +482,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Descargar"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Télécharger"
           }
         }
       }
@@ -373,6 +505,12 @@
             "state" : "translated",
             "value" : "Descargando la actualización…"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Téléchargement de la mise à jour…"
+          }
         }
       }
     },
@@ -388,6 +526,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Terminando la sincronización en curso…"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fin de la synchronisation en cours…"
           }
         }
       }
@@ -405,6 +549,12 @@
             "state" : "translated",
             "value" : "Acceso total al disco"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Accès complet au disque"
+          }
         }
       }
     },
@@ -420,6 +570,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cómo obtener Nisab"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comment obtenir Nisab"
           }
         }
       }
@@ -437,6 +593,12 @@
             "state" : "translated",
             "value" : "Instala Nisab en el dispositivo."
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Installez Nisab sur l’appareil."
+          }
         }
       }
     },
@@ -452,6 +614,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Instalando la actualización…"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Installation de la mise à jour…"
           }
         }
       }
@@ -469,6 +637,12 @@
             "state" : "translated",
             "value" : "No puede actualizarse desde una imagen de disco ni desde la carpeta Descargas."
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’app ne peut pas se mettre à jour depuis une image disque ni depuis le dossier Téléchargements."
+          }
         }
       }
     },
@@ -484,6 +658,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "La actualización no se instaló. Tu versión actual sigue funcionando. Vuelve a intentarlo más tarde."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La mise à jour n’a pas été installée. Votre version actuelle continue de fonctionner. Réessayez plus tard."
           }
         }
       }
@@ -501,6 +681,12 @@
             "state" : "translated",
             "value" : "Última alerta"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dernière alerte"
+          }
         }
       }
     },
@@ -516,6 +702,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Último error de alertas"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dernière erreur d’alerte"
           }
         }
       }
@@ -533,6 +725,12 @@
             "state" : "translated",
             "value" : "Último envío de gasto"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dernier envoi des dépenses"
+          }
         }
       }
     },
@@ -548,6 +746,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Último error"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dernière erreur"
           }
         }
       }
@@ -566,6 +770,12 @@
             "state" : "translated",
             "value" : "Abierto por última vez %@"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dernière ouverture : %@"
+          }
         }
       }
     },
@@ -582,6 +792,12 @@
             "state" : "translated",
             "value" : "Último envío"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dernier envoi"
+          }
         }
       }
     },
@@ -597,6 +813,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Última sincronización"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dernière synchronisation"
           }
         }
       }
@@ -615,6 +837,12 @@
             "state" : "translated",
             "value" : "Última sincronización: %@"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dernière synchronisation : %@"
+          }
         }
       }
     },
@@ -630,6 +858,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Más tarde"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plus tard"
           }
         }
       }
@@ -647,6 +881,12 @@
             "state" : "translated",
             "value" : "Abrir al iniciar sesión"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouverture avec la session"
+          }
         }
       }
     },
@@ -663,6 +903,12 @@
             "state" : "translated",
             "value" : "Primero mueve Nisab Bridge a la carpeta Aplicaciones"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Placez d’abord Nisab Bridge dans le dossier Applications"
+          }
         }
       }
     },
@@ -678,6 +924,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nunca"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jamais"
           }
         }
       }
@@ -698,6 +950,12 @@
             "state" : "translated",
             "value" : "Actualización de Nisab Bridge"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mise à jour de Nisab Bridge"
+          }
         }
       }
     },
@@ -713,6 +971,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nisab Bridge no tiene permiso para actualizarse"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nisab Bridge n’a pas l’autorisation de se mettre à jour"
           }
         }
       }
@@ -730,6 +994,12 @@
             "state" : "translated",
             "value" : "Nisab Bridge volverá a abrirse automáticamente."
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nisab Bridge se rouvrira automatiquement."
+          }
         }
       }
     },
@@ -745,6 +1015,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aún no se ha publicado ninguna versión de Nisab Bridge"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucune version de Nisab Bridge n’a encore été publiée"
           }
         }
       }
@@ -762,6 +1038,12 @@
             "state" : "translated",
             "value" : "No hay dispositivos enlazados"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucun appareil jumelé"
+          }
         }
       }
     },
@@ -777,6 +1059,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No hay"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucune"
           }
         }
       }
@@ -794,6 +1082,12 @@
             "state" : "translated",
             "value" : "No se encuentra"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Introuvable"
+          }
         }
       }
     },
@@ -810,6 +1104,12 @@
             "state" : "translated",
             "value" : "Aún sin sincronizar"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pas encore synchronisé"
+          }
         }
       }
     },
@@ -822,6 +1122,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OK"
+          }
+        },
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "OK"
@@ -842,6 +1148,12 @@
             "state" : "translated",
             "value" : "Abre Nisab. Encontrará tu Mac automáticamente."
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvrez Nisab. L’app détecte ce Mac automatiquement."
+          }
         }
       }
     },
@@ -857,6 +1169,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Abrir página de la versión"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvrir la page de la version"
           }
         }
       }
@@ -874,6 +1192,12 @@
             "state" : "translated",
             "value" : "Abrir Ajustes del Sistema"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvrir Réglages Système"
+          }
         }
       }
     },
@@ -889,6 +1213,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Abrir al iniciar sesión"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvrir avec la session"
           }
         }
       }
@@ -906,6 +1236,12 @@
             "state" : "translated",
             "value" : "Salir"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quitter"
+          }
         }
       }
     },
@@ -921,6 +1257,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Salir de Nisab Bridge"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quitter Nisab Bridge"
           }
         }
       }
@@ -938,6 +1280,12 @@
             "state" : "translated",
             "value" : "Notas de la versión"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notes de mise à jour"
+          }
         }
       }
     },
@@ -953,6 +1301,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Eliminar de la lista"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Supprimer de la liste"
           }
         }
       }
@@ -970,6 +1324,12 @@
             "state" : "translated",
             "value" : "Ajustes…"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Réglages…"
+          }
         }
       }
     },
@@ -985,6 +1345,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pasos de configuración"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Étapes de configuration"
           }
         }
       }
@@ -1002,6 +1368,12 @@
             "state" : "translated",
             "value" : "Mostrar"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Afficher"
+          }
         }
       }
     },
@@ -1017,6 +1389,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mostrar pasos de configuración"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Afficher les étapes de configuration"
           }
         }
       }
@@ -1034,6 +1412,12 @@
             "state" : "translated",
             "value" : "Mostrar en la barra de menús"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Afficher dans la barre des menus"
+          }
         }
       }
     },
@@ -1050,6 +1434,12 @@
             "state" : "translated",
             "value" : "Inicia sesión con la misma cuenta de iCloud que en tu Mac."
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connectez-vous au même compte iCloud que sur ce Mac."
+          }
         }
       }
     },
@@ -1065,6 +1455,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Omitir esta versión"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ignorer cette version"
           }
         }
       }
@@ -1083,6 +1479,12 @@
             "state" : "translated",
             "value" : "Omitidos: %@"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ignorés : %@"
+          }
         }
       }
     },
@@ -1098,6 +1500,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Estado"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "État"
           }
         }
       }
@@ -1115,6 +1523,12 @@
             "state" : "translated",
             "value" : "Sincronizar ahora"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Synchroniser"
+          }
         }
       }
     },
@@ -1130,6 +1544,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sincronizar ahora"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Synchroniser"
           }
         }
       }
@@ -1147,6 +1567,12 @@
             "state" : "translated",
             "value" : "Estos dispositivos abrieron Nisab con tu cuenta de iCloud. Si eliminas uno, solo se quita de esta lista. Aún podrá leer tus datos y volverá a aparecer cuando se abra Nisab en él. Para impedirlo, cierra la sesión de iCloud o elimina Nisab en ese dispositivo."
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ces appareils ont ouvert Nisab avec votre compte iCloud. En supprimer un le retire seulement de cette liste. Il peut toujours lire vos données et réapparaît quand Nisab y est ouvert. Pour l’en empêcher, déconnectez l’appareil en question d’iCloud ou supprimez-y Nisab."
+          }
         }
       }
     },
@@ -1162,6 +1588,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pueden pedirle a tu Mac que sincronice, y nada más."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ils peuvent demander à ce Mac de se synchroniser, et rien d’autre."
           }
         }
       }
@@ -1179,6 +1611,12 @@
             "state" : "translated",
             "value" : "No se pudo verificar esta actualización"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossible de vérifier cette mise à jour"
+          }
         }
       }
     },
@@ -1194,6 +1632,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Reintentar"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Réessayer"
           }
         }
       }
@@ -1211,6 +1655,12 @@
             "state" : "translated",
             "value" : "Vuelve a intentarlo o descarga la versión más reciente desde su página."
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Réessayez, ou téléchargez la dernière version depuis la page de la version."
+          }
         }
       }
     },
@@ -1226,6 +1676,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vuelve a intentarlo o instala la actualización manualmente desde la página de la versión."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Réessayez, ou installez la mise à jour manuellement depuis la page de la version."
           }
         }
       }
@@ -1244,6 +1700,12 @@
             "state" : "translated",
             "value" : "Actualizar a la versión %@…"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mettre à jour vers la version %@…"
+          }
         }
       }
     },
@@ -1259,6 +1721,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Versión"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Version"
           }
         }
       }
@@ -1276,6 +1744,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "La versión %@ está disponible"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La version %@ est disponible"
           }
         }
       }
@@ -1300,6 +1774,12 @@
             "state" : "translated",
             "value" : "La versión %1$@ requiere %2$@ o posterior"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La version %1$@ nécessite %2$@ ou une version ultérieure"
+          }
         }
       }
     },
@@ -1315,6 +1795,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tienes la versión más reciente"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vous avez la dernière version"
           }
         }
       }
@@ -1332,6 +1818,12 @@
             "state" : "translated",
             "value" : "Tu versión actual sigue funcionando."
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Votre version actuelle continue de fonctionner."
+          }
         }
       }
     },
@@ -1347,6 +1839,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "iPhone y iPad"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iPhone et iPad"
           }
         }
       }
@@ -1364,6 +1862,12 @@
             "state" : "translated",
             "value" : "Descargar"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Télécharger"
+          }
         }
       }
     },
@@ -1380,6 +1884,12 @@
             "state" : "translated",
             "value" : "Nisab Bridge la descargará ahora. Se instalará cuando elijas “Volver a abrir para actualizar” o cuando salgas de Nisab Bridge."
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nisab Bridge va la télécharger maintenant. Elle sera installée quand vous choisirez « Relancer pour mettre à jour » ou quand vous quitterez Nisab Bridge."
+          }
         }
       }
     },
@@ -1395,6 +1905,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Elige “Volver a abrir para actualizar” para instalarla ahora. También se instalará cuando salgas de Nisab Bridge."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choisissez « Relancer pour mettre à jour » pour l’installer maintenant. Elle sera aussi installée quand vous quitterez Nisab Bridge."
           }
         }
       }
@@ -1413,6 +1929,12 @@
             "state" : "translated",
             "value" : "Volver a abrir para actualizar"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Relancer pour mettre à jour"
+          }
         }
       }
     },
@@ -1430,6 +1952,12 @@
             "state" : "translated",
             "value" : "La versión %@ está lista para instalarse"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La version %@ est prête à être installée"
+          }
         }
       }
     },
@@ -1446,6 +1974,12 @@
             "state" : "translated",
             "value" : "Ocultar el icono del Dock"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Masquer l’icône du Dock"
+          }
         }
       }
     },
@@ -1461,6 +1995,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "⌘Q sigue funcionando mientras haya una ventana de Nisab Bridge en primer plano."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "⌘Q fonctionne toujours quand une fenêtre de Nisab Bridge est au premier plan."
           }
         }
       }

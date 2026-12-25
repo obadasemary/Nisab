@@ -26,7 +26,8 @@ import Testing
     @Test(arguments: [
         ("en", ["Sample Mac", "Sample plan", "Account", "Sample account"]),
         ("ar", ["جهاز Mac تجريبي", "اشتراك تجريبي", "الحساب", "حساب تجريبي"]),
-        ("es", ["Mac de ejemplo", "Plan de ejemplo", "Cuenta", "Cuenta de ejemplo"])
+        ("es", ["Mac de ejemplo", "Plan de ejemplo", "Cuenta", "Cuenta de ejemplo"]),
+        ("fr", ["Mac d’exemple", "Abonnement d’exemple", "Compte", "Compte d’exemple"])
     ])
     func sampleTextsFollowTheLanguage(_ language: String, _ expected: [String]) throws {
         let locale = DisplayLocale.make(language: language, base: Locale(identifier: "en_US"))
