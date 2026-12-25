@@ -7,10 +7,10 @@ public struct RemoteSyncWait: Sendable, Equatable {
     public struct Reading: Sendable {
         let snapshotAt: Date?
         let heartbeat: Heartbeat?
-        let macs: [RemoteMac]
+        let macs: [RemoteMac]?
         let requestID: String?
 
-        public init(snapshotAt: Date?, heartbeat: Heartbeat?, macs: [RemoteMac], requestID: String?) {
+        public init(snapshotAt: Date?, heartbeat: Heartbeat?, macs: [RemoteMac]?, requestID: String?) {
             self.snapshotAt = snapshotAt
             self.heartbeat = heartbeat
             self.macs = macs
@@ -67,7 +67,8 @@ public struct RemoteSyncWait: Sendable, Equatable {
         if let error = reading.heartbeat?.lastError, !error.isEmpty, Self.isNewer(reading.heartbeat?.lastSeenAt, than: heartbeatAt) {
             return .failed
         }
-        let current = RemoteAvailability.current(reading.macs, heartbeat: reading.heartbeat)
+        guard let macs = reading.macs else { return nil }
+        let current = RemoteAvailability.current(macs, heartbeat: reading.heartbeat)
         return current.contains(where: \.allowsSync) ? nil : .switchedOff
     }
 
@@ -75,13 +76,21 @@ public struct RemoteSyncWait: Sendable, Equatable {
         if let newID = reading.requestID, newID != requestID {
             requestID = newID
             startedAt = now
+            lastStep = .asking
         }
         let elapsed = now.timeIntervalSince(startedAt)
-        let current = RemoteAvailability.current(reading.macs, heartbeat: reading.heartbeat)
-        if let mac = current.first(where: { $0.lastRequestID == requestID }) {
-            return elapsed >= Self.slowAfter ? .slow : .syncing(macName: mac.name)
+        if let macName = syncingMacName(in: reading) {
+            return elapsed >= Self.slowAfter ? .slow : .syncing(macName: macName)
         }
         return elapsed >= Self.noAnswerAfter ? .noAnswer : .asking
+    }
+
+    private func syncingMacName(in reading: Reading) -> String? {
+        if let macs = reading.macs {
+            return RemoteAvailability.current(macs, heartbeat: reading.heartbeat).first { $0.lastRequestID == requestID }?.name
+        }
+        guard case .syncing(let macName) = lastStep else { return nil }
+        return macName
     }
 
     private static func isNewer(_ date: Date?, than start: Date?) -> Bool {
