@@ -106,6 +106,7 @@ final class BridgeUpdates {
     fileprivate func finishSync() async {
         flow.finishSync()
         let finished = await bridge.pauseSyncing()
+        for window in NSApplication.shared.windows { window.preventsApplicationTerminationWhenModal = false }
         logger.notice("Restarting for an update, sync \(finished ? "finished" : "cut off", privacy: .public)")
     }
 

@@ -267,10 +267,10 @@ extension BridgeUpdateFlowTests {
         #expect(log.choices.isEmpty)
     }
 
-    @Test(arguments: [true, false])
-    func postponingAReadyUpdateKeepsItReady(byClosing: Bool) {
+    @Test(arguments: [BridgeUpdateFlow.Choice.later, .skip, nil])
+    func postponingAReadyUpdateKeepsItReady(_ choice: BridgeUpdateFlow.Choice?) {
         makeReady("0.1.15")
-        if byClosing { flow.close() } else { flow.choose(.later) }
+        if let choice { flow.choose(choice) } else { flow.close() }
         flow.close()
         #expect(flow.isReady)
         #expect(!flow.isShown)
@@ -297,6 +297,20 @@ extension BridgeUpdateFlowTests {
         flow.close()
         #expect(log.hidden == 2)
         #expect(log.choices.isEmpty)
+    }
+
+    @Test func aReadyUpdateThatWasLostIsAnnouncedAgain() {
+        find("0.1.15")
+        flow.choose(.install)
+        makeReady()
+        flow.close()
+        flow.dismissed()
+        #expect(flow.step == .idle)
+        #expect(!flow.isPostponed)
+
+        find("0.1.15")
+        #expect(flow.step == .available(version: "0.1.15"))
+        #expect(log.shown == [false, false, false])
     }
 
     @Test func aPostponedUpdateThatFailsShowsTheFailure() {

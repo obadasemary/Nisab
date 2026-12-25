@@ -105,6 +105,7 @@ public final class BridgeUpdateFlow {
         clearPending()
         self.reply = reply
         offeredVersion = version ?? offeredVersion
+        defaults.removeObject(forKey: Self.announcedKey)
         step = .ready(version: offeredVersion ?? "")
         show(false)
     }

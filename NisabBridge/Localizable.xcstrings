@@ -1198,7 +1198,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "سينزّل Nisab Bridge التحديث الآن، ثم يثبّته عند إعادة فتح Nisab Bridge أو إنهائه."
+            "value" : "سينزّل Nisab Bridge التحديث الآن، ثم يثبّته عند اختيار «إعادة الفتح للتحديث» أو عند إنهاء Nisab Bridge."
           }
         }
       }
@@ -1208,7 +1208,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "أعد فتح Nisab Bridge لتثبيته الآن. ويُثبَّت أيضًا عند إنهاء Nisab Bridge."
+            "value" : "اختر «إعادة الفتح للتحديث» لتثبيت التحديث الآن. ويُثبَّت أيضًا عند إنهاء Nisab Bridge."
           }
         }
       }
