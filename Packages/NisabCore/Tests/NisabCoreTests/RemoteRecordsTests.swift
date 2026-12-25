@@ -3,6 +3,12 @@ import Foundation
 import Testing
 @testable import NisabCore
 
+private final class SavedRecord: CKRecord, @unchecked Sendable {
+    static let savedAt = Date(timeIntervalSince1970: 1_793_210_400)
+
+    override var modificationDate: Date? { Self.savedAt }
+}
+
 struct RemoteRecordsTests {
     private let date = Date(timeIntervalSince1970: 1_793_214_000)
 
@@ -60,10 +66,11 @@ struct RemoteRecordsTests {
         #expect(names == ["remote-request-sync", "remote-request-sync"])
     }
 
-    @Test func requestAgeIgnoresThePhoneClock() {
-        let savedAt = date.addingTimeInterval(-3_600)
-        #expect(CloudRecords.requestDate(savedAt: savedAt, requestedAt: date) == savedAt)
-        #expect(CloudRecords.requestDate(savedAt: nil, requestedAt: date) == date)
+    @Test func requestAgeIgnoresThePhoneClock() throws {
+        let record = SavedRecord(recordType: "RemoteRequest", recordID: CKRecord.ID(recordName: "remote-request-sync"))
+        record["requestID"] = "r1"
+        record["requestedAt"] = date
+        #expect(try CloudRecords.remoteRequest(from: record).sentAt == SavedRecord.savedAt)
     }
 
     @Test func newestFirstSkipsUnreadableRecords() {

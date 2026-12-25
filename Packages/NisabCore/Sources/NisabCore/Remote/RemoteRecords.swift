@@ -102,12 +102,8 @@ extension CloudRecords {
         let requestedAt = try field("requestedAt", in: record, as: Date.self)
         return try NisabCore.RemoteRequest(
             id: field("requestID", in: record, as: String.self),
-            sentAt: requestDate(savedAt: record.modificationDate, requestedAt: requestedAt)
+            sentAt: record.modificationDate ?? requestedAt
         )
-    }
-
-    static func requestDate(savedAt: Date?, requestedAt: Date) -> Date {
-        savedAt ?? requestedAt
     }
 
     public static func remoteMac(from record: CKRecord) throws -> NisabCore.RemoteMac {

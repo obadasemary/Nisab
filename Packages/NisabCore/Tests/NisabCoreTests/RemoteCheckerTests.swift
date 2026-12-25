@@ -49,6 +49,15 @@ struct RemoteCheckerTests {
         #expect(try await savedMac().lastRequestID == "r1")
     }
 
+    @Test func requestDroppedByTheSwitchIsNoLongerReported() async throws {
+        let checker = checker()
+        await seed("r1")
+        _ = await checker.check(allowsSync: true) {}
+        await checker.forgetRequest()
+        _ = await checker.check(allowsSync: true) {}
+        #expect(try await savedMac().lastRequestID == nil)
+    }
+
     @Test func switchedOffNeverLooksForRequests() async throws {
         let taken = Counter()
         await seed("r1")

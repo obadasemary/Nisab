@@ -18,6 +18,12 @@ struct RemoteAccessSection: View {
             }
             Button("Add an iPhone or iPad…") { isAdding = true }
                 .sheet(isPresented: $isAdding) { AddDeviceSheet() }
+                .onChange(of: model.removalFailed) { _, failed in
+                    guard failed else { return }
+                    AccessibilityNotification.Announcement(
+                        String(localized: "Couldn’t remove the device", locale: DisplayLocale.current)
+                    ).post()
+                }
         } header: {
             Text("iPhone and iPad")
         } footer: {

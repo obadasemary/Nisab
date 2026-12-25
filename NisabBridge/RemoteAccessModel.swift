@@ -54,7 +54,12 @@ final class RemoteAccessModel {
             waitingSync?.cancel()
             queue.drop()
         }
-        if let checker { restartLoop(checker) }
+        if let checker { restartLoop(checker, forgettingRequest: !allowed) }
+    }
+
+    func settingsOpened() {
+        removalFailed = false
+        Task { await loadDevices() }
     }
 
     func loadDevices() async {
@@ -94,11 +99,12 @@ final class RemoteAccessModel {
         return id
     }
 
-    private func restartLoop(_ checker: RemoteChecker) {
+    private func restartLoop(_ checker: RemoteChecker, forgettingRequest: Bool = false) {
         let previous = loop
         previous?.cancel()
         loop = Task {
             await previous?.value
+            if forgettingRequest { await checker.forgetRequest() }
             await run(checker)
         }
     }

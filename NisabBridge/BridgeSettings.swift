@@ -55,7 +55,7 @@ struct BridgeSettings: View {
         }
         .formStyle(.grouped)
         .frame(minWidth: 480, minHeight: 355)
-        .task { await remote.loadDevices() }
+        .onAppear(perform: remote.settingsOpened)
         .onReceive(NotificationCenter.default.publisher(for: NSWindow.didBecomeKeyNotification)) { _ in
             Task { await remote.loadDevices() }
         }

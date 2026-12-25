@@ -21,6 +21,10 @@ public actor RemoteChecker {
         self.publisher = publisher
     }
 
+    public func forgetRequest() {
+        lastRequestID = nil
+    }
+
     public func check(allowsSync: Bool, onRequest: @Sendable () async -> Void) async -> Report? {
         var failure: (any Error)?
         if allowsSync {
