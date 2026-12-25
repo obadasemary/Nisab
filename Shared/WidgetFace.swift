@@ -190,7 +190,7 @@ struct WidgetFace: View {
 
 enum WidgetReadingDate {
     static func day(_ date: Date, locale: Locale = DisplayLocale.current) -> String {
-        guard locale.isArabic else { return date.formatted(.display(locale: locale).month(.abbreviated).day()) }
+        guard locale.isArabic || locale.language.languageCode == .portuguese else { return date.formatted(.display(locale: locale).month(.abbreviated).day()) }
         return locale.displayCalendar().dayAndMonth(date)
     }
 

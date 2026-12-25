@@ -35,12 +35,13 @@ struct WidgetCircleTests {
         #expect(try ShareImageFixture.markedPixelCount(try coveringTheInside(of: image), in: whole) == 0)
     }
 
-    @Test func oldReadingDateIsShortInArabicOnly() {
+    @Test(arguments: ["ar", "pt-BR"])
+    func oldReadingDateIsShortWhereTheMonthNameIsTooWide(_ language: String) {
         let date = WidgetTestData.now
         let english = Locale(identifier: "en_US")
-        let arabic = DisplayLocale.make(language: "ar", base: english)
+        let short = DisplayLocale.make(language: language, base: english)
         let components = english.displayCalendar().dateComponents([.day, .month], from: date)
-        #expect(WidgetReadingDate.day(date, locale: arabic) == "\(components.day ?? 0)/\(components.month ?? 0)")
+        #expect(WidgetReadingDate.day(date, locale: short) == "\(components.day ?? 0)/\(components.month ?? 0)")
         #expect(WidgetReadingDate.day(date, locale: english) == date.formatted(.display(locale: english).month(.abbreviated).day()))
     }
 
