@@ -5,16 +5,23 @@ struct WindowBarView: View {
     let row: WindowRow
     let accent: Color
 
+    @Environment(\.dynamicTypeSize) private var typeSize
+
     private static let tickFractions: [Double] = [0.2, 0.4, 0.6, 0.8]
 
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
-            HStack {
-                Text(DisplayText.isolated(row.label))
-                    .font(.subheadline.weight(.medium))
-                Spacer()
-                Text(percentText)
-                    .font(.subheadline.monospacedDigit())
+            if typeSize.isAccessibilitySize {
+                ViewThatFits(in: .horizontal) {
+                    HStack { titles }
+                    VStack(alignment: .leading, spacing: 4) {
+                        label
+                        percent
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                }
+            } else {
+                HStack { titles }
             }
             bar
             if let countdown = row.countdown {
@@ -27,6 +34,23 @@ struct WindowBarView: View {
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(row.label)
         .accessibilityValue(accessibilityValue)
+    }
+
+    @ViewBuilder
+    private var titles: some View {
+        label
+        Spacer()
+        percent
+    }
+
+    private var label: some View {
+        Text(DisplayText.isolated(row.label))
+            .font(.subheadline.weight(.medium))
+    }
+
+    private var percent: some View {
+        Text(percentText)
+            .font(.subheadline.monospacedDigit())
     }
 
     private var accessibilityValue: String {

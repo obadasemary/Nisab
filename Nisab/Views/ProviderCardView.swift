@@ -98,6 +98,7 @@ struct ProviderCardView: View {
                 }
             }
             .buttonStyle(.plain)
+            .wholeText()
             if let failure = model.failure {
                 ProviderErrorDisclosure(details: failure.details)
                     .padding([.horizontal, .bottom], 16)
@@ -143,12 +144,14 @@ struct ProviderTitleRow: View {
                     .foregroundStyle(.secondary)
             }
         }
+        .fixedSize(horizontal: false, vertical: true)
     }
 }
 
 struct ProviderCardReadingView: View {
     let model: ProviderCardModel
     let provider: String
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
         let isOld = model.failure != nil
@@ -165,9 +168,19 @@ struct ProviderCardReadingView: View {
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
-            Label(failure.message, systemImage: "exclamationmark.circle")
-                .font(.subheadline)
-                .foregroundStyle(.secondary)
+            Group {
+                if typeSize.isAccessibilitySize {
+                    VStack(alignment: .leading, spacing: 4) {
+                        Image(systemName: "exclamationmark.circle").accessibilityHidden(true)
+                        Text(failure.message)
+                    }
+                } else {
+                    Label(failure.message, systemImage: "exclamationmark.circle")
+                }
+            }
+            .font(.subheadline)
+            .foregroundStyle(.secondary)
+            .fixedSize(horizontal: false, vertical: true)
         }
     }
 }
@@ -178,6 +191,7 @@ struct ProviderErrorDisclosure: View {
     var body: some View {
         DisclosureGroup("Details") {
             RawEnglishText(text: details)
+                .wholeText()
                 .frame(maxWidth: .infinity, alignment: .leading)
         }
         .font(.subheadline)

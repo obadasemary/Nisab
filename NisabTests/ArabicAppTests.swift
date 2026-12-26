@@ -166,6 +166,6 @@ struct ArabicAppTests {
 
     @Test(arguments: [(0.0, 0, "0"), (0.05, 1, "0.05"), (0.1, 2, "0.10"), (0.15000000000000002, 3, "0.15"), (1, 2, "1.0"), (2, 2, "2"), (3_000_000, 3, "3,000,000")])
     func costAxisLabels(_ value: Double, _ index: Int, _ text: String) {
-        #expect(CostDailyChartSection.axisLabel(value, index: index, locale: DisplayLocale.current) == text)
+        #expect(CostDailyChartSection.axisLabel(value, index: index) == text)
     }
 }

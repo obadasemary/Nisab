@@ -65,10 +65,10 @@ struct BudgetSection: View {
                 .font(.subheadline.weight(.medium))
             ProgressView(value: model.fraction)
                 .tint(tint)
-            Text(model.headline)
+            AmountText(model.headline)
                 .font(.title3.weight(.semibold))
                 .monospacedDigit()
-            Text(model.detail)
+            AmountText(model.detail)
                 .font(.caption)
                 .foregroundStyle(.secondary)
         }

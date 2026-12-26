@@ -19,6 +19,7 @@ struct StaleBanner: View {
             }
             .font(.subheadline)
             .foregroundStyle(.orange)
+            .wholeText()
             if let details {
                 ProviderErrorDisclosure(details: details)
             }

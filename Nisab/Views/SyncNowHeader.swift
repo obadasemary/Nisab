@@ -63,7 +63,7 @@ struct SyncNowHeader: View {
                     Button("Sync Now", action: onSync)
                         .buttonStyle(.bordered)
                         .disabled(!model.isEnabled)
-                        .fixedSize()
+                        .fixedSize(horizontal: !dynamicTypeSize.isAccessibilitySize, vertical: true)
                 }
             }
             if let message = model.message {
@@ -80,6 +80,7 @@ struct SyncNowHeader: View {
             }
         }
         .font(.subheadline)
+        .wholeText()
         .onChange(of: model.message) { _, message in
             guard let message else { return }
             AccessibilityNotification.Announcement(message).post()

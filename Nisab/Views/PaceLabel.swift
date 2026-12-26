@@ -11,6 +11,7 @@ struct PaceLabel: View {
             Text(text)
         }
         .font(.footnote.weight(.medium))
+        .fixedSize(horizontal: false, vertical: true)
         .foregroundStyle(isOld ? Color.secondary : pace.tone.color)
     }
 

@@ -7,6 +7,7 @@ struct TokenHeatmapSection: View {
     static let levelOpacities: [Double] = [0.25, 0.45, 0.7, 1.0]
 
     @Environment(\.horizontalSizeClass) private var sizeClass
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     let heatmap: TokenHeatmap
 
@@ -50,21 +51,62 @@ struct TokenHeatmapSection: View {
                 "\(caption), busiest day \(CostFormatter.tokens(heatmap.maxTokens))",
                 comment: "Read by VoiceOver: a summary, then the tokens used on the busiest day"
             ))
-            HStack(spacing: 6) {
-                Text(caption)
-                Spacer()
-                Text("Less", comment: "Start of the color scale: days with fewer tokens").accessibilityHidden(true)
-                ForEach(0..<5, id: \.self) { level in
-                    cellShape(level: level)
-                        .frame(width: Self.cellSize, height: Self.cellSize)
-                        .accessibilityHidden(true)
+            Group {
+                if typeSize.isAccessibilitySize {
+                    ViewThatFits(in: .horizontal) {
+                        captionRow
+                        VStack(alignment: .leading, spacing: 8) {
+                            Text(caption)
+                            ViewThatFits(in: .horizontal) {
+                                HStack(spacing: 6) { scale }
+                                VStack(alignment: .leading, spacing: 4) {
+                                    less
+                                    HStack(spacing: 6) { levels }
+                                    more
+                                }
+                            }
+                        }
+                    }
+                } else {
+                    captionRow
                 }
-                Text("More", comment: "End of the color scale: days with more tokens").accessibilityHidden(true)
             }
             .font(.caption)
             .foregroundStyle(.secondary)
+            .fixedSize(horizontal: false, vertical: true)
         }
         .detailCard()
+    }
+
+    private var captionRow: some View {
+        HStack(spacing: 6) {
+            Text(caption)
+            Spacer()
+            scale
+        }
+    }
+
+    @ViewBuilder
+    private var scale: some View {
+        less
+        levels
+        more
+    }
+
+    private var less: some View {
+        Text("Less", comment: "Start of the color scale: days with fewer tokens").accessibilityHidden(true)
+    }
+
+    private var more: some View {
+        Text("More", comment: "End of the color scale: days with more tokens").accessibilityHidden(true)
+    }
+
+    private var levels: some View {
+        ForEach(0..<5, id: \.self) { level in
+            cellShape(level: level)
+                .frame(width: Self.cellSize, height: Self.cellSize)
+                .accessibilityHidden(true)
+        }
     }
 
     @ViewBuilder
