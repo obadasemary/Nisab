@@ -23,7 +23,7 @@ struct BudgetFormatTests {
         #expect(try format(region).parse(text) == value)
     }
 
-    @Test(arguments: ["", "$", "abc", "1.2.3,4,5", "1.5.", "0.5.", "1,5,", "12,34.5", "0,500,000", "1234,567.5"])
+    @Test(arguments: ["", "$", "$1$", "abc", "1.2.3,4,5", "1.5.", "0.5.", "1,5,", "12,34.5", "0,500,000", "1234,567.5"])
     func rejectsWhatIsNotAnAmount(_ text: String) {
         #expect(throws: (any Error).self) { try format("en_US").parse(text) }
     }
@@ -33,10 +33,19 @@ struct BudgetFormatTests {
         #expect(throws: (any Error).self) { try format(region).parse(text) }
     }
 
-    @Test(arguments: ["en_US", "de_DE", "ar_EG"])
-    func showsDollarsEverywhere(_ region: String) {
-        #expect(format(region).shownText(1234.5) == "$1,234.50")
-        #expect(format(region).shownText(nil).isEmpty)
+    @Test(arguments: [("en", "en_US", "$1,234.50"), ("en", "de_DE", "$1,234.50"), ("de", "de_DE", "1.234,50\u{A0}$"), ("fr", "en_US", "1\u{202F}234,50\u{A0}$")])
+    func showsDollarsInTheLanguageOfTheApp(_ language: String, _ region: String, _ text: String) {
+        let locale = DisplayLocale.make(language: language, base: Locale(identifier: region))
+        #expect(format(region).shownText(1234.5, locale: locale) == text)
+        #expect(format(region).shownText(nil, locale: locale).isEmpty)
+    }
+
+    @Test(arguments: ["en", "ar", "es", "fr", "tr", "de", "pt-BR", "ja", "zh-Hans"], ["en_US", "de_DE", "fr_FR", "ar_EG"])
+    func pastedShownTextReadsBack(_ language: String, _ region: String) throws {
+        let locale = DisplayLocale.make(language: language, base: Locale(identifier: region))
+        for amount in [0.5, 150, 1234.5, 1_000_000] {
+            #expect(try format(region).parse(format(region).shownText(amount, locale: locale)) == amount)
+        }
     }
 
     @Test(arguments: [

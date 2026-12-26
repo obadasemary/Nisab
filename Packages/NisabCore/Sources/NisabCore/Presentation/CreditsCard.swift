@@ -118,7 +118,7 @@ public enum CreditsCard {
 
     private static func balanceLine(_ balance: ProviderCredits.Balance?, locale: Locale) -> CreditsCardLine? {
         guard let balance, balance.creditsAvailable || balance.remaining > 0 else { return nil }
-        let remaining = number(balance.remaining)
+        let remaining = number(balance.remaining, locale: locale)
         let label = String(localized: LocalizedStringResource("Credits", locale: locale, bundle: .core))
         let value = String(localized: LocalizedStringResource("\(remaining) remaining", locale: locale, bundle: .core, comment: "Credits left"))
         return CreditsCardLine(label: label, value: value, secondary: nil)
@@ -129,21 +129,21 @@ public enum CreditsCard {
         let label = extraUsageLabel(usage.period, locale: locale)
         let balance = usage.balance.flatMap { $0 > 0 ? $0 : nil }
         if let code = usage.currencyCode, isCurrencyCode(code) {
-            let limit = usage.limit > 0 ? CostFormatter.currency(usage.limit, code: code) : nil
+            let limit = usage.limit > 0 ? CostFormatter.currency(usage.limit, code: code, locale: locale) : nil
             return CreditsCardLine(
                 label: label,
-                value: spent(CostFormatter.currency(usage.used, code: code), of: limit, locale: locale),
+                value: spent(CostFormatter.currency(usage.used, code: code, locale: locale), of: limit, locale: locale),
                 secondary: balance.map { amount in
-                    let amount = CostFormatter.currency(amount, code: code)
+                    let amount = CostFormatter.currency(amount, code: code, locale: locale)
                     return String(localized: LocalizedStringResource("\(amount) balance", locale: locale, bundle: .core, comment: "Money left"))
                 }
             )
         }
         return CreditsCardLine(
             label: label,
-            value: creditsUsed(number(usage.used), of: usage.limit > 0 ? number(usage.limit) : nil, locale: locale),
+            value: creditsUsed(number(usage.used, locale: locale), of: usage.limit > 0 ? number(usage.limit, locale: locale) : nil, locale: locale),
             secondary: balance.map { amount in
-                let amount = number(amount)
+                let amount = number(amount, locale: locale)
                 return String(localized: LocalizedStringResource("\(amount) credits balance", locale: locale, bundle: .core, comment: "Credits left"))
             }
         )
@@ -174,9 +174,9 @@ public enum CreditsCard {
         code.utf8.count == 3 && code.utf8.allSatisfy { (65...90).contains($0) }
     }
 
-    private static func number(_ value: Double) -> String {
+    private static func number(_ value: Double, locale: Locale) -> String {
         value.formatted(
-            FloatingPointFormatStyle<Double>(locale: Locale(identifier: "en_US"))
+            FloatingPointFormatStyle<Double>(locale: DisplayLocale.numbers(for: locale))
                 .grouping(.automatic)
                 .precision(.fractionLength(0...2))
         )

@@ -60,8 +60,8 @@ struct DisplayJoinTests {
             now: ShareSnapshotTests.now, locale: Self.arabic
         ))
         #expect(share.tokensText == "\u{2068}~30.8M\u{2069}")
-        #expect(share.spendText == "\u{2068}~$307.50\u{2069}")
-        #expect(share.subscriptions.first?.detail == "\u{200F}\u{2068}30.0M\u{2069} · \u{2068}$300.00\u{2069}")
+        #expect(share.spendText == "\u{2068}~\u{200F}307.50\u{A0}$\u{2069}")
+        #expect(share.subscriptions.first?.detail == "\u{200F}\u{2068}30.0M\u{2069} · \u{2068}\u{200F}300.00\u{A0}$\u{2069}")
         #expect(share.topModels.first?.providerNames == "\u{2068}Claude\u{2069}")
     }
 }
