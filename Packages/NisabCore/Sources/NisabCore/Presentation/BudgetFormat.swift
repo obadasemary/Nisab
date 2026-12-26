@@ -44,6 +44,8 @@ public struct BudgetFormat: Sendable {
                 result += String(digit)
             } else if scalar == "." || scalar == "," || scalar == "٬" {
                 result.unicodeScalars.append(scalar)
+            } else if scalar == "’" || scalar == "'" {
+                result += "٬"
             } else if scalar == "٫" {
                 result += "."
             } else {

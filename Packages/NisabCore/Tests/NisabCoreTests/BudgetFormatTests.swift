@@ -11,6 +11,7 @@ struct BudgetFormatTests {
         ("1.5", "en_US", 1.5), ("1.5", "de_DE", 1.5), ("1.5", "ar_EG", 1.5), ("١٫٥", "ar_EG", 1.5),
         ("0.5", "en_US", 0.5), ("0.5", "de_DE", 0.5), ("0,5", "de_DE", 0.5), ("0.5", "ar_EG", 0.5), ("٠٫٥", "ar_EG", 0.5),
         (".5", "en_US", 0.5), ("0.500", "de_DE", 0.5), ("0,500", "en_US", 0.5),
+        ("1’234.50", "de_CH", 1234.5), ("1'234", "de_CH", 1234), ("1’234’567.50", "de_CH", 1_234_567.5),
         ("1.", "en_US", 1), ("1,", "de_DE", 1), ("1,234.", "en_US", 1234),
     ]
 
@@ -40,7 +41,7 @@ struct BudgetFormatTests {
         #expect(format(region).shownText(nil, locale: locale).isEmpty)
     }
 
-    @Test(arguments: ["en", "ar", "es", "fr", "tr", "de", "pt-BR", "ja", "zh-Hans"], ["en_US", "de_DE", "fr_FR", "ar_EG"])
+    @Test(arguments: ["en", "ar", "es", "fr", "tr", "de", "pt-BR", "ja", "zh-Hans"], ["en_US", "de_DE", "fr_FR", "ar_EG", "de_CH", "de_LI", "de_AT", "fr_CA", "es_MX", "es_ES", "pt_PT"])
     func pastedShownTextReadsBack(_ language: String, _ region: String) throws {
         let locale = DisplayLocale.make(language: language, base: Locale(identifier: region))
         for amount in [0.5, 150, 1234.5, 1_000_000] {
