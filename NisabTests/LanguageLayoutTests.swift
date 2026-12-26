@@ -169,9 +169,12 @@ struct LanguageLayoutTests {
         let locale = Locale(identifier: language)
         let picker = UISegmentedControl(items: CostRange.allCases.map { $0.label(locale: locale) })
         picker.frame = CGRect(x: 0, y: 0, width: 343, height: 32)
-        let window = UIWindow(frame: CGRect(x: 0, y: 0, width: 375, height: 100))
+        let scene = try #require(UIApplication.shared.connectedScenes.first as? UIWindowScene)
+        let window = UIWindow(windowScene: scene)
+        window.frame = CGRect(x: 0, y: 0, width: 375, height: 100)
         window.addSubview(picker)
         window.isHidden = false
+        defer { window.isHidden = true }
         window.layoutIfNeeded()
 
         let labels = labels(in: picker)

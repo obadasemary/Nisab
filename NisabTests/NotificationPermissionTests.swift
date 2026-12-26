@@ -37,6 +37,11 @@ final class FakeNotificationCenter: NotificationCenterClient {
 }
 
 @MainActor
+private final class FakeSubscription {
+    var isSaved = false
+}
+
+@MainActor
 struct NotificationPermissionTests {
     private func permission(_ client: FakeNotificationCenter, counter: CallCounter) -> NotificationPermission {
         NotificationPermission(client: client) {
@@ -46,13 +51,13 @@ struct NotificationPermissionTests {
     }
 
     @Test func failedSubscriptionIsReportedUntilARetryWorks() async {
-        var saved = false
-        let permission = NotificationPermission(client: FakeNotificationCenter(status: .authorized)) { saved }
+        let subscription = FakeSubscription()
+        let permission = NotificationPermission(client: FakeNotificationCenter(status: .authorized)) { subscription.isSaved }
 
         await permission.refresh()
         #expect(permission.deliveryFailed)
 
-        saved = true
+        subscription.isSaved = true
         await permission.refresh()
         #expect(!permission.deliveryFailed)
     }

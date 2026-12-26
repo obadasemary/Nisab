@@ -95,6 +95,7 @@ import UIKit
         defer { screen.close() }
         await screen.resize(isWide: true)
         try #require(await screen.waitUntil { screen.detailDistanceFromTop != nil })
+        #expect(CardColumnsLayout.usesColumns(width: screen.detailContentWidth - 32, stacks: false), "wide Cost: \(screen.detailState); \(screen.insets)")
         screen.router.places(in: .cost).save("breakdown", in: .cost, isWide: true)
 
         await screen.resize(isWide: false)
@@ -153,6 +154,16 @@ private final class ScreenHost {
         return Self.scrollViews(in: view)
             .map { "\(type(of: $0)) offset \($0.contentOffset) content \($0.contentSize) bounds \($0.bounds.size) inset \($0.adjustedContentInset.top)" }
             .joined(separator: "; ")
+    }
+
+    var detailContentWidth: CGFloat {
+        navigationControllers.last?.topViewController?.view.flatMap(visibleScrollView)?.contentSize.width ?? 0
+    }
+
+    var insets: String {
+        let screen = window.windowScene?.screen.bounds.size ?? .zero
+        let page = navigationControllers.last?.topViewController?.view
+        return "screen \(screen) window \(window.frame) safe area \(window.safeAreaInsets) page \(page?.safeAreaInsets ?? .zero) margins \(page?.layoutMargins ?? .zero)"
     }
 
     func listScrollView() async -> UIScrollView? {

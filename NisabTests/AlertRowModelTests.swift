@@ -15,7 +15,7 @@ struct AlertRowModelTests {
         windowResetsAt: nil
     )
 
-    @Test func alertDayIsGregorianInArabic() throws {
+    @Test @MainActor func alertDayIsGregorianInArabic() throws {
         let utc = try #require(TimeZone(identifier: "UTC"))
         let phone = Locale(identifier: "ar_SA@calendar=islamic-umalqura")
         let locale = DisplayLocale.make(language: "ar", base: phone)
