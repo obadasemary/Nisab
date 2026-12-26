@@ -63,11 +63,14 @@ jobs:
         include:
           - device: iPhone Duo
             slug: iphone-duo
+            pictures: '27.3'
           - device: iPhone 18 Pro
             slug: iphone-18-pro
+            pictures: '27.2'
     env:
       DESTINATION: platform=iOS Simulator,name=${{ matrix.device }},OS=27.2
       DEVICE: ${{ matrix.device }}
+      PICTURES_OS: ${{ matrix.pictures }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -120,19 +123,17 @@ jobs:
           final class PictureTests: XCTestCase {
               private static var retriesLeft = 40
 
-              func test1StartPose() throws {
+              func testPictures() throws {
                   let app = try openSampleData()
                   takePictures(of: app, pose: "start")
-              }
-
-              func test2OpenAndClosed() throws {
-                  guard let hinge = XCUIDevice.shared.hinge else { throw XCTSkip("This device has no hinge") }
-                  attach("Angle at the start: \(hinge.angle)", name: "hinge-start")
-                  let app = try openSampleData()
-                  for (pose, angle) in [("open", CGFloat.pi), ("closed", 0)] {
+                  guard let hinge = XCUIDevice.shared.hinge else { return }
+                  let poses: [(String, CGFloat, UIDeviceOrientation)] = [
+                      ("open", .pi, .portrait), ("open-turned", .pi, .landscapeLeft), ("closed", 0, .portrait),
+                  ]
+                  for (pose, angle, orientation) in poses {
+                      XCUIDevice.shared.orientation = orientation
                       hinge.angle = angle
                       sleep(10)
-                      attach("Asked for \(angle), now \(hinge.angle)", name: "hinge-\(pose)")
                       takePictures(of: app, pose: pose)
                   }
               }
@@ -164,24 +165,22 @@ jobs:
                       }
                       button.tap()
                       sleep(5)
-                      takePicture("\(pose)-\(index + 1)-\(tab.lowercased())")
+                      takePicture(of: app, name: "\(pose)-\(index + 1)-\(tab.lowercased())")
                   }
               }
 
-              private func takePicture(_ name: String) {
-                  var shots = XCUIScreen.screens.map { $0.screenshot() }
-                  while Self.retriesLeft > 0, !shots.contains(where: { hasContent($0.image) }) {
+              private func takePicture(of app: XCUIApplication, name: String) {
+                  var shot = app.screenshot()
+                  while Self.retriesLeft > 0, !hasContent(shot.image) {
                       Self.retriesLeft -= 1
                       sleep(15)
-                      shots = XCUIScreen.screens.map { $0.screenshot() }
+                      shot = app.screenshot()
                   }
-                  XCTAssertTrue(shots.contains { hasContent($0.image) }, "\(name) is black")
-                  for (index, shot) in shots.enumerated() {
-                      let attachment = XCTAttachment(screenshot: shot, quality: .original)
-                      attachment.name = "\(name)-screen\(index)"
-                      attachment.lifetime = .keepAlways
-                      add(attachment)
-                  }
+                  XCTAssertTrue(hasContent(shot.image), "\(name) is black")
+                  let attachment = XCTAttachment(screenshot: shot, quality: .original)
+                  attachment.name = name
+                  attachment.lifetime = .keepAlways
+                  add(attachment)
               }
 
               private func hasContent(_ image: UIImage) -> Bool {
@@ -230,14 +229,18 @@ jobs:
           scheme.add_test_target(target)
           scheme.save_as(project.path, 'Pictures')
           RUBY
+      - name: Download the iOS 27.3 simulator
+        if: ${{ !cancelled() && steps.build.outcome == 'success' && matrix.pictures == '27.3' }}
+        timeout-minutes: 40
+        run: xcodebuild -downloadPlatform iOS -quiet
       - name: Take pictures of every tab
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         timeout-minutes: 60
         run: |
           app="$RUNNER_TEMP/app/Build/Products/Debug-iphonesimulator/Nisab.app"
           app_id=$(plutil -extract CFBundleIdentifier raw "$app/Info.plist")
-          udid=$(xcrun simctl list devices available -j \
-            | jq -re --arg name "$DEVICE" '[.devices | to_entries[] | select(.key | endswith("iOS-27-2")) | .value[] | select(.name == $name) | .udid] | first')
+          udid=$(xcrun simctl list -j \
+            | jq -re --arg name "$DEVICE" --arg os "$PICTURES_OS" '. as $all | [.runtimes[] | select(.platform == "iOS" and .version == $os) | $all.devices[.identifier][]? | select(.isAvailable and .name == $name) | .udid] | first')
           xcrun simctl bootstatus "$udid" -b
           xcrun simctl uninstall "$udid" "$app_id" || true
           xcrun simctl install "$udid" "$app"
