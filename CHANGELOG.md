@@ -1,6 +1,11 @@
 # Changelog
 
-All notable changes to Nisab are documented in this file. Each section is a TestFlight build, newest first. A heading is `<version>.<build>`: `## 0.1.1` is version 0.1, build 1. Builds made before this repository was public have no tag here.
+All notable changes to Nisab are documented in this file. Each section is a TestFlight build or a NisabBridge release, newest first. A heading is `<version>.<build>`: `## 0.1.1` is version 0.1, build 1. Builds made before this repository was public have no tag here. A heading that starts with NisabBridge is a version of the Mac helper alone.
+
+## NisabBridge 1.0
+- NisabBridge is available in French, Turkish, German, Brazilian Portuguese, Japanese and Simplified Chinese. NisabBridge 0.1.14 can update itself to this version.
+- When an update needs a newer macOS, the English message no longer says “macOS” twice.
+- “Add an iPhone or iPad…” is off while NisabBridge restarts to update, because its window could hold up the restart.
 
 ## 1.0.15
 - The first version for the App Store. The last build before this one was 13.
