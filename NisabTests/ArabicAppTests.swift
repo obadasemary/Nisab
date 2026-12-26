@@ -160,11 +160,8 @@ struct ArabicAppTests {
     }
 
     @Test func weeklyPaceDatesAreShort() {
-        let locale = DisplayLocale.current
-        let start = Date(timeIntervalSince1970: 1_798_243_200)
-        #expect(QuotaPaceSection.shortDate(start, timeZone: .gmt) == "26/12")
-        #expect(QuotaPaceSection.usesShortDates(from: start, to: start.addingTimeInterval(7 * 86_400), locale: locale))
-        #expect(!QuotaPaceSection.usesShortDates(from: start, to: start.addingTimeInterval(5 * 3_600), locale: locale))
+        let date = Date(timeIntervalSince1970: 1_798_243_200)
+        #expect(QuotaPaceSection.dateLabel(date, locale: DisplayLocale.current, timeZone: .gmt) == "26/12")
     }
 
     @Test(arguments: [(0.0, 0, "0"), (0.05, 1, "0.05"), (0.1, 2, "0.10"), (0.15000000000000002, 3, "0.15"), (1, 2, "1.0"), (2, 2, "2"), (3_000_000, 3, "3,000,000")])

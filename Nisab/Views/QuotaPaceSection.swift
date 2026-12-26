@@ -6,11 +6,18 @@ struct QuotaPaceSection: View {
     let series: [QuotaPaceSeries]
     let accent: Color
 
-    static func usesShortDates(from start: Date, to end: Date, locale: Locale) -> Bool {
-        locale.isArabic && end.timeIntervalSince(start) > 3 * 86_400
+    static func showsDates(from start: Date, to end: Date) -> Bool {
+        end.timeIntervalSince(start) > 3 * 86_400
     }
 
-    static func shortDate(_ date: Date, timeZone: TimeZone) -> String {
+    static func hasRoomForLabel(at date: Date, from start: Date, to end: Date) -> Bool {
+        end.timeIntervalSince(date) >= 0.12 * end.timeIntervalSince(start)
+    }
+
+    static func dateLabel(_ date: Date, locale: Locale, timeZone: TimeZone) -> String {
+        guard locale.isArabic else {
+            return date.formatted(.display(locale: locale, timeZone: timeZone).month(.abbreviated).day())
+        }
         var calendar = Calendar(identifier: .gregorian)
         calendar.timeZone = timeZone
         return calendar.dayAndMonth(date)
@@ -67,7 +74,22 @@ private struct QuotaPaceChart: View {
             .chartXScale(domain: series.start...series.end)
             .chartYScale(domain: 0.0...100.0)
             .chartPlotStyle { $0.clipped() }
-            .shortDateAxis(QuotaPaceSection.usesShortDates(from: series.start, to: series.end, locale: locale), timeZone: timeZone)
+            .chartXAxis {
+                AxisMarks { value in
+                    AxisGridLine()
+                    AxisTick()
+                    if let date = value.as(Date.self), QuotaPaceSection.hasRoomForLabel(at: date, from: series.start, to: series.end) {
+                        if QuotaPaceSection.showsDates(from: series.start, to: series.end) {
+                            AxisValueLabel {
+                                Text(verbatim: QuotaPaceSection.dateLabel(date, locale: locale, timeZone: timeZone))
+                                    .fixedSize()
+                            }
+                        } else {
+                            AxisValueLabel()
+                        }
+                    }
+                }
+            }
             .chartYAxis {
                 AxisMarks(values: [0.0, 50.0, 100.0]) { value in
                     AxisGridLine()
@@ -85,27 +107,6 @@ private struct QuotaPaceChart: View {
                 .font(.caption)
                 .foregroundStyle(.secondary)
                 .accessibilityHidden(true)
-        }
-    }
-}
-
-private extension View {
-    @ViewBuilder
-    func shortDateAxis(_ isShort: Bool, timeZone: TimeZone) -> some View {
-        if isShort {
-            chartXAxis {
-                AxisMarks { value in
-                    AxisGridLine()
-                    AxisTick()
-                    AxisValueLabel {
-                        if let date = value.as(Date.self) {
-                            Text(verbatim: QuotaPaceSection.shortDate(date, timeZone: timeZone))
-                        }
-                    }
-                }
-            }
-        } else {
-            self
         }
     }
 }
