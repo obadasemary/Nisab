@@ -13,6 +13,7 @@ All notable changes to Nisab are documented in this file. Each section is a Test
 - The dates and hours under the pace charts are no longer cut off.
 - With the largest text sizes, limit names, pace, recent windows, the token chart and Sync Now wrap instead of being cut off or broken in the middle of a word.
 - The 30-day cost chart writes its numbers with a decimal point in every language, like the amounts beside it.
+- In Chinese and Japanese, budget and extra usage amounts are no longer split between “$” and the number.
 - The round Lock Screen widget keeps its text inside the ring on iPhones that show it at a smaller size.
 
 ## 0.1.14
