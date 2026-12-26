@@ -141,8 +141,8 @@ struct LanguageLayoutTests {
         ("$150.00のうち$127.20", "$150.00のうち\n$127.20"),
         ("$127.20 von $150.00", "$127.20 von $150.00")
     ])
-    func budgetBreaksBeforeTheDollarSign(_ text: String, _ expected: String) {
-        #expect(BudgetSection.breakingBeforeAmounts(text) == expected)
+    func amountsBreakBeforeTheDollarSign(_ text: String, _ expected: String) {
+        #expect(AmountText.breakingBeforeAmounts(text) == expected)
     }
 
     @Test(arguments: [(0.0, 0, "0"), (0.5, 1, "0.5"), (1.5, 3, "1.5"), (1_500, 1, "1,500")])

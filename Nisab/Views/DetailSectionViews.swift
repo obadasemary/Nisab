@@ -80,7 +80,7 @@ struct DetailCreditsSection: View {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(credit.label)
                         .font(.subheadline.weight(.medium))
-                    Text(credit.value)
+                    AmountText(credit.value)
                         .font(.subheadline)
                     if let secondary = credit.secondary {
                         Text(secondary)

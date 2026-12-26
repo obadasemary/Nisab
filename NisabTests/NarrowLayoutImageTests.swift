@@ -30,7 +30,7 @@ struct NarrowLayoutImageTests {
         let defaults = try #require(UserDefaults(suiteName: suite))
         defer { defaults.removePersistentDomain(forName: suite) }
         let session = try AppSession.demo(now: Self.now)
-        let panes = try limits(session) + details(session) + alerts(session)
+        let panes = try limits(session) + details(session) + amounts(session) + alerts(session)
         let costs = try cost(session, defaults: defaults)
         for (sizeName, size) in [("normal", DynamicTypeSize.large), ("largest", .accessibility5)] {
             for width in [334.0, 382, 526] {
@@ -85,6 +85,18 @@ struct NarrowLayoutImageTests {
             Card("details-7-recent") { CostWindowsSection(windows: cost.windows) },
             Card("details-8-model") { CostTopModelSection(text: cost.topModel ?? "") },
             Card("details-9-credits") { DetailCreditsSection(credits: model.credits, providerName: model.header.title, now: Self.now) },
+        ]
+    }
+
+    private func amounts(_ session: AppSession) throws -> [Card] {
+        let json = Data(#"[{"provider":"claude","usage":{"providerCost":{"used":127.2,"limit":150,"balance":22.8,"currencyCode":"USD"}}}]"#.utf8)
+        let lines = CreditsCard.lines(details: [], credits: ProviderCreditsDecoder.decode(json)["claude"], now: Self.now, locale: DisplayLocale.current)
+        #expect(!lines.isEmpty)
+        let histories = session.costs.histories(order: ["codex", "claude", "cursor"])
+        let spend = MonthlySpend(histories: histories, now: Self.now)
+        return [
+            Card("amounts-1-extra-usage") { DetailCreditsSection(credits: lines, providerName: "Claude", now: Self.now) },
+            Card("amounts-2-over-budget") { BudgetSection(model: BudgetSectionModel(spend: spend, budget: 100)) },
         ]
     }
 
