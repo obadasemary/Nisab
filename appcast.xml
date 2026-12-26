@@ -5,15 +5,15 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
         <title>NisabBridge</title>
         <sparkle:bundleIdentifier>com.SamuraiStudios.NisabBridge</sparkle:bundleIdentifier>
         <item>
-            <title>0.1.14</title>
-            <pubDate>Fri, 25 Dec 2026 20:23:04 +0300</pubDate>
-            <sparkle:version>14</sparkle:version>
-            <sparkle:shortVersionString>0.1.14</sparkle:shortVersionString>
+            <title>1.0</title>
+            <pubDate>Sat, 26 Dec 2026 15:09:34 +0300</pubDate>
+            <sparkle:version>15</sparkle:version>
+            <sparkle:shortVersionString>1.0</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
-            <enclosure url="https://github.com/obadasemary/Nisab/releases/download/bridge-v0.1.14/NisabBridge.dmg" length="3318599" type="application/octet-stream" sparkle:edSignature="n44oFv6l1Bw+kFLC7CySFqcenCxBIhZOhLMvbHsYBSGofLIZ8AgWeGWhyufIaJNRIwlJl2B01rYkOkTELCvOBA=="></enclosure>
+            <enclosure url="https://github.com/obadasemary/Nisab/releases/download/bridge-v1.0/NisabBridge.dmg" length="3369989" type="application/octet-stream" sparkle:edSignature="SYSeJR9mN1Wli2/Fj5mUOvXE0IQeKtoC3pZ0lGE1rg2tNSyn4irdqD9ZyG9BwmN4Pp0byNfiGTxNp7LESNnmBg=="></enclosure>
         </item>
     </channel>
 </rss><!-- sparkle-signatures:
-edSignature: wju9y1M7oWuAMyxgmK9Lo7xzPt5XD7AlHYo4NInqjZS+jggVObGRV/Qg6yMe4Bk543Tlhakknh+9A/ot892qAQ==
-length: 1144
+edSignature: Dm4O3SQN4kICFnK0C/F9D3UeQz38D80sK6s2ANCfMOOEpUReoy8Ate15Zh3E1cKSTvWsVChuAhTLcyMLwrNbCg==
+length: 1135
 -->
