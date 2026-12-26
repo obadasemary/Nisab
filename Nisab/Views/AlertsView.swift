@@ -8,12 +8,13 @@ struct AlertsView: View {
     @Environment(SnapshotRepository.self) private var snapshotRepository
     @Environment(AppRouter.self) private var router
     @Environment(\.horizontalSizeClass) private var sizeClass
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Environment(\.openURL) private var openURL
 
     var body: some View {
-        ZStack {
-            if sizeClass == .regular {
-                split
+        GeometryReader { proxy in
+            if let listWidth = listWidth(available: proxy.size.width) {
+                split(listWidth: listWidth)
             } else {
                 stack
             }
@@ -25,6 +26,11 @@ struct AlertsView: View {
             }
             await alerts.refresh()
         }
+    }
+
+    private func listWidth(available: CGFloat) -> CGFloat? {
+        guard sizeClass == .regular else { return nil }
+        return PaneWidths.list(available: available, isAccessibilitySize: dynamicTypeSize.isAccessibilitySize)
     }
 
     private var stack: some View {
@@ -43,8 +49,8 @@ struct AlertsView: View {
         }
     }
 
-    private var split: some View {
-        ProviderSplitView {
+    private func split(listWidth: CGFloat) -> some View {
+        ProviderSplitView(listWidth: listWidth) {
             list { router.select($0, in: .alerts) }
                 .navigationTitle("Alerts")
         } detail: {
