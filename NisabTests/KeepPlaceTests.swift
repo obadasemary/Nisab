@@ -35,7 +35,7 @@ import UIKit
 
         await screen.resize(isWide: true)
         #expect(navigation.isNavigationBarHidden)
-        #expect(list.adjustedContentInset.top >= 60)
+        #expect(list.adjustedContentInset.top >= navigation.view.safeAreaInsets.top + 60)
 
         await screen.resize(isWide: false)
         #expect(await screen.waitUntil { !navigation.isNavigationBarHidden })
