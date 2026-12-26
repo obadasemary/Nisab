@@ -6,7 +6,9 @@ import Testing
 
 private let now = Date(timeIntervalSince1970: 1_793_214_000)
 
-private func displaying<T>(_ language: String, _ body: () async throws -> T) async rethrows -> T {
+private nonisolated(nonsending) func displaying<T: Sendable>(
+    _ language: String, _ body: nonisolated(nonsending) () async throws -> T
+) async rethrows -> T {
     try await DisplayLocale.$testOverride.withValue(TranslatedLanguage.locale(language), operation: body)
 }
 
