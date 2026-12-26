@@ -23,6 +23,14 @@ import Testing
         #expect(await checker.check(runningVersion: "1.9") == .available(version: "1.10", pageURL: pageURL))
     }
 
+    @Test(arguments: ["0.1.9", "0.1.13", "0.1.14"])
+    func versionOneIsNewerThanEveryBeta(_ installed: String) async throws {
+        let latest = BridgeReleaseFixture(tag: "bridge-v1.0.15")
+        let checker = try checker([BridgeReleaseFixture(tag: "bridge-v0.1.14"), latest])
+        let pageURL = try #require(URL(string: latest.page))
+        #expect(await checker.check(runningVersion: installed) == .available(version: "1.0.15", pageURL: pageURL))
+    }
+
     @Test(arguments: ["1.10", "1.10.0.0", "1.10.1", "2"])
     func equalOrNewerInstallationIsUpToDate(_ installed: String) async throws {
         let checker = try checker([BridgeReleaseFixture(tag: "bridge-v1.10.0")])
