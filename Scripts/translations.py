@@ -52,6 +52,13 @@ LANGUAGES = {
         single_form_keys=SINGLE_FORM_KEYS | DURATION_KEYS,
         note="The noun stays singular after a number, so both forms usually read the same.",
     ),
+    "de": Language(
+        name="German",
+        forms={"one": 1, "other": 2},
+        forms_without_number=set(),
+        single_form_keys=SINGLE_FORM_KEYS | DURATION_KEYS,
+        note="The form for 2 is used for every number except 1.",
+    ),
 }
 PROJECT = "Nisab.xcodeproj/project.pbxproj"
 ALERT_EXTENSION = "NisabNotificationService/Info.plist"

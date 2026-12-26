@@ -11,6 +11,12 @@
             "value" : "يحفظ Nisab صورة الاستخدام التي تشاركها في مكتبة الصور."
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nisab sichert das Nutzungsbild, das du teilst, in deiner Fotomediathek."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",

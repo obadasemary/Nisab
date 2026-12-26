@@ -10,6 +10,12 @@
             "value" : "الرصيد %@"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guthaben: %@"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -37,6 +43,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "المتبقي من الرصيد %@"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guthaben: %@ Credits"
           }
         },
         "es" : {
@@ -68,6 +80,12 @@
             "value" : "استُخدم %@ من الرصيد"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ Credits genutzt"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -95,6 +113,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "استُخدم %1$@ من رصيد قدره %2$@"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ von %2$@ Credits genutzt"
           }
         },
         "en" : {
@@ -132,6 +156,12 @@
             "value" : "استُخدم %1$@ من %2$@"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ von %2$@ genutzt"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "new",
@@ -167,6 +197,12 @@
             "value" : "المتبقي %@"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ übrig"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -194,6 +230,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "انتهاء صلاحية رصيد تجديد الحد لخدمة %@"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@: Reset-Credit läuft ab"
           }
         },
         "es" : {
@@ -225,6 +267,12 @@
             "value" : "استغرقت خدمة %@ وقتًا طويلًا للرد"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ hat zu lange nicht geantwortet"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -254,6 +302,12 @@
             "value" : "استُخدم %@"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ genutzt"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -281,6 +335,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "آخر بيانات تكلفة %1$@: %2$@"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@: Kostendaten (Stand: %2$@)"
           }
         },
         "en" : {
@@ -349,6 +409,24 @@
                 "stringUnit" : {
                   "state" : "translated",
                   "value" : "لا رصيد متاح"
+                }
+              }
+            }
+          }
+        },
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld verfügbar"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld verfügbar"
                 }
               }
             }
@@ -467,6 +545,24 @@
             }
           }
         },
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Abo"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Abos"
+                }
+              }
+            }
+          }
+        },
         "en" : {
           "variations" : {
             "plural" : {
@@ -562,6 +658,12 @@
             "value" : "استخدام الذكاء الاصطناعي · منذ %@"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "KI-Nutzung · Seit %@"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -589,6 +691,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "استخدام الذكاء الاصطناعي · اليوم"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "KI-Nutzung · Heute"
           }
         },
         "es" : {
@@ -651,6 +759,24 @@
                 "stringUnit" : {
                   "state" : "translated",
                   "value" : "استخدام الذكاء الاصطناعي"
+                }
+              }
+            }
+          }
+        },
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "KI-Nutzung · %lld Tag"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "KI-Nutzung · Letzte %lld Tage"
                 }
               }
             }
@@ -733,6 +859,12 @@
             "value" : "اسمح بالوصول إلى %@ على جهاز Mac"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erlaube auf deinem Mac den Zugriff auf %@"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -761,6 +893,12 @@
             "value" : "اقتربنا. ننتظر أول قراءة."
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fast fertig. Warten auf die ersten Daten."
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -787,6 +925,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "يوجد عنصر آخر باسم NisabBridge في مجلد التطبيقات"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Im Ordner „Programme“ gibt es bereits ein Objekt namens NisabBridge"
           }
         },
         "es" : {
@@ -818,6 +962,12 @@
             "value" : "التطبيقات"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Programme"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -846,6 +996,12 @@
             "value" : "إعادة التحقق"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erneut überprüfen"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -872,6 +1028,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "تحقق من اتصالك بالإنترنت، ثم أعد المحاولة"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Überprüfe deine Internetverbindung und versuche es erneut"
           }
         },
         "es" : {
@@ -903,6 +1065,12 @@
             "value" : "جارٍ التحقق"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wird überprüft"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -929,6 +1097,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "أغلق نسخة Nisab Bridge الأقدم، ثم أعد المحاولة"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beende die ältere Version von Nisab Bridge und versuche es dann erneut"
           }
         },
         "es" : {
@@ -960,6 +1134,12 @@
             "value" : "لا يمكن قراءة بعض بيانات CodexBar %@ حتى الآن."
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CodexBar %@: Einige Daten sind noch nicht lesbar."
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -986,6 +1166,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "يجري تثبيت CodexBar بالفعل"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CodexBar wird bereits installiert"
           }
         },
         "es" : {
@@ -1016,6 +1202,12 @@
             "value" : "تطبيق CodexBar مثبّت بالفعل"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CodexBar ist bereits installiert"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1044,6 +1236,12 @@
             "value" : "لم يُرسل CodexBar بيانات أي خدمة"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CodexBar hat keine Anbieter zurückgegeben"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1070,6 +1268,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "تعذّرت قراءة صفحة تنزيل CodexBar. أعد المحاولة لاحقًا"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Downloadseite von CodexBar konnte nicht gelesen werden. Versuche es später erneut."
           }
         },
         "es" : {
@@ -1101,6 +1305,12 @@
             "value" : "آخر بيانات تكلفة: %@"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kostendaten (Stand: %@)"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1127,6 +1337,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "تعذّر تحميل الاستخدام"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nutzung konnte nicht geladen werden"
           }
         },
         "es" : {
@@ -1158,6 +1374,12 @@
             "value" : "تعذّرت قراءة بيانات %@ على جهاز Mac"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ konnte auf deinem Mac nicht gelesen werden"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1186,6 +1408,12 @@
             "value" : "الرصيد"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Credits"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1212,6 +1440,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "التفاصيل"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Details"
           }
         },
         "es" : {
@@ -1243,6 +1477,12 @@
             "value" : "متوقف من إعدادات النظام"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In den Systemeinstellungen deaktiviert"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1270,6 +1510,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "تم"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fertig"
           }
         },
         "es" : {
@@ -1301,6 +1547,12 @@
             "value" : "مفعّل"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aktiviert"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1330,6 +1582,12 @@
             "value" : "تنتهي الصلاحية في %@"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Läuft am %@ ab"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1356,6 +1614,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "استخدام إضافي"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zusätzliche Nutzung"
           }
         },
         "es" : {
@@ -1387,6 +1651,12 @@
             "value" : "تعذّرت المزامنة"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fehlgeschlagen"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1414,6 +1684,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "أعاد GitHub الرمز HTTP %@."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GitHub hat HTTP %@ zurückgegeben."
           }
         },
         "es" : {
@@ -1444,6 +1720,12 @@
             "value" : "تثبيت CodexBar"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CodexBar installieren"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1470,6 +1752,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ثبّت NisabBridge على جهاز Mac، واستخدم حساب iCloud نفسه على الجهازين."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Installiere Nisab Bridge auf deinem Mac. Verwende auf beiden Geräten denselben iCloud-Account."
           }
         },
         "es" : {
@@ -1500,6 +1788,12 @@
             "value" : "أرصدة تجديد الحد"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reset-Credits"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1526,6 +1820,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "أسماء النماذج مخفية"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modellnamen ausgeblendet"
           }
         },
         "es" : {
@@ -1556,6 +1856,12 @@
             "value" : "انقل Nisab Bridge إلى مجلد التطبيقات"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bewege Nisab Bridge in deinen Ordner „Programme“"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1582,6 +1888,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "نقل وإعادة فتح"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bewegen und neu öffnen"
           }
         },
         "es" : {
@@ -1613,6 +1925,12 @@
             "value" : "جارٍ النقل"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wird bewegt"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1639,6 +1957,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "تعذّر على Nisab حفظ CodexBar في مجلد التطبيقات"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nisab konnte CodexBar nicht im Ordner „Programme“ sichern"
           }
         },
         "es" : {
@@ -1669,6 +1993,12 @@
             "value" : "تعذّر على Nisab تثبيت CodexBar. أعد المحاولة."
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nisab konnte CodexBar nicht installieren. Versuche es erneut."
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1695,6 +2025,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "تعذّر نقل Nisab إلى مجلد التطبيقات"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nisab konnte nicht in den Ordner „Programme“ bewegt werden"
           }
         },
         "es" : {
@@ -1725,6 +2061,12 @@
             "value" : "تعذّرت استعادة النسخة الأقدم. أعد المحاولة لتثبيت هذه النسخة."
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nisab konnte die ältere Kopie nicht wiederherstellen. Versuche es erneut, um die neue zu installieren."
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1751,6 +2093,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "لم يتمكن Nisab من قراءة حدود Codex بعد"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nisab konnte deine Codex-Limits noch nicht lesen"
           }
         },
         "es" : {
@@ -1781,6 +2129,12 @@
             "value" : "يقرأ Nisab حدودك من CodexBar، وهو تطبيق مجاني"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nisab liest deine Limits aus CodexBar, einer kostenlosen App"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1807,6 +2161,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "لا توجد بيانات تكلفة"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keine Kostendaten"
           }
         },
         "es" : {
@@ -1868,6 +2228,24 @@
                 "stringUnit" : {
                   "state" : "translated",
                   "value" : "لا يوجد استخدام لنماذج معروفة السعر"
+                }
+              }
+            }
+          }
+        },
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Keine Modellnutzung mit bekanntem Preis an %lld Tag"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Keine Modellnutzung mit bekanntem Preis in den letzten %lld Tagen"
                 }
               }
             }
@@ -1950,6 +2328,12 @@
             "value" : "لا يوجد استخدام لنماذج معروفة السعر منذ %@"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keine Modellnutzung mit bekanntem Preis seit %@"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1976,6 +2360,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "لا يوجد استخدام لنماذج معروفة السعر اليوم"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Heute keine Modellnutzung mit bekanntem Preis"
           }
         },
         "es" : {
@@ -2007,6 +2397,12 @@
             "value" : "لا أسعار معروفة"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kein Preis bekannt"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2036,6 +2432,12 @@
             "value" : "غير موجود"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nicht gefunden"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2062,6 +2464,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "بعملة غير الدولار"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nicht in USD"
           }
         },
         "es" : {
@@ -2093,6 +2501,12 @@
             "value" : "غير مسجّل"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nicht registriert"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2120,6 +2534,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "لا تسجّله نسخ Debug"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In Debug-Builds nicht registriert"
           }
         },
         "es" : {
@@ -2151,6 +2571,12 @@
             "value" : "متوافق"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kompatibel"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2177,6 +2603,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "على جهاز Mac، انقر زر تثبيت CodexBar في NisabBridge."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Klicke auf deinem Mac in Nisab Bridge auf „CodexBar installieren“."
           }
         },
         "es" : {
@@ -2207,6 +2639,12 @@
             "value" : "افتح Codex على جهاز Mac هذا وسجّل الدخول"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Öffne Codex auf diesem Mac und melde dich an"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2233,6 +2671,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "افتح Codex على جهاز Mac وسجّل الدخول."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Öffne Codex auf deinem Mac und melde dich an."
           }
         },
         "es" : {
@@ -2263,6 +2707,12 @@
             "value" : "فتح إعدادات النظام"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Systemeinstellungen öffnen"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2289,6 +2739,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "افتح نسخة CodexBar الموجودة على جهاز Mac هذا، ثم أعد التحقق"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Öffne die auf diesem Mac vorhandene Kopie von CodexBar und klicke dann auf „Erneut überprüfen“"
           }
         },
         "es" : {
@@ -2320,6 +2776,12 @@
             "value" : "قائمة غير كاملة"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unvollständig"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2347,6 +2809,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "تم الإرسال إلى iCloud"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "An iCloud gesendet"
           }
         },
         "es" : {
@@ -2378,6 +2846,12 @@
             "value" : "تنتهي صلاحية رصيد تجديد الحد يوم %@."
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ablauf des Reset-Credits: %@."
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2405,6 +2879,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "يتجدد في %@"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reset am %@"
           }
         },
         "es" : {
@@ -2435,6 +2915,12 @@
             "value" : "إعداد Nisab Bridge"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nisab Bridge einrichten"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2461,6 +2947,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "اكتمل الإعداد"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einrichtung abgeschlossen"
           }
         },
         "es" : {
@@ -2492,6 +2984,12 @@
             "value" : "سجّل الدخول إلى %@ على جهاز Mac"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Melde dich auf deinem Mac bei %@ an"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2518,6 +3016,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "سجّل الدخول إلى iCloud على جهاز Mac هذا، بالحساب نفسه المستخدم على iPhone"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Melde dich auf diesem Mac mit demselben Account wie auf deinem iPhone bei iCloud an"
           }
         },
         "es" : {
@@ -2549,6 +3053,12 @@
             "value" : "منذ %@"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seit %@"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2576,6 +3086,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "تم التخطي، فالمزامنة السابقة لم تنتهِ بعد"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Übersprungen, vorherige Synchronisierung läuft noch"
           }
         },
         "es" : {
@@ -2607,6 +3123,12 @@
             "value" : "جارٍ البدء"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wird gestartet"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2634,6 +3156,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "تعذّرت المزامنة"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Synchronisierung fehlgeschlagen"
           }
         },
         "es" : {
@@ -2665,6 +3193,12 @@
             "value" : "جارٍ المزامنة"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wird synchronisiert"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2692,6 +3226,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "جارٍ المزامنة…"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wird synchronisiert …"
           }
         },
         "es" : {
@@ -2722,6 +3262,12 @@
             "value" : "تجاوز رد GitHub حجم 2 MB."
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Antwort von GitHub war größer als 2 MB."
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2748,6 +3294,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "تعذّرت قراءة بيانات التكلفة الواردة من جهاز Mac."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Kostendaten von deinem Mac konnten nicht gelesen werden."
           }
         },
         "es" : {
@@ -2779,6 +3331,12 @@
             "value" : "البيانات الواردة من جهاز Mac ينقصها %@."
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In den Daten von deinem Mac fehlt %@."
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2805,6 +3363,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "تعذّر التحقق من سلامة الملف الذي نُزّل، لذلك لم يُثبَّت أي شيء"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Download konnte nicht verifiziert werden, daher wurde nichts installiert"
           }
         },
         "es" : {
@@ -2835,6 +3399,12 @@
             "value" : "تعذّرت قراءة الإصدار المثبّت."
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die installierte Version konnte nicht gelesen werden."
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2863,6 +3433,12 @@
             "value" : "رابط صفحة الإصدار ليس رابط GitHub صالحًا."
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Release-Seite ist keine gültige GitHub-URL."
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2889,6 +3465,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "هذه الأوقات حسب %@. إذا غيّرتها، فستصبح حسب منطقتك الزمنية الحالية."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zeitzone dieser Uhrzeiten: %@. Wenn du die Uhrzeiten änderst, gilt deine aktuelle Zeitzone."
           }
         },
         "es" : {
@@ -2956,6 +3538,12 @@
             }
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Top %lld nach Kosten"
+          }
+        },
         "es" : {
           "variations" : {
             "plural" : {
@@ -3002,6 +3590,12 @@
             "value" : "إعادة المحاولة"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erneut versuchen"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3031,6 +3625,12 @@
             "value" : "غير متاح"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nicht verfügbar"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3057,6 +3657,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "غير معروف"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unbekannt"
           }
         },
         "es" : {
@@ -3088,6 +3694,12 @@
             "value" : "البيانات محدّثة"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auf dem neuesten Stand"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3114,6 +3726,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "حدّث Nisab على هذا الجهاز لقراءة البيانات من جهاز Mac."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aktualisiere Nisab auf diesem Gerät, um die Daten von deinem Mac zu lesen."
           }
         },
         "es" : {
@@ -3145,6 +3763,12 @@
             "value" : "في الانتظار"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wartet"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3171,6 +3795,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "جهاز Mac متصل. ننتظر CodexBar."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dein Mac ist verbunden. Warten auf CodexBar."
           }
         },
         "es" : {
@@ -3201,6 +3831,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "استخدامك أسرع من المعدل بـ %@"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nutzung %@ über dem Solltempo"
           }
         },
         "en" : {
@@ -3239,6 +3875,12 @@
             "value" : "استخدامك أسرع من المعدل بـ %1$@، وينفد الحد بعد %2$@"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nutzung %1$@ über dem Solltempo. Limit wird in %2$@ erreicht."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "new",
@@ -3273,6 +3915,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "تجدد الحد، وهو متاح لمدة %@"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Limit zurückgesetzt. Für %@ verfügbar."
           }
         },
         "en" : {
@@ -3341,6 +3989,24 @@
                 "stringUnit" : {
                   "state" : "translated",
                   "value" : "تجدد الحد، وهو متاح لمدة أقل من ساعة"
+                }
+              }
+            }
+          }
+        },
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Limit zurückgesetzt. Für %lld Stunde verfügbar."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Limit zurückgesetzt. Für %lld Stunden verfügbar."
                 }
               }
             }
@@ -3442,6 +4108,12 @@
             "value" : "تجدد الحد، وبدأت فترة جديدة"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Limit zurückgesetzt. Ein neues Zeitfenster ist verfügbar."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "new",
@@ -3476,6 +4148,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ينفد الحد قبل %@ من موعد التجدد"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Limit wird %@ vor dem Reset erreicht"
           }
         },
         "en" : {
@@ -3514,6 +4192,12 @@
             "value" : "حد %1$@: %2$@"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@: Limit „%2$@“"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "new",
@@ -3548,6 +4232,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "حد جلسة %@"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@: Sitzungslimit"
           }
         },
         "en" : {
@@ -3586,6 +4276,12 @@
             "value" : "الحد الإجمالي لخدمة %@"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@: Gesamtlimit"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "new",
@@ -3620,6 +4316,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "حد %@ الأسبوعي"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@: Wochenlimit"
           }
         },
         "en" : {
@@ -3658,6 +4360,12 @@
             "value" : "استُخدم %1$@، ويتجدد الحد بعد %2$@"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ genutzt. Reset in %2$@"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "new",
@@ -3694,6 +4402,12 @@
             "value" : "استُخدم %@، والحد يتجدد الآن"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ genutzt. Limit wird zurückgesetzt …"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "new",
@@ -3728,6 +4442,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "نفد الحد، ويتجدد بعد %@"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Limit erreicht. Reset in %@"
           }
         },
         "en" : {
@@ -3802,6 +4522,12 @@
             }
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld Tg."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "new",
@@ -3872,6 +4598,12 @@
                 }
               }
             }
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld Std."
           }
         },
         "en" : {
@@ -3946,6 +4678,12 @@
             }
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld Min."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "new",
@@ -3980,6 +4718,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$@ و%2$@"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ %2$@"
           }
         },
         "en" : {
@@ -4018,6 +4762,12 @@
             "value" : "%lldي"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lldT"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "new",
@@ -4052,6 +4802,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lldس"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lldh"
           }
         },
         "en" : {
@@ -4090,6 +4846,12 @@
             "value" : "%lldد"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lldm"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "new",
@@ -4121,6 +4883,12 @@
       "extractionState" : "extracted_with_value",
       "localizations" : {
         "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ %2$@"
+          }
+        },
+        "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$@ %2$@"
@@ -4162,6 +4930,12 @@
             "value" : "تطبيق CodexBar غير مثبّت على جهاز Mac"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CodexBar ist auf deinem Mac nicht installiert"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "new",
@@ -4196,6 +4970,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "استغرق CodexBar وقتًا طويلًا للرد"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CodexBar hat zu lange nicht geantwortet"
           }
         },
         "en" : {
@@ -4234,6 +5014,12 @@
             "value" : "حدث خطأ ما على جهاز Mac"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auf deinem Mac ist ein Problem aufgetreten"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "new",
@@ -4268,6 +5054,12 @@
             "value" : "تعذّر التحقق من iCloud. تأكد من اتصالك بالإنترنت"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iCloud konnte nicht überprüft werden. Überprüfe deine Internetverbindung."
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4295,6 +5087,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "يكفي حتى التجدد"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "reicht bis zum Reset"
           }
         },
         "es" : {
@@ -4326,6 +5124,12 @@
             "value" : "تنتهي صلاحية أقرب رصيد بعد %@"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "der nächste läuft in %@ ab"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4353,6 +5157,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "تنتهي صلاحية أقرب رصيد خلال أقل من دقيقة"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "der nächste läuft in weniger als einer Minute ab"
           }
         },
         "es" : {
@@ -4384,6 +5194,12 @@
             "value" : "الآن"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "jetzt"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4411,6 +5227,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ضمن المعدل"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "im Solltempo"
           }
         },
         "es" : {
@@ -4441,6 +5263,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "أسرع من المعدل بـ %@"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ über dem Solltempo"
           }
         },
         "en" : {
@@ -4477,6 +5305,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "أبطأ من المعدل بـ %@"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ unter dem Solltempo"
           }
         },
         "en" : {
@@ -4545,6 +5379,24 @@
                 "stringUnit" : {
                   "state" : "translated",
                   "value" : "أقل من يوم"
+                }
+              }
+            }
+          }
+        },
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Tag"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Tage"
                 }
               }
             }
@@ -4646,6 +5498,12 @@
             "value" : "اليوم"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Heute"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "new",
@@ -4681,6 +5539,12 @@
             "value" : "يتجدد بعد %@"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reset in %@"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4707,6 +5571,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "يتجدد الآن…"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "wird zurückgesetzt …"
           }
         },
         "es" : {
@@ -4736,6 +5606,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ينفد بعد %@"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Limit wird in %@ erreicht"
           }
         },
         "es" : {
@@ -4799,6 +5675,24 @@
                 "stringUnit" : {
                   "state" : "translated",
                   "value" : "أقل من يوم"
+                }
+              }
+            }
+          }
+        },
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Tag"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Tage"
                 }
               }
             }
@@ -4888,6 +5782,12 @@
             "value" : "اليوم"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Heute"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "new",
@@ -4923,6 +5823,12 @@
             "value" : "انتهت صلاحية أقرب رصيد"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "der nächste ist bereits abgelaufen"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4950,6 +5856,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "حُدّث من الإصدار %1$@ · %2$@"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "aktualisiert von Version %1$@ · %2$@"
           }
         },
         "en" : {
@@ -4988,6 +5900,12 @@
             "value" : "الجلسة"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sitzung"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "new",
@@ -5024,6 +5942,12 @@
             "value" : "الإجمالي"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gesamt"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "new",
@@ -5058,6 +5982,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "الأسبوع"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Woche"
           }
         },
         "en" : {

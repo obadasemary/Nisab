@@ -163,7 +163,7 @@ struct TranslatedTextTests {
     static let compactGroup = "The same in a small widget"
 
     @Test func findsTheLanguagesOfTheCatalog() {
-        #expect(Set(TranslatedLanguage.codes).isSuperset(of: ["ar", "es", "fr", "tr"]))
+        #expect(Set(TranslatedLanguage.codes).isSuperset(of: ["ar", "es", "fr", "tr", "de"]))
     }
 
     @Test(arguments: TranslatedLanguage.codes)
@@ -182,6 +182,7 @@ struct TranslatedTextTests {
         ("es", 0, "0 días"), ("es", 1, "1 día"), ("es", 2, "2 días"), ("es", 100, "100 días"),
         ("fr", 0, "0 jour"), ("fr", 1, "1 jour"), ("fr", 2, "2 jours"), ("fr", 100, "100 jours"),
         ("tr", 0, "0 gün"), ("tr", 1, "1 gün"), ("tr", 2, "2 gün"), ("tr", 100, "100 gün"),
+        ("de", 0, "0 Tage"), ("de", 1, "1 Tag"), ("de", 2, "2 Tage"), ("de", 100, "100 Tage"),
     ])
     func countsUseTheFormsOfTheLanguage(_ code: String, _ days: Int, _ text: String) {
         #expect(ShareRange.days(days).text(locale: TranslatedLanguage.locale(code)) == text)
@@ -195,6 +196,7 @@ struct TranslatedTextTests {
     @Test(arguments: [
         ("es", "es_ES"), ("es", "es_MX"), ("es", "es_US"), ("fr", "fr_FR"), ("fr", "fr_CA"), ("fr", "fr_CH"),
         ("tr", "tr_TR"), ("tr", "tr_CY"), ("tr", "en_US"),
+        ("de", "de_DE"), ("de", "de_AT"), ("de", "de_CH"),
     ])
     func moneyAndPercentagesAreTheSameInEveryRegion(_ language: String, _ identifier: String) {
         let locale = DisplayLocale.make(language: language, base: Locale(identifier: identifier))
@@ -215,6 +217,17 @@ struct TranslatedTextTests {
         #expect(PaceTextBuilder.text(for: pace, now: .now, locale: locale)?.headline == "Temponun %7 üzerinde")
         #expect(CostFormatter.share(0.8234, locale: locale) == "%82")
         #expect(DisplayText.percent("62,5", locale: locale) == "%62,5")
+    }
+
+    @Test func germanTextsReadAsSentences() {
+        let locale = TranslatedLanguage.locale("de")
+        let session = AlertMessage(provider: "codex", windowName: "session", fact: .used(percent: 80, resetsIn: .hours(1, minutes: 20)))
+        let weekly = AlertMessage(provider: "codex", windowName: "weekly", fact: .aheadOfPace(percent: 7, runsOutIn: .days(2, hours: 3)))
+        #expect(session.title(locale: locale) == "Codex: Sitzungslimit")
+        #expect(session.body(locale: locale) == "80% genutzt. Reset in 1\u{A0}Std.\u{A0}20\u{A0}Min.")
+        #expect(weekly.title(locale: locale) == "Codex: Wochenlimit")
+        #expect(weekly.body(locale: locale) == "Nutzung 7% über dem Solltempo. Limit wird in 2\u{A0}Tg.\u{A0}3\u{A0}Std. erreicht.")
+        #expect(ShareRange.since(dayKey: "2026-11-03").text(locale: locale) == "Seit 3. Nov.")
     }
 
     @Test(.enabled(if: ProcessInfo.processInfo.environment["NISAB_SENTENCES_DIR"] != nil), arguments: TranslatedLanguage.codes)

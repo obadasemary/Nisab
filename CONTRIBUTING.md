@@ -24,7 +24,7 @@ Text the Mac helper sends to iCloud must be the same English on every Mac. GitHu
 
 Visible text lives in string catalogs (`.xcstrings`). After you change it, run `Scripts/sync_strings.sh`. Then commit the catalogs with your change.
 
-New text also needs every language Nisab has, today Arabic, Spanish, French and Turkish. Write it in the catalog and mark it `needs_review`. Counts need all the plural forms of the language: six in Arabic, three in Spanish and in French, two in Turkish. Then check it:
+New text also needs every language Nisab has, today Arabic, Spanish, French, Turkish and German. Write it in the catalog and mark it `needs_review`. Counts need all the plural forms of the language: six in Arabic, three in Spanish and in French, two in Turkish and in German. Then check it:
 
 ```sh
 python3 Scripts/translations.py check --allow-unreviewed
@@ -66,10 +66,10 @@ This only checks that it compiles. To run the helper, sign it with your own team
 
 ## Adding a language
 
-Open an issue first. These steps use German, `de`:
+Open an issue first. These steps use Brazilian Portuguese, `pt-BR`. Nisab saves only the language code, without the script or region, so a language that needs them, such as Brazilian Portuguese or Simplified Chinese, first needs a change in `SavedLanguage`.
 
 1. Add the language to `LANGUAGES` in `Scripts/translations.py`, with its plural forms from [CLDR](https://www.unicode.org/cldr/charts/latest/supplemental/language_plural_rules.html) and a number that uses each form.
-2. Add `de` to `knownRegions` in `Nisab.xcodeproj/project.pbxproj` and to `CFBundleLocalizations` in `NisabNotificationService/Info.plist`. Without the second one, alerts stay in English.
+2. Add `pt-BR` to `knownRegions` in `Nisab.xcodeproj/project.pbxproj` and to `CFBundleLocalizations` in `NisabNotificationService/Info.plist`. Without the second one, alerts stay in English.
 3. Translate the six catalogs and mark the text `needs_review`. `python3 Scripts/translations.py check --allow-unreviewed` lists what is missing. Use Apple's own words for system screens, such as Full Disk Access. Provider, model, plan and product names stay as they are.
 4. Run the package tests and the app tests. They cover every language in the catalogs without a new test: alerts, counts, dates, percentages, the round widget and the English text sent to iCloud.
 5. Look at every tab, the setup, the widgets and the share image in the new language, on an iPhone and an iPad, also at the largest text size. The widget and share image tests write pictures of every size:
@@ -77,14 +77,12 @@ Open an issue first. These steps use German, `de`:
    ```sh
    TEST_RUNNER_NISAB_WIDGET_SAMPLE_DIR=/tmp/widgets TEST_RUNNER_NISAB_SHARE_SAMPLE_DIR=/tmp/share \
      xcodebuild test -project Nisab.xcodeproj -scheme Nisab \
-     -destination 'platform=iOS Simulator,name=iPhone 17 Pro' -testLanguage de -testRegion DE \
+     -destination 'platform=iOS Simulator,name=iPhone 17 Pro' -testLanguage pt-BR -testRegion BR \
      '-only-testing:NisabTests/WidgetImageTests/writesSamplesWhenAsked()' \
      '-only-testing:NisabTests/ShareImageTests/writesSampleWhenAsked()' \
      CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY=- DEVELOPMENT_TEAM=
    ```
 6. Add the language to the README and the changelog.
-
-Nisab saves only the language code, without the script or region. A language that needs them, such as Brazilian Portuguese or Simplified Chinese, needs a change in `SavedLanguage` first.
 
 ## Running the apps with your own team
 

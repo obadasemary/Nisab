@@ -9,6 +9,12 @@
             "value" : "قبل %@ من موعد التجدد"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ vor dem Reset"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -36,6 +42,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$@ من %2$@"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ von %2$@"
           }
         },
         "en" : {
@@ -73,6 +85,12 @@
             "value" : "تجاوز الميزانية بـ %@"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ über dem Budget"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -100,6 +118,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "استُخدم %@ توكن"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ Tokens"
           }
         },
         "es" : {
@@ -131,6 +155,12 @@
             "value" : "استُخدم %@"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ genutzt"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -158,6 +188,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "استُخدم %1$@، %2$@"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ genutzt, %2$@"
           }
         },
         "en" : {
@@ -195,6 +231,12 @@
             "value" : "%1$@، وأعلى استخدام في يوم واحد %2$@ توكن"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@, aktivster Tag: %2$@ Tokens"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "new",
@@ -228,6 +270,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$@: استُخدم %2$@، والمتوقع %3$@"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@: %2$@ genutzt, %3$@ erwartet"
           }
         },
         "en" : {
@@ -296,6 +344,24 @@
                 "stringUnit" : {
                   "state" : "translated",
                   "value" : "لا اشتراكات متصلة"
+                }
+              }
+            }
+          }
+        },
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld VERBUNDEN"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld VERBUNDEN"
                 }
               }
             }
@@ -414,6 +480,24 @@
             }
           }
         },
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld aktiver Tag"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld aktive Tage"
+                }
+              }
+            }
+          }
+        },
         "es" : {
           "variations" : {
             "plural" : {
@@ -526,6 +610,24 @@
             }
           }
         },
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Punkt über dem Solltempo"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Punkte über dem Solltempo"
+                }
+              }
+            }
+          }
+        },
         "es" : {
           "variations" : {
             "plural" : {
@@ -633,6 +735,24 @@
                 "stringUnit" : {
                   "state" : "translated",
                   "value" : "احتُسبت كل الخدمات"
+                }
+              }
+            }
+          }
+        },
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Anbieter mit anderer Währung ausgelassen"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Anbieter mit anderer Währung ausgelassen"
                 }
               }
             }
@@ -769,6 +889,24 @@
             }
           }
         },
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "+%lld weiteres"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "+%lld weitere"
+                }
+              }
+            }
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -828,6 +966,12 @@
             "value" : "التكلفة في آخر 30 يومًا"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kosten in 30 Tagen"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -855,6 +999,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "التوكن في آخر 30 يومًا"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tokens in 30 Tagen"
           }
         },
         "es" : {
@@ -885,6 +1035,12 @@
             "value" : "أرقام إجمالية فقط · بلا بيانات عن الحساب"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "NUR SUMMEN · KEINE ACCOUNTDATEN"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -913,6 +1069,12 @@
             "value" : "ملخص استخدام الذكاء الاصطناعي"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "KI-NUTZUNG"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -938,6 +1100,12 @@
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@"
+          }
+        },
+        "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@"
@@ -980,6 +1148,12 @@
             "value" : "%@"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1015,6 +1189,12 @@
             "value" : "حول"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Über Nisab"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1041,6 +1221,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "الحساب"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Account"
           }
         },
         "es" : {
@@ -1071,6 +1257,12 @@
             "value" : "الأيام النشطة"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aktive Tage"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1097,6 +1289,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "إضافة إلى التقويم"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zu Kalender hinzufügen"
           }
         },
         "es" : {
@@ -1127,6 +1325,12 @@
             "value" : "التنبيهات"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hinweise"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1153,6 +1357,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "لا تصل التنبيهات إلى هذا الجهاز حتى الآن"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hinweise erreichen dieses Gerät noch nicht"
           }
         },
         "es" : {
@@ -1183,6 +1393,12 @@
             "value" : "تنتظر التنبيهات حتى تنتهي ساعات الهدوء. أما تنبيه تجدد الجلسة، فلا يُرسل إذا حلّ موعده خلالها."
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hinweise warten bis zum Ende der Ruhezeit. Ein Hinweis zum Sitzungsreset, der in die Ruhezeit fallen würde, wird nicht gesendet."
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1209,6 +1425,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "التفاصيل حسب النموذج أو اليوم"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aufschlüsselung"
           }
         },
         "es" : {
@@ -1240,6 +1462,12 @@
             "value" : "قراءة الذاكرة المؤقتة"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cache gelesen"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1267,6 +1495,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "كتابة الذاكرة المؤقتة"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cache geschrieben"
           }
         },
         "es" : {
@@ -1297,6 +1531,12 @@
             "value" : "إلغاء"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abbrechen"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1323,6 +1563,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "لم تُحفظ التغييرات بعد"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Änderungen noch nicht gesichert"
           }
         },
         "es" : {
@@ -1353,6 +1599,12 @@
             "value" : "تأكد من اتصال هذا الجهاز بالإنترنت ومن تسجيل الدخول إلى iCloud."
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Überprüfe, ob dieses Gerät mit dem Internet verbunden und bei iCloud angemeldet ist."
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1379,6 +1631,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "جارٍ التحقق…"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wird überprüft …"
           }
         },
         "es" : {
@@ -1409,6 +1667,12 @@
             "value" : "اختر تنبيهًا لعرض تفاصيل الخدمة."
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wähle einen Hinweis aus, um den Anbieter zu sehen."
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1435,6 +1699,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "مسح البيانات المؤقتة"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lokalen Cache leeren"
           }
         },
         "es" : {
@@ -1468,6 +1738,12 @@
             "value" : "تجهيز CodexBar"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CodexBar bereit"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1494,6 +1770,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "التوافق"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kompatibilität"
           }
         },
         "es" : {
@@ -1524,6 +1806,12 @@
             "value" : "اربط جهاز Mac"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verbinde deinen Mac"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1550,6 +1838,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "الحاوية"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Container"
           }
         },
         "es" : {
@@ -1580,6 +1874,12 @@
             "value" : "التكلفة"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kosten"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1606,6 +1906,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "تعذّر تحديد الحالة"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nicht ermittelbar"
           }
         },
         "es" : {
@@ -1636,6 +1942,12 @@
             "value" : "تعذّر تحميل البيانات التجريبية"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beispieldaten konnten nicht geladen werden"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1662,6 +1974,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "لإنشاء تذكير قبل انتهاء صلاحية رصيد تجديد الحد"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erstellt eine Erinnerung, bevor dieser Reset-Credit abläuft"
           }
         },
         "es" : {
@@ -1692,6 +2010,12 @@
             "value" : "الرصيد"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Credits"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1718,6 +2042,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "الفترة الحالية"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aktuelles Zeitfenster"
           }
         },
         "es" : {
@@ -1747,6 +2077,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "البيانات حتى %@"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DATEN BIS %@"
           }
         },
         "es" : {
@@ -1808,6 +2144,24 @@
                 "stringUnit" : {
                   "state" : "translated",
                   "value" : "التكلفة اليومية، والإجمالي %2$@"
+                }
+              }
+            }
+          }
+        },
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Tägliche Kosten für %1$lld Tag, insgesamt %2$@"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Tägliche Kosten der letzten %1$lld Tage, insgesamt %2$@"
                 }
               }
             }
@@ -1895,6 +2249,12 @@
             "value" : "التوكن اليومي"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tokens pro Tag"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1922,6 +2282,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "الاستخدام اليومي، %1$@، والإجمالي %2$@"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tägliche Nutzung, %1$@, insgesamt %2$@"
           }
         },
         "en" : {
@@ -1958,6 +2324,12 @@
             "value" : "البيانات"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Daten"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1984,6 +2356,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "اليوم"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tag"
           }
         },
         "es" : {
@@ -2014,6 +2392,12 @@
             "value" : "حذف"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Löschen"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2040,6 +2424,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "هل تريد حذف كل بيانات Nisab من iCloud؟"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alle Nisab-Daten aus iCloud löschen?"
           }
         },
         "es" : {
@@ -2070,6 +2460,12 @@
             "value" : "حذف البيانات من iCloud"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Daten aus iCloud löschen"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2096,6 +2492,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "جارٍ الحذف… اترك Nisab مفتوحًا حتى ينتهي."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wird gelöscht … Lass Nisab geöffnet, bis der Vorgang abgeschlossen ist."
           }
         },
         "es" : {
@@ -2126,6 +2528,12 @@
             "value" : "التفاصيل"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Details"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2152,6 +2560,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "تم"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fertig"
           }
         },
         "es" : {
@@ -2183,6 +2597,12 @@
             "value" : "التكلفة التقديرية · %@"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GESCHÄTZTE KOSTEN · %@"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2209,6 +2629,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "تقدير حسب أسعار API"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geschätzt nach API-Preisen"
           }
         },
         "es" : {
@@ -2240,6 +2666,12 @@
             "value" : "خروج"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verlassen"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2266,6 +2698,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "الخروج من البيانات التجريبية"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beispieldaten verlassen"
           }
         },
         "es" : {
@@ -2296,6 +2734,12 @@
             "value" : "تملأ التطبيق بأرقام غير حقيقية لتتعرّف عليه. لا يُحفظ أي شيء."
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Füllt die App mit erfundenen Zahlen, damit du dich umsehen kannst. Es wird nichts gesichert."
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2324,6 +2768,12 @@
             "value" : "أنهِ Nisab Bridge أولًا على كل جهاز Mac، واحذف Nisab من أجهزة iPhone وiPad الأخرى. وحتى تفعل ذلك، ستحتفظ هذه الأجهزة بنسخها وقد ترفع البيانات من جديد."
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beende zuerst Nisab Bridge auf allen deinen Macs und lösche Nisab von deinen anderen iPhones und iPads. Bis dahin behalten diese Geräte ihre Kopien und können erneut Daten hochladen."
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2350,6 +2800,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "أول قراءة"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erste Daten"
           }
         },
         "es" : {
@@ -2381,6 +2837,12 @@
             "value" : "من"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Von"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2407,6 +2869,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "إصدار Nisab Bridge"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Version von Nisab Bridge"
           }
         },
         "es" : {
@@ -2437,6 +2905,12 @@
             "value" : "السجل"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verlauf"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2463,6 +2937,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "الفترة الزمنية"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zeitraum des Verlaufs"
           }
         },
         "es" : {
@@ -2494,6 +2974,12 @@
             "value" : "تبدأ البيانات من %@"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verlauf ab %@"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2523,6 +3009,12 @@
             "value" : "المدخلات"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eingabe"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2549,6 +3041,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "آخر 30 يومًا"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Letzte 30 Tage"
           }
         },
         "es" : {
@@ -2580,6 +3078,12 @@
             "value" : "آخر بيانات من جهاز Mac الساعة %@"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Letzte Daten von deinem Mac: %@"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2607,6 +3111,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "آخر بيانات من جهاز Mac في %1$@ الساعة %2$@"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Letzte Daten von deinem Mac: %1$@ um %2$@"
           }
         },
         "en" : {
@@ -2643,6 +3153,12 @@
             "value" : "آخر خطأ"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Letzter Fehler"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2671,6 +3187,12 @@
             "value" : "آخر جلب للبيانات"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Letzter Abruf"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2697,6 +3219,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "آخر ظهور"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zuletzt gesehen"
           }
         },
         "es" : {
@@ -2728,6 +3256,12 @@
             "value" : "آخر تحديث الساعة %@"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zuletzt aktualisiert: %@"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2755,6 +3289,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "آخر تحديث في %1$@ الساعة %2$@"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zuletzt aktualisiert: %1$@ um %2$@"
           }
         },
         "en" : {
@@ -2792,6 +3332,12 @@
             "value" : "أقل"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Weniger"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2820,6 +3366,12 @@
             "value" : "الحدود"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Limits"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2846,6 +3398,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "جارٍ تحميل إعدادات التنبيهات من iCloud…"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deine Schwellenwerte werden aus iCloud geladen …"
           }
         },
         "es" : {
@@ -2879,6 +3437,12 @@
             "value" : "العثور على جهاز Mac"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mac gefunden"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2906,6 +3470,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "النموذج"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modell"
           }
         },
         "es" : {
@@ -2936,6 +3506,12 @@
             "value" : "الميزانية الشهرية"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Monatsbudget"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2963,6 +3539,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "الميزانية الشهرية، %1$@، %2$@"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Monatsbudget, %1$@, %2$@"
           }
         },
         "en" : {
@@ -3000,6 +3582,12 @@
             "value" : "أكثر"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mehr"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3027,6 +3615,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "الاسم"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Name"
           }
         },
         "es" : {
@@ -3058,6 +3652,12 @@
             "value" : "لم يظهر بعد"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nie"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3084,6 +3684,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "تطبيق Nisab مستقل، ولا يتبع OpenAI أو Anthropic أو Cursor."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nisab steht in keiner Verbindung zu OpenAI, Anthropic oder Cursor."
           }
         },
         "es" : {
@@ -3114,6 +3720,12 @@
             "value" : "يعرض Nisab حدود استخدام الذكاء الاصطناعي من جهاز Mac."
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nisab zeigt die KI-Nutzungslimits von deinem Mac."
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3140,6 +3752,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "لا توجد تنبيهات بعد"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noch keine Hinweise"
           }
         },
         "es" : {
@@ -3171,6 +3789,12 @@
             "value" : "لا توجد بيانات تكلفة بالدولار. %@."
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keine Kostendaten in USD. %@."
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3197,6 +3821,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "لا توجد بيانات تكلفة بعد. يرسلها جهاز Mac كل ساعة."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noch keine Kostendaten. Dein Mac sendet sie stündlich."
           }
         },
         "es" : {
@@ -3227,6 +3857,12 @@
             "value" : "لا توجد تكلفة لهذا اليوم بعد"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Heute noch keine Kosten"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3255,6 +3891,12 @@
             "value" : "لا توجد بيانات عن %@ بعد"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noch keine Daten für %@"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3281,6 +3923,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "لا توجد حدود بعد"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noch keine Limits"
           }
         },
         "es" : {
@@ -3312,6 +3960,12 @@
             "value" : "لا يوجد"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keiner"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3341,6 +3995,12 @@
             "value" : "لم يُطلب الإذن بعد"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noch nicht abgefragt"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3367,6 +4027,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "لم يُسجَّل الدخول"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nicht angemeldet"
           }
         },
         "es" : {
@@ -3398,6 +4064,12 @@
             "value" : "ليس بعد"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noch keiner"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3424,6 +4096,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "لم يُحذف أي شيء. تأكد من اتصالك بالإنترنت ومن تسجيل الدخول إلى iCloud، ثم حاول مرة أخرى."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Es wurde nichts gelöscht. Überprüfe deine Internetverbindung und ob du bei iCloud angemeldet bist, und versuche es dann erneut."
           }
         },
         "es" : {
@@ -3454,6 +4132,12 @@
             "value" : "الإشعارات"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mitteilungen"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3482,6 +4166,12 @@
             "value" : "الإشعارات متوقفة"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mitteilungen sind deaktiviert"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3508,6 +4198,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "حسنًا"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OK"
           }
         },
         "es" : {
@@ -3539,6 +4235,12 @@
             "value" : "متوقفة"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aus"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3566,6 +4268,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "مفعّلة"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein"
           }
         },
         "es" : {
@@ -3596,6 +4304,12 @@
             "value" : "فتح الإعدادات"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einstellungen öffnen"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3622,6 +4336,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "فتح إعدادات الإشعارات"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mitteilungseinstellungen öffnen"
           }
         },
         "es" : {
@@ -3653,6 +4373,12 @@
             "value" : "المخرجات"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ausgabe"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3682,6 +4408,12 @@
             "value" : "المعدل"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tempo"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3708,6 +4440,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "تجاوز المعدل"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Über dem Solltempo"
           }
         },
         "es" : {
@@ -3739,6 +4477,12 @@
             "value" : "يتجدد الاشتراك في %@"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abo verlängert sich am %@"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3765,6 +4509,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "سياسة الخصوصية"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Datenschutzerklärung"
           }
         },
         "es" : {
@@ -3795,6 +4545,12 @@
             "value" : "الخدمة"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anbieter"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3821,6 +4577,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "الخدمات"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anbieter"
           }
         },
         "es" : {
@@ -3851,6 +4613,12 @@
             "value" : "بعد مزامنة جهاز Mac، افتح «الحدود» واسحب الشاشة إلى الأسفل للتحديث."
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ziehe im Tab „Limits“ zum Aktualisieren nach unten, sobald dein Mac synchronisiert hat."
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3877,6 +4645,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ساعات الهدوء"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ruhezeit"
           }
         },
         "es" : {
@@ -3908,6 +4682,12 @@
             "value" : "الاستدلال"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reasoning"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3934,6 +4714,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "الفترات الأخيرة (تقديري)"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Letzte Zeitfenster (gesch.)"
           }
         },
         "es" : {
@@ -3965,6 +4751,12 @@
             "value" : "مقيّد"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eingeschränkt"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3991,6 +4783,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ينفد قبل التجدد"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Limit vor dem Reset erreicht"
           }
         },
         "es" : {
@@ -4022,6 +4820,12 @@
             "value" : "الاشتراكات"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ABOS"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4048,6 +4852,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "مثل أمس"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wie gestern"
           }
         },
         "es" : {
@@ -4078,6 +4888,12 @@
             "value" : "بيانات تجريبية"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beispieldaten"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4104,6 +4920,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "اليوم المحدد"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ausgewählter Tag"
           }
         },
         "es" : {
@@ -4134,6 +4956,12 @@
             "value" : "إرسال إلى جهاز Mac"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "An deinen Mac senden"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4160,6 +4988,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "السلسلة"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reihe"
           }
         },
         "es" : {
@@ -4190,6 +5024,12 @@
             "value" : "تنبيه تجدد الجلسة"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hinweis zum Sitzungsreset"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4216,6 +5056,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "الإعدادات"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einstellungen"
           }
         },
         "es" : {
@@ -4246,6 +5092,12 @@
             "value" : "مشاركة"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Teilen"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4272,6 +5124,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "عرض الكل"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alle anzeigen"
           }
         },
         "es" : {
@@ -4302,6 +5160,12 @@
             "value" : "سجّل الدخول إلى iCloud من الإعدادات لمزامنة بيانات جهاز Mac"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Melde dich in den Einstellungen bei iCloud an, um Daten von deinem Mac zu synchronisieren"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4328,6 +5192,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "تم تسجيل الدخول"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Angemeldet"
           }
         },
         "es" : {
@@ -4358,6 +5228,12 @@
             "value" : "ما زالت بعض البيانات في iCloud. أنهِ Nisab Bridge على كل جهاز Mac، واحذف Nisab من أجهزتك الأخرى، ثم حاول مرة أخرى."
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Es sind noch Daten in iCloud. Beende Nisab Bridge auf allen deinen Macs, lösche Nisab von deinen anderen Geräten und versuche es dann erneut."
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4384,6 +5260,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "بعض الأرقام الإجمالية غير مكتملة"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einige Summen sind unvollständig"
           }
         },
         "es" : {
@@ -4414,6 +5296,12 @@
             "value" : "بعض الاستخدام غير معروف السعر"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Für einen Teil der Nutzung fehlt der Preis"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4440,6 +5328,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "الحالة"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Status"
           }
         },
         "es" : {
@@ -4470,6 +5364,12 @@
             "value" : "تُحفظ على هذا الجهاز فقط."
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wird nur auf diesem Gerät gespeichert."
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4496,6 +5396,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "الدعم"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Support"
           }
         },
         "es" : {
@@ -4527,6 +5433,12 @@
             "value" : "أبرز النماذج"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TOP-MODELLE"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4554,6 +5466,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "التوكن المستخدم · %@"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ERFASSTE TOKENS · %@"
           }
         },
         "es" : {
@@ -4584,6 +5502,12 @@
             "value" : "غير متاح مؤقتًا"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vorübergehend nicht verfügbar"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4610,6 +5534,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "لم يكتمل الحذف. حاول مرة أخرى بعد بضع دقائق. إذا تكرر ذلك، فتأكد من اتصالك بالإنترنت ومن تسجيل الدخول إلى iCloud، وأنهِ Nisab Bridge على كل جهاز Mac."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Löschen wurde nicht abgeschlossen. Versuche es in einigen Minuten erneut. Wenn es wieder fehlschlägt, überprüfe deine Internetverbindung und deine iCloud-Anmeldung und beende Nisab Bridge auf allen deinen Macs."
           }
         },
         "es" : {
@@ -4640,6 +5570,12 @@
             "value" : "سيُحذف من iCloud الاستخدام والتكلفة والسجل والتنبيهات وإعدادات التنبيهات وقائمة الأجهزة، لجميع أجهزتك، وستُمسح النسخة الموجودة على هذا الجهاز. لا يمكن التراجع عن ذلك.\n\nأنهِ Nisab Bridge أولًا على كل جهاز Mac، واحذف Nisab من أجهزتك الأخرى، وإلا فقد تُرفع بياناتك من جديد."
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deine Nutzungs- und Kostendaten, dein Verlauf, deine Hinweise, die Hinweiseinstellungen und die Geräteliste werden für alle deine Geräte aus iCloud gelöscht. Auch die Kopie auf diesem Gerät wird entfernt. Das kann nicht widerrufen werden.\n\nBeende zuerst Nisab Bridge auf allen deinen Macs und lösche Nisab von deinen anderen Geräten. Sonst können deine Daten erneut hochgeladen werden."
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4666,6 +5602,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "الوقت"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zeit"
           }
         },
         "es" : {
@@ -4696,6 +5638,12 @@
             "value" : "التوكن"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tokens"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4724,6 +5672,12 @@
             "value" : "التوكن حسب النوع"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tokens nach Art"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4750,6 +5704,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "التوكن المعالَج"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verarbeitete Tokens"
           }
         },
         "es" : {
@@ -4781,6 +5741,12 @@
             "value" : "الأكثر استهلاكًا"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Größter Anteil"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4807,6 +5773,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "النموذج الأعلى تكلفة"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Top-Modell"
           }
         },
         "es" : {
@@ -4837,6 +5809,12 @@
             "value" : "إعادة المحاولة"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erneut versuchen"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4865,6 +5843,12 @@
             "value" : "استخدام بيانات تجريبية"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mit Beispieldaten testen"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4891,6 +5875,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "غير معروف"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unbekannt"
           }
         },
         "es" : {
@@ -4922,6 +5912,12 @@
             "value" : "إلى"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bis"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4951,6 +5947,12 @@
             "value" : "آخر تحديث %@"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aktualisiert %@"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4978,6 +5980,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "آخر تحديث من %2$@ %1$@"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aktualisiert %1$@ · %2$@"
           }
         },
         "en" : {
@@ -5014,6 +6022,12 @@
             "value" : "الاستخدام"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nutzung"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5040,6 +6054,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "مقياس الاستخدام"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nutzung anzeigen als"
           }
         },
         "es" : {
@@ -5070,6 +6090,12 @@
             "value" : "نسبة الاستخدام"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Genutzt"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5096,6 +6122,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "الإصدار"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Version"
           }
         },
         "es" : {
@@ -5126,6 +6158,12 @@
             "value" : "ننتظر أرقامًا جديدة من جهاز Mac."
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Warten auf neue Daten von deinem Mac."
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5152,6 +6190,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "يمكنك إرسال الرابط عبر AirDrop."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du kannst den Link mit AirDrop senden."
           }
         },
         "es" : {
@@ -5182,6 +6226,12 @@
             "value" : "يتحقق جهاز Mac من هذه الخدمات كل 5 دقائق، ولا يرسل التنبيهات وهو في وضع السكون."
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dein Mac überprüft diese Anbieter alle 5 Minuten und sendet Hinweise nur, wenn er nicht im Ruhezustand ist."
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5208,6 +6258,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "حُذفت بيانات Nisab من iCloud، ومُسحت النسخة الموجودة على هذا الجهاز."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deine Nisab-Daten wurden aus iCloud gelöscht und die Kopie auf diesem Gerät wurde entfernt."
           }
         },
         "es" : {
@@ -5238,6 +6294,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "الجلسة"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sitzung"
           }
         },
         "en" : {
@@ -5276,6 +6338,12 @@
             "value" : "الأسبوع"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Woche"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "new",
@@ -5310,6 +6378,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$lld من %2$lld"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld von %2$lld"
           }
         },
         "en" : {
@@ -5348,6 +6422,12 @@
             "value" : "اليوم"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tag"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "new",
@@ -5382,6 +6462,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "أقل من أمس بـ %@"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "−%@ gegenüber gestern"
           }
         },
         "en" : {
@@ -5420,6 +6506,12 @@
             "value" : "أكثر من أمس بـ %@"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "+%@ gegenüber gestern"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "new",
@@ -5454,6 +6546,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "التكلفة"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kosten"
           }
         },
         "en" : {
@@ -5523,6 +6621,24 @@
                 "stringUnit" : {
                   "state" : "translated",
                   "value" : "أقل من يوم"
+                }
+              }
+            }
+          }
+        },
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Tag"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Tage"
                 }
               }
             }
@@ -5612,6 +6728,12 @@
             "value" : "اليوم"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Heute"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "new",
@@ -5648,6 +6770,12 @@
             "value" : "التكلفة"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kosten"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "new",
@@ -5682,6 +6810,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "اليوم"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Heute"
           }
         },
         "en" : {
@@ -5751,6 +6885,24 @@
                 "stringUnit" : {
                   "state" : "translated",
                   "value" : "الحالية"
+                }
+              }
+            }
+          }
+        },
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Vor %lld Zeitfenster"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Vor %lld Zeitfenstern"
                 }
               }
             }
@@ -5840,6 +6992,12 @@
             "value" : "الحالية"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aktuelles"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "new",
@@ -5874,6 +7032,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "السابقة"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vorheriges"
           }
         },
         "en" : {
@@ -5911,6 +7075,12 @@
             "value" : "البيانات حتى %@"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Daten bis %@"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5938,6 +7108,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "تقديري"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "gesch."
           }
         },
         "es" : {
@@ -5972,6 +7148,12 @@
             "value" : "المتوقع بنهاية الشهر %@"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prognose zum Monatsende: %@"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6000,6 +7182,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "تم"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "fertig"
           }
         },
         "en" : {
@@ -6038,6 +7226,12 @@
             "value" : "قيد التنفيذ"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "läuft"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "new",
@@ -6072,6 +7266,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ليس بعد"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ausstehend"
           }
         },
         "en" : {
@@ -6110,6 +7310,12 @@
             "value" : "تم"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fertig"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "new",
@@ -6144,6 +7350,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "قيد التنفيذ"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Läuft"
           }
         },
         "en" : {
@@ -6182,6 +7394,12 @@
             "value" : "ليس بعد"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ausstehend"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "new",
@@ -6216,6 +7434,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "أقل من أمس بـ %@ توكن"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "−%@ Tokens gegenüber gestern"
           }
         },
         "en" : {
@@ -6254,6 +7478,12 @@
             "value" : "أكثر من أمس بـ %@ توكن"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "+%@ Tokens gegenüber gestern"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "new",
@@ -6288,6 +7518,12 @@
             "value" : "المزامنة الآن"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Synchronisieren"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6314,6 +7550,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "جارٍ طلب المزامنة من جهاز Mac…"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anfrage an deinen Mac wird gesendet …"
           }
         },
         "es" : {
@@ -6345,6 +7587,12 @@
             "value" : "جارٍ المزامنة على %@…"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ wird synchronisiert …"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6371,6 +7619,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "لم يستجب جهاز Mac. قد يكون في وضع السكون أو غير متصل بالإنترنت. سيزامن من جديد عند عودته."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dein Mac hat nicht geantwortet. Vielleicht ist er im Ruhezustand oder offline. Er synchronisiert wieder, sobald er erreichbar ist."
           }
         },
         "es" : {
@@ -6401,6 +7655,12 @@
             "value" : "ما زال جهاز Mac يعمل على المزامنة. ستظهر الأرقام الجديدة هنا."
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dein Mac ist noch nicht fertig. Neue Daten werden hier angezeigt."
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6427,6 +7687,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "تعذّر إرسال الطلب. تحقق من اتصالك بالإنترنت."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Anfrage konnte nicht gesendet werden. Überprüfe deine Internetverbindung."
           }
         },
         "es" : {
@@ -6457,6 +7723,12 @@
             "value" : "المزامنة من هذا الجهاز"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Von diesem Gerät aus synchronisieren"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6485,6 +7757,12 @@
             "value" : "متوقفة على جهاز Mac"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auf deinem Mac deaktiviert"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6511,6 +7789,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "حدّث Nisab Bridge"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nisab Bridge aktualisieren"
           }
         },
         "es" : {
@@ -6542,6 +7826,12 @@
             "value" : "جهاز Mac تجريبي"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beispiel-Mac"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6571,6 +7861,12 @@
             "value" : "حساب تجريبي"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beispielaccount"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6598,6 +7894,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "اشتراك تجريبي"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beispielabo"
           }
         },
         "es" : {

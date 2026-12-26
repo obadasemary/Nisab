@@ -19,6 +19,7 @@
 		<string>es</string>
 		<string>fr</string>
 		<string>tr</string>
+		<string>de</string>
 	</array>
 	<key>CFBundleName</key>
 	<string>$(PRODUCT_NAME)</string>
