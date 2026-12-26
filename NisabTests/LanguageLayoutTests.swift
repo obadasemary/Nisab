@@ -25,12 +25,14 @@ struct LanguageLayoutTests {
     @Test func paceChartDropsALabelWithNoRoomLeft() {
         let end = start.addingTimeInterval(5 * 3_600)
         func hasRoom(minutesLeft: Double, plotWidth: CGFloat) -> Bool {
-            QuotaPaceSection.hasRoom(for: "2 PM", at: end.addingTimeInterval(-60 * minutesLeft), from: start, to: end, plotWidth: plotWidth)
+            QuotaPaceSection.hasRoom(for: "2 PM", at: end.addingTimeInterval(-60 * minutesLeft), from: start, to: end, plotWidth: plotWidth, typeSize: .large)
         }
         #expect(hasRoom(minutesLeft: 60, plotWidth: 306))
         #expect(!hasRoom(minutesLeft: 10, plotWidth: 306))
         #expect(hasRoom(minutesLeft: 25, plotWidth: 700))
         #expect(!hasRoom(minutesLeft: 25, plotWidth: 200))
+        #expect(QuotaPaceSection.labelStep(for: "2 PM", count: 5, plotWidth: 306, typeSize: .large) == 1)
+        #expect(QuotaPaceSection.labelStep(for: "2 PM", count: 5, plotWidth: 306, typeSize: .accessibility5) > 1)
     }
 
     @Test func planGoesUnderTheProviderNameInLargeText() {
@@ -57,6 +59,14 @@ struct LanguageLayoutTests {
         #expect(height(AlertHistoryRow(model: model), width: 322) == height(stacked, width: 300))
         let row = UIHostingController(rootView: AlertHistoryRow(model: model).dynamicTypeSize(.accessibility5))
         #expect(row.sizeThatFits(in: CGSize(width: 900, height: 1_000)).width == 900)
+    }
+
+    @Test func costTotalsUseOneColumnInLargeText() {
+        let stat = ProviderCostDetailModel.Stat(label: "30 jours", value: "$26.64", detail: nil)
+        let one = CostStatsSection(stats: [stat], notes: [])
+        let two = CostStatsSection(stats: [stat, stat], notes: [])
+        #expect(height(two, width: 343) > height(one, width: 343))
+        #expect(height(two, width: 343, size: .large) == height(one, width: 343, size: .large))
     }
 
     @Test func controlGoesUnderItsLabelInLargeText() {

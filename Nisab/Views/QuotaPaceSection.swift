@@ -10,9 +10,17 @@ struct QuotaPaceSection: View {
         end.timeIntervalSince(start) > 3 * 86_400
     }
 
-    static func hasRoom(for label: String, at date: Date, from start: Date, to end: Date, plotWidth: CGFloat) -> Bool {
-        let room = plotWidth * end.timeIntervalSince(date) / end.timeIntervalSince(start)
-        return room >= label.size(withAttributes: [.font: UIFont.preferredFont(forTextStyle: .caption2)]).width + 4
+    static func hasRoom(for label: String, at date: Date, from start: Date, to end: Date, plotWidth: CGFloat, typeSize: DynamicTypeSize) -> Bool {
+        plotWidth * end.timeIntervalSince(date) / end.timeIntervalSince(start) >= width(of: label, typeSize: typeSize)
+    }
+
+    static func labelStep(for label: String, count: Int, plotWidth: CGFloat, typeSize: DynamicTypeSize) -> Int {
+        max(1, Int((width(of: label, typeSize: typeSize) * CGFloat(count) / plotWidth).rounded(.up)))
+    }
+
+    private static func width(of label: String, typeSize: DynamicTypeSize) -> CGFloat {
+        let traits = UITraitCollection(preferredContentSizeCategory: UIContentSizeCategory(typeSize))
+        return label.size(withAttributes: [.font: UIFont.preferredFont(forTextStyle: .caption2, compatibleWith: traits)]).width + 4
     }
 
     static func hourLabel(_ date: Date, locale: Locale, timeZone: TimeZone) -> String {
@@ -46,16 +54,24 @@ private struct QuotaPaceChart: View {
 
     @Environment(\.locale) private var locale
     @Environment(\.timeZone) private var timeZone
+    @Environment(\.dynamicTypeSize) private var typeSize
     @State private var plotWidth: CGFloat?
 
     private var showsDates: Bool { QuotaPaceSection.showsDates(from: series.start, to: series.end) }
 
-    private func hasRoom(at date: Date) -> Bool {
-        guard let plotWidth else { return true }
-        let label = showsDates
+    private func label(_ date: Date) -> String {
+        showsDates
             ? QuotaPaceSection.dateLabel(date, locale: locale, timeZone: timeZone)
             : QuotaPaceSection.hourLabel(date, locale: locale, timeZone: timeZone)
-        return QuotaPaceSection.hasRoom(for: label, at: date, from: series.start, to: series.end, plotWidth: plotWidth)
+    }
+
+    private func hasRoom(at date: Date, _ value: AxisValue) -> Bool {
+        guard let plotWidth, plotWidth > 0 else { return true }
+        if typeSize.isAccessibilitySize {
+            let step = QuotaPaceSection.labelStep(for: label(date), count: value.count, plotWidth: plotWidth, typeSize: typeSize)
+            guard value.index.isMultiple(of: step) else { return false }
+        }
+        return QuotaPaceSection.hasRoom(for: label(date), at: date, from: series.start, to: series.end, plotWidth: plotWidth, typeSize: typeSize)
     }
 
     private var caption: String {
@@ -94,10 +110,10 @@ private struct QuotaPaceChart: View {
                 AxisMarks { value in
                     AxisGridLine()
                     AxisTick()
-                    if let date = value.as(Date.self), hasRoom(at: date) {
-                        if showsDates {
+                    if let date = value.as(Date.self), hasRoom(at: date, value) {
+                        if showsDates || typeSize.isAccessibilitySize {
                             AxisValueLabel {
-                                Text(verbatim: QuotaPaceSection.dateLabel(date, locale: locale, timeZone: timeZone))
+                                Text(verbatim: label(date))
                                     .fixedSize()
                             }
                         } else {
@@ -125,6 +141,7 @@ private struct QuotaPaceChart: View {
             Text(caption)
                 .font(.caption)
                 .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
                 .accessibilityHidden(true)
         }
     }
