@@ -51,6 +51,10 @@ struct BudgetSectionModel: Equatable {
 struct BudgetSection: View {
     let model: BudgetSectionModel
 
+    static func breakingBeforeAmounts(_ text: String) -> String {
+        text.replacingOccurrences(of: #"(?<=[\p{Han}\p{Hiragana}\p{Katakana}])\$"#, with: "\n\\$", options: .regularExpression)
+    }
+
     private var tint: Color {
         switch model.level {
         case .under: .green
@@ -65,9 +69,12 @@ struct BudgetSection: View {
                 .font(.subheadline.weight(.medium))
             ProgressView(value: model.fraction)
                 .tint(tint)
-            Text(model.headline)
-                .font(.title3.weight(.semibold))
-                .monospacedDigit()
+            ViewThatFits(in: .horizontal) {
+                Text(model.headline)
+                Text(Self.breakingBeforeAmounts(model.headline))
+            }
+            .font(.title3.weight(.semibold))
+            .monospacedDigit()
             Text(model.detail)
                 .font(.caption)
                 .foregroundStyle(.secondary)

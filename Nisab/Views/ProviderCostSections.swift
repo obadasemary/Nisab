@@ -42,6 +42,7 @@ struct CostStatsSection: View {
                                 .foregroundStyle(.secondary)
                         }
                     }
+                    .fixedSize(horizontal: false, vertical: true)
                 }
             }
             ForEach(notes, id: \.self) { note in
@@ -58,19 +59,19 @@ struct CostDailyChartSection: View {
     let daily: [DailySpend]
     let accent: Color
 
-    @Environment(\.locale) private var locale
+    @Environment(\.dynamicTypeSize) private var typeSize
 
-    static func axisLabel(_ value: Double, index: Int, locale: Locale) -> String {
+    static func axisLabel(_ value: Double, index: Int) -> String {
         let step = index > 0 ? value / Double(index) : value
         let decimals = (0...6).first { places in
             let scaled = step * pow(10, Double(places))
             return abs(scaled - scaled.rounded()) < 0.000_1
         }
-        return value.formatted(.number.precision(.fractionLength(decimals ?? 6)).locale(locale))
+        return value.formatted(.number.precision(.fractionLength(decimals ?? 6)).locale(Locale(identifier: "en_US")))
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 10) {
+        VStack(alignment: .leading, spacing: typeSize.isAccessibilitySize ? 20 : 10) {
             Text("Last 30 days")
                 .font(.subheadline.weight(.medium))
             Chart(daily, id: \.dayKey) { day in
@@ -78,7 +79,16 @@ struct CostDailyChartSection: View {
                     .foregroundStyle(accent)
             }
             .chartXAxis(.hidden)
-            .arabicCostAxis(locale)
+            .chartYAxis {
+                AxisMarks(values: .automatic(desiredCount: typeSize.isAccessibilitySize ? 2 : nil)) { value in
+                    AxisGridLine()
+                    AxisValueLabel {
+                        if let cost = value.as(Double.self) {
+                            Text(verbatim: Self.axisLabel(cost, index: value.index))
+                        }
+                    }
+                }
+            }
             .frame(height: 140)
             .accessibilityLabel("Daily spend over the last \(daily.count) days, \(CostFormatter.currency(daily.reduce(0) { $0 + $1.cost })) in total")
         }
@@ -88,24 +98,27 @@ struct CostDailyChartSection: View {
 
 struct CostWindowsSection: View {
     let windows: [ProviderCostDetailModel.WindowLine]
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
+        let layout = typeSize.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading, spacing: 4)) : AnyLayout(HStackLayout(alignment: .firstTextBaseline))
         VStack(alignment: .leading, spacing: 12) {
             Text("Recent windows (est.)")
                 .font(.subheadline.weight(.medium))
             ForEach(Array(windows.enumerated()), id: \.offset) { _, window in
-                HStack(alignment: .firstTextBaseline) {
+                layout {
                     VStack(alignment: .leading, spacing: 2) {
                         Text(window.label).font(.subheadline)
                         Text(window.range)
                             .font(.caption)
                             .foregroundStyle(.secondary)
                     }
-                    Spacer()
+                    if !typeSize.isAccessibilitySize { Spacer() }
                     Text(window.value)
                         .font(.subheadline)
                         .monospacedDigit()
                 }
+                .fixedSize(horizontal: false, vertical: true)
             }
         }
         .detailCard()
@@ -124,25 +137,5 @@ struct CostTopModelSection: View {
                 .font(.subheadline)
         }
         .detailCard()
-    }
-}
-
-private extension View {
-    @ViewBuilder
-    func arabicCostAxis(_ locale: Locale) -> some View {
-        if locale.isArabic {
-            chartYAxis {
-                AxisMarks { value in
-                    AxisGridLine()
-                    AxisValueLabel {
-                        if let cost = value.as(Double.self) {
-                            Text(verbatim: CostDailyChartSection.axisLabel(cost, index: value.index, locale: locale))
-                        }
-                    }
-                }
-            }
-        } else {
-            self
-        }
     }
 }

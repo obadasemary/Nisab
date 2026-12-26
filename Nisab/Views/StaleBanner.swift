@@ -23,6 +23,7 @@ struct StaleBanner: View {
                 ProviderErrorDisclosure(details: details)
             }
         }
+        .wholeText()
         .padding(12)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(.orange.opacity(0.15), in: RoundedRectangle(cornerRadius: 14, style: .continuous))

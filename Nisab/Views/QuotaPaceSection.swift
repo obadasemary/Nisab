@@ -16,7 +16,7 @@ struct QuotaPaceSection: View {
 
     static func labelStep(for labels: [String], count: Int, plotWidth: CGFloat, typeSize: DynamicTypeSize) -> Int {
         let widest = labels.map { width(of: $0, typeSize: typeSize) }.max() ?? 0
-        return max(1, Int((widest * CGFloat(count) / plotWidth).rounded(.up)))
+        return max(1, Int((widest * CGFloat(count + 1) / plotWidth).rounded(.up)))
     }
 
     private static func width(of label: String, typeSize: DynamicTypeSize) -> CGFloat {
@@ -88,7 +88,7 @@ private struct QuotaPaceChart: View {
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: typeSize.isAccessibilitySize ? 20 : 8) {
             Chart {
                 ForEach(Array(series.samples.enumerated()), id: \.offset) { _, sample in
                     LineMark(
@@ -120,6 +120,7 @@ private struct QuotaPaceChart: View {
                             AxisValueLabel {
                                 Text(verbatim: label(date))
                                     .fixedSize()
+                                    .frame(width: typeSize.isAccessibilitySize ? 1 : nil, alignment: .leading)
                             }
                         } else {
                             AxisValueLabel()

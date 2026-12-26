@@ -87,6 +87,7 @@ struct AlertHistoryRow: View {
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
+        .wholeText()
         .accessibilityElement(children: .combine)
     }
 

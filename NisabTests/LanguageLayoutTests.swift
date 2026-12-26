@@ -37,6 +37,15 @@ struct LanguageLayoutTests {
         #expect(QuotaPaceSection.labelStep(for: ["9 AM", "10 AM", "1 PM"], count: 6, plotWidth: 255, typeSize: .accessibility4) == widest)
     }
 
+    @Test func paceDatesDoNotTouchWhenTheMarksStartInsideTheChart() {
+        let label = "31 dic"
+        let traits = UITraitCollection(preferredContentSizeCategory: .accessibilityExtraExtraExtraLarge)
+        let font = UIFont.preferredFont(forTextStyle: .caption2, compatibleWith: traits)
+        let width = label.size(withAttributes: [.font: font]).width + 4
+        #expect(QuotaPaceSection.labelStep(for: [label], count: 3, plotWidth: width * 3.2, typeSize: .accessibility5) == 2)
+        #expect(QuotaPaceSection.labelStep(for: [label], count: 3, plotWidth: width * 4.1, typeSize: .accessibility5) == 1)
+    }
+
     @Test func planGoesUnderTheProviderNameInLargeText() {
         let row = ProviderTitleRow(title: "Claude", plan: "Abonnement fictif", titleFont: .headline, planFont: .caption)
         let stacked = VStack(alignment: .leading, spacing: 4) {
@@ -69,6 +78,76 @@ struct LanguageLayoutTests {
         let two = CostStatsSection(stats: [stat, stat], notes: [])
         #expect(height(two, width: 343) > height(one, width: 343))
         #expect(height(two, width: 343, size: .large) == height(one, width: 343, size: .large))
+    }
+
+    @Test(arguments: ["Session", "Semaine", "Woche"])
+    func percentageGoesUnderALimitNameThatWouldBreak(_ label: String) {
+        let row = WindowBarView(row: WindowRow(label: label, usedPercent: 42, countdown: nil), accent: .blue)
+        let stacked = VStack(alignment: .leading, spacing: 6) {
+            VStack(alignment: .leading, spacing: 4) {
+                Text(verbatim: label).font(.subheadline.weight(.medium))
+                Text(verbatim: "42%").font(.subheadline.monospacedDigit())
+            }
+            Color.clear.frame(height: 8)
+        }
+        let oneLine = height(row, width: 600)
+        #expect(height(row, width: 220) == height(stacked, width: 220))
+        #expect(oneLine < height(stacked, width: 600))
+        #expect(height(row, width: 220, size: .large) == height(row, width: 600, size: .large))
+    }
+
+    @Test func recentWindowCostGoesUnderItsDatesInLargeText() {
+        let window = ProviderCostDetailModel.WindowLine(label: "Précédente", range: "20 déc. – 27 déc.", value: "$6.36")
+        let stacked = VStack(alignment: .leading, spacing: 12) {
+            Text("Recent windows (est.)").font(.subheadline.weight(.medium))
+            VStack(alignment: .leading, spacing: 4) {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(window.label).font(.subheadline)
+                    Text(window.range).font(.caption)
+                }
+                Text(window.value).font(.subheadline)
+            }
+        }
+        .detailCard()
+        #expect(height(CostWindowsSection(windows: [window]), width: 302) == height(stacked, width: 302))
+        #expect(height(CostWindowsSection(windows: [window]), width: 302, size: .large) < height(stacked, width: 302, size: .large))
+    }
+
+    @Test func heatmapScaleGoesUnderItsCaptionInLargeText() {
+        let heatmap = TokenHeatmap(histories: DemoData(now: start).costs, now: start)
+        let narrow = height(TokenHeatmapSection(heatmap: heatmap), width: 350)
+        let line = height(Text(verbatim: "1").font(.caption), width: 350)
+        let title = height(Text("Daily tokens").font(.subheadline.weight(.medium)), width: 318)
+        #expect(narrow <= 32 + title + 12 + 89 + 12 + 3 * line + 8 + line + 1)
+        #expect(narrow > height(TokenHeatmapSection(heatmap: heatmap), width: 1_200))
+    }
+
+    @Test func paceTextIsNotCutWhenHeightIsShort() {
+        let pace = PaceText(headline: "18% en dessous du rythme", detail: "tient jusqu’à la réinitialisation", tone: .reserve)
+        let host = UIHostingController(rootView: PaceLabel(pace: pace).dynamicTypeSize(.accessibility5))
+        let full = host.sizeThatFits(in: CGSize(width: 270, height: CGFloat.infinity)).height
+        #expect(host.sizeThatFits(in: CGSize(width: 270, height: 1)).height == full)
+    }
+
+    @Test func heatmapCaptionIsNotCutWhenHeightIsShort() {
+        let heatmap = TokenHeatmap(histories: DemoData(now: start).costs, now: start)
+        let host = UIHostingController(rootView: TokenHeatmapSection(heatmap: heatmap).dynamicTypeSize(.accessibility5))
+        let full = host.sizeThatFits(in: CGSize(width: 350, height: CGFloat.infinity)).height
+        #expect(host.sizeThatFits(in: CGSize(width: 350, height: 1)).height == full)
+    }
+
+    @Test(arguments: [
+        ("$127.20，预算$150.00", "$127.20，预算\n$150.00"),
+        ("$150.00のうち$127.20", "$150.00のうち\n$127.20"),
+        ("$127.20 von $150.00", "$127.20 von $150.00")
+    ])
+    func budgetBreaksBeforeTheDollarSign(_ text: String, _ expected: String) {
+        #expect(BudgetSection.breakingBeforeAmounts(text) == expected)
+    }
+
+    @Test(arguments: [(0.0, 0, "0"), (0.5, 1, "0.5"), (1.5, 3, "1.5"), (1_500, 1, "1,500")])
+    func costAxisUsesTheDecimalPointOfTheAmounts(_ value: Double, _ index: Int, _ text: String) {
+        #expect(CostDailyChartSection.axisLabel(value, index: index) == text)
     }
 
     @Test func controlGoesUnderItsLabelInLargeText() {
