@@ -99,7 +99,7 @@ struct ArabicTextTests {
         let credits = ProviderCredits(resetCredits: nil, balance: nil, extraUsage: usage)
         let line = try #require(CreditsCard.lines(details: [], credits: credits, now: date, timeZone: .gmt, locale: locale).first)
         #expect(line.label == "استخدام إضافي")
-        #expect(line.value.withoutIsolates == "استُخدم $1,234.50 من $2,000.00")
+        #expect(line.value.withoutIsolates == "استُخدم 1,234.50\u{A0}$ من 2,000.00\u{A0}$")
     }
 
     @Test func wireTextIgnoresArabic() {

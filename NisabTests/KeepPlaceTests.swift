@@ -90,6 +90,23 @@ import UIKit
         #expect(abs(distance) <= 1)
     }
 
+    @Test func pageDotsStayAboveTheDetails() async throws {
+        let screen = try ScreenHost { LimitsView() }
+        defer { screen.close() }
+        screen.router.select("claude", in: .limits)
+        try #require(await screen.waitUntil { screen.pageDots.count == 1 && screen.detailDistanceFromTop != nil })
+        let dots = try #require(screen.pageDots.first)
+        let bar = try #require(screen.navigationControllers.first?.navigationBar)
+        #expect(bar.convert(bar.bounds, to: nil).contains(dots.convert(dots.bounds, to: nil)))
+        #expect(dots.numberOfPages == 3)
+        #expect(dots.currentPage == 1)
+
+        dots.currentPage = 0
+        dots.sendActions(for: .valueChanged)
+        #expect(await screen.waitUntil { screen.navigationControllers.first?.topViewController?.navigationItem.title == "Codex" })
+        #expect(dots.currentPage == 0)
+    }
+
     @Test func costReturnsToTheSectionThatWasAtTheTop() async throws {
         let screen = try ScreenHost { CostView() }
         defer { screen.close() }
@@ -147,6 +164,10 @@ private final class ScreenHost {
 
     var detailDistanceFromTop: CGFloat? {
         navigationControllers.last?.topViewController?.view.flatMap(visibleScrollView).map(distanceFromTop)
+    }
+
+    var pageDots: [UIPageControl] {
+        window.rootViewController?.view.map(Self.pageDots) ?? []
     }
 
     var detailState: String {
@@ -214,6 +235,11 @@ private final class ScreenHost {
             let frame = $0.convert($0.bounds, to: nil)
             return $0.contentSize.height > $0.bounds.height + 1 && window.bounds.contains(CGPoint(x: frame.midX, y: frame.midY))
         }
+    }
+
+    private static func pageDots(in view: UIView) -> [UIPageControl] {
+        guard !view.isHidden, view.alpha > 0 else { return [] }
+        return (view as? UIPageControl).map { [$0] } ?? view.subviews.flatMap(pageDots)
     }
 
     private static func scrollViews(in view: UIView) -> [UIScrollView] {

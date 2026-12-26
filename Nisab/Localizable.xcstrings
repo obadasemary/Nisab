@@ -8895,13 +8895,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Actualizado %1$@ desde %2$@"
+            "value" : "Actualizado %1$@ · %2$@"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mis à jour %1$@ depuis %2$@"
+            "value" : "Mis à jour %1$@ · %2$@"
           }
         },
         "ja" : {
@@ -8913,7 +8913,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Atualizado %1$@ a partir de %2$@"
+            "value" : "Atualizado %1$@ · %2$@"
           }
         },
         "tr" : {

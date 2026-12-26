@@ -145,9 +145,9 @@ struct LanguageLayoutTests {
         #expect(AmountText.breakingBeforeAmounts(text) == expected)
     }
 
-    @Test(arguments: [(0.0, 0, "0"), (0.5, 1, "0.5"), (1.5, 3, "1.5"), (1_500, 1, "1,500")])
-    func costAxisUsesTheDecimalPointOfTheAmounts(_ value: Double, _ index: Int, _ text: String) {
-        #expect(CostDailyChartSection.axisLabel(value, index: index) == text)
+    @Test(arguments: [("en_DE", 0.0, 0, "0"), ("en_DE", 0.5, 1, "0.5"), ("en_US", 1_500, 1, "1,500"), ("de_DE", 1.5, 3, "1,5"), ("de_DE", 1_500, 1, "1.500")])
+    func costAxisUsesTheFormatOfTheAmounts(_ identifier: String, _ value: Double, _ index: Int, _ text: String) {
+        #expect(CostDailyChartSection.axisLabel(value, index: index, locale: Locale(identifier: identifier)) == text)
     }
 
     @Test func controlGoesUnderItsLabelInLargeText() {

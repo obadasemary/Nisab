@@ -123,7 +123,7 @@ struct CostTabModel: Equatable {
     }
 
     private static func stats(_ overview: CostOverview, measure: CostMeasure) -> [Line] {
-        let today = measure == .cost ? overview.todayCost.map { CostFormatter.currency($0) } : overview.todayTokens.map(CostFormatter.tokens)
+        let today = measure == .cost ? overview.todayCost.map { CostFormatter.currency($0) } : overview.todayTokens.map { CostFormatter.tokens($0) }
         let driver = overview.topDriver(for: measure)
         let total = overview.dayKeys.count
         return [

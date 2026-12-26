@@ -35,9 +35,9 @@ struct ArabicAppTests {
             monthKey: "2026-11", spent: 1_234.5, dataThroughDay: "2026-11-20", dayOfMonth: 20, daysInMonth: 30, projected: 1_851.75, isEmpty: false
         )
         let model = BudgetSectionModel(spend: spend, budget: 2_000)
-        #expect(model.headline.withoutIsolates == "$1,234.50 من $2,000.00")
-        #expect(model.detail.withoutIsolates == "استُخدم 62% · المتوقع بنهاية الشهر $1,851.75 · البيانات حتى 20 نوفمبر")
-        #expect(model.accessibilityLabel.withoutIsolates.hasPrefix("الميزانية الشهرية، $1,234.50"))
+        #expect(model.headline.withoutIsolates == "1,234.50\u{A0}$ من 2,000.00\u{A0}$")
+        #expect(model.detail.withoutIsolates == "استُخدم 62% · المتوقع بنهاية الشهر 1,851.75\u{A0}$ · البيانات حتى 20 نوفمبر")
+        #expect(model.accessibilityLabel.withoutIsolates.hasPrefix("الميزانية الشهرية، 1,234.50\u{A0}$"))
     }
 
     @Test func staleBanner() throws {

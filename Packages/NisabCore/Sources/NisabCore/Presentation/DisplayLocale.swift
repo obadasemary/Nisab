@@ -28,6 +28,24 @@ public enum DisplayLocale {
         return Locale(components: components)
     }
 
+    public static func numbers(for locale: Locale) -> Locale {
+        guard locale.language.languageCode != .english else { return Locale(identifier: "en_US") }
+        var components = Locale.Components(locale: locale)
+        components.region = nil
+        if !isKnown(locale.language) { components.languageComponents.region = nil }
+        return Locale(components: components)
+    }
+
+    private static let knownIdentifiers = Set(Locale.availableIdentifiers)
+
+    private static func isKnown(_ language: Locale.Language) -> Bool {
+        let code = language.languageCode?.identifier
+        let region = language.region?.identifier
+        return [[code, region], [code, language.script?.identifier, region]].contains {
+            knownIdentifiers.contains($0.compactMap(\.self).joined(separator: "_"))
+        }
+    }
+
     static func fixedEnglish(or locale: Locale) -> Locale {
         locale.language.languageCode == .english ? Locale(identifier: "en_US_POSIX") : locale
     }
