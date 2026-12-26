@@ -4,7 +4,11 @@ import SwiftUI
 extension View {
     func detailCard() -> some View {
         wholeText()
-            .padding(16)
+            .cardBackground()
+    }
+
+    func cardBackground() -> some View {
+        padding(16)
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(.background.secondary, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
     }

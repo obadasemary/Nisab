@@ -118,9 +118,10 @@ struct NarrowLayoutImageTests {
         let histories = session.costs.histories(order: ["codex", "claude", "cursor"])
         let overview = CostOverview(histories: histories, now: Self.now)
         let spend = MonthlySpend(histories: histories, now: Self.now)
-        let preferences = CostPreferences(defaults: defaults)
         return [CostMeasure.cost, .tokens].map { measure in
-            Card(measure == .cost ? "cost-money" : "cost-tokens") {
+            let preferences = CostPreferences(defaults: defaults)
+            preferences.measure = measure
+            return Card(measure == .cost ? "cost-money" : "cost-tokens") {
                 CardColumnsLayoutSample {
                     CostPickers(preferences: preferences, histories: histories)
                     CostContent(model: CostTabModel(overview: overview, measure: measure, staleMessage: nil, errorMessage: nil), measure: measure)

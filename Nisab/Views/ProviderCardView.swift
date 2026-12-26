@@ -98,13 +98,13 @@ struct ProviderCardView: View {
                 }
             }
             .buttonStyle(.plain)
+            .wholeText()
             if let failure = model.failure {
                 ProviderErrorDisclosure(details: failure.details)
                     .padding([.horizontal, .bottom], 16)
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .wholeText()
         .background(.background.secondary, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
         .opacity(isDimmed ? StaleBanner.dimmedOpacity : 1)
         .overlay {
@@ -191,6 +191,7 @@ struct ProviderErrorDisclosure: View {
     var body: some View {
         DisclosureGroup("Details") {
             RawEnglishText(text: details)
+                .wholeText()
                 .frame(maxWidth: .infinity, alignment: .leading)
         }
         .font(.subheadline)

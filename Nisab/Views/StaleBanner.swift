@@ -19,11 +19,11 @@ struct StaleBanner: View {
             }
             .font(.subheadline)
             .foregroundStyle(.orange)
+            .wholeText()
             if let details {
                 ProviderErrorDisclosure(details: details)
             }
         }
-        .wholeText()
         .padding(12)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(.orange.opacity(0.15), in: RoundedRectangle(cornerRadius: 14, style: .continuous))

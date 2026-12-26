@@ -91,9 +91,10 @@ struct ProviderDetailView: View {
                     if let failure = card.failure {
                         VStack(alignment: .leading, spacing: 14) {
                             ProviderCardReadingView(model: card, provider: usage.provider)
+                                .wholeText()
                             ProviderErrorDisclosure(details: failure.details)
                         }
-                        .detailCard()
+                        .cardBackground()
                     }
                     if !model.windows.isEmpty {
                         DetailWindowsSection(windows: model.windows, accent: ProviderStyle.accent(usage.provider))
