@@ -28,6 +28,12 @@
             "state" : "translated",
             "value" : "Nisab enregistre dans votre photothèque l’image d’utilisation que vous partagez."
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nisab, paylaştığınız kullanım görüntüsünü fotoğraf arşivinize kaydeder."
+          }
         }
       }
     }

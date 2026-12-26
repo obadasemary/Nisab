@@ -37,7 +37,7 @@ struct WindowBarView: View {
     }
 
     private var percentText: String {
-        "\(row.usedPercent.formatted(.number.precision(.fractionLength(0...1)).locale(DisplayLocale.current)))%"
+        DisplayText.percent(row.usedPercent.formatted(.number.precision(.fractionLength(0...1)).locale(DisplayLocale.current)))
     }
 
     private var bar: some View {

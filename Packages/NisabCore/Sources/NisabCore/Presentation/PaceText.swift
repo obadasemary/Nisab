@@ -19,7 +19,7 @@ public struct PaceText: Sendable, Equatable {
 public enum PaceTextBuilder {
     public static func text(for pace: Pace?, now: Date, locale: Locale = DisplayLocale.current) -> PaceText? {
         guard let pace else { return nil }
-        let percent = "\(abs(pace.deltaPercent))%"
+        let percent = DisplayText.percent(String(abs(pace.deltaPercent)), locale: locale)
         if pace.deltaPercent > 0 {
             let headline = String(localized: LocalizedStringResource(
                 "pace.deficit", defaultValue: "\(percent) in deficit", locale: locale, bundle: .core, comment: "Using faster than the limit allows"

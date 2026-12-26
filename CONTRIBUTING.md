@@ -24,7 +24,7 @@ Text the Mac helper sends to iCloud must be the same English on every Mac. GitHu
 
 Visible text lives in string catalogs (`.xcstrings`). After you change it, run `Scripts/sync_strings.sh`. Then commit the catalogs with your change.
 
-New text also needs every language Nisab has, today Arabic, Spanish and French. Write it in the catalog and mark it `needs_review`. Counts need all the plural forms of the language: six in Arabic, three in Spanish and in French. Then check it:
+New text also needs every language Nisab has, today Arabic, Spanish, French and Turkish. Write it in the catalog and mark it `needs_review`. Counts need all the plural forms of the language: six in Arabic, three in Spanish and in French, two in Turkish. Then check it:
 
 ```sh
 python3 Scripts/translations.py check --allow-unreviewed

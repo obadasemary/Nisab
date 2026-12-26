@@ -34,7 +34,7 @@ struct AlertThresholdsSection: View {
         .disabled(!alerts.canEdit)
         Section(String(localized: "alerts.section.session", defaultValue: "Session", locale: DisplayLocale.current, comment: "Heading above the session limit alerts")) {
             ForEach(AlertSettings.sessionThresholdChoices, id: \.self) { value in
-                Toggle("\("\(value)%") used", isOn: thresholdBinding(value))
+                Toggle("\(DisplayText.percent(String(value))) used", isOn: thresholdBinding(value))
             }
             Toggle("Session reset notice", isOn: binding(\.sessionResetEnabled))
         }

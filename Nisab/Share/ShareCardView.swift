@@ -12,6 +12,10 @@ struct ShareCardView: View {
         String(localized: "Sample data", locale: locale)
     }
 
+    static func capitals(_ text: String, locale: Locale) -> String {
+        text.uppercased(with: locale)
+    }
+
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.locale) private var locale
 
@@ -78,7 +82,7 @@ struct ShareCardView: View {
         HStack(alignment: .bottom, spacing: 40) {
             VStack(alignment: .leading, spacing: 4) {
                 ShareSectionLabel(text: String(
-                    localized: "TRACKED TOKENS · \(snapshot.rangeText.uppercased())", locale: locale, comment: "Share image, followed by the period"
+                    localized: "TRACKED TOKENS · \(Self.capitals(snapshot.rangeText, locale: locale))", locale: locale, comment: "Share image, followed by the period"
                 ))
                 Text(verbatim: snapshot.tokensText)
                     .font(.system(size: 104, weight: .bold, design: .rounded))
@@ -89,7 +93,7 @@ struct ShareCardView: View {
             .frame(maxWidth: .infinity, alignment: .leading)
             VStack(alignment: .leading, spacing: 6) {
                 ShareSectionLabel(text: String(
-                    localized: "EST. SPEND · \(snapshot.rangeText.uppercased())", locale: locale, comment: "Share image, estimated spend, followed by the period"
+                    localized: "EST. SPEND · \(Self.capitals(snapshot.rangeText, locale: locale))", locale: locale, comment: "Share image, estimated spend, followed by the period"
                 ))
                 Text(verbatim: snapshot.spendText)
                     .font(.system(size: 44, weight: .semibold, design: .rounded))
@@ -147,7 +151,7 @@ struct ShareCardView: View {
         VStack(alignment: .leading, spacing: 14) {
             ShareColumnHeader(
                 title: String(localized: "TOP MODELS", locale: locale, comment: "Share image heading"),
-                detail: snapshot.modelsDetail.uppercased()
+                detail: Self.capitals(snapshot.modelsDetail, locale: locale)
             )
             if snapshot.topModels.isEmpty {
                 Text(verbatim: snapshot.modelsEmptyText)
@@ -179,7 +183,9 @@ struct ShareCardView: View {
         HStack {
             Label("AGGREGATE ONLY · NO ACCOUNT DETAILS", systemImage: "lock.fill")
             Spacer()
-            Text(verbatim: String(localized: "DATA THROUGH \(snapshot.dataThroughText.uppercased())", locale: locale, comment: "Share image, the last day in the data"))
+            Text(verbatim: String(
+                localized: "DATA THROUGH \(Self.capitals(snapshot.dataThroughText, locale: locale))", locale: locale, comment: "Share image, the last day in the data"
+            ))
         }
         .font(.system(size: 13, weight: .semibold, design: .rounded))
         .tracking(locale.isArabic ? 0 : 1.2)

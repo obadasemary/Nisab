@@ -20,6 +20,12 @@
             "state" : "translated",
             "value" : "Laissez vide pour choisir les fournisseurs automatiquement."
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sağlayıcıların otomatik seçilmesi için boş bırakın."
+          }
         }
       }
     },
@@ -41,6 +47,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Fournisseurs"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sağlayıcılar"
           }
         }
       }
@@ -64,6 +76,12 @@
             "state" : "translated",
             "value" : "Consultez les limites de session et hebdomadaires lues par votre Mac."
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mac’inizdeki oturum limitlerini ve haftalık limitleri görün."
+          }
         }
       }
     },
@@ -85,6 +103,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Limites d’utilisation"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kullanım Limitleri"
           }
         }
       }

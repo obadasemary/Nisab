@@ -27,6 +27,12 @@
             "state" : "translated",
             "value" : "%1$@ sur %2$@"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ / %2$@"
+          }
         }
       }
     },
@@ -48,6 +54,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Un appareil apparaît une fois Nisab ouvert dessus. Les anciennes versions de Nisab doivent d’abord être mises à jour."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bir aygıt, üzerinde Nisab açıldıktan sonra burada görünür. Nisab’ın eski sürümlerinin önce güncellenmesi gerekir."
           }
         }
       }
@@ -71,6 +83,12 @@
             "state" : "translated",
             "value" : "Ajouter un iPhone ou un iPad…"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iPhone veya iPad ekle…"
+          }
         }
       }
     },
@@ -92,6 +110,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Autoriser l’accès à distance depuis votre iPhone ou iPad"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iPhone veya iPad’inizden uzaktan erişime izin ver"
           }
         }
       }
@@ -115,6 +139,12 @@
             "state" : "translated",
             "value" : "Demandez à un administrateur de ce Mac, ou installez la mise à jour manuellement depuis la page de la version."
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu Mac’in bir yöneticisine başvurun veya güncellemeyi sürüm sayfasından kendiniz yükleyin."
+          }
         }
       }
     },
@@ -136,6 +166,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Chemin de l’outil CodexBar"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CodexBar aracının yolu"
           }
         }
       }
@@ -159,6 +195,12 @@
             "state" : "translated",
             "value" : "Annuler"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vazgeç"
+          }
         }
       }
     },
@@ -180,6 +222,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Rechercher les mises à jour"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Güncellemeleri Denetle"
           }
         }
       }
@@ -203,6 +251,12 @@
             "state" : "translated",
             "value" : "Rechercher les mises à jour…"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Güncellemeleri Denetle…"
+          }
         }
       }
     },
@@ -224,6 +278,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Rechercher automatiquement les mises à jour"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Güncellemeleri otomatik olarak denetle"
           }
         }
       }
@@ -247,6 +307,12 @@
             "state" : "translated",
             "value" : "Vérifiez votre connexion Internet, puis réessayez."
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "İnternet bağlantınızı denetleyip yeniden deneyin."
+          }
         }
       }
     },
@@ -268,6 +334,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vérification et préparation de la mise à jour…"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Güncelleme denetleniyor ve hazırlanıyor…"
           }
         }
       }
@@ -291,6 +363,12 @@
             "state" : "translated",
             "value" : "Recherche de mises à jour…"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Güncellemeler denetleniyor…"
+          }
         }
       }
     },
@@ -312,6 +390,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Fermer"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kapat"
           }
         }
       }
@@ -335,6 +419,12 @@
             "state" : "translated",
             "value" : "Erreur de relevé des dépenses"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Harcama verisi hatası"
+          }
         }
       }
     },
@@ -356,6 +446,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Impossible de rechercher les mises à jour"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Güncellemeler denetlenemedi"
           }
         }
       }
@@ -379,6 +475,12 @@
             "state" : "translated",
             "value" : "Impossible de se connecter à GitHub"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GitHub’a bağlanılamadı"
+          }
         }
       }
     },
@@ -400,6 +502,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Impossible d’installer la mise à jour"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Güncelleme yüklenemedi"
           }
         }
       }
@@ -423,6 +531,12 @@
             "state" : "translated",
             "value" : "Impossible de charger les appareils"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aygıtlar yüklenemedi"
+          }
         }
       }
     },
@@ -444,6 +558,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Impossible de supprimer l’appareil"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aygıt kaldırılamadı"
           }
         }
       }
@@ -467,6 +587,12 @@
             "state" : "translated",
             "value" : "Détails"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ayrıntılar"
+          }
         }
       }
     },
@@ -488,6 +614,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Télécharger"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "İndir"
           }
         }
       }
@@ -511,6 +643,12 @@
             "state" : "translated",
             "value" : "Téléchargement de la mise à jour…"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Güncelleme indiriliyor…"
+          }
         }
       }
     },
@@ -532,6 +670,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Fin de la synchronisation en cours…"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geçerli eşzamanlama bitiriliyor…"
           }
         }
       }
@@ -555,6 +699,12 @@
             "state" : "translated",
             "value" : "Accès complet au disque"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tam Disk Erişimi"
+          }
         }
       }
     },
@@ -576,6 +726,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Comment obtenir Nisab"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nisab nasıl edinilir?"
           }
         }
       }
@@ -599,6 +755,12 @@
             "state" : "translated",
             "value" : "Installez Nisab sur l’appareil."
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aygıta Nisab’ı yükleyin."
+          }
         }
       }
     },
@@ -620,6 +782,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Installation de la mise à jour…"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Güncelleme yükleniyor…"
           }
         }
       }
@@ -643,6 +811,12 @@
             "state" : "translated",
             "value" : "L’app ne peut pas se mettre à jour depuis une image disque ni depuis le dossier Téléchargements."
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uygulama, disk görüntüsünden veya İndirilenler klasöründen kendini güncelleyemez."
+          }
         }
       }
     },
@@ -664,6 +838,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "La mise à jour n’a pas été installée. Votre version actuelle continue de fonctionner. Réessayez plus tard."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Güncelleme yüklenmedi. Geçerli sürümünüz çalışmayı sürdürür. Daha sonra yeniden deneyin."
           }
         }
       }
@@ -687,6 +867,12 @@
             "state" : "translated",
             "value" : "Dernière alerte"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Son uyarı"
+          }
         }
       }
     },
@@ -708,6 +894,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dernière erreur d’alerte"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Son uyarı hatası"
           }
         }
       }
@@ -731,6 +923,12 @@
             "state" : "translated",
             "value" : "Dernier envoi des dépenses"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Son harcama gönderimi"
+          }
         }
       }
     },
@@ -752,6 +950,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dernière erreur"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Son hata"
           }
         }
       }
@@ -776,6 +980,12 @@
             "state" : "translated",
             "value" : "Dernière ouverture : %@"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Son açılma: %@"
+          }
         }
       }
     },
@@ -798,6 +1008,12 @@
             "state" : "translated",
             "value" : "Dernier envoi"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Son gönderim"
+          }
         }
       }
     },
@@ -819,6 +1035,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dernière synchronisation"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Son eşzamanlama"
           }
         }
       }
@@ -843,6 +1065,12 @@
             "state" : "translated",
             "value" : "Dernière synchronisation : %@"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Son eşzamanlama: %@"
+          }
         }
       }
     },
@@ -864,6 +1092,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Plus tard"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Daha Sonra"
           }
         }
       }
@@ -887,6 +1121,12 @@
             "state" : "translated",
             "value" : "Ouverture avec la session"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oturum açma öğesi"
+          }
         }
       }
     },
@@ -909,6 +1149,12 @@
             "state" : "translated",
             "value" : "Placez d’abord Nisab Bridge dans le dossier Applications"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Önce Nisab Bridge’i Uygulamalar klasörüne taşıyın"
+          }
         }
       }
     },
@@ -930,6 +1176,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Jamais"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hiç"
           }
         }
       }
@@ -956,6 +1208,12 @@
             "state" : "translated",
             "value" : "Mise à jour de Nisab Bridge"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nisab Bridge Güncellemesi"
+          }
         }
       }
     },
@@ -977,6 +1235,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nisab Bridge n’a pas l’autorisation de se mettre à jour"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nisab Bridge’in kendini güncelleme izni yok"
           }
         }
       }
@@ -1000,6 +1264,12 @@
             "state" : "translated",
             "value" : "Nisab Bridge se rouvrira automatiquement."
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nisab Bridge kendiliğinden yeniden açılacak."
+          }
         }
       }
     },
@@ -1021,6 +1291,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aucune version de Nisab Bridge n’a encore été publiée"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Henüz yayımlanmış bir Nisab Bridge sürümü yok"
           }
         }
       }
@@ -1044,6 +1320,12 @@
             "state" : "translated",
             "value" : "Aucun appareil jumelé"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eşlenmiş aygıt yok"
+          }
         }
       }
     },
@@ -1065,6 +1347,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aucune"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yok"
           }
         }
       }
@@ -1088,6 +1376,12 @@
             "state" : "translated",
             "value" : "Introuvable"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bulunamadı"
+          }
         }
       }
     },
@@ -1109,6 +1403,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pas encore synchronisé"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Henüz eşzamanlanmadı"
           }
         }
       }
@@ -1132,6 +1432,12 @@
             "state" : "translated",
             "value" : "OK"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tamam"
+          }
         }
       }
     },
@@ -1153,6 +1459,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ouvrez Nisab. L’app détecte ce Mac automatiquement."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nisab’ı açın. Uygulama bu Mac’i kendiliğinden bulur."
           }
         }
       }
@@ -1176,6 +1488,12 @@
             "state" : "translated",
             "value" : "Ouvrir la page de la version"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sürüm Sayfasını Aç"
+          }
         }
       }
     },
@@ -1197,6 +1515,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ouvrir Réglages Système"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sistem Ayarları’nı Aç"
           }
         }
       }
@@ -1220,6 +1544,12 @@
             "state" : "translated",
             "value" : "Ouvrir avec la session"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oturum açıldığında aç"
+          }
         }
       }
     },
@@ -1241,6 +1571,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Quitter"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Çık"
           }
         }
       }
@@ -1264,6 +1600,12 @@
             "state" : "translated",
             "value" : "Quitter Nisab Bridge"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nisab Bridge’den Çık"
+          }
         }
       }
     },
@@ -1285,6 +1627,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Notes de mise à jour"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sürüm Notları"
           }
         }
       }
@@ -1308,6 +1656,12 @@
             "state" : "translated",
             "value" : "Supprimer de la liste"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Listeden Kaldır"
+          }
         }
       }
     },
@@ -1329,6 +1683,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Réglages…"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ayarlar…"
           }
         }
       }
@@ -1352,6 +1712,12 @@
             "state" : "translated",
             "value" : "Étapes de configuration"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ayarlama adımları"
+          }
         }
       }
     },
@@ -1373,6 +1739,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Afficher"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Göster"
           }
         }
       }
@@ -1396,6 +1768,12 @@
             "state" : "translated",
             "value" : "Afficher les étapes de configuration"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ayarlama Adımlarını Göster"
+          }
         }
       }
     },
@@ -1417,6 +1795,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Afficher dans la barre des menus"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Menü çubuğunda göster"
           }
         }
       }
@@ -1440,6 +1824,12 @@
             "state" : "translated",
             "value" : "Connectez-vous au même compte iCloud que sur ce Mac."
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu Mac’tekiyle aynı iCloud hesabına giriş yapın."
+          }
         }
       }
     },
@@ -1461,6 +1851,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ignorer cette version"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu Sürümü Atla"
           }
         }
       }
@@ -1485,6 +1881,12 @@
             "state" : "translated",
             "value" : "Ignorés : %@"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Atlananlar: %@"
+          }
         }
       }
     },
@@ -1506,6 +1908,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "État"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Durum"
           }
         }
       }
@@ -1529,6 +1937,12 @@
             "state" : "translated",
             "value" : "Synchroniser"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Şimdi Eşzamanla"
+          }
         }
       }
     },
@@ -1550,6 +1964,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Synchroniser"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Şimdi eşzamanla"
           }
         }
       }
@@ -1573,6 +1993,12 @@
             "state" : "translated",
             "value" : "Ces appareils ont ouvert Nisab avec votre compte iCloud. En supprimer un le retire seulement de cette liste. Il peut toujours lire vos données et réapparaît quand Nisab y est ouvert. Pour l’en empêcher, déconnectez l’appareil en question d’iCloud ou supprimez-y Nisab."
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu aygıtlarda Nisab, iCloud hesabınızla açıldı. Bir aygıtı kaldırmak onu yalnızca bu listeden çıkarır. Aygıt verilerinizi okumayı sürdürebilir ve üzerinde Nisab açıldığında listeye geri döner. Bunu önlemek için o aygıtta iCloud’dan çıkış yapın veya Nisab’ı silin."
+          }
         }
       }
     },
@@ -1594,6 +2020,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ils peuvent demander à ce Mac de se synchroniser, et rien d’autre."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu Mac’ten yalnızca eşzamanlama isteyebilirler, başka bir şey yapamazlar."
           }
         }
       }
@@ -1617,6 +2049,12 @@
             "state" : "translated",
             "value" : "Impossible de vérifier cette mise à jour"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu güncelleme doğrulanamadı"
+          }
         }
       }
     },
@@ -1638,6 +2076,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Réessayer"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yeniden Dene"
           }
         }
       }
@@ -1661,6 +2105,12 @@
             "state" : "translated",
             "value" : "Réessayez, ou téléchargez la dernière version depuis la page de la version."
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yeniden deneyin veya en son sürümü sürüm sayfasından indirin."
+          }
         }
       }
     },
@@ -1682,6 +2132,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Réessayez, ou installez la mise à jour manuellement depuis la page de la version."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yeniden deneyin veya güncellemeyi sürüm sayfasından kendiniz yükleyin."
           }
         }
       }
@@ -1706,6 +2162,12 @@
             "state" : "translated",
             "value" : "Mettre à jour vers la version %@…"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Güncelle: sürüm %@…"
+          }
         }
       }
     },
@@ -1727,6 +2189,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Version"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sürüm"
           }
         }
       }
@@ -1750,6 +2218,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "La version %@ est disponible"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sürüm %@ kullanılabilir"
           }
         }
       }
@@ -1780,6 +2254,12 @@
             "state" : "translated",
             "value" : "La version %1$@ nécessite %2$@ ou une version ultérieure"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sürüm %1$@ için %2$@ veya daha yenisi gerekir"
+          }
         }
       }
     },
@@ -1801,6 +2281,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vous avez la dernière version"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En son sürümü kullanıyorsunuz"
           }
         }
       }
@@ -1824,6 +2310,12 @@
             "state" : "translated",
             "value" : "Votre version actuelle continue de fonctionner."
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geçerli sürümünüz çalışmayı sürdürür."
+          }
         }
       }
     },
@@ -1845,6 +2337,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "iPhone et iPad"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iPhone ve iPad"
           }
         }
       }
@@ -1868,6 +2366,12 @@
             "state" : "translated",
             "value" : "Télécharger"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Güncellemeyi İndir"
+          }
         }
       }
     },
@@ -1890,6 +2394,12 @@
             "state" : "translated",
             "value" : "Nisab Bridge va la télécharger maintenant. Elle sera installée quand vous choisirez « Relancer pour mettre à jour » ou quand vous quitterez Nisab Bridge."
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nisab Bridge güncellemeyi şimdi indirir ve siz Nisab Bridge’i yeniden başlattığınızda veya Nisab Bridge’den çıktığınızda yükler."
+          }
         }
       }
     },
@@ -1911,6 +2421,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Choisissez « Relancer pour mettre à jour » pour l’installer maintenant. Elle sera aussi installée quand vous quitterez Nisab Bridge."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Şimdi yüklemek için Nisab Bridge’i yeniden başlatın. Güncelleme, Nisab Bridge’den çıktığınızda da yüklenir."
           }
         }
       }
@@ -1935,6 +2451,12 @@
             "state" : "translated",
             "value" : "Relancer pour mettre à jour"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Güncellemek İçin Yeniden Başlat"
+          }
         }
       }
     },
@@ -1958,6 +2480,12 @@
             "state" : "translated",
             "value" : "La version %@ est prête à être installée"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sürüm %@ yüklenmeye hazır"
+          }
         }
       }
     },
@@ -1980,6 +2508,12 @@
             "state" : "translated",
             "value" : "Masquer l’icône du Dock"
           }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dock simgesini gizle"
+          }
         }
       }
     },
@@ -2001,6 +2535,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "⌘Q fonctionne toujours quand une fenêtre de Nisab Bridge est au premier plan."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bir Nisab Bridge penceresi öndeyken ⌘Q çalışmayı sürdürür."
           }
         }
       }

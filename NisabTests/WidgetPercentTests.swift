@@ -21,4 +21,10 @@ struct WidgetPercentTests {
             #expect(WidgetContent.WindowEntry.percentText(used, locale: locale) == system)
         }
     }
+
+    @Test(arguments: ["tr_TR", "en_US"])
+    func turkishPutsTheSignFirst(_ region: String) {
+        let locale = DisplayLocale.make(language: "tr", base: Locale(identifier: region))
+        #expect(WidgetContent.WindowEntry.percentText(32, locale: locale) == "%32")
+    }
 }

@@ -80,6 +80,7 @@ struct WidgetCircle: View {
                     .frame(maxWidth: locale.language.languageCode == .english ? nil : 44)
             } else if let reset = window.resetsAt, reset.timeIntervalSince(date) > 60 {
                 Text(CountdownFormatter.short(reset, now: date, locale: locale))
+                    .minimumScaleFactor(0.7)
             }
         }
         .font(.caption2)
