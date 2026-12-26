@@ -46,7 +46,7 @@ private struct StressProvider {
         return try UsageSnapshot(generatedAt: capture, cliVersion: "0.0.0", macName: "Example-Mac", usageJSON: json)
     }
 
-    static func stressSnapshot() throws -> ShareSnapshot {
+    static func stressSnapshot(locale: Locale = DisplayLocale.current) throws -> ShareSnapshot {
         let providers = [
             StressProvider(id: "claude", tokens: 7_200_000_000, cost: 41_250.75, models: [(Self.stressModel, 30_000), ("claude-opus-5-5", 11_250.75)]),
             StressProvider(id: "codex", tokens: 1_900_000_000, cost: 12_480.10, models: [("gpt-6.1-sol", 12_480.10)]),
@@ -67,7 +67,7 @@ private struct StressProvider {
         }
         let costs = try CodexBarCostDecoder.decode(Data("[\(entries.joined(separator: ","))]".utf8))
         let histories = costs.map { CostHistory(cost: $0, capturedAt: capture, timeZone: utc) }
-        return try #require(ShareSnapshot.make(snapshot: try stressUsage(), histories: histories, now: now))
+        return try #require(ShareSnapshot.make(snapshot: try stressUsage(), histories: histories, now: now, locale: locale))
     }
 
     static func cornerPixel(_ image: CGImage) -> [UInt8] {
@@ -233,6 +233,20 @@ private struct StressProvider {
     @Test func portugueseCapitalsKeepAccents() {
         let locale = DisplayLocale.make(language: "pt-BR", base: Locale(identifier: "en_US"))
         #expect(ShareCardView.capitals("Últimos 30 dias, março", locale: locale) == "ÚLTIMOS 30 DIAS, MARÇO")
+    }
+
+    @Test(arguments: ["en", "ja"])
+    func everyLineStaysInsideTheMargins(_ language: String) throws {
+        let locale = DisplayLocale.make(language: language, base: Locale(identifier: "en_US"))
+        let snapshot = try Fixture.stressSnapshot(locale: locale)
+        let image = try #require(ShareImage.render(snapshot, colorScheme: .light, locale: locale, isSample: true)?.cgImage)
+        #expect(try Fixture.markedPixelCount(image, in: CGRect(x: 52, y: 570, width: 1096, height: 36)) > 200)
+        for margin in [
+            CGRect(x: 0, y: 0, width: 1200, height: 24), CGRect(x: 0, y: 606, width: 1200, height: 24),
+            CGRect(x: 0, y: 0, width: 44, height: 630), CGRect(x: 1156, y: 0, width: 44, height: 630),
+        ] {
+            #expect(try Fixture.markedPixelCount(image, in: margin) == 0)
+        }
     }
 
     @Test func missingImageThrows() {

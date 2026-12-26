@@ -7,6 +7,7 @@ All notable changes to Nisab are documented in this file. Each section is a Test
 - Nisab, its widgets, its alerts and NisabBridge are available in Turkish.
 - Nisab, its widgets, its alerts and NisabBridge are available in German.
 - Nisab, its widgets, its alerts and NisabBridge are available in Brazilian Portuguese.
+- Nisab, its widgets, its alerts and NisabBridge are available in Japanese.
 
 ## 0.1.14
 - NisabBridge can update itself. It looks for a new version about once a day, and downloads it only after you agree. You can turn the daily check off in its settings. Version 0.1.13 and older can't do this, so install NisabBridge 0.1.14 by hand once.

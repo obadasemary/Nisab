@@ -35,6 +35,12 @@
             "value" : "Nisab enregistre dans votre photothèque l’image d’utilisation que vous partagez."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "共有する使用量の画像を、Nisabが写真ライブラリに保存します。"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",

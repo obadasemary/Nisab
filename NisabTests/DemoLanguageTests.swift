@@ -30,7 +30,8 @@ import Testing
         ("fr", ["Mac d’exemple", "Abonnement fictif", "Compte", "Compte d’exemple"]),
         ("tr", ["Örnek Mac", "Örnek abonelik", "Hesap", "Örnek hesap"]),
         ("de", ["Beispiel-Mac", "Beispielabo", "Account", "Beispielaccount"]),
-        ("pt-BR", ["Mac de exemplo", "Plano de exemplo", "Conta", "Conta de exemplo"])
+        ("pt-BR", ["Mac de exemplo", "Plano de exemplo", "Conta", "Conta de exemplo"]),
+        ("ja", ["サンプルMac", "サンプルプラン", "アカウント", "サンプルアカウント"])
     ])
     func sampleTextsFollowTheLanguage(_ language: String, _ expected: [String]) throws {
         let locale = DisplayLocale.make(language: language, base: Locale(identifier: "en_US"))

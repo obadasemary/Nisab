@@ -60,13 +60,19 @@ struct DisplayLocaleTests {
         #expect(42.formatted(.number.locale(locale)) == "42")
     }
 
-    @Test(arguments: [("pt-BR", "pt_BR"), ("pt-BR", "pt_BR@rg=ptzzzz"), ("zh-Hans", "zh_Hans_US"), ("zh-Hant", "zh_TW"), ("es", "es_MX"), ("de", "de_CH")])
+    @Test(arguments: [
+        ("pt-BR", "pt_BR"), ("pt-BR", "pt_BR@rg=ptzzzz"), ("zh-Hans", "zh_Hans_US"), ("zh-Hant", "zh_TW"), ("es", "es_MX"), ("de", "de_CH"),
+        ("ja", "ja_JP@calendar=japanese"),
+    ])
     func sameLanguageKeepsTheDevicesLocale(_ language: String, _ identifier: String) {
         let base = Locale(identifier: identifier)
         #expect(DisplayLocale.make(language: language, base: base) == base)
     }
 
-    @Test(arguments: [("es", "en_MX", "es_MX@numbers=latn"), ("fr", "en_CA", "fr_CA@numbers=latn"), ("tr", "en_US", "tr_US@numbers=latn"), ("de", "en_US", "de_US@numbers=latn")])
+    @Test(arguments: [
+        ("es", "en_MX", "es_MX@numbers=latn"), ("fr", "en_CA", "fr_CA@numbers=latn"), ("tr", "en_US", "tr_US@numbers=latn"),
+        ("de", "en_US", "de_US@numbers=latn"), ("ja", "en_US", "ja_US@numbers=latn"),
+    ])
     func languagesWithoutARegionTakeTheDevicesRegion(_ language: String, _ identifier: String, _ expected: String) {
         #expect(DisplayLocale.make(language: language, base: Locale(identifier: identifier)) == Locale(identifier: expected))
     }

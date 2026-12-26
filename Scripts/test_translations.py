@@ -20,7 +20,7 @@ def plural(**forms):
     return {"variations": {"plural": {form: unit(value) for form, value in forms.items()}}}
 
 
-def entry(arabic=None, english=None, spanish=None, french=None, turkish=None, german=None, portuguese=None, **fields):
+def entry(arabic=None, english=None, spanish=None, french=None, turkish=None, german=None, portuguese=None, japanese=None, **fields):
     localizations = {}
     if arabic is not None:
         localizations["ar"] = arabic
@@ -34,6 +34,8 @@ def entry(arabic=None, english=None, spanish=None, french=None, turkish=None, ge
         localizations["de"] = german
     if portuguese is not None:
         localizations["pt-BR"] = portuguese
+    if japanese is not None:
+        localizations["ja"] = japanese
     if english is not None:
         localizations["en"] = unit(english)
     return {**fields, "localizations": localizations}
@@ -327,6 +329,67 @@ class BrazilianPortugueseTests(unittest.TestCase):
         for key, text in self.portuguese_texts():
             self.assertNotRegex(text, "[\"']|\\.\\.\\.", key)
             self.assertEqual(text.count("“"), text.count("”"), key)
+
+
+class JapaneseTests(unittest.TestCase):
+    LETTER = "[\u3041-\u30ff\u4e00-\u9fff]"
+    SPACE = re.compile(rf"{LETTER} [A-Za-z0-9%$]|[A-Za-z0-9@%] {LETTER}|{LETTER} {LETTER}")
+    PUNCTUATION = re.compile(r"[\"'!(),;：！？「」]|\.\.\.")
+    ENDING = re.compile(r"(?:ます|です|ません|ました|でした|ください|使用済み|%@)$")
+    OTHER_WORDS = re.compile("プロバイダ(?!ー)|上限|再試行|再起動|トライ|ログイン(?!時|項目)|コンピュータ|あなた")
+
+    def japanese_texts(self):
+        for name in translations.catalog_paths():
+            for key, item in translations.load(name)["strings"].items():
+                for form, value in translations.units(item.get("localizations", {}).get("ja", {})).items():
+                    self.assertIn(form, (None, "other"), key)
+                    yield key, value["value"]
+
+    def test_good_text_passes(self):
+        self.assertEqual(key_problems("Done", entry(japanese=unit("完了")), "ja"), [])
+        self.assertEqual(key_problems("%lld days", entry(japanese=unit("%lld日")), "ja"), [])
+        self.assertEqual(key_problems("%lld days", entry(japanese=plural(other="%lld日")), "ja"), [])
+
+    def test_only_one_form_exists_and_it_keeps_the_number(self):
+        for text, problem in [
+            (plural(one="%lld日", other="%lld日"), "does not have: one"),
+            (plural(other="日"), "other: placeholders"),
+            (unit("日"), "placeholders"),
+        ]:
+            problems = key_problems("%lld days", entry(japanese=text), "ja")
+            self.assertEqual(len(problems), 1, problems)
+            self.assertIn(problem, problems[0])
+
+    def test_other_languages_still_need_all_their_forms(self):
+        for code, language in translations.LANGUAGES.items():
+            if len(language.forms) > 1:
+                item = {"localizations": {code: unit("%lld")}}
+                self.assertIn("missing plural forms: " + ", ".join(language.forms), key_problems("%lld days", item, code))
+
+    def test_no_space_beside_japanese_letters(self):
+        for text in ["Nisab を開く", "%@ 使用済み", "あと %@"]:
+            self.assertRegex(text, self.SPACE)
+        for key, text in self.japanese_texts():
+            self.assertNotRegex(text, self.SPACE, key)
+
+    def test_punctuation_is_the_kind_apple_uses(self):
+        for key, text in self.japanese_texts():
+            self.assertNotRegex(text, self.PUNCTUATION, key)
+            self.assertNotRegex(text, ":(?! )", key)
+            for opening, closing in ["“”", "（）"]:
+                self.assertEqual(text.count(opening), text.count(closing), key)
+
+    def test_sentences_are_polite_and_end_with_a_full_stop(self):
+        for key, text in self.japanese_texts():
+            *sentences, rest = re.split("。\\s*", text)
+            if sentences:
+                self.assertRegex(rest, "^$|しています…$", key)
+            for sentence in sentences:
+                self.assertRegex(sentence, self.ENDING, key)
+
+    def test_one_word_for_each_idea(self):
+        for key, text in self.japanese_texts():
+            self.assertNotRegex(text, self.OTHER_WORDS, key)
 
 
 class LanguageListTests(unittest.TestCase):

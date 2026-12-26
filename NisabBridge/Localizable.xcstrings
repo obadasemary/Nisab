@@ -34,6 +34,12 @@
             "value" : "%1$@ sur %2$@"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@/%2$@"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -72,6 +78,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Un appareil apparaît une fois Nisab ouvert dessus. Les anciennes versions de Nisab doivent d’abord être mises à jour."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "デバイスは、そのデバイスでNisabを開くと表示されます。古いバージョンのNisabは、先にアップデートする必要があります。"
           }
         },
         "pt-BR" : {
@@ -114,6 +126,12 @@
             "value" : "Ajouter un iPhone ou un iPad…"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iPhoneまたはiPadを追加…"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -152,6 +170,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Autoriser l’accès à distance depuis votre iPhone ou iPad"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iPhoneまたはiPadからのリモートアクセスを許可"
           }
         },
         "pt-BR" : {
@@ -194,6 +218,12 @@
             "value" : "Demandez à un administrateur de ce Mac, ou installez la mise à jour manuellement depuis la page de la version."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このMacの管理者に問い合わせるか、リリースページから手動でインストールしてください。"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -232,6 +262,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Chemin de l’outil CodexBar"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CLIのパス"
           }
         },
         "pt-BR" : {
@@ -274,6 +310,12 @@
             "value" : "Annuler"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "キャンセル"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -312,6 +354,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Rechercher les mises à jour"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "アップデートを確認"
           }
         },
         "pt-BR" : {
@@ -354,6 +402,12 @@
             "value" : "Rechercher les mises à jour…"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "アップデートを確認…"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -392,6 +446,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Rechercher automatiquement les mises à jour"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "アップデートを自動的に確認"
           }
         },
         "pt-BR" : {
@@ -434,6 +494,12 @@
             "value" : "Vérifiez votre connexion Internet, puis réessayez."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "インターネット接続を確認してから、やり直してください。"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -472,6 +538,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vérification et préparation de la mise à jour…"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "アップデートを検証して準備中…"
           }
         },
         "pt-BR" : {
@@ -514,6 +586,12 @@
             "value" : "Recherche de mises à jour…"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "アップデートを確認中…"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -552,6 +630,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Fermer"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "閉じる"
           }
         },
         "pt-BR" : {
@@ -594,6 +678,12 @@
             "value" : "Erreur de relevé des dépenses"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "コストのエラー"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -632,6 +722,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Impossible de rechercher les mises à jour"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "アップデートを確認できませんでした"
           }
         },
         "pt-BR" : {
@@ -674,6 +770,12 @@
             "value" : "Impossible de se connecter à GitHub"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GitHubに接続できませんでした"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -712,6 +814,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Impossible d’installer la mise à jour"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "アップデートをインストールできませんでした"
           }
         },
         "pt-BR" : {
@@ -754,6 +862,12 @@
             "value" : "Impossible de charger les appareils"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "デバイスを読み込めませんでした"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -792,6 +906,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Impossible de supprimer l’appareil"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "デバイスを削除できませんでした"
           }
         },
         "pt-BR" : {
@@ -834,6 +954,12 @@
             "value" : "Détails"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "詳細"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -872,6 +998,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Télécharger"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ダウンロード"
           }
         },
         "pt-BR" : {
@@ -914,6 +1046,12 @@
             "value" : "Téléchargement de la mise à jour…"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "アップデートをダウンロード中…"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -952,6 +1090,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Fin de la synchronisation en cours…"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "現在の同期を完了中…"
           }
         },
         "pt-BR" : {
@@ -994,6 +1138,12 @@
             "value" : "Accès complet au disque"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "フルディスクアクセス"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1032,6 +1182,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Comment obtenir Nisab"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nisabの入手方法"
           }
         },
         "pt-BR" : {
@@ -1074,6 +1230,12 @@
             "value" : "Installez Nisab sur l’appareil."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "そのデバイスにNisabをインストールします。"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1112,6 +1274,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Installation de la mise à jour…"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "アップデートをインストール中…"
           }
         },
         "pt-BR" : {
@@ -1154,6 +1322,12 @@
             "value" : "L’app ne peut pas se mettre à jour depuis une image disque ni depuis le dossier Téléchargements."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ディスクイメージまたは“ダウンロード”フォルダから開いている場合は、Nisab Bridge自体をアップデートできません。"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1192,6 +1366,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "La mise à jour n’a pas été installée. Votre version actuelle continue de fonctionner. Réessayez plus tard."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "アップデートはインストールされませんでした。現在のバージョンは引き続き動作します。あとでやり直してください。"
           }
         },
         "pt-BR" : {
@@ -1234,6 +1414,12 @@
             "value" : "Dernière alerte"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "前回のアラート"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1272,6 +1458,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dernière erreur d’alerte"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "前回のアラートのエラー"
           }
         },
         "pt-BR" : {
@@ -1314,6 +1506,12 @@
             "value" : "Dernier envoi des dépenses"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "前回のコスト送信"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1352,6 +1550,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dernière erreur"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "前回のエラー"
           }
         },
         "pt-BR" : {
@@ -1395,6 +1599,12 @@
             "value" : "Dernière ouverture : %@"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "前回開いた日時: %@"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1435,6 +1645,12 @@
             "value" : "Dernier envoi"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "前回の送信"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1473,6 +1689,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dernière synchronisation"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "前回の同期"
           }
         },
         "pt-BR" : {
@@ -1516,6 +1738,12 @@
             "value" : "Dernière synchronisation : %@"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "前回の同期: %@"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1554,6 +1782,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Plus tard"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "あとで"
           }
         },
         "pt-BR" : {
@@ -1596,6 +1830,12 @@
             "value" : "Ouverture avec la session"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ログイン項目"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1636,6 +1876,12 @@
             "value" : "Placez d’abord Nisab Bridge dans le dossier Applications"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "先にNisab Bridgeを“アプリケーション”フォルダに移動してください"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1674,6 +1920,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Jamais"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "なし"
           }
         },
         "pt-BR" : {
@@ -1719,6 +1971,12 @@
             "value" : "Mise à jour de Nisab Bridge"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nisab Bridgeのアップデート"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1757,6 +2015,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nisab Bridge n’a pas l’autorisation de se mettre à jour"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nisab Bridgeには自身をアップデートする権限がありません"
           }
         },
         "pt-BR" : {
@@ -1799,6 +2063,12 @@
             "value" : "Nisab Bridge se rouvrira automatiquement."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nisab Bridgeは自動的に開き直されます。"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1837,6 +2107,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aucune version de Nisab Bridge n’a encore été publiée"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "公開されているNisab Bridgeのリリースはまだありません"
           }
         },
         "pt-BR" : {
@@ -1879,6 +2155,12 @@
             "value" : "Aucun appareil jumelé"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ペアリングされたデバイスはありません"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1917,6 +2199,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aucune"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "なし"
           }
         },
         "pt-BR" : {
@@ -1959,6 +2247,12 @@
             "value" : "Introuvable"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "見つかりません"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1999,6 +2293,12 @@
             "value" : "Pas encore synchronisé"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "まだ同期していません"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2034,6 +2334,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OK"
+          }
+        },
+        "ja" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "OK"
@@ -2079,6 +2385,12 @@
             "value" : "Ouvrez Nisab. L’app détecte ce Mac automatiquement."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nisabを開きます。このMacは自動的に検出されます。"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2117,6 +2429,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ouvrir la page de la version"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "リリースページを開く"
           }
         },
         "pt-BR" : {
@@ -2159,6 +2477,12 @@
             "value" : "Ouvrir Réglages Système"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "システム設定を開く"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2197,6 +2521,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ouvrir avec la session"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ログイン時に開く"
           }
         },
         "pt-BR" : {
@@ -2239,6 +2569,12 @@
             "value" : "Quitter"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "終了"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2277,6 +2613,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Quitter Nisab Bridge"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nisab Bridgeを終了"
           }
         },
         "pt-BR" : {
@@ -2319,6 +2661,12 @@
             "value" : "Notes de mise à jour"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "リリースノート"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2357,6 +2705,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Supprimer de la liste"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "リストから削除"
           }
         },
         "pt-BR" : {
@@ -2399,6 +2753,12 @@
             "value" : "Réglages…"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "設定…"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2437,6 +2797,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Étapes de configuration"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "設定手順"
           }
         },
         "pt-BR" : {
@@ -2479,6 +2845,12 @@
             "value" : "Afficher"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "表示"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2517,6 +2889,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Afficher les étapes de configuration"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "設定手順を表示"
           }
         },
         "pt-BR" : {
@@ -2559,6 +2937,12 @@
             "value" : "Afficher dans la barre des menus"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "メニューバーに表示"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2599,6 +2983,12 @@
             "value" : "Connectez-vous au même compte iCloud que sur ce Mac."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このMacと同じiCloudアカウントでサインインします。"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2637,6 +3027,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ignorer cette version"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このバージョンをスキップ"
           }
         },
         "pt-BR" : {
@@ -2680,6 +3076,12 @@
             "value" : "Ignorés : %@"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "スキップ: %@"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2718,6 +3120,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "État"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "状況"
           }
         },
         "pt-BR" : {
@@ -2760,6 +3168,12 @@
             "value" : "Synchroniser"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今すぐ同期"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2798,6 +3212,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Synchroniser"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今すぐ同期"
           }
         },
         "pt-BR" : {
@@ -2840,6 +3260,12 @@
             "value" : "Ces appareils ont ouvert Nisab avec votre compte iCloud. En supprimer un le retire seulement de cette liste. Il peut toujours lire vos données et réapparaît quand Nisab y est ouvert. Pour l’en empêcher, déconnectez l’appareil en question d’iCloud ou supprimez-y Nisab."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "これらのデバイスでは、お使いのiCloudアカウントでNisabが開かれました。デバイスを削除しても、このリストから消えるだけです。そのデバイスは引き続きデータを読み取ることができ、Nisabを開くと再び表示されます。これを止めるには、そのデバイスでiCloudからサインアウトするか、Nisabを削除してください。"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2878,6 +3304,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ils peuvent demander à ce Mac de se synchroniser, et rien d’autre."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "これらのデバイスからできるのは、このMacに同期を依頼することだけです。"
           }
         },
         "pt-BR" : {
@@ -2920,6 +3352,12 @@
             "value" : "Impossible de vérifier cette mise à jour"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このアップデートを検証できませんでした"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2958,6 +3396,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Réessayer"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "やり直す"
           }
         },
         "pt-BR" : {
@@ -3000,6 +3444,12 @@
             "value" : "Réessayez, ou téléchargez la dernière version depuis la page de la version."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "やり直すか、リリースページから最新バージョンを入手してください。"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3038,6 +3488,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Réessayez, ou installez la mise à jour manuellement depuis la page de la version."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "やり直すか、リリースページから手動でインストールしてください。"
           }
         },
         "pt-BR" : {
@@ -3081,6 +3537,12 @@
             "value" : "Mettre à jour vers la version %@…"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "バージョン%@にアップデート…"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3119,6 +3581,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Version"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "バージョン"
           }
         },
         "pt-BR" : {
@@ -3160,6 +3628,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "La version %@ est disponible"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "バージョン%@が利用可能です"
           }
         },
         "pt-BR" : {
@@ -3209,6 +3683,12 @@
             "value" : "La version %1$@ nécessite %2$@ ou une version ultérieure"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "バージョン%1$@には%2$@以降が必要です"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3247,6 +3727,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vous avez la dernière version"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最新バージョンです"
           }
         },
         "pt-BR" : {
@@ -3289,6 +3775,12 @@
             "value" : "Votre version actuelle continue de fonctionner."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "現在のバージョンは引き続き動作します。"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3327,6 +3819,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "iPhone et iPad"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iPhoneとiPad"
           }
         },
         "pt-BR" : {
@@ -3369,6 +3867,12 @@
             "value" : "Télécharger"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "アップデートをダウンロード"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3409,6 +3913,12 @@
             "value" : "Nisab Bridge va la télécharger maintenant. Elle sera installée quand vous choisirez « Relancer pour mettre à jour » ou quand vous quitterez Nisab Bridge."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今すぐアップデートをダウンロードし、Nisab Bridgeを開き直すか終了したときにインストールします。"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3447,6 +3957,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Choisissez « Relancer pour mettre à jour » pour l’installer maintenant. Elle sera aussi installée quand vous quitterez Nisab Bridge."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今すぐインストールするには、Nisab Bridgeを開き直してください。Nisab Bridgeを終了したときにもインストールされます。"
           }
         },
         "pt-BR" : {
@@ -3490,6 +4006,12 @@
             "value" : "Relancer pour mettre à jour"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "開き直してアップデート"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3529,6 +4051,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "La version %@ est prête à être installée"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "バージョン%@をインストールする準備ができました"
           }
         },
         "pt-BR" : {
@@ -3571,6 +4099,12 @@
             "value" : "Masquer l’icône du Dock"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dockアイコンを非表示"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3609,6 +4143,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "⌘Q fonctionne toujours quand une fenêtre de Nisab Bridge est au premier plan."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nisab Bridgeのウインドウが手前にある間は、引き続き⌘Qを使用できます。"
           }
         },
         "pt-BR" : {

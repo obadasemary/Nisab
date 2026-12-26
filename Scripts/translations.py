@@ -66,6 +66,13 @@ LANGUAGES = {
         single_form_keys=SINGLE_FORM_KEYS | DURATION_KEYS,
         note="The form for 1 is also used for 0, the form for 1000000 for whole millions, and the form for 2 for every other number.",
     ),
+    "ja": Language(
+        name="Japanese",
+        forms={"other": 2},
+        forms_without_number=set(),
+        single_form_keys=SINGLE_FORM_KEYS | DURATION_KEYS,
+        note="Japanese uses the same form for every number.",
+    ),
 }
 PROJECT = "Nisab.xcodeproj/project.pbxproj"
 ALERT_EXTENSION = "NisabNotificationService/Info.plist"
