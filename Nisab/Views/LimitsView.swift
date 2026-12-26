@@ -101,10 +101,9 @@ struct LimitsView: View {
     private func panes(listWidth: CGFloat?) -> some View {
         let isWide = listWidth != nil
         let selected = isWide ? router.limitsSelection(providers: providerOrder) : nil
-        return ProviderSplitView(listWidth: listWidth, path: router.listPathBinding(in: .limits, isWide: isWide)) {
+        return ProviderSplitView(title: "Limits", listWidth: listWidth, path: router.listPathBinding(in: .limits, isWide: isWide)) {
             list(selected: selected)
                 .demoBar(isShown: !isWide)
-                .navigationTitle("Limits")
                 .toolbar {
                     if !isWide {
                         ToolbarItem(placement: .topBarTrailing) { ShareToolbarButton(colorScheme: colorScheme) }

@@ -31,10 +31,9 @@ struct AlertsView: View {
 
     private func panes(listWidth: CGFloat?) -> some View {
         let isWide = listWidth != nil
-        return ProviderSplitView(listWidth: listWidth, path: router.listPathBinding(in: .alerts, isWide: isWide)) {
+        return ProviderSplitView(title: "Alerts", listWidth: listWidth, path: router.listPathBinding(in: .alerts, isWide: isWide)) {
             list(onSelect: isWide ? { router.select($0, in: .alerts, shown: router.alertsSelection()) } : nil)
                 .demoBar(isShown: !isWide)
-                .navigationTitle("Alerts")
                 .navigationDestination(for: String.self) { provider in
                     if snapshotProviders.contains(provider) {
                         ProviderPagerView(initialProvider: provider, tab: .alerts)

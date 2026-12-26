@@ -25,6 +25,24 @@ import UIKit
         #expect(abs(screen.distanceFromTop(list) - scrolled) < 60)
     }
 
+    @Test func titleComesBackWhenTheWidthChanges() async throws {
+        let screen = try ScreenHost { LimitsView() }
+        defer { screen.close() }
+        let list = try #require(await screen.listScrollView())
+        let navigation = try #require(screen.navigationControllers.first)
+        let largeTitleHeight = navigation.navigationBar.frame.height
+        #expect(!navigation.isNavigationBarHidden)
+
+        await screen.resize(isWide: true)
+        #expect(navigation.isNavigationBarHidden)
+        #expect(list.adjustedContentInset.top >= 60)
+
+        await screen.resize(isWide: false)
+        #expect(await screen.waitUntil { !navigation.isNavigationBarHidden })
+        #expect(navigation.topViewController?.navigationItem.title == "Limits")
+        #expect(await screen.waitUntil { abs(navigation.navigationBar.frame.height - largeTitleHeight) < 1 })
+    }
+
     @Test func swipedProviderAndBackSurviveFolding() async throws {
         let screen = try ScreenHost { LimitsView() }
         defer { screen.close() }
