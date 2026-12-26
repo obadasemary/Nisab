@@ -35,6 +35,14 @@ struct WidgetCircleTests {
         #expect(try ShareImageFixture.markedPixelCount(try coveringTheInside(of: image), in: whole) == 0)
     }
 
+    @Test(arguments: ["en"] + translations, [Sample.noUsage, .unavailable, .noData, .oldReading, .longCountdown])
+    func textStaysClearOfTheRingInASmallCircle(language: String, sample: Sample) throws {
+        let image = try render(sample.content(), language: language, side: 58)
+        let whole = CGRect(x: 0, y: 0, width: image.width, height: image.height)
+        #expect(try ShareImageFixture.markedPixelCount(image, in: whole) > 100)
+        #expect(try ShareImageFixture.markedPixelCount(try coveringTheInside(of: image), in: whole) == 0)
+    }
+
     @Test(arguments: ["ar", "pt-BR"])
     func oldReadingDateIsShortWhereTheMonthNameIsTooWide(_ language: String) {
         let date = WidgetTestData.now
@@ -80,10 +88,10 @@ struct WidgetCircleTests {
         return try #require(context.makeImage())
     }
 
-    private func render(_ content: WidgetContent, language: String) throws -> CGImage {
+    private func render(_ content: WidgetContent, language: String, side: CGFloat = 76) throws -> CGImage {
         let locale = DisplayLocale.make(language: language, base: Locale(identifier: "en_US"))
         let face = WidgetFace(entry: WidgetReadingEntry(date: WidgetTestData.now, content: content), family: .accessoryCircular)
-            .frame(width: 76, height: 76)
+            .frame(width: side, height: side)
             .background(.white)
             .displayEnvironment(locale: locale)
             .environment(\.colorScheme, .light)
