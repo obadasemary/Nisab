@@ -40,7 +40,8 @@ jobs:
           {
             echo '### Package tests'
             xcrun xcresulttool get test-results summary --path "$RUNNER_TEMP/results/package.xcresult" \
-              | jq -r '"\(.passedTests) passed, \(.failedTests) failed, \(.skippedTests) skipped", (.testFailures[]? | "- \(.testIdentifierString // .testName): \(.failureText | gsub("\\s+"; " "))")'
+              | jq -r '"\(.passedTests) passed, \(.failedTests) failed, \(.skippedTests) skipped", (.testFailures[]? | "- \(.testIdentifierString // .testName): \(.failureText | gsub("\\s+"; " "))")' \
+              || echo 'No readable test results'
             echo '```'
             grep -hE '(warning|error): ' "$RUNNER_TEMP/results/package.log" | sed "s|$GITHUB_WORKSPACE/||g" | sort -u || true
             echo '```'
@@ -95,9 +96,10 @@ jobs:
         run: |
           {
             echo "### App tests on $DEVICE"
-            if [[ -d "$RUNNER_TEMP/results/app.xcresult" ]]; then
-              xcrun xcresulttool get test-results summary --path "$RUNNER_TEMP/results/app.xcresult" > "$RUNNER_TEMP/results/summary.json"
+            if xcrun xcresulttool get test-results summary --path "$RUNNER_TEMP/results/app.xcresult" > "$RUNNER_TEMP/results/summary.json"; then
               jq -r '"\(.passedTests) passed, \(.failedTests) failed, \(.skippedTests) skipped", (.testFailures[]? | "- \(.testIdentifierString // .testName): \(.failureText | gsub("\\s+"; " "))")' "$RUNNER_TEMP/results/summary.json"
+            else
+              echo 'No readable test results'
             fi
             echo '```'
             cat "$RUNNER_TEMP"/results/*.log | grep -E '(warning|error): ' | sed "s|$GITHUB_WORKSPACE/||g" | sort -u || true
@@ -116,6 +118,8 @@ jobs:
 
           @MainActor
           final class PictureTests: XCTestCase {
+              private static var retriesLeft = 40
+
               func test1StartPose() throws {
                   let app = try openSampleData()
                   takePictures(of: app, pose: "start")
@@ -166,7 +170,8 @@ jobs:
 
               private func takePicture(_ name: String) {
                   var shots = XCUIScreen.screens.map { $0.screenshot() }
-                  for _ in 0..<20 where !shots.contains(where: { hasContent($0.image) }) {
+                  while Self.retriesLeft > 0, !shots.contains(where: { hasContent($0.image) }) {
+                      Self.retriesLeft -= 1
                       sleep(15)
                       shots = XCUIScreen.screens.map { $0.screenshot() }
                   }
