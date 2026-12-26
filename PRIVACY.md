@@ -1,6 +1,6 @@
 # Nisab privacy policy
 
-Last updated: December 25, 2026 · [العربية](#سياسة-الخصوصية)
+Last updated: December 26, 2026 · [العربية](#سياسة-الخصوصية)
 
 This policy covers the Nisab app for iPhone and iPad, and NisabBridge, its Mac helper.
 
@@ -93,7 +93,7 @@ Changes appear on this page with a new date. Questions: nisab.support@gmail.com
 
 # سياسة الخصوصية
 
-آخر تحديث: 25 ديسمبر 2026
+آخر تحديث: 26 ديسمبر 2026
 
 تشمل هذه السياسة تطبيق Nisab على iPhone وiPad، وتطبيق NisabBridge المساعد على Mac.
 

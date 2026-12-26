@@ -2,21 +2,20 @@
 
 All notable changes to Nisab are documented in this file. Each section is a TestFlight build, newest first. A heading is `<version>.<build>`: `## 0.1.1` is version 0.1, build 1. Builds made before this repository was public have no tag here.
 
-## Unreleased
-- Nisab, its widgets, its alerts and NisabBridge are available in French.
-- Nisab, its widgets, its alerts and NisabBridge are available in Turkish.
-- Nisab, its widgets, its alerts and NisabBridge are available in German.
-- Nisab, its widgets, its alerts and NisabBridge are available in Brazilian Portuguese.
-- Nisab, its widgets, its alerts and NisabBridge are available in Japanese.
-- Nisab, its widgets, its alerts and NisabBridge are available in Simplified Chinese.
-- With the largest text sizes, provider names, alert settings and past alerts use the full width.
-- The dates and hours under the pace charts are no longer cut off.
-- With the largest text sizes, limit names, pace, recent windows, the token chart and Sync Now wrap instead of being cut off or broken in the middle of a word.
-- The 30-day cost chart writes its numbers with a decimal point in every language, like the amounts beside it.
-- In Chinese and Japanese, budget and extra usage amounts are no longer split between “$” and the number.
-- The round Lock Screen widget keeps its text inside the ring on iPhones that show it at a smaller size.
+## 1.0.15
+- The first version for the App Store. The last build before this one was 13.
+- Nisab, its widgets and its alerts are available in Spanish, French, Turkish, German, Brazilian Portuguese, Japanese and Simplified Chinese on iPhone and iPad.
+- The sample data is fully in Nisab's language, including the names of the plan, the Mac and the account.
 - In a narrow iPad window, Limits and Alerts show one screen at a time. The list and the details sit side by side only when both have enough room.
 - Resizing the iPad window keeps your place in Limits, Alerts and Cost, and an open calendar form stays open with what you typed.
+- The round Lock Screen widget keeps its text inside the ring on iPhones that show it at a smaller size.
+- With the largest text sizes, provider names, alert settings and past alerts use the full width.
+- With the largest text sizes, limit names, pace, recent windows, the token chart and Sync Now wrap instead of being cut off or broken in the middle of a word.
+- The dates and hours under the pace charts are no longer cut off.
+- The 30-day cost chart writes its numbers with a decimal point in every language, like the amounts beside it.
+- In Chinese and Japanese, budget and extra usage amounts are no longer split between “$” and the number.
+- After you delete your iCloud data, an alert sent before that no longer sets a reset reminder.
+- NisabBridge stays at 0.1.14. French, Turkish, German, Brazilian Portuguese, Japanese and Simplified Chinese come to it with its next version.
 
 ## 0.1.14
 - NisabBridge can update itself. It looks for a new version about once a day, and downloads it only after you agree. You can turn the daily check off in its settings. Version 0.1.13 and older can't do this, so install NisabBridge 0.1.14 by hand once.
