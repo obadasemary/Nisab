@@ -51,6 +51,12 @@
             "state" : "translated",
             "value" : "%1$@: %2$@ kullanıldı"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@：已使用%2$@"
+          }
         }
       }
     },
@@ -104,6 +110,12 @@
             "state" : "translated",
             "value" : "%1$@, son okuma: %2$@"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@，最新数据：%2$@"
+          }
         }
       }
     },
@@ -149,6 +161,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Limit verisi yok"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无限额数据"
           }
         }
       }
@@ -196,6 +214,12 @@
             "state" : "translated",
             "value" : "Sağlayıcı yok"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无提供商"
+          }
         }
       }
     },
@@ -241,6 +265,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kullanılabilir sağlayıcı yok"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "没有可用的提供商"
           }
         }
       }
@@ -288,6 +318,12 @@
             "state" : "translated",
             "value" : "Veri yok"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无数据"
+          }
         }
       }
     },
@@ -333,6 +369,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nisab’ı\naçın"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "打开\nNisab"
           }
         }
       }
@@ -380,6 +422,12 @@
             "state" : "translated",
             "value" : "Bağlamak için Nisab’ı açın"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "打开Nisab以连接"
+          }
         }
       }
     },
@@ -425,6 +473,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mac’inizi bağlamak için Nisab’ı açın"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "打开Nisab以连接Mac"
           }
         }
       }
@@ -472,6 +526,12 @@
             "state" : "translated",
             "value" : "Sağlayıcı"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "提供商"
+          }
         }
       }
     },
@@ -518,6 +578,12 @@
             "state" : "translated",
             "value" : "Mevcut değil"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "不可用"
+          }
         }
       }
     },
@@ -563,6 +629,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kullanım gizli"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "用量已隐藏"
           }
         }
       }

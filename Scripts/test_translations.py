@@ -20,7 +20,7 @@ def plural(**forms):
     return {"variations": {"plural": {form: unit(value) for form, value in forms.items()}}}
 
 
-def entry(arabic=None, english=None, spanish=None, french=None, turkish=None, german=None, portuguese=None, japanese=None, **fields):
+def entry(arabic=None, english=None, spanish=None, french=None, turkish=None, german=None, portuguese=None, japanese=None, chinese=None, **fields):
     localizations = {}
     if arabic is not None:
         localizations["ar"] = arabic
@@ -36,6 +36,8 @@ def entry(arabic=None, english=None, spanish=None, french=None, turkish=None, ge
         localizations["pt-BR"] = portuguese
     if japanese is not None:
         localizations["ja"] = japanese
+    if chinese is not None:
+        localizations["zh-Hans"] = chinese
     if english is not None:
         localizations["en"] = unit(english)
     return {**fields, "localizations": localizations}
@@ -389,6 +391,54 @@ class JapaneseTests(unittest.TestCase):
 
     def test_one_word_for_each_idea(self):
         for key, text in self.japanese_texts():
+            self.assertNotRegex(text, self.OTHER_WORDS, key)
+
+
+class SimplifiedChineseTests(unittest.TestCase):
+    LETTER = "[\u4e00-\u9fff]"
+    SPACE = re.compile(rf"{LETTER} [A-Za-z0-9%$]|[A-Za-z0-9@%] {LETTER}|{LETTER} {LETTER}")
+    PUNCTUATION = re.compile(r"[\"'!(),;:?「」『』]|\.\.\.")
+    TRADITIONAL = re.compile("[個這請開關設備時間後機讀寫費會話額覽裡載連網還為與無顯選擇應點數據號報]")
+    OTHER_WORDS = re.compile("您|令牌|词元|上限|限制|供应商|刷新时间|重启|登陆|登出|帐户|账号|软件|菜单列|程式|网路|设定|讯息|预设|档案")
+
+    def chinese_texts(self):
+        for name in translations.catalog_paths():
+            for key, item in translations.load(name)["strings"].items():
+                for form, value in translations.units(item.get("localizations", {}).get("zh-Hans", {})).items():
+                    self.assertIn(form, (None, "other"), key)
+                    yield key, value["value"]
+
+    def test_only_one_form_exists_and_it_keeps_the_number(self):
+        self.assertEqual(key_problems("%lld days", entry(chinese=unit("%lld天")), "zh-Hans"), [])
+        for text, problem in [
+            (plural(one="%lld天", other="%lld天"), "does not have: one"),
+            (plural(other="天"), "other: placeholders"),
+            (unit("天"), "placeholders"),
+        ]:
+            problems = key_problems("%lld days", entry(chinese=text), "zh-Hans")
+            self.assertEqual(len(problems), 1, problems)
+            self.assertIn(problem, problems[0])
+
+    def test_no_space_beside_chinese_letters(self):
+        for text in ["打开 Nisab", "%@ 已使用", "已使用 %@"]:
+            self.assertRegex(text, self.SPACE)
+        for key, text in self.chinese_texts():
+            self.assertNotRegex(text, self.SPACE, key)
+
+    def test_punctuation_is_the_kind_apple_uses(self):
+        for key, text in self.chinese_texts():
+            self.assertNotRegex(text, self.PUNCTUATION, key)
+            for opening, closing in ["“”", "（）"]:
+                self.assertEqual(text.count(opening), text.count(closing), key)
+
+    def test_characters_are_simplified(self):
+        self.assertRegex("請開啟設定", self.TRADITIONAL)
+        for key, text in self.chinese_texts():
+            self.assertNotRegex(text, "[\u3041-\u30ff]", key)
+            self.assertNotRegex(text, self.TRADITIONAL, key)
+
+    def test_one_word_for_each_idea(self):
+        for key, text in self.chinese_texts():
             self.assertNotRegex(text, self.OTHER_WORDS, key)
 
 

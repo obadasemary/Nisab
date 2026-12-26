@@ -235,7 +235,7 @@ private struct StressProvider {
         #expect(ShareCardView.capitals("Últimos 30 dias, março", locale: locale) == "ÚLTIMOS 30 DIAS, MARÇO")
     }
 
-    @Test(arguments: ["en", "ja"])
+    @Test(arguments: ["en", "ja", "zh-Hans"])
     func everyLineStaysInsideTheMargins(_ language: String) throws {
         let locale = DisplayLocale.make(language: language, base: Locale(identifier: "en_US"))
         let snapshot = try Fixture.stressSnapshot(locale: locale)

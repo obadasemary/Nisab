@@ -45,6 +45,12 @@
             "state" : "translated",
             "value" : "Bakiye: %@"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "余额：%@"
+          }
         }
       }
     },
@@ -92,6 +98,12 @@
             "state" : "translated",
             "value" : "Bakiye: %@ kredi"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "余额：%@个点数"
+          }
         }
       }
     },
@@ -138,6 +150,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ kredi kullanıldı"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已使用%@个点数"
           }
         }
       }
@@ -192,6 +210,12 @@
             "state" : "translated",
             "value" : "%1$@ / %2$@ kredi kullanıldı"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已使用%1$@个点数，共%2$@个点数"
+          }
         }
       }
     },
@@ -245,6 +269,12 @@
             "state" : "translated",
             "value" : "%1$@ / %2$@ kullanıldı"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已使用%1$@，共%2$@"
+          }
         }
       }
     },
@@ -291,6 +321,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kalan: %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "剩余%@"
           }
         }
       }
@@ -339,6 +375,12 @@
             "state" : "translated",
             "value" : "%@: sıfırlama kredisinin süresi doluyor"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@：重置点数过期"
+          }
         }
       }
     },
@@ -386,6 +428,12 @@
             "state" : "translated",
             "value" : "%@ çok geç yanıt verdi"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@响应时间过长"
+          }
         }
       }
     },
@@ -432,6 +480,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ kullanıldı"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已使用%@"
           }
         }
       }
@@ -485,6 +539,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$@, son harcama verisi: %2$@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@：费用数据截至%2$@"
           }
         }
       }
@@ -646,6 +706,12 @@
                 }
               }
             }
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld个可用"
           }
         }
       }
@@ -826,6 +892,12 @@
               }
             }
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld个订阅"
+          }
         }
       }
     },
@@ -873,6 +945,12 @@
             "state" : "translated",
             "value" : "Yapay zekâ kullanımı · Başlangıç: %@"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AI用量 · %@至今"
+          }
         }
       }
     },
@@ -919,6 +997,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Yapay zekâ kullanımı · Bugün"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AI用量 · 今天"
           }
         }
       }
@@ -1081,6 +1165,12 @@
               }
             }
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AI用量 · 过去%lld天"
+          }
         }
       }
     },
@@ -1128,6 +1218,12 @@
             "state" : "translated",
             "value" : "Mac’inizde %@ için erişime izin verin"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请在Mac上允许访问%@"
+          }
         }
       }
     },
@@ -1174,6 +1270,12 @@
             "state" : "translated",
             "value" : "Neredeyse tamam. İlk okuma bekleniyor."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "即将完成。正在等待首批数据。"
+          }
         }
       }
     },
@@ -1219,6 +1321,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Uygulamalar klasöründe NisabBridge adlı bir öğe zaten var"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“应用程序”文件夹中已存在名为“NisabBridge”的项目"
           }
         }
       }
@@ -1267,6 +1375,12 @@
             "state" : "translated",
             "value" : "Uygulamalar"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "应用程序"
+          }
         }
       }
     },
@@ -1313,6 +1427,12 @@
             "state" : "translated",
             "value" : "Yeniden denetle"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "再次检查"
+          }
         }
       }
     },
@@ -1358,6 +1478,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "İnternet bağlantınızı denetleyip yeniden deneyin"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请检查互联网连接，然后重试"
           }
         }
       }
@@ -1406,6 +1532,12 @@
             "state" : "translated",
             "value" : "Denetleniyor"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在检查"
+          }
         }
       }
     },
@@ -1451,6 +1583,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Eski Nisab Bridge’i kapatıp yeniden deneyin"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请退出旧版Nisab Bridge，然后重试"
           }
         }
       }
@@ -1499,6 +1637,12 @@
             "state" : "translated",
             "value" : "CodexBar %@: bazı veriler henüz okunamıyor."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CodexBar %@：部分数据尚无法读取。"
+          }
         }
       }
     },
@@ -1544,6 +1688,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "CodexBar zaten yükleniyor"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CodexBar已在安装中"
           }
         }
       }
@@ -1591,6 +1741,12 @@
             "state" : "translated",
             "value" : "CodexBar zaten yüklü"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CodexBar已安装"
+          }
         }
       }
     },
@@ -1637,6 +1793,12 @@
             "state" : "translated",
             "value" : "CodexBar hiçbir sağlayıcı döndürmedi"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CodexBar未返回任何提供商"
+          }
         }
       }
     },
@@ -1682,6 +1844,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "CodexBar’ın indirme sayfası okunamadı. Daha sonra yeniden deneyin"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法读取CodexBar的下载页面。请稍后重试。"
           }
         }
       }
@@ -1730,6 +1898,12 @@
             "state" : "translated",
             "value" : "Son harcama verisi: %@"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "费用数据截至%@"
+          }
         }
       }
     },
@@ -1775,6 +1949,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kullanım verileri yüklenemedi"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法载入用量"
           }
         }
       }
@@ -1823,6 +2003,12 @@
             "state" : "translated",
             "value" : "Mac’inizde %@ verileri okunamadı"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法在Mac上读取%@的数据"
+          }
         }
       }
     },
@@ -1869,6 +2055,12 @@
             "state" : "translated",
             "value" : "Krediler"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "点数"
+          }
         }
       }
     },
@@ -1914,6 +2106,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ayrıntılar"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "详细信息"
           }
         }
       }
@@ -1962,6 +2160,12 @@
             "state" : "translated",
             "value" : "Sistem Ayarları’nda etkisizleştirildi"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已在“系统设置”中停用"
+          }
         }
       }
     },
@@ -2008,6 +2212,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tamamlandı"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已完成"
           }
         }
       }
@@ -2056,6 +2266,12 @@
             "state" : "translated",
             "value" : "Etkin"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已启用"
+          }
         }
       }
     },
@@ -2103,6 +2319,12 @@
             "state" : "translated",
             "value" : "Son kullanma tarihi: %@"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "过期日期：%@"
+          }
         }
       }
     },
@@ -2148,6 +2370,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ek kullanım"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "额外用量"
           }
         }
       }
@@ -2196,6 +2424,12 @@
             "state" : "translated",
             "value" : "Eşzamanlanamadı"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "失败"
+          }
         }
       }
     },
@@ -2243,6 +2477,12 @@
             "state" : "translated",
             "value" : "GitHub, HTTP %@ kodunu döndürdü."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GitHub返回了HTTP %@。"
+          }
         }
       }
     },
@@ -2288,6 +2528,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "CodexBar’ı Yükle"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "安装CodexBar"
           }
         }
       }
@@ -2335,6 +2581,12 @@
             "state" : "translated",
             "value" : "Mac’inize Nisab Bridge’i yükleyin. İki aygıtta da aynı iCloud hesabını kullanın."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请在Mac上安装Nisab Bridge。两台设备需使用同一个iCloud账户。"
+          }
         }
       }
     },
@@ -2380,6 +2632,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Limit Sıfırlama Kredileri"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "限额重置点数"
           }
         }
       }
@@ -2427,6 +2685,12 @@
             "state" : "translated",
             "value" : "Model adları gizli"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "模型名称已隐藏"
+          }
         }
       }
     },
@@ -2473,6 +2737,12 @@
             "state" : "translated",
             "value" : "Nisab Bridge’i Uygulamalar klasörünüze taşıyın"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "将Nisab Bridge移到“应用程序”文件夹"
+          }
         }
       }
     },
@@ -2518,6 +2788,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Taşı ve yeniden aç"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "移动并重新打开"
           }
         }
       }
@@ -2566,6 +2842,12 @@
             "state" : "translated",
             "value" : "Taşınıyor"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在移动"
+          }
         }
       }
     },
@@ -2611,6 +2893,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nisab, CodexBar’ı Uygulamalar klasörüne kaydedemedi"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nisab无法将CodexBar存储到“应用程序”文件夹"
           }
         }
       }
@@ -2658,6 +2946,12 @@
             "state" : "translated",
             "value" : "Nisab, CodexBar’ı yükleyemedi. Yeniden deneyin."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nisab无法安装CodexBar。请重试。"
+          }
         }
       }
     },
@@ -2703,6 +2997,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nisab, Uygulamalar klasörüne taşınamadı"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法将Nisab移到“应用程序”文件夹"
           }
         }
       }
@@ -2750,6 +3050,12 @@
             "state" : "translated",
             "value" : "Nisab eski kopyayı geri koyamadı. Bu kopyayı yüklemek için yeniden deneyin."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nisab无法恢复旧副本。请重试以安装此副本。"
+          }
         }
       }
     },
@@ -2795,6 +3101,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nisab henüz Codex limitlerinizi okuyamadı"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nisab尚无法读取你的Codex限额"
           }
         }
       }
@@ -2842,6 +3154,12 @@
             "state" : "translated",
             "value" : "Nisab, limitlerinizi ücretsiz bir uygulama olan CodexBar’dan okur"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nisab从免费App CodexBar读取你的限额"
+          }
         }
       }
     },
@@ -2887,6 +3205,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Harcama verisi yok"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无费用数据"
           }
         }
       }
@@ -3048,6 +3372,12 @@
               }
             }
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "过去%lld天没有已知价格的模型用量"
+          }
         }
       }
     },
@@ -3095,6 +3425,12 @@
             "state" : "translated",
             "value" : "Fiyatı bilinen model kullanımı yok · Başlangıç: %@"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@至今没有已知价格的模型用量"
+          }
         }
       }
     },
@@ -3140,6 +3476,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bugün fiyatı bilinen model kullanımı yok"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今天没有已知价格的模型用量"
           }
         }
       }
@@ -3188,6 +3530,12 @@
             "state" : "translated",
             "value" : "Fiyatı bilinen yok"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无价格信息"
+          }
         }
       }
     },
@@ -3235,6 +3583,12 @@
             "state" : "translated",
             "value" : "Bulunamadı"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未找到"
+          }
         }
       }
     },
@@ -3280,6 +3634,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "USD değil"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "非美元"
           }
         }
       }
@@ -3328,6 +3688,12 @@
             "state" : "translated",
             "value" : "Kayıtlı değil"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未注册"
+          }
         }
       }
     },
@@ -3374,6 +3740,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Debug sürümleri kaydetmez"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "调试版本不会注册"
           }
         }
       }
@@ -3422,6 +3794,12 @@
             "state" : "translated",
             "value" : "Uyumlu"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "兼容"
+          }
         }
       }
     },
@@ -3467,6 +3845,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mac’inizde, Nisab Bridge’de “CodexBar’ı Yükle” düğmesini tıklayın."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请在Mac上点按Nisab Bridge中的“安装CodexBar”。"
           }
         }
       }
@@ -3514,6 +3898,12 @@
             "state" : "translated",
             "value" : "Bu Mac’te Codex’i açıp giriş yapın"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请在此Mac上打开Codex并登录"
+          }
         }
       }
     },
@@ -3559,6 +3949,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mac’inizde Codex’i açıp giriş yapın."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请在Mac上打开Codex并登录。"
           }
         }
       }
@@ -3606,6 +4002,12 @@
             "state" : "translated",
             "value" : "Sistem Ayarları’nı Aç"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "打开系统设置"
+          }
         }
       }
     },
@@ -3651,6 +4053,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bu Mac’te bulunan CodexBar kopyasını açıp yeniden denetleyin"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请打开此Mac上已有的CodexBar，然后再次检查"
           }
         }
       }
@@ -3699,6 +4107,12 @@
             "state" : "translated",
             "value" : "Eksik"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "部分"
+          }
         }
       }
     },
@@ -3745,6 +4159,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "iCloud’a gönderildi"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已发送到iCloud"
           }
         }
       }
@@ -3793,6 +4213,12 @@
             "state" : "translated",
             "value" : "Sıfırlama kredisinin son kullanma tarihi: %@."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "重置点数将于%@过期。"
+          }
         }
       }
     },
@@ -3840,6 +4266,12 @@
             "state" : "translated",
             "value" : "Sıfırlanma tarihi: %@"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "重置日期：%@"
+          }
         }
       }
     },
@@ -3886,6 +4318,12 @@
             "state" : "translated",
             "value" : "Nisab Bridge’i ayarlayın"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "设置Nisab Bridge"
+          }
         }
       }
     },
@@ -3931,6 +4369,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ayarlama tamamlandı"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "设置完成"
           }
         }
       }
@@ -3979,6 +4423,12 @@
             "state" : "translated",
             "value" : "Mac’inizde %@ hesabınıza giriş yapın"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请在Mac上登录%@"
+          }
         }
       }
     },
@@ -4024,6 +4474,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bu Mac’te, iPhone’unuzdaki hesapla iCloud’a giriş yapın"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请在此Mac上使用与iPhone相同的账户登录iCloud"
           }
         }
       }
@@ -4072,6 +4528,12 @@
             "state" : "translated",
             "value" : "Başlangıç: %@"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@至今"
+          }
         }
       }
     },
@@ -4118,6 +4580,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Atlandı, önceki eşzamanlama hâlâ sürüyor"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已跳过（上次同步仍在进行）"
           }
         }
       }
@@ -4166,6 +4634,12 @@
             "state" : "translated",
             "value" : "Başlatılıyor"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在启动"
+          }
         }
       }
     },
@@ -4212,6 +4686,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Eşzamanlanamadı"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "同步失败"
           }
         }
       }
@@ -4260,6 +4740,12 @@
             "state" : "translated",
             "value" : "Eşzamanlanıyor"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在同步"
+          }
         }
       }
     },
@@ -4307,6 +4793,12 @@
             "state" : "translated",
             "value" : "Eşzamanlanıyor…"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在同步…"
+          }
         }
       }
     },
@@ -4353,6 +4845,12 @@
             "state" : "translated",
             "value" : "GitHub yanıtı 2 MB sınırını aştı."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GitHub的响应超过了2 MB。"
+          }
         }
       }
     },
@@ -4398,6 +4896,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mac’inizden gelen harcama verileri okunamadı."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法读取来自Mac的费用数据。"
           }
         }
       }
@@ -4446,6 +4950,12 @@
             "state" : "translated",
             "value" : "Mac’inizden gelen verilerde eksik alan: %@."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "来自Mac的数据缺少%@。"
+          }
         }
       }
     },
@@ -4491,6 +5001,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "İndirilen dosya doğrulanamadığı için hiçbir şey yüklenmedi"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法验证下载内容，因此未安装任何内容"
           }
         }
       }
@@ -4538,6 +5054,12 @@
             "state" : "translated",
             "value" : "Yüklü sürüm okunamadı."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法读取已安装的版本。"
+          }
         }
       }
     },
@@ -4584,6 +5106,12 @@
             "state" : "translated",
             "value" : "Sürüm sayfası geçerli bir GitHub URL’si değil."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "发布页面不是有效的GitHub URL。"
+          }
         }
       }
     },
@@ -4629,6 +5157,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bu saatlerin saat dilimi: %@. Saatleri değiştirirseniz geçerli saat diliminiz kullanılır."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "这些时间使用的时区为%@。更改时间后，将切换为你当前的时区。"
           }
         }
       }
@@ -4731,6 +5265,12 @@
             "state" : "translated",
             "value" : "Harcamada ilk %lld"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "费用最高的%lld个"
+          }
         }
       }
     },
@@ -4776,6 +5316,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Yeniden dene"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "重试"
           }
         }
       }
@@ -4824,6 +5370,12 @@
             "state" : "translated",
             "value" : "Mevcut değil"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "不可用"
+          }
         }
       }
     },
@@ -4869,6 +5421,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bilinmiyor"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未知"
           }
         }
       }
@@ -4917,6 +5475,12 @@
             "state" : "translated",
             "value" : "Güncel"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已是最新"
+          }
         }
       }
     },
@@ -4962,6 +5526,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mac’inizden gelen verileri okumak için bu aygıtta Nisab’ı güncelleyin."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请更新此设备上的Nisab，以读取此Mac的数据。"
           }
         }
       }
@@ -5010,6 +5580,12 @@
             "state" : "translated",
             "value" : "Bekliyor"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在等待"
+          }
         }
       }
     },
@@ -5055,6 +5631,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mac’iniz bağlandı. CodexBar bekleniyor."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mac已连接。正在等待CodexBar。"
           }
         }
       }
@@ -5110,6 +5692,12 @@
             "state" : "translated",
             "value" : "Kullanım temponun %@ üzerinde"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "用量超出预期进度%@。"
+          }
         }
       }
     },
@@ -5164,6 +5752,12 @@
             "state" : "translated",
             "value" : "Kullanım temponun %1$@ üzerinde. Limit %2$@ sonra dolacak"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "用量超出预期进度%1$@。限额将在%2$@后用完。"
+          }
         }
       }
     },
@@ -5217,6 +5811,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Limit sıfırlandı. %@ boyunca kullanılabilir"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "限额已重置。本周期剩余%@。"
           }
         }
       }
@@ -5397,6 +5997,12 @@
               }
             }
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "限额已重置。本周期剩余%lld小时。"
+          }
         }
       }
     },
@@ -5450,6 +6056,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Limit sıfırlandı. Yeni bir dönem başladı"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "限额已重置。新周期已开始。"
           }
         }
       }
@@ -5505,6 +6117,12 @@
             "state" : "translated",
             "value" : "Limit, sıfırlamadan %@ önce dolacak"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "限额将在重置前%@用完。"
+          }
         }
       }
     },
@@ -5558,6 +6176,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$@: %2$@ limiti"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@：“%2$@”限额"
           }
         }
       }
@@ -5613,6 +6237,12 @@
             "state" : "translated",
             "value" : "%@: oturum limiti"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@：会话限额"
+          }
         }
       }
     },
@@ -5666,6 +6296,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@: toplam limit"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@：总限额"
           }
         }
       }
@@ -5721,6 +6357,12 @@
             "state" : "translated",
             "value" : "%@: haftalık limit"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@：每周限额"
+          }
         }
       }
     },
@@ -5774,6 +6416,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$@ kullanıldı. Limit %2$@ sonra sıfırlanacak"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已使用%1$@。将在%2$@后重置。"
           }
         }
       }
@@ -5829,6 +6477,12 @@
             "state" : "translated",
             "value" : "%@ kullanıldı. Limit sıfırlanıyor…"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已使用%@。正在重置…"
+          }
         }
       }
     },
@@ -5882,6 +6536,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Limit doldu. %@ sonra sıfırlanacak"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "限额已用完。将在%@后重置。"
           }
         }
       }
@@ -5973,6 +6633,12 @@
             "state" : "translated",
             "value" : "%lld g"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld天"
+          }
         }
       }
     },
@@ -6062,6 +6728,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld sa"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld小时"
           }
         }
       }
@@ -6153,6 +6825,12 @@
             "state" : "translated",
             "value" : "%lld dk"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld分钟"
+          }
         }
       }
     },
@@ -6206,6 +6884,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$@ %2$@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@%2$@"
           }
         }
       }
@@ -6261,6 +6945,12 @@
             "state" : "translated",
             "value" : "%lldg"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld天"
+          }
         }
       }
     },
@@ -6314,6 +7004,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lldsa"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld小时"
           }
         }
       }
@@ -6369,6 +7065,12 @@
             "state" : "translated",
             "value" : "%llddk"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld分"
+          }
         }
       }
     },
@@ -6422,6 +7124,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$@ %2$@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@%2$@"
           }
         }
       }
@@ -6477,6 +7185,12 @@
             "state" : "translated",
             "value" : "CodexBar, Mac’inizde yüklü değil"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mac上未安装CodexBar"
+          }
         }
       }
     },
@@ -6530,6 +7244,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "CodexBar çok geç yanıt verdi"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CodexBar响应时间过长"
           }
         }
       }
@@ -6585,6 +7305,12 @@
             "state" : "translated",
             "value" : "Mac’inizde bir sorun oluştu"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mac上出现问题"
+          }
         }
       }
     },
@@ -6630,6 +7356,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "iCloud denetlenemedi. İnternet bağlantınızı denetleyin"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法检查iCloud。请检查互联网连接。"
           }
         }
       }
@@ -6678,6 +7410,12 @@
             "state" : "translated",
             "value" : "limit sıfırlamaya kadar yeter"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "可用至重置"
+          }
         }
       }
     },
@@ -6724,6 +7462,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "sıradaki kredinin süresi %@ sonra dolacak"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "下一个将在%@后过期"
           }
         }
       }
@@ -6772,6 +7516,12 @@
             "state" : "translated",
             "value" : "sıradaki kredinin süresi bir dakikadan kısa süre içinde dolacak"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "下一个将在1分钟内过期"
+          }
         }
       }
     },
@@ -6819,6 +7569,12 @@
             "state" : "translated",
             "value" : "şimdi"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "现在"
+          }
         }
       }
     },
@@ -6865,6 +7621,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "tempoya uygun"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "符合预期进度"
           }
         }
       }
@@ -6920,6 +7682,12 @@
             "state" : "translated",
             "value" : "Temponun %@ üzerinde"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "超出预期进度%@"
+          }
         }
       }
     },
@@ -6973,6 +7741,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Temponun %@ altında"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "低于预期进度%@"
           }
         }
       }
@@ -7153,6 +7927,12 @@
               }
             }
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld天"
+          }
         }
       }
     },
@@ -7207,6 +7987,12 @@
             "state" : "translated",
             "value" : "Bugün"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今天"
+          }
         }
       }
     },
@@ -7254,6 +8040,12 @@
             "state" : "translated",
             "value" : "%@ sonra sıfırlanacak"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@后重置"
+          }
         }
       }
     },
@@ -7299,6 +8091,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "sıfırlanıyor…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在重置…"
           }
         }
       }
@@ -7346,6 +8144,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "limit %@ sonra dolacak"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@后用完"
           }
         }
       }
@@ -7515,6 +8319,12 @@
               }
             }
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld天"
+          }
         }
       }
     },
@@ -7569,6 +8379,12 @@
             "state" : "translated",
             "value" : "Bugün"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今天"
+          }
         }
       }
     },
@@ -7615,6 +8431,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "sıradaki kredinin süresi doldu"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "下一个已过期"
           }
         }
       }
@@ -7668,6 +8490,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "önceki sürüm: %1$@ · %2$@ güncellendi"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "从版本%1$@更新 · %2$@"
           }
         }
       }
@@ -7723,6 +8551,12 @@
             "state" : "translated",
             "value" : "Oturum"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "会话"
+          }
         }
       }
     },
@@ -7777,6 +8611,12 @@
             "state" : "translated",
             "value" : "Toplam"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "总计"
+          }
         }
       }
     },
@@ -7830,6 +8670,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Haftalık"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每周"
           }
         }
       }
