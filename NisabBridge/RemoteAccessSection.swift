@@ -3,6 +3,7 @@ import SwiftUI
 
 struct RemoteAccessSection: View {
     let model: RemoteAccessModel
+    let isRestarting: Bool
     @State private var isAdding = false
 
     var body: some View {
@@ -17,6 +18,7 @@ struct RemoteAccessSection: View {
                 Text("Couldn’t remove the device").foregroundStyle(.red)
             }
             Button("Add an iPhone or iPad…") { isAdding = true }
+                .disabled(isRestarting)
                 .sheet(isPresented: $isAdding) { AddDeviceSheet() }
                 .onChange(of: model.removalFailed) { _, failed in
                     guard failed else { return }

@@ -108,10 +108,12 @@ struct BridgeUpdateView: View {
         case .available(let version), .availableOnPage(let version, _):
             String(localized: "Version \(version) is available", locale: locale, comment: "A version of Nisab Bridge, such as 0.2")
         case .needsNewerMacOS(let version, let minimum):
-            String(
-                localized: "Version \(version) needs \(DisplayText.isolated("macOS \(minimum)")) or later", locale: locale,
-                comment: "A version of Nisab Bridge, then a macOS version such as macOS 26.0"
-            )
+            BridgeUpdateText.needsNewerMacOS(minimum, locale: locale) { system in
+                String(
+                    localized: "Version \(version) needs \(system) or later", locale: locale,
+                    comment: "A version of Nisab Bridge, then a macOS version such as macOS 26.0"
+                )
+            }
         case .downloading: String(localized: "Downloading the update…", locale: locale)
         case .preparing: String(localized: "Checking and preparing the update…", locale: locale)
         case .ready(let version):

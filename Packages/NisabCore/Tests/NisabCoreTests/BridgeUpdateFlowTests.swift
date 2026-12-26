@@ -325,5 +325,28 @@ extension BridgeUpdateFlowTests {
         #expect(flow.isShown)
         #expect(log.shown == [false, false])
     }
+
+    @Test func isRestartingOnlyAfterTheUserAgrees() {
+        #expect(!flow.isRestarting)
+        flow.prepare()
+        #expect(!flow.isRestarting)
+        makeReady("0.1.15")
+        #expect(!flow.isRestarting)
+        flow.close()
+        #expect(!flow.isRestarting)
+        flow.choose(.install)
+        #expect(flow.isRestarting)
+        flow.install()
+        #expect(flow.isRestarting)
+    }
+
+    @Test(arguments: [4005, 4007])
+    func aRestartThatFailsIsOver(_ code: Int) {
+        makeReady("0.1.15")
+        flow.choose(.install)
+        #expect(flow.isRestarting)
+        flow.fail(sparkleError(code))
+        #expect(!flow.isRestarting)
+    }
 }
 #endif
