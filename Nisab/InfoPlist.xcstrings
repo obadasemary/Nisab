@@ -35,6 +35,12 @@
             "value" : "Nisab enregistre dans votre photothèque l’image d’utilisation que vous partagez."
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Nisab salva na sua fototeca a imagem de uso que você compartilha."
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",

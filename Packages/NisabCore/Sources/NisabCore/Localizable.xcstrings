@@ -28,6 +28,12 @@
             "value" : "Solde : %@"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saldo: %@"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -63,6 +69,12 @@
             "value" : "Solde : %@ crédits"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saldo de créditos: %@"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -96,6 +108,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ crédits utilisés"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Créditos usados: %@"
           }
         },
         "tr" : {
@@ -139,6 +157,12 @@
             "value" : "%1$@ crédits utilisés sur %2$@"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Créditos usados: %1$@ de %2$@"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -180,6 +204,12 @@
             "value" : "%1$@ utilisés sur %2$@"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uso: %1$@ de %2$@"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -213,6 +243,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Solde : %@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Créditos restantes: %@"
           }
         },
         "tr" : {
@@ -250,6 +286,12 @@
             "value" : "%@ : expiration du crédit de réinitialisation"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Expiração do crédito de redefinição: %@"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -285,6 +327,12 @@
             "value" : "%@ a mis trop de temps à répondre"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ demorou demais para responder"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -318,6 +366,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ utilisés"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uso: %@"
           }
         },
         "tr" : {
@@ -359,6 +413,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$@, dernier relevé des dépenses : %2$@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@, última leitura do custo: %2$@"
           }
         },
         "tr" : {
@@ -475,6 +535,30 @@
                 "stringUnit" : {
                   "state" : "translated",
                   "value" : "%lld disponibles"
+                }
+              }
+            }
+          }
+        },
+        "pt-BR" : {
+          "variations" : {
+            "plural" : {
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld disponíveis"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld disponível"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld disponíveis"
                 }
               }
             }
@@ -629,6 +713,30 @@
             }
           }
         },
+        "pt-BR" : {
+          "variations" : {
+            "plural" : {
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld de assinaturas"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld assinatura"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld assinaturas"
+                }
+              }
+            }
+          }
+        },
         "tr" : {
           "variations" : {
             "plural" : {
@@ -676,6 +784,12 @@
             "value" : "Utilisation de l’IA · Depuis le %@"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uso de IA · Desde %@"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -709,6 +823,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Utilisation de l’IA · Aujourd’hui"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uso de IA · Hoje"
           }
         },
         "tr" : {
@@ -830,6 +950,30 @@
             }
           }
         },
+        "pt-BR" : {
+          "variations" : {
+            "plural" : {
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Uso de IA · últimos %lld de dias"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Uso de IA · %lld dia"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Uso de IA · últimos %lld dias"
+                }
+              }
+            }
+          }
+        },
         "tr" : {
           "variations" : {
             "plural" : {
@@ -877,6 +1021,12 @@
             "value" : "Autorisez l’accès à %@ sur votre Mac"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permita o acesso a %@ no seu Mac"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -911,6 +1061,12 @@
             "value" : "C’est presque terminé. En attente du premier relevé."
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quase lá. Aguardando a primeira leitura."
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -943,6 +1099,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Un élément nommé NisabBridge existe déjà dans Applications"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Já existe um item chamado NisabBridge na pasta Aplicativos"
           }
         },
         "tr" : {
@@ -980,6 +1142,12 @@
             "value" : "Applications"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aplicativos"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1014,6 +1182,12 @@
             "value" : "Vérifier de nouveau"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verificar novamente"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1046,6 +1220,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vérifiez votre connexion Internet et réessayez"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verifique sua conexão com a internet e tente novamente"
           }
         },
         "tr" : {
@@ -1083,6 +1263,12 @@
             "value" : "Vérification"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verificando"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1115,6 +1301,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Fermez l’ancienne version de Nisab Bridge, puis réessayez"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Feche a versão mais antiga do Nisab Bridge e tente novamente"
           }
         },
         "tr" : {
@@ -1152,6 +1344,12 @@
             "value" : "CodexBar %@ : certaines données ne sont pas encore lisibles."
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CodexBar %@: alguns dados ainda não podem ser lidos."
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1184,6 +1382,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "CodexBar est déjà en cours d’installation"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O CodexBar já está sendo instalado"
           }
         },
         "tr" : {
@@ -1220,6 +1424,12 @@
             "value" : "CodexBar est déjà installé"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O CodexBar já está instalado"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1254,6 +1464,12 @@
             "value" : "CodexBar n’a renvoyé aucun fournisseur"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O CodexBar não retornou nenhum provedor"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1286,6 +1502,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Impossible de lire la page de téléchargement de CodexBar. Réessayez plus tard"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível ler a página de download do CodexBar. Tente novamente mais tarde"
           }
         },
         "tr" : {
@@ -1323,6 +1545,12 @@
             "value" : "Dernier relevé des dépenses : %@"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Última leitura do custo: %@"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1355,6 +1583,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Impossible de charger l’utilisation"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível carregar o uso"
           }
         },
         "tr" : {
@@ -1392,6 +1626,12 @@
             "value" : "Impossible de lire %@ sur votre Mac"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível ler os dados de %@ no seu Mac"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1426,6 +1666,12 @@
             "value" : "Crédits"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Créditos"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1458,6 +1704,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Détails"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Detalhes"
           }
         },
         "tr" : {
@@ -1495,6 +1747,12 @@
             "value" : "Désactivée dans Réglages Système"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desativado nos Ajustes do Sistema"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1528,6 +1786,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Terminé"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Concluído"
           }
         },
         "tr" : {
@@ -1565,6 +1829,12 @@
             "value" : "Activée"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ativado"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1600,6 +1870,12 @@
             "value" : "Expire le %@"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Expira: %@"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1632,6 +1908,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Utilisation supplémentaire"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uso adicional"
           }
         },
         "tr" : {
@@ -1669,6 +1951,12 @@
             "value" : "Échec de la synchronisation"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Falha na sincronização"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1702,6 +1990,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "GitHub a renvoyé le code HTTP %@."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O GitHub retornou o código HTTP %@."
           }
         },
         "tr" : {
@@ -1738,6 +2032,12 @@
             "value" : "Installer CodexBar"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Instalar CodexBar"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1770,6 +2070,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Installez Nisab Bridge sur votre Mac. Utilisez le même compte iCloud sur les deux appareils."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Instale o Nisab Bridge no seu Mac. Use a mesma conta do iCloud nos dois dispositivos."
           }
         },
         "tr" : {
@@ -1806,6 +2112,12 @@
             "value" : "Crédits de réinitialisation"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Créditos de Redefinição"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1838,6 +2150,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Noms des modèles masqués"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nomes dos modelos ocultos"
           }
         },
         "tr" : {
@@ -1874,6 +2192,12 @@
             "value" : "Placez Nisab Bridge dans votre dossier Applications"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mova o Nisab Bridge para a pasta Aplicativos"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1906,6 +2230,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Déplacer et rouvrir"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mover e reabrir"
           }
         },
         "tr" : {
@@ -1943,6 +2273,12 @@
             "value" : "Déplacement"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Movendo"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1975,6 +2311,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nisab n’a pas pu enregistrer CodexBar dans Applications"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Nisab não conseguiu salvar o CodexBar na pasta Aplicativos"
           }
         },
         "tr" : {
@@ -2011,6 +2353,12 @@
             "value" : "Nisab n’a pas pu installer CodexBar. Réessayez."
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Nisab não conseguiu instalar o CodexBar. Tente novamente."
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2043,6 +2391,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Impossible de déplacer Nisab vers Applications"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível mover o Nisab para a pasta Aplicativos"
           }
         },
         "tr" : {
@@ -2079,6 +2433,12 @@
             "value" : "Nisab n’a pas pu restaurer l’ancienne copie. Réessayez pour installer celle-ci."
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Nisab não conseguiu restaurar a cópia anterior. Tente novamente para instalar esta."
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2111,6 +2471,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nisab n’a pas encore pu lire vos limites Codex"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Nisab ainda não conseguiu ler seus limites do Codex"
           }
         },
         "tr" : {
@@ -2147,6 +2513,12 @@
             "value" : "Nisab lit vos limites depuis CodexBar, une app gratuite"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Nisab lê seus limites pelo CodexBar, um app gratuito"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2179,6 +2551,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aucune donnée de dépenses"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sem dados de custo"
           }
         },
         "tr" : {
@@ -2299,6 +2677,30 @@
             }
           }
         },
+        "pt-BR" : {
+          "variations" : {
+            "plural" : {
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Nenhum uso de modelo com preço conhecido nos últimos %lld de dias"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Nenhum uso de modelo com preço conhecido em %lld dia"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Nenhum uso de modelo com preço conhecido nos últimos %lld dias"
+                }
+              }
+            }
+          }
+        },
         "tr" : {
           "variations" : {
             "plural" : {
@@ -2346,6 +2748,12 @@
             "value" : "Aucune utilisation de modèle au prix connu depuis le %@"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nenhum uso de modelo com preço conhecido desde %@"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2378,6 +2786,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aucune utilisation de modèle au prix connu aujourd’hui"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nenhum uso de modelo com preço conhecido hoje"
           }
         },
         "tr" : {
@@ -2415,6 +2829,12 @@
             "value" : "Aucun prix connu"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sem preços"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2450,6 +2870,12 @@
             "value" : "Introuvable"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não encontrado"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2482,6 +2908,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pas en USD"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não está em USD"
           }
         },
         "tr" : {
@@ -2519,6 +2951,12 @@
             "value" : "Non enregistrée"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não registrado"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2552,6 +2990,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Les versions Debug ne l’enregistrent pas"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não registrado pelas versões Debug"
           }
         },
         "tr" : {
@@ -2589,6 +3033,12 @@
             "value" : "Compatible"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compatível"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2621,6 +3071,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sur votre Mac, cliquez sur « Installer CodexBar » dans Nisab Bridge."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No seu Mac, clique em Instalar CodexBar no Nisab Bridge."
           }
         },
         "tr" : {
@@ -2657,6 +3113,12 @@
             "value" : "Ouvrez Codex sur ce Mac et connectez-vous"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abra o Codex neste Mac e inicie sessão"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2689,6 +3151,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ouvrez Codex sur votre Mac et connectez-vous."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abra o Codex no seu Mac e inicie sessão."
           }
         },
         "tr" : {
@@ -2725,6 +3193,12 @@
             "value" : "Ouvrir Réglages Système"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abrir Ajustes do Sistema"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2757,6 +3231,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ouvrez la copie de CodexBar déjà présente sur ce Mac, puis vérifiez de nouveau"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abra a cópia do CodexBar que já está neste Mac e verifique novamente"
           }
         },
         "tr" : {
@@ -2794,6 +3274,12 @@
             "value" : "Partiel"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parcial"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2827,6 +3313,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Envoyé à iCloud"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enviado ao iCloud"
           }
         },
         "tr" : {
@@ -2864,6 +3356,12 @@
             "value" : "Le crédit de réinitialisation expire le %@."
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O crédito de redefinição expira em %@."
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2897,6 +3395,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Réinitialisation le %@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Redefinição: %@"
           }
         },
         "tr" : {
@@ -2933,6 +3437,12 @@
             "value" : "Configurer Nisab Bridge"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Configure o Nisab Bridge"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2965,6 +3475,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Configuration terminée"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Configuração concluída"
           }
         },
         "tr" : {
@@ -3002,6 +3518,12 @@
             "value" : "Connectez-vous à %@ sur votre Mac"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No seu Mac, inicie sessão em %@"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3034,6 +3556,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Connectez-vous à iCloud sur ce Mac avec le même compte que sur votre iPhone"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inicie a sessão do iCloud neste Mac com a mesma conta do seu iPhone"
           }
         },
         "tr" : {
@@ -3071,6 +3599,12 @@
             "value" : "Depuis le %@"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desde %@"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3104,6 +3638,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ignorée : la synchronisation précédente est toujours en cours"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ignorada: a sincronização anterior ainda está em andamento"
           }
         },
         "tr" : {
@@ -3141,6 +3681,12 @@
             "value" : "Démarrage"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Iniciando"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3174,6 +3720,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Échec de la synchronisation"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Falha na sincronização"
           }
         },
         "tr" : {
@@ -3211,6 +3763,12 @@
             "value" : "Synchronisation"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sincronizando"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3244,6 +3802,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Synchronisation…"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sincronizando…"
           }
         },
         "tr" : {
@@ -3280,6 +3844,12 @@
             "value" : "La réponse de GitHub a dépassé 2 Mo."
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A resposta do GitHub ultrapassou 2 MB."
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3312,6 +3882,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Impossible de lire les données de dépenses de votre Mac."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível ler os dados de custo do Mac."
           }
         },
         "tr" : {
@@ -3349,6 +3925,12 @@
             "value" : "Il manque %@ dans les données de votre Mac."
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nos dados do Mac, falta %@."
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3381,6 +3963,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Le téléchargement n’a pas pu être vérifié, rien n’a donc été installé"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível verificar o download, então nada foi instalado"
           }
         },
         "tr" : {
@@ -3417,6 +4005,12 @@
             "value" : "Impossible de lire la version installée."
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível ler a versão instalada."
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3451,6 +4045,12 @@
             "value" : "La page de la version n’est pas une URL GitHub valide."
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A página da versão não é um URL válido do GitHub."
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3483,6 +4083,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Fuseau horaire utilisé : %@. Si vous modifiez ces heures, votre fuseau horaire actuel sera utilisé."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fuso horário usado: %@. Se você alterar esses horários, será usado o seu fuso horário atual."
           }
         },
         "tr" : {
@@ -3574,6 +4180,12 @@
             "value" : "Top %lld des dépenses"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Top %lld por custo"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3606,6 +4218,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Réessayer"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tentar novamente"
           }
         },
         "tr" : {
@@ -3643,6 +4261,12 @@
             "value" : "Non disponible"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não disponível"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3675,6 +4299,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Inconnu"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desconhecido"
           }
         },
         "tr" : {
@@ -3712,6 +4342,12 @@
             "value" : "À jour"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Atualizado"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3744,6 +4380,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mettez à jour Nisab sur cet appareil pour lire les données de votre Mac."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Atualize o Nisab neste dispositivo para ler os dados deste Mac."
           }
         },
         "tr" : {
@@ -3781,6 +4423,12 @@
             "value" : "En attente"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aguardando"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3813,6 +4461,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Votre Mac est connecté. En attente de CodexBar."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seu Mac está conectado. Aguardando o CodexBar."
           }
         },
         "tr" : {
@@ -3857,6 +4511,12 @@
             "value" : "Utilisation %@ au-dessus du rythme"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uso %@ acima do ritmo"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3899,6 +4559,12 @@
             "value" : "Utilisation %1$@ au-dessus du rythme. Limite atteinte dans %2$@"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uso %1$@ acima do ritmo. O limite se esgota em %2$@"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3939,6 +4605,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Limite réinitialisée. Disponible pendant %@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Limite redefinido. Disponível por %@"
           }
         },
         "tr" : {
@@ -4078,6 +4750,30 @@
             }
           }
         },
+        "pt-BR" : {
+          "variations" : {
+            "plural" : {
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Limite redefinido. Disponível por %lld de horas"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Limite redefinido. Disponível por %lld hora"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Limite redefinido. Disponível por %lld horas"
+                }
+              }
+            }
+          }
+        },
         "tr" : {
           "variations" : {
             "plural" : {
@@ -4132,6 +4828,12 @@
             "value" : "Limite réinitialisée. Une nouvelle période commence"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Limite redefinido. Um novo período está disponível"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4172,6 +4874,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "La limite sera atteinte %@ avant la réinitialisation"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O limite se esgota %@ antes da redefinição"
           }
         },
         "tr" : {
@@ -4216,6 +4924,12 @@
             "value" : "%1$@ : limite %2$@"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@: limite “%2$@”"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4256,6 +4970,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ : limite de session"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@: limite de sessão"
           }
         },
         "tr" : {
@@ -4300,6 +5020,12 @@
             "value" : "%@ : limite totale"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@: limite total"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4340,6 +5066,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ : limite hebdomadaire"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@: limite semanal"
           }
         },
         "tr" : {
@@ -4384,6 +5116,12 @@
             "value" : "%1$@ utilisé. Réinitialisation dans %2$@"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ usado. Redefinição em %2$@"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4426,6 +5164,12 @@
             "value" : "%@ utilisé. Réinitialisation en cours"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ usado. Redefinindo…"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4466,6 +5210,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Limite atteinte. Réinitialisation dans %@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Limite esgotado. Redefinição em %@"
           }
         },
         "tr" : {
@@ -4546,6 +5296,12 @@
             "value" : "%lld j"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld d"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4619,6 +5375,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld h"
+          }
+        },
+        "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld h"
@@ -4702,6 +5464,12 @@
             "value" : "%lld min"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld min"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4739,6 +5507,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ %2$@"
+          }
+        },
+        "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$@ %2$@"
@@ -4786,6 +5560,12 @@
             "value" : "%lldj"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lldd"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4823,6 +5603,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lldh"
+          }
+        },
+        "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lldh"
@@ -4870,6 +5656,12 @@
             "value" : "%lldm"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lldm"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4907,6 +5699,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ %2$@"
+          }
+        },
+        "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$@ %2$@"
@@ -4954,6 +5752,12 @@
             "value" : "CodexBar n’est pas installé sur votre Mac"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O CodexBar não está instalado no seu Mac"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4994,6 +5798,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "CodexBar a mis trop de temps à répondre"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O CodexBar demorou demais para responder"
           }
         },
         "tr" : {
@@ -5038,6 +5848,12 @@
             "value" : "Un problème est survenu sur votre Mac"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ocorreu um erro no seu Mac"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5070,6 +5886,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Impossible de vérifier iCloud. Vérifiez votre connexion Internet"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível verificar o iCloud. Verifique sua conexão com a internet"
           }
         },
         "tr" : {
@@ -5107,6 +5929,12 @@
             "value" : "tient jusqu’à la réinitialisation"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "dura até a redefinição"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5140,6 +5968,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "le prochain expire dans %@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "o próximo expira em %@"
           }
         },
         "tr" : {
@@ -5177,6 +6011,12 @@
             "value" : "le prochain expire dans moins d’une minute"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "o próximo expira em menos de um minuto"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5212,6 +6052,12 @@
             "value" : "maintenant"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "agora"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5245,6 +6091,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "au rythme prévu"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "no ritmo previsto"
           }
         },
         "tr" : {
@@ -5289,6 +6141,12 @@
             "value" : "%@ au-dessus du rythme"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ acima do ritmo"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5329,6 +6187,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ en dessous du rythme"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ abaixo do ritmo"
           }
         },
         "tr" : {
@@ -5468,6 +6332,30 @@
             }
           }
         },
+        "pt-BR" : {
+          "variations" : {
+            "plural" : {
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld de dias"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld dia"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld dias"
+                }
+              }
+            }
+          }
+        },
         "tr" : {
           "variations" : {
             "plural" : {
@@ -5522,6 +6410,12 @@
             "value" : "Aujourd’hui"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hoje"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5555,6 +6449,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "réinitialisation dans %@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "redefinição em %@"
           }
         },
         "tr" : {
@@ -5591,6 +6491,12 @@
             "value" : "réinitialisation…"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "redefinindo…"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5624,6 +6530,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "limite atteinte dans %@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "se esgota em %@"
           }
         },
         "tr" : {
@@ -5752,6 +6664,30 @@
             }
           }
         },
+        "pt-BR" : {
+          "variations" : {
+            "plural" : {
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld de dias"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld dia"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld dias"
+                }
+              }
+            }
+          }
+        },
         "tr" : {
           "variations" : {
             "plural" : {
@@ -5806,6 +6742,12 @@
             "value" : "Aujourd’hui"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hoje"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5839,6 +6781,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "le prochain a déjà expiré"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "o próximo já expirou"
           }
         },
         "tr" : {
@@ -5880,6 +6828,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "mis à jour depuis la version %1$@ · %2$@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "atualizado a partir da versão %1$@ · %2$@"
           }
         },
         "tr" : {
@@ -5924,6 +6878,12 @@
             "value" : "Session"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sessão"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5961,6 +6921,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Total"
+          }
+        },
+        "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Total"
@@ -6006,6 +6972,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Hebdomadaire"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Semanal"
           }
         },
         "tr" : {

@@ -12,13 +12,17 @@ public enum DisplayLocale {
     }
 
     public static func make(language: String, base: Locale) -> Locale {
-        let target = Locale.Language(identifier: language)
+        let target = Locale.Language.Components(identifier: language)
         let isArabic = target.languageCode == .arabic
         let hasWesternDigits = base.numberingSystem == .init("latn")
-        if target.languageCode == base.language.languageCode, !isArabic, hasWesternDigits { return base }
+        if base.language.matches(target), !isArabic, hasWesternDigits { return base }
         var components = Locale.Components(locale: base)
-        components.languageComponents = Locale.Language.Components(identifier: language)
-        components.languageComponents.region = base.region
+        components.languageComponents = target
+        if target.region == nil {
+            components.languageComponents.region = base.region
+        } else if let region = base.region {
+            components.region = region
+        }
         components.numberingSystem = .init("latn")
         if isArabic { components.calendar = .gregorian }
         return Locale(components: components)
@@ -26,5 +30,13 @@ public enum DisplayLocale {
 
     static func fixedEnglish(or locale: Locale) -> Locale {
         locale.language.languageCode == .english ? Locale(identifier: "en_US_POSIX") : locale
+    }
+}
+
+private extension Locale.Language {
+    func matches(_ target: Components) -> Bool {
+        languageCode == target.languageCode
+            && (target.script == nil || target.script == script)
+            && (target.region == nil || target.region == region)
     }
 }

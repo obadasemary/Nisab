@@ -34,6 +34,12 @@
             "value" : "%1$@ : %2$@ utilisé"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@: %2$@ usado"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -75,6 +81,12 @@
             "value" : "%1$@, dernier relevé : %2$@"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@, última leitura: %2$@"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -107,6 +119,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aucune donnée de limite"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sem dados de limites"
           }
         },
         "tr" : {
@@ -143,6 +161,12 @@
             "value" : "Aucun fournisseur"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nenhum provedor"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -175,6 +199,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aucun fournisseur disponible"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nenhum provedor disponível"
           }
         },
         "tr" : {
@@ -211,6 +241,12 @@
             "value" : "Aucune donnée"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sem dados"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -243,6 +279,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ouvrez\nNisab"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abra o\nNisab"
           }
         },
         "tr" : {
@@ -279,6 +321,12 @@
             "value" : "Connectez votre Mac dans Nisab"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abra o Nisab para conectar"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -311,6 +359,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ouvrez Nisab pour connecter votre Mac"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abra o Nisab para conectar seu Mac"
           }
         },
         "tr" : {
@@ -347,6 +401,12 @@
             "value" : "Fournisseur"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Provedor"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -381,6 +441,12 @@
             "value" : "Non disponible"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não disponível"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -413,6 +479,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Utilisation masquée"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uso oculto"
           }
         },
         "tr" : {
