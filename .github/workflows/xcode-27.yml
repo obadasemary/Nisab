@@ -1,0 +1,270 @@
+name: Xcode 27
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: xcode-27-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  DEVELOPER_DIR: /Applications/Xcode_27.3.app/Contents/Developer
+
+jobs:
+  package:
+    name: Package tests
+    runs-on: xcode-27
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Show the Xcode version
+        run: xcodebuild -version
+      - name: Package tests
+        working-directory: Packages/NisabCore
+        run: |
+          mkdir -p "$RUNNER_TEMP/results"
+          xcodebuild test -scheme NisabCore -destination 'platform=macOS' \
+            -resultBundlePath "$RUNNER_TEMP/results/package.xcresult" -quiet 2>&1 | tee "$RUNNER_TEMP/results/package.log"
+      - name: Summary
+        if: ${{ !cancelled() }}
+        run: |
+          {
+            echo '### Package tests'
+            xcrun xcresulttool get test-results summary --path "$RUNNER_TEMP/results/package.xcresult" \
+              | jq -r '"\(.passedTests) passed, \(.failedTests) failed, \(.skippedTests) skipped", (.testFailures[]? | "- \(.testIdentifierString // .testName): \(.failureText | gsub("\\s+"; " "))")'
+            echo '```'
+            grep -hE '(warning|error): ' "$RUNNER_TEMP/results/package.log" | sed "s|$GITHUB_WORKSPACE/||g" | sort -u || true
+            echo '```'
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ !cancelled() }}
+        with:
+          name: package-results
+          path: ${{ runner.temp }}/results
+          retention-days: 7
+
+  app:
+    name: App on ${{ matrix.device }}
+    runs-on: xcode-27
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - device: iPhone Duo
+            slug: iphone-duo
+          - device: iPhone 18 Pro
+            slug: iphone-18-pro
+    env:
+      DESTINATION: platform=iOS Simulator,name=${{ matrix.device }},OS=27.2
+      DEVICE: ${{ matrix.device }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Show Xcode and the simulators
+        timeout-minutes: 15
+        run: |
+          mkdir -p "$RUNNER_TEMP/results" "$RUNNER_TEMP/pictures"
+          xcodebuild -version
+          xcrun simctl list devices available
+      - name: Build
+        id: build
+        timeout-minutes: 45
+        run: |
+          xcodebuild build-for-testing -project Nisab.xcodeproj -scheme Nisab -destination "$DESTINATION" -destination-timeout 600 \
+            -derivedDataPath "$RUNNER_TEMP/app" -quiet \
+            CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY=- DEVELOPMENT_TEAM= 2>&1 | tee "$RUNNER_TEMP/results/build.log"
+      - name: App tests
+        timeout-minutes: 45
+        run: |
+          xcodebuild test-without-building -project Nisab.xcodeproj -scheme Nisab -destination "$DESTINATION" -destination-timeout 600 \
+            -derivedDataPath "$RUNNER_TEMP/app" -parallel-testing-enabled NO \
+            -resultBundlePath "$RUNNER_TEMP/results/app.xcresult" -quiet 2>&1 | tee "$RUNNER_TEMP/results/tests.log"
+      - name: Summary
+        if: ${{ !cancelled() }}
+        run: |
+          {
+            echo "### App tests on $DEVICE"
+            if [[ -d "$RUNNER_TEMP/results/app.xcresult" ]]; then
+              xcrun xcresulttool get test-results summary --path "$RUNNER_TEMP/results/app.xcresult" > "$RUNNER_TEMP/results/summary.json"
+              jq -r '"\(.passedTests) passed, \(.failedTests) failed, \(.skippedTests) skipped", (.testFailures[]? | "- \(.testIdentifierString // .testName): \(.failureText | gsub("\\s+"; " "))")' "$RUNNER_TEMP/results/summary.json"
+            fi
+            echo '```'
+            cat "$RUNNER_TEMP"/results/*.log | grep -E '(warning|error): ' | sed "s|$GITHUB_WORKSPACE/||g" | sort -u || true
+            echo '```'
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+          passed=$(jq '.passedTests' "$RUNNER_TEMP/results/summary.json" || echo 0)
+          [[ "$passed" -gt 0 ]] || { echo "::error::No app test passed"; exit 1; }
+      - name: Write the picture test
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        working-directory: ${{ runner.temp }}/pictures
+        run: |
+          cat > PictureTests.swift <<'SWIFT'
+          import XCTest
+
+          struct SampleDataMissing: Error {}
+
+          @MainActor
+          final class PictureTests: XCTestCase {
+              func test1StartPose() throws {
+                  let app = try openSampleData()
+                  takePictures(of: app, pose: "start")
+              }
+
+              func test2OpenAndClosed() throws {
+                  guard let hinge = XCUIDevice.shared.hinge else { throw XCTSkip("This device has no hinge") }
+                  attach("Angle at the start: \(hinge.angle)", name: "hinge-start")
+                  let app = try openSampleData()
+                  for (pose, angle) in [("open", CGFloat.pi), ("closed", 0)] {
+                      hinge.angle = angle
+                      sleep(10)
+                      attach("Asked for \(angle), now \(hinge.angle)", name: "hinge-\(pose)")
+                      takePictures(of: app, pose: pose)
+                  }
+              }
+
+              private func openSampleData() throws -> XCUIApplication {
+                  let app = XCUIApplication(bundleIdentifier: try XCTUnwrap(ProcessInfo.processInfo.environment["NISAB_APP_ID"]))
+                  app.launch()
+                  let start = app.buttons["Try with sample data"].firstMatch
+                  guard start.waitForExistence(timeout: 180) else {
+                      attach(app.debugDescription, name: "no-sample-button")
+                      throw SampleDataMissing()
+                  }
+                  start.tap()
+                  guard app.descendants(matching: .any)["Sample data"].firstMatch.waitForExistence(timeout: 60) else {
+                      attach(app.debugDescription, name: "no-sample-data")
+                      throw SampleDataMissing()
+                  }
+                  return app
+              }
+
+              private func takePictures(of app: XCUIApplication, pose: String) {
+                  attach(app.debugDescription, name: "\(pose)-elements")
+                  for (index, tab) in ["Limits", "Cost", "Alerts", "Settings"].enumerated() {
+                      let inBar = app.tabBars.buttons[tab].firstMatch
+                      let button = inBar.exists ? inBar : app.buttons[tab].firstMatch
+                      guard button.waitForExistence(timeout: 30) else {
+                          XCTFail("\(pose): no \(tab) tab")
+                          continue
+                      }
+                      button.tap()
+                      sleep(5)
+                      takePicture("\(pose)-\(index + 1)-\(tab.lowercased())")
+                  }
+              }
+
+              private func takePicture(_ name: String) {
+                  var shots = XCUIScreen.screens.map { $0.screenshot() }
+                  for _ in 0..<20 where !shots.contains(where: { hasContent($0.image) }) {
+                      sleep(15)
+                      shots = XCUIScreen.screens.map { $0.screenshot() }
+                  }
+                  XCTAssertTrue(shots.contains { hasContent($0.image) }, "\(name) is black")
+                  for (index, shot) in shots.enumerated() {
+                      let attachment = XCTAttachment(screenshot: shot, quality: .original)
+                      attachment.name = "\(name)-screen\(index)"
+                      attachment.lifetime = .keepAlways
+                      add(attachment)
+                  }
+              }
+
+              private func hasContent(_ image: UIImage) -> Bool {
+                  guard let source = image.cgImage else { return false }
+                  let side = 32
+                  var pixels = [UInt8](repeating: 0, count: side * side * 4)
+                  let drawn = pixels.withUnsafeMutableBytes { buffer -> Bool in
+                      guard let context = CGContext(
+                          data: buffer.baseAddress, width: side, height: side, bitsPerComponent: 8, bytesPerRow: side * 4,
+                          space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue
+                      ) else { return false }
+                      context.draw(source, in: CGRect(x: 0, y: 0, width: side, height: side))
+                      return true
+                  }
+                  return drawn && pixels.enumerated().contains { $0.offset % 4 != 3 && $0.element > 60 }
+              }
+
+              private func attach(_ text: String, name: String) {
+                  let attachment = XCTAttachment(string: text)
+                  attachment.name = name
+                  attachment.lifetime = .keepAlways
+                  add(attachment)
+              }
+          }
+          SWIFT
+          ruby -e "require 'xcodeproj'" 2> /dev/null || gem install xcodeproj -v 1.27.0 --no-document
+          ruby <<'RUBY'
+          require 'xcodeproj'
+
+          project = Xcodeproj::Project.new('Pictures.xcodeproj')
+          target = project.new_target(:ui_test_bundle, 'Pictures', :ios, '26.0')
+          target.frameworks_build_phase.clear
+          target.add_file_references([project.new_file('PictureTests.swift')])
+          target.build_configurations.each do |configuration|
+            configuration.build_settings.merge!(
+              'CODE_SIGN_IDENTITY' => '-',
+              'CODE_SIGN_STYLE' => 'Manual',
+              'GENERATE_INFOPLIST_FILE' => 'YES',
+              'PRODUCT_BUNDLE_IDENTIFIER' => 'com.example.Pictures',
+              'SWIFT_VERSION' => '5.0',
+              'TARGETED_DEVICE_FAMILY' => '1,2'
+            )
+          end
+          project.save
+          scheme = Xcodeproj::XCScheme.new
+          scheme.add_test_target(target)
+          scheme.save_as(project.path, 'Pictures')
+          RUBY
+      - name: Take pictures of every tab
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        timeout-minutes: 60
+        run: |
+          app="$RUNNER_TEMP/app/Build/Products/Debug-iphonesimulator/Nisab.app"
+          app_id=$(plutil -extract CFBundleIdentifier raw "$app/Info.plist")
+          udid=$(xcrun simctl list devices available -j \
+            | jq -re --arg name "$DEVICE" '[.devices | to_entries[] | select(.key | endswith("iOS-27-2")) | .value[] | select(.name == $name) | .udid] | first')
+          xcrun simctl bootstatus "$udid" -b
+          xcrun simctl uninstall "$udid" "$app_id" || true
+          xcrun simctl install "$udid" "$app"
+          cd "$RUNNER_TEMP/pictures"
+          TEST_RUNNER_NISAB_APP_ID="$app_id" xcodebuild test -project Pictures.xcodeproj -scheme Pictures \
+            -destination "platform=iOS Simulator,id=$udid" -destination-timeout 600 -parallel-testing-enabled NO \
+            -derivedDataPath "$RUNNER_TEMP/pictures-build" -resultBundlePath "$RUNNER_TEMP/results/pictures.xcresult" \
+            -quiet 2>&1 | tee "$RUNNER_TEMP/results/pictures.log"
+      - name: Collect the pictures
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: |
+          raw="$RUNNER_TEMP/pictures/raw"
+          out="$RUNNER_TEMP/pictures/out"
+          mkdir -p "$out"
+          xcrun xcresulttool export attachments --path "$RUNNER_TEMP/results/pictures.xcresult" --output-path "$raw"
+          jq -r '.[].attachments[] | [.exportedFileName, .suggestedHumanReadableName] | @tsv' "$raw/manifest.json" \
+            | while IFS=$'\t' read -r file name; do
+                cp "$raw/$file" "$out/$(sed -E 's/_[0-9]+_[0-9A-Fa-f-]{36}//' <<< "$name")"
+              done
+          for file in "$out"/*.png; do
+            sips -g pixelWidth -g pixelHeight "$file" | tr '\n' ' '
+            echo
+          done
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        with:
+          name: pictures-${{ matrix.slug }}
+          path: ${{ runner.temp }}/pictures/out
+          retention-days: 7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ !cancelled() }}
+        with:
+          name: results-${{ matrix.slug }}
+          path: ${{ runner.temp }}/results
+          retention-days: 7
