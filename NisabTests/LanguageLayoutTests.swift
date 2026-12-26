@@ -83,6 +83,17 @@ struct LanguageLayoutTests {
         }
     }
 
+    @Test(arguments: ["en", "fr", "es", "tr", "de", "pt-BR", "ja", "zh-Hans", "ar"], ["Session", "Weekly", "Total"])
+    func limitNamesFitAWidgetColumn(_ language: String, _ name: String) {
+        let column = 103.0
+        let percent = width(Text(verbatim: "100%").monospacedDigit())
+        #expect(width(Text(WindowLabel.text(name, locale: Locale(identifier: language)))) + percent + 4 <= column)
+    }
+
+    private func width(_ view: some View) -> CGFloat {
+        UIHostingController(rootView: view.font(.caption).dynamicTypeSize(.large)).sizeThatFits(in: CGSize(width: 1_000, height: 100)).width
+    }
+
     private func labels(in view: UIView) -> [UILabel] {
         view.subviews.flatMap { labels(in: $0) + [$0 as? UILabel].compactMap(\.self) }
     }
