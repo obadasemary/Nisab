@@ -16,7 +16,7 @@ NisabBridge reads usage data that the CodexBar app produces on your Mac, and sav
 - **Your Mac:** its name, app versions, the last sync time and the last error, with email addresses removed.
 - **Remote access:** three small records, described below.
 
-The app keeps a copy on your iPhone or iPad so it works offline. Your monthly budget stays on that device. If you delete your iCloud data from the app, it also keeps a scrambled form of your iCloud account ID on that device, to know which account the deletion belongs to.
+The app keeps a copy on your iPhone or iPad so it works offline. Your monthly budget stays on that device. If you delete your iCloud data from the app, it also keeps a scrambled form of your iCloud account ID and the time of the deletion on that device, to know which account the deletion belongs to and to ignore older alerts.
 
 If CodexBar returns data that NisabBridge can't fully read, NisabBridge keeps that answer in a file on your Mac for about 30 days, to help find the problem. It can include your account email. It is never sent anywhere unless you send it yourself.
 
@@ -109,7 +109,7 @@ Changes appear on this page with a new date. Questions: nisab.support@gmail.com
 - **جهاز Mac:** اسمه وإصدارات التطبيقات ووقت آخر مزامنة وآخر خطأ، بعد حذف عناوين البريد الإلكتروني.
 - **الوصول عن بُعد:** ثلاثة سجلات صغيرة، موضّحة أدناه.
 
-يحتفظ التطبيق بنسخة على iPhone أو iPad ليعمل من دون إنترنت. وتبقى الميزانية الشهرية على ذلك الجهاز. وإذا حذفت بيانات iCloud من التطبيق، فإنه يحتفظ أيضًا على ذلك الجهاز ببصمة رقمية لمعرّف حسابك على iCloud، ليعرف الحساب الذي يخصه الحذف.
+يحتفظ التطبيق بنسخة على iPhone أو iPad ليعمل من دون إنترنت. وتبقى الميزانية الشهرية على ذلك الجهاز. وإذا حذفت بيانات iCloud من التطبيق، فإنه يحتفظ أيضًا على ذلك الجهاز ببصمة رقمية لمعرّف حسابك على iCloud وبوقت الحذف، ليعرف الحساب الذي يخصه الحذف ويتجاهل التنبيهات الأقدم.
 
 إذا أرسل CodexBar بيانات لا يستطيع NisabBridge قراءتها كاملة، يحفظها في ملف على جهاز Mac لنحو 30 يومًا للمساعدة على معرفة السبب. قد يتضمن الملف بريد حسابك. لا يُرسل الملف إلى أي جهة إلا إذا أرسلته بنفسك.
 
