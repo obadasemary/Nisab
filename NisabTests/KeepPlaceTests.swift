@@ -93,9 +93,9 @@ import UIKit
     @Test func costReturnsToTheSectionThatWasAtTheTop() async throws {
         let screen = try ScreenHost { CostView() }
         defer { screen.close() }
-        await screen.resize(isWide: true)
+        await screen.resize(isWide: true, addsSafeArea: true)
         try #require(await screen.waitUntil { screen.detailDistanceFromTop != nil })
-        #expect(CardColumnsLayout.usesColumns(width: screen.detailContentWidth - 32, stacks: false), "wide Cost: \(screen.detailState); \(screen.insets)")
+        try #require(CardColumnsLayout.usesColumns(width: screen.detailContentWidth - 32, stacks: false), "wide Cost: \(screen.detailState)")
         screen.router.places(in: .cost).save("breakdown", in: .cost, isWide: true)
 
         await screen.resize(isWide: false)
@@ -160,12 +160,6 @@ private final class ScreenHost {
         navigationControllers.last?.topViewController?.view.flatMap(visibleScrollView)?.contentSize.width ?? 0
     }
 
-    var insets: String {
-        let screen = window.windowScene?.screen.bounds.size ?? .zero
-        let page = navigationControllers.last?.topViewController?.view
-        return "screen \(screen) window \(window.frame) safe area \(window.safeAreaInsets) page \(page?.safeAreaInsets ?? .zero) margins \(page?.layoutMargins ?? .zero)"
-    }
-
     func listScrollView() async -> UIScrollView? {
         var found: UIScrollView?
         _ = await waitUntil {
@@ -179,8 +173,8 @@ private final class ScreenHost {
         scrollView.contentOffset.y + scrollView.adjustedContentInset.top
     }
 
-    func resize(isWide: Bool) async {
-        layout(isWide: isWide)
+    func resize(isWide: Bool, addsSafeArea: Bool = false) async {
+        layout(isWide: isWide, addsSafeArea: addsSafeArea)
         await settle()
     }
 
@@ -204,9 +198,10 @@ private final class ScreenHost {
         defaults.removePersistentDomain(forName: suite)
     }
 
-    private func layout(isWide: Bool) {
+    private func layout(isWide: Bool, addsSafeArea: Bool = false) {
         window.traitOverrides.horizontalSizeClass = isWide ? .regular : .compact
-        window.frame = CGRect(x: 0, y: 0, width: isWide ? 744 : 402, height: 480)
+        let safeArea = addsSafeArea ? window.safeAreaInsets.left + window.safeAreaInsets.right : 0
+        window.frame = CGRect(x: 0, y: 0, width: (isWide ? 744 : 402) + safeArea, height: 480)
     }
 
     private static func navigationControllers(in controller: UIViewController) -> [UINavigationController] {
