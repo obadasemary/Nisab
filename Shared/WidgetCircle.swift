@@ -11,23 +11,30 @@ struct WidgetCircle: View {
     let date: Date
 
     var body: some View {
+        GeometryReader { geometry in
+            face(isSmall: min(geometry.size.width, geometry.size.height) < 70)
+        }
+    }
+
+    private func face(isSmall: Bool) -> some View {
         ZStack {
             AccessoryWidgetBackground()
             Circle().strokeBorder(.primary.opacity(0.18), lineWidth: 3)
             if let provider, let window = provider.windows.first {
-                gauge(provider, window: window)
+                gauge(provider, window: window, isSmall: isSmall)
                     .accessibilityLabel(provider.title)
                     .accessibilityValue(accessibilityReading(window))
             } else if let provider {
                 let isUnavailable = provider.error == .unavailable
                 let reason = provider.error?.message(locale: locale) ?? String(localized: LocalizedStringResource("No limits reported", table: "Shared", locale: locale))
                 (isUnavailable ? Text("Unavailable", tableName: "Shared") : Text("No usage", tableName: "Shared"))
-                    .font(.caption2)
-                    .padding(.horizontal, locale.language.languageCode == .english ? 0 : 8)
+                    .font(isSmall ? .system(size: 8) : .caption2)
+                    .padding(.horizontal, isSmall ? 5 : locale.language.languageCode == .english ? 0 : 8)
                     .accessibilityLabel(Text(verbatim: DisplayText.joined([provider.title, reason], .comma, locale: locale)))
             } else {
                 Text("Open Nisab", tableName: "Shared")
-                    .font(.caption2.weight(.medium))
+                    .font(isSmall ? .system(size: 8, weight: .medium) : .caption2.weight(.medium))
+                    .padding(.horizontal, isSmall ? 5 : 0)
                     .accessibilityLabel(Text("Open Nisab to connect your Mac", tableName: "Shared"))
             }
         }
@@ -35,7 +42,7 @@ struct WidgetCircle: View {
         .padding(2)
     }
 
-    private func gauge(_ provider: WidgetContent.ProviderEntry, window: WidgetContent.WindowEntry) -> some View {
+    private func gauge(_ provider: WidgetContent.ProviderEntry, window: WidgetContent.WindowEntry, isSmall: Bool) -> some View {
         ZStack {
             Circle()
                 .inset(by: 1.5)
@@ -47,22 +54,34 @@ struct WidgetCircle: View {
                 .widgetAccentable()
                 .privacySensitive()
             VStack(spacing: 0) {
-                caption(provider)
+                caption(provider, isSmall: isSmall)
+                    .minimumScaleFactor(isSmall ? 0.6 : 1)
+                    .frame(maxWidth: isSmall ? 34 : nil)
                 Text(window.widgetPercent(locale: locale))
                     .font(.headline.monospacedDigit())
                     .lineLimit(1)
+                    .minimumScaleFactor(isSmall ? 0.6 : 1)
+                    .frame(maxWidth: isSmall ? 38 : nil)
                     .privacySensitive()
-                footer(window)
+                if !isSmall { footer(window) }
             }
             .padding(.horizontal, 6)
         }
         .accessibilityElement(children: .ignore)
     }
 
-    private func caption(_ provider: WidgetContent.ProviderEntry) -> some View {
+    static func oldReading(_ readingDate: Date?, at date: Date, isSmall: Bool, locale: Locale) -> String? {
+        guard let readingDate else { return nil }
+        guard locale.displayCalendar().isDate(readingDate, inSameDayAs: date) else {
+            return WidgetReadingDate.day(readingDate, locale: locale)
+        }
+        return isSmall ? readingDate.formatted(.display(locale: locale).hour().minute()) : nil
+    }
+
+    private func caption(_ provider: WidgetContent.ProviderEntry, isSmall: Bool) -> some View {
         Group {
-            if let readingDate, !locale.displayCalendar().isDate(readingDate, inSameDayAs: date) {
-                Text(WidgetReadingDate.day(readingDate, locale: locale))
+            if let reading = Self.oldReading(readingDate, at: date, isSmall: isSmall, locale: locale) {
+                Text(reading)
                     .foregroundStyle(.secondary)
             } else {
                 Text(provider.title)

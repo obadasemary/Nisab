@@ -14,15 +14,7 @@ struct DetailHeaderSection: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
-            HStack(alignment: .firstTextBaseline) {
-                Text(header.title).font(.title2.weight(.semibold))
-                Spacer()
-                if let plan = header.plan {
-                    Text(plan)
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
-                }
-            }
+            ProviderTitleRow(title: header.title, plan: header.plan, titleFont: .title2.weight(.semibold), planFont: .subheadline)
             if let email = header.accountEmail {
                 Text(email)
                     .font(.subheadline)

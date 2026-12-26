@@ -5,12 +5,20 @@ struct StaleBanner: View {
 
     let message: String
     var details: String?
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Label(message, systemImage: "exclamationmark.triangle.fill")
-                .font(.subheadline)
-                .foregroundStyle(.orange)
+            Group {
+                if typeSize.isAccessibilitySize {
+                    Image(systemName: "exclamationmark.triangle.fill").accessibilityHidden(true)
+                    Text(message)
+                } else {
+                    Label(message, systemImage: "exclamationmark.triangle.fill")
+                }
+            }
+            .font(.subheadline)
+            .foregroundStyle(.orange)
             if let details {
                 ProviderErrorDisclosure(details: details)
             }

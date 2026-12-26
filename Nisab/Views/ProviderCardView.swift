@@ -117,19 +117,32 @@ struct ProviderCardView: View {
 
     private func summary(_ model: ProviderCardModel) -> some View {
         VStack(alignment: .leading, spacing: 14) {
-            HStack(alignment: .firstTextBaseline) {
-                Text(model.title).font(.headline)
-                Spacer()
-                if let plan = model.plan {
-                    Text(DisplayText.isolated(plan))
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                }
-            }
+            ProviderTitleRow(title: model.title, plan: model.plan.map { DisplayText.isolated($0) }, titleFont: .headline, planFont: .caption)
             ProviderCardReadingView(model: model, provider: usage.provider)
         }
         .padding(16)
         .contentShape(Rectangle())
+    }
+}
+
+struct ProviderTitleRow: View {
+    let title: String
+    let plan: String?
+    let titleFont: Font
+    let planFont: Font
+    @Environment(\.dynamicTypeSize) private var typeSize
+
+    var body: some View {
+        let layout = typeSize.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading, spacing: 4)) : AnyLayout(HStackLayout(alignment: .firstTextBaseline))
+        layout {
+            Text(title).font(titleFont)
+            if !typeSize.isAccessibilitySize { Spacer() }
+            if let plan {
+                Text(plan)
+                    .font(planFont)
+                    .foregroundStyle(.secondary)
+            }
+        }
     }
 }
 

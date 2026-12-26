@@ -23,10 +23,11 @@ struct ProviderCostSections: View {
 struct CostStatsSection: View {
     let stats: [ProviderCostDetailModel.Stat]
     let notes: [String]
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            LazyVGrid(columns: [GridItem(.flexible(), alignment: .leading), GridItem(.flexible(), alignment: .leading)], alignment: .leading, spacing: 14) {
+            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), alignment: .leading), count: typeSize.isAccessibilitySize ? 1 : 2), alignment: .leading, spacing: 14) {
                 ForEach(Array(stats.enumerated()), id: \.offset) { _, stat in
                     VStack(alignment: .leading, spacing: 2) {
                         Text(stat.label)

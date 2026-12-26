@@ -35,6 +35,26 @@ struct WidgetCircleTests {
         #expect(try ShareImageFixture.markedPixelCount(try coveringTheInside(of: image), in: whole) == 0)
     }
 
+    @Test(arguments: ["en"] + translations, [Sample.noUsage, .unavailable, .noData, .oldReading, .readingFromToday, .longCountdown])
+    func textStaysClearOfTheRingInASmallCircle(language: String, sample: Sample) throws {
+        let image = try render(sample.content(), language: language, side: 58)
+        let whole = CGRect(x: 0, y: 0, width: image.width, height: image.height)
+        #expect(try ShareImageFixture.markedPixelCount(image, in: whole) > 100)
+        #expect(try ShareImageFixture.markedPixelCount(try coveringTheInside(of: image), in: whole) == 0)
+    }
+
+    @Test func smallCircleShowsWhenAnOldReadingIsFrom() {
+        let locale = Locale(identifier: "en_US")
+        let noon = locale.displayCalendar().startOfDay(for: WidgetTestData.now).addingTimeInterval(12 * 3_600)
+        let morning = noon.addingTimeInterval(-3 * 3_600)
+        let time = morning.formatted(.display(locale: locale).hour().minute())
+        #expect(WidgetCircle.oldReading(morning, at: noon, isSmall: true, locale: locale) == time)
+        #expect(WidgetCircle.oldReading(morning, at: noon, isSmall: false, locale: locale) == nil)
+        #expect(WidgetCircle.oldReading(nil, at: noon, isSmall: true, locale: locale) == nil)
+        let yesterday = noon.addingTimeInterval(-86_400)
+        #expect(WidgetCircle.oldReading(yesterday, at: noon, isSmall: true, locale: locale) == WidgetReadingDate.day(yesterday, locale: locale))
+    }
+
     @Test(arguments: ["ar", "pt-BR"])
     func oldReadingDateIsShortWhereTheMonthNameIsTooWide(_ language: String) {
         let date = WidgetTestData.now
@@ -46,7 +66,7 @@ struct WidgetCircleTests {
     }
 
     enum Sample {
-        case noUsage, unavailable, noData, oldReading, longCountdown
+        case noUsage, unavailable, noData, oldReading, readingFromToday, longCountdown
 
         @MainActor func content() throws -> WidgetContent {
             let now = WidgetTestData.now
@@ -56,6 +76,7 @@ struct WidgetCircleTests {
             case .unavailable: try WidgetCircleTests.content(usage: "{}", selected: ["gemini"])
             case .noData: WidgetContent(snapshot: nil, now: now)
             case .oldReading: try WidgetCircleTests.content(usage: #"{"primary":{"usedPercent":0}}"#, at: now.addingTimeInterval(-86_400))
+            case .readingFromToday: try WidgetCircleTests.content(usage: #"{"primary":{"usedPercent":0}}"#, at: now.addingTimeInterval(-3 * 3_600))
             case .longCountdown: try WidgetCircleTests.content(usage: #"{"primary":{"usedPercent":0,"resetsAt":"\#(reset)"}}"#)
             }
         }
@@ -80,10 +101,10 @@ struct WidgetCircleTests {
         return try #require(context.makeImage())
     }
 
-    private func render(_ content: WidgetContent, language: String) throws -> CGImage {
+    private func render(_ content: WidgetContent, language: String, side: CGFloat = 76) throws -> CGImage {
         let locale = DisplayLocale.make(language: language, base: Locale(identifier: "en_US"))
         let face = WidgetFace(entry: WidgetReadingEntry(date: WidgetTestData.now, content: content), family: .accessoryCircular)
-            .frame(width: 76, height: 76)
+            .frame(width: side, height: side)
             .background(.white)
             .displayEnvironment(locale: locale)
             .environment(\.colorScheme, .light)

@@ -9,20 +9,15 @@ struct AlertThresholdsSection: View {
     var body: some View {
         let settings = alerts.settings
         Section {
-            Toggle("Pace deficit", isOn: binding(\.weeklyDeficitEnabled))
-            Stepper(
-                "\(settings.weeklyDeficitPoints) points ahead of pace",
-                value: binding(\.weeklyDeficitPoints),
-                in: AlertSettings.deficitRange
-            )
+            StackedControlRow("Pace deficit") { Toggle($0, isOn: binding(\.weeklyDeficitEnabled)) }
+            StackedControlRow("\(settings.weeklyDeficitPoints) points ahead of pace") {
+                Stepper($0, value: binding(\.weeklyDeficitPoints), in: AlertSettings.deficitRange)
+            }
             .disabled(!settings.weeklyDeficitEnabled)
-            Toggle("Runs out before reset", isOn: binding(\.runsOutEnabled))
-            Stepper(
-                "\(AlertText.leadTime(hours: settings.runsOutLeadHours)) before the reset",
-                value: binding(\.runsOutLeadHours),
-                in: AlertSettings.runsOutLeadRange,
-                step: AlertSettings.runsOutLeadStep
-            )
+            StackedControlRow("Runs out before reset") { Toggle($0, isOn: binding(\.runsOutEnabled)) }
+            StackedControlRow("\(AlertText.leadTime(hours: settings.runsOutLeadHours)) before the reset") {
+                Stepper($0, value: binding(\.runsOutLeadHours), in: AlertSettings.runsOutLeadRange, step: AlertSettings.runsOutLeadStep)
+            }
             .disabled(!settings.runsOutEnabled)
         } header: {
             Text(String(localized: "alerts.section.weekly", defaultValue: "Weekly", locale: DisplayLocale.current, comment: "Heading above the weekly limit alerts"))
@@ -136,5 +131,27 @@ struct AlertThresholdsSection: View {
                 }
             }
         )
+    }
+}
+
+struct StackedControlRow<Control: View>: View {
+    let title: LocalizedStringKey
+    let control: Control
+    @Environment(\.dynamicTypeSize) private var typeSize
+
+    init(_ title: LocalizedStringKey, @ViewBuilder control: (LocalizedStringKey) -> Control) {
+        self.title = title
+        self.control = control(title)
+    }
+
+    var body: some View {
+        if typeSize.isAccessibilitySize {
+            VStack(alignment: .leading, spacing: 8) {
+                Text(title).accessibilityHidden(true)
+                control.labelsHidden()
+            }
+        } else {
+            control
+        }
     }
 }

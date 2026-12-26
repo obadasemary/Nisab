@@ -49,7 +49,7 @@ struct AlertHistorySection: View {
         if model.isNavigable, let onSelect {
             Button { onSelect(model.provider) } label: {
                 HStack(spacing: 8) {
-                    content(model)
+                    AlertHistoryRow(model: model)
                     Image(systemName: "chevron.forward")
                         .font(.footnote.weight(.semibold))
                         .foregroundStyle(.tertiary)
@@ -59,13 +59,18 @@ struct AlertHistorySection: View {
             }
             .buttonStyle(.plain)
         } else if model.isNavigable {
-            NavigationLink(value: model.provider) { content(model) }
+            NavigationLink(value: model.provider) { AlertHistoryRow(model: model) }
         } else {
-            content(model)
+            AlertHistoryRow(model: model)
         }
     }
+}
 
-    private func content(_ model: AlertRowModel) -> some View {
+struct AlertHistoryRow: View {
+    let model: AlertRowModel
+    @Environment(\.dynamicTypeSize) private var typeSize
+
+    var body: some View {
         HStack(alignment: .top, spacing: 12) {
             Circle()
                 .fill(ProviderStyle.accent(model.provider))
@@ -74,12 +79,20 @@ struct AlertHistorySection: View {
             VStack(alignment: .leading, spacing: 2) {
                 Text(model.title).font(.headline)
                 Text(model.body).font(.subheadline).foregroundStyle(.secondary)
+                if typeSize.isAccessibilitySize { time }
             }
-            Spacer(minLength: 8)
-            Text(model.time)
-                .font(.caption)
-                .foregroundStyle(.secondary)
+            if !typeSize.isAccessibilitySize {
+                Spacer(minLength: 8)
+                time
+            }
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
         .accessibilityElement(children: .combine)
+    }
+
+    private var time: some View {
+        Text(model.time)
+            .font(.caption)
+            .foregroundStyle(.secondary)
     }
 }

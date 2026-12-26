@@ -6,11 +6,32 @@ struct QuotaPaceSection: View {
     let series: [QuotaPaceSeries]
     let accent: Color
 
-    static func usesShortDates(from start: Date, to end: Date, locale: Locale) -> Bool {
-        locale.isArabic && end.timeIntervalSince(start) > 3 * 86_400
+    static func showsDates(from start: Date, to end: Date) -> Bool {
+        end.timeIntervalSince(start) > 3 * 86_400
     }
 
-    static func shortDate(_ date: Date, timeZone: TimeZone) -> String {
+    static func hasRoom(for label: String, at date: Date, from start: Date, to end: Date, plotWidth: CGFloat, typeSize: DynamicTypeSize) -> Bool {
+        plotWidth * end.timeIntervalSince(date) / end.timeIntervalSince(start) >= width(of: label, typeSize: typeSize)
+    }
+
+    static func labelStep(for labels: [String], count: Int, plotWidth: CGFloat, typeSize: DynamicTypeSize) -> Int {
+        let widest = labels.map { width(of: $0, typeSize: typeSize) }.max() ?? 0
+        return max(1, Int((widest * CGFloat(count) / plotWidth).rounded(.up)))
+    }
+
+    private static func width(of label: String, typeSize: DynamicTypeSize) -> CGFloat {
+        let traits = UITraitCollection(preferredContentSizeCategory: UIContentSizeCategory(typeSize))
+        return label.size(withAttributes: [.font: UIFont.preferredFont(forTextStyle: .caption2, compatibleWith: traits)]).width + 4
+    }
+
+    static func hourLabel(_ date: Date, locale: Locale, timeZone: TimeZone) -> String {
+        date.formatted(.display(locale: locale, timeZone: timeZone).hour())
+    }
+
+    static func dateLabel(_ date: Date, locale: Locale, timeZone: TimeZone) -> String {
+        guard locale.isArabic else {
+            return date.formatted(.display(locale: locale, timeZone: timeZone).month(.abbreviated).day())
+        }
         var calendar = Calendar(identifier: .gregorian)
         calendar.timeZone = timeZone
         return calendar.dayAndMonth(date)
@@ -34,6 +55,29 @@ private struct QuotaPaceChart: View {
 
     @Environment(\.locale) private var locale
     @Environment(\.timeZone) private var timeZone
+    @Environment(\.dynamicTypeSize) private var typeSize
+    @State private var plotWidth: CGFloat?
+
+    private var showsDates: Bool { QuotaPaceSection.showsDates(from: series.start, to: series.end) }
+
+    private func label(_ date: Date) -> String {
+        showsDates
+            ? QuotaPaceSection.dateLabel(date, locale: locale, timeZone: timeZone)
+            : QuotaPaceSection.hourLabel(date, locale: locale, timeZone: timeZone)
+    }
+
+    private var possibleLabels: [String] {
+        stride(from: series.start, through: series.end, by: showsDates ? 86_400 : 3_600).map(label)
+    }
+
+    private func hasRoom(at date: Date, _ value: AxisValue) -> Bool {
+        guard let plotWidth, plotWidth > 0 else { return true }
+        if typeSize.isAccessibilitySize {
+            let step = QuotaPaceSection.labelStep(for: possibleLabels, count: value.count, plotWidth: plotWidth, typeSize: typeSize)
+            guard value.index.isMultiple(of: step) else { return false }
+        }
+        return QuotaPaceSection.hasRoom(for: label(date), at: date, from: series.start, to: series.end, plotWidth: plotWidth, typeSize: typeSize)
+    }
 
     private var caption: String {
         let latest = series.latest
@@ -67,7 +111,22 @@ private struct QuotaPaceChart: View {
             .chartXScale(domain: series.start...series.end)
             .chartYScale(domain: 0.0...100.0)
             .chartPlotStyle { $0.clipped() }
-            .shortDateAxis(QuotaPaceSection.usesShortDates(from: series.start, to: series.end, locale: locale), timeZone: timeZone)
+            .chartXAxis {
+                AxisMarks { value in
+                    AxisGridLine()
+                    AxisTick()
+                    if let date = value.as(Date.self), hasRoom(at: date, value) {
+                        if showsDates || typeSize.isAccessibilitySize {
+                            AxisValueLabel {
+                                Text(verbatim: label(date))
+                                    .fixedSize()
+                            }
+                        } else {
+                            AxisValueLabel()
+                        }
+                    }
+                }
+            }
             .chartYAxis {
                 AxisMarks(values: [0.0, 50.0, 100.0]) { value in
                     AxisGridLine()
@@ -78,34 +137,17 @@ private struct QuotaPaceChart: View {
                     }
                 }
             }
+            .chartBackground { proxy in
+                Color.clear.onChange(of: proxy.plotSize.width, initial: true) { _, width in plotWidth = width }
+            }
             .frame(height: 140)
             .accessibilityElement(children: .ignore)
             .accessibilityLabel(caption)
             Text(caption)
                 .font(.caption)
                 .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
                 .accessibilityHidden(true)
-        }
-    }
-}
-
-private extension View {
-    @ViewBuilder
-    func shortDateAxis(_ isShort: Bool, timeZone: TimeZone) -> some View {
-        if isShort {
-            chartXAxis {
-                AxisMarks { value in
-                    AxisGridLine()
-                    AxisTick()
-                    AxisValueLabel {
-                        if let date = value.as(Date.self) {
-                            Text(verbatim: QuotaPaceSection.shortDate(date, timeZone: timeZone))
-                        }
-                    }
-                }
-            }
-        } else {
-            self
         }
     }
 }

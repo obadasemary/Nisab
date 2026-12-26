@@ -9,6 +9,9 @@ All notable changes to Nisab are documented in this file. Each section is a Test
 - Nisab, its widgets, its alerts and NisabBridge are available in Brazilian Portuguese.
 - Nisab, its widgets, its alerts and NisabBridge are available in Japanese.
 - Nisab, its widgets, its alerts and NisabBridge are available in Simplified Chinese.
+- With the largest text sizes, provider names, alert settings and past alerts use the full width.
+- The dates and hours under the pace charts are no longer cut off.
+- The round Lock Screen widget keeps its text inside the ring on iPhones that show it at a smaller size.
 
 ## 0.1.14
 - NisabBridge can update itself. It looks for a new version about once a day, and downloads it only after you agree. You can turn the daily check off in its settings. Version 0.1.13 and older can't do this, so install NisabBridge 0.1.14 by hand once.
