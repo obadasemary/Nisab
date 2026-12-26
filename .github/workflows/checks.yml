@@ -15,14 +15,16 @@ concurrency:
 jobs:
   package:
     name: Package tests and SwiftLint
-    runs-on: macos-26
-    timeout-minutes: 30
+    runs-on: xcode-27
+    timeout-minutes: 60
     env:
-      DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer
+      DEVELOPER_DIR: /Applications/Xcode_27.3.app/Contents/Developer
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - name: Show the Xcode version
+        run: xcodebuild -version
       - name: Install SwiftLint 0.65.1
         run: |
           curl -fsSL -o "$RUNNER_TEMP/swiftlint.zip" https://github.com/realm/SwiftLint/releases/download/0.65.1/portable_swiftlint.zip
@@ -42,12 +44,12 @@ jobs:
         run: xcodebuild build -project Nisab.xcodeproj -scheme NisabBridge -destination 'platform=macOS' CODE_SIGNING_ALLOWED=NO -quiet
       - name: App tests
         run: >-
-          xcodebuild test -project Nisab.xcodeproj -scheme Nisab -destination 'platform=iOS Simulator,name=iPhone 17 Pro,OS=26.2'
-          -resultBundlePath "$RUNNER_TEMP/app.xcresult" -quiet CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY=- DEVELOPMENT_TEAM=
+          xcodebuild test -project Nisab.xcodeproj -scheme Nisab -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2'
+          -destination-timeout 600 -parallel-testing-enabled NO -resultBundlePath "$RUNNER_TEMP/app.xcresult" -quiet CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY=- DEVELOPMENT_TEAM=
       - name: App tests in Arabic
         run: |
-          xcodebuild test -project Nisab.xcodeproj -scheme Nisab -destination 'platform=iOS Simulator,name=iPhone 17 Pro,OS=26.2' \
-            -testLanguage ar -testRegion EG -only-testing:NisabTests/ArabicAppTests \
+          xcodebuild test -project Nisab.xcodeproj -scheme Nisab -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2' \
+            -destination-timeout 600 -parallel-testing-enabled NO -testLanguage ar -testRegion EG -only-testing:NisabTests/ArabicAppTests \
             -resultBundlePath "$RUNNER_TEMP/app-arabic.xcresult" -quiet CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY=- DEVELOPMENT_TEAM=
           passed=$(xcrun xcresulttool get test-results summary --path "$RUNNER_TEMP/app-arabic.xcresult" | jq .passedTests)
           echo "$passed Arabic app tests passed"
@@ -74,6 +76,84 @@ jobs:
             echo "$summary"
             jq -r '.testFailures[]? | "::error::\(.testIdentifierString // .testName): \(.failureText | gsub("\\s+"; " "))"' <<< "$summary"
           done
+
+  app:
+    name: App tests on ${{ matrix.device }}, iOS ${{ matrix.os }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - device: iPhone Duo
+            os: '27.2'
+            runner: xcode-27
+            xcode: '27.3'
+          - device: iPhone 17 Pro
+            os: '26.2'
+            runner: macos-26
+            xcode: '26.3'
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_${{ matrix.xcode }}.app/Contents/Developer
+      DESTINATION: platform=iOS Simulator,name=${{ matrix.device }},OS=${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Show the Xcode version
+        run: xcodebuild -version
+      - name: App tests
+        run: >-
+          xcodebuild test -project Nisab.xcodeproj -scheme Nisab -destination "$DESTINATION"
+          -destination-timeout 600 -parallel-testing-enabled NO -resultBundlePath "$RUNNER_TEMP/app.xcresult" -quiet CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY=- DEVELOPMENT_TEAM=
+      - name: App tests in Arabic
+        run: |
+          xcodebuild test -project Nisab.xcodeproj -scheme Nisab -destination "$DESTINATION" \
+            -destination-timeout 600 -parallel-testing-enabled NO -testLanguage ar -testRegion EG -only-testing:NisabTests/ArabicAppTests \
+            -resultBundlePath "$RUNNER_TEMP/app-arabic.xcresult" -quiet CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY=- DEVELOPMENT_TEAM=
+          passed=$(xcrun xcresulttool get test-results summary --path "$RUNNER_TEMP/app-arabic.xcresult" | jq .passedTests)
+          echo "$passed Arabic app tests passed"
+          [[ "$passed" -gt 0 ]] || { echo "::error::No Arabic app test ran"; exit 1; }
+      - name: Show the failed tests
+        if: failure()
+        run: |
+          for results in "$RUNNER_TEMP"/{app,app-arabic}.xcresult; do
+            [[ -d "$results" ]] || continue
+            summary=$(xcrun xcresulttool get test-results summary --path "$results")
+            echo "$summary"
+            jq -r '.testFailures[]? | "::error::\(.testIdentifierString // .testName): \(.failureText | gsub("\\s+"; " "))"' <<< "$summary"
+          done
+
+  archive:
+    name: Release archives without signing
+    runs-on: xcode-27
+    timeout-minutes: 45
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.3.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Show the Xcode version
+        run: xcodebuild -version
+      - name: Archive the iPhone app
+        run: |
+          xcodebuild archive -project Nisab.xcodeproj -scheme Nisab -configuration Release -destination 'generic/platform=iOS' \
+            -archivePath "$RUNNER_TEMP/Nisab.xcarchive" -quiet CODE_SIGNING_ALLOWED=NO
+          app="$RUNNER_TEMP/Nisab.xcarchive/Products/Applications/Nisab.app"
+          for bundle in "$app" "$app/PlugIns/NisabWidgets.appex" "$app/PlugIns/NisabNotificationService.appex"; do
+            minimum=$(plutil -extract MinimumOSVersion raw "$bundle/Info.plist")
+            echo "$(basename "$bundle"): iOS $minimum or later, $(plutil -extract DTSDKName raw "$bundle/Info.plist"), Xcode build $(plutil -extract DTXcodeBuild raw "$bundle/Info.plist")"
+            [[ "$minimum" == 26.0 ]] || { echo "::error::$(basename "$bundle") needs iOS $minimum"; exit 1; }
+          done
+      - name: Archive the Mac helper
+        run: |
+          xcodebuild archive -project Nisab.xcodeproj -scheme NisabBridge -configuration Release -destination 'generic/platform=macOS' \
+            -archivePath "$RUNNER_TEMP/NisabBridge.xcarchive" -quiet CODE_SIGNING_ALLOWED=NO
+          app="$RUNNER_TEMP/NisabBridge.xcarchive/Products/Applications/NisabBridge.app"
+          minimum=$(plutil -extract LSMinimumSystemVersion raw "$app/Contents/Info.plist")
+          echo "NisabBridge: macOS $minimum or later, $(plutil -extract DTSDKName raw "$app/Contents/Info.plist"), $(lipo -archs "$app/Contents/MacOS/NisabBridge")"
+          [[ "$minimum" == 15.0 ]] || { echo "::error::NisabBridge needs macOS $minimum"; exit 1; }
 
   translations:
     name: Translations

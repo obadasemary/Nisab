@@ -51,7 +51,7 @@ xcodebuild test -project Nisab.xcodeproj -scheme Nisab \
 
 Nisab runs on iPad too. If you change a screen, run the same tests on an iPad Simulator, for example with `name=iPad mini (A17 Pro)`.
 
-Use any iOS 26 Simulator you have. Keep the three signing settings: they sign the app for this Mac only. With `CODE_SIGNING_ALLOWED=NO` the app builds, but it crashes when it opens because it has no iCloud entitlement.
+Use any iPhone Simulator with iOS 26 or later that you have. Keep the three signing settings: they sign the app for this Mac only. With `CODE_SIGNING_ALLOWED=NO` the app builds, but it crashes when it opens because it has no iCloud entitlement.
 
 The same build runs in the Simulator. Tap **Try with sample data** to see every screen without a Mac or an iCloud account.
 
@@ -114,14 +114,14 @@ If you cannot test something on a real iPhone or iPad, say so in the pull reques
 ## Pull requests
 
 - Add or update tests for any change in behaviour.
-- Keep the tests passing and SwiftLint clean. On every pull request, GitHub runs the package tests, the app tests on an iPhone Simulator in English and Arabic, SwiftLint and the translation check, and builds the Mac helper with the maintainer's IDs and with made-up ones. It does not run the iPad tests.
+- Keep the tests passing and SwiftLint clean. On every pull request, GitHub uses Xcode 27.3 to run the package tests, SwiftLint and the app tests in English and Arabic on iPhone 18 Pro and iPhone Duo with iOS 27.2. It builds the Mac helper with the maintainer's IDs and with made-up ones, and makes Release archives of both apps without signing them. One job uses Xcode 26.3 to run the app tests on iOS 26.2, so the app has to compile with both. The translation check runs too. It does not run the iPad tests.
 - Write a commit message that says what changed and why.
 - Say in the pull request if you change the CloudKit schema. It has to be deployed before a release.
 - Nisab reads the official CodexBar. Please do not add a fork of it or a copy of its binary.
 
 ## Releasing the iPhone app
 
-For the maintainer. Pushing a build tag archives the iPhone app and uploads it to TestFlight through `.github/workflows/release.yml`. The Mac helper is built locally, as described [below](#releasing-nisabbridge), and its releases use `bridge-v` tags. The download link in the app opens the latest GitHub release, so only a helper release may be marked as latest.
+For the maintainer. Pushing a build tag archives the iPhone app with Xcode 27.3 and uploads it to TestFlight through `.github/workflows/release.yml`. The Mac helper is built locally, as described [below](#releasing-nisabbridge), and its releases use `bridge-v` tags. The download link in the app opens the latest GitHub release, so only a helper release may be marked as latest.
 
 1. In a pull request, raise `CURRENT_PROJECT_VERSION` and add the build's section to `CHANGELOG.md`.
 2. After the merge, tag that commit on `main` and push the tag. For version 0.1, build 10:
