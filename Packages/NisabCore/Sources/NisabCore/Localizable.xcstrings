@@ -2955,58 +2955,6 @@
         }
       }
     },
-    "Nisab couldn’t move to Applications" : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "تعذّر نقل Nisab إلى مجلد التطبيقات"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nisab konnte nicht in den Ordner „Programme“ bewegt werden"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No se pudo mover Nisab a Aplicaciones"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Impossible de déplacer Nisab vers Applications"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nisabを“アプリケーション”フォルダに移動できませんでした"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Não foi possível mover o Nisab para a pasta Aplicativos"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nisab, Uygulamalar klasörüne taşınamadı"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "无法将Nisab移到“应用程序”文件夹"
-          }
-        }
-      }
-    },
     "Nisab couldn’t put the older copy back. Try again to install this one." : {
       "localizations" : {
         "ar" : {
@@ -8676,6 +8624,58 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "每周"
+          }
+        }
+      }
+    },
+    "NisabBridge couldn’t move to Applications" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تعذّر نقل NisabBridge إلى مجلد التطبيقات"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "NisabBridge konnte nicht in den Ordner „Programme“ bewegt werden"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "No se pudo mover NisabBridge a Aplicaciones"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Impossible de déplacer NisabBridge vers Applications"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "NisabBridgeを“アプリケーション”フォルダに移動できませんでした"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Não foi possível mover o NisabBridge para a pasta Aplicativos"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "NisabBridge, Uygulamalar klasörüne taşınamadı"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "无法将NisabBridge移到“应用程序”文件夹"
           }
         }
       }
