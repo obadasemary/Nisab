@@ -236,8 +236,8 @@ jobs:
         run: |
           app="$RUNNER_TEMP/app/Build/Products/Debug-iphonesimulator/Nisab.app"
           app_id=$(plutil -extract CFBundleIdentifier raw "$app/Info.plist")
-          udid=$(xcrun simctl list devices available -j \
-            | jq -re --arg name "$DEVICE" '[.devices | to_entries[] | select(.key | endswith("iOS-27-2")) | .value[] | select(.name == $name) | .udid] | first')
+          udid=$(xcrun simctl list -j \
+            | jq -re --arg name "$DEVICE" '. as $all | [.runtimes[] | select(.platform == "iOS" and .version == "27.2") | $all.devices[.identifier][]? | select(.isAvailable and .name == $name) | .udid] | first')
           xcrun simctl bootstatus "$udid" -b
           xcrun simctl uninstall "$udid" "$app_id" || true
           xcrun simctl install "$udid" "$app"
