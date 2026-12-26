@@ -31,8 +31,10 @@ struct LanguageLayoutTests {
         #expect(!hasRoom(minutesLeft: 10, plotWidth: 306))
         #expect(hasRoom(minutesLeft: 25, plotWidth: 700))
         #expect(!hasRoom(minutesLeft: 25, plotWidth: 200))
-        #expect(QuotaPaceSection.labelStep(for: "2 PM", count: 5, plotWidth: 306, typeSize: .large) == 1)
-        #expect(QuotaPaceSection.labelStep(for: "2 PM", count: 5, plotWidth: 306, typeSize: .accessibility5) > 1)
+        #expect(QuotaPaceSection.labelStep(for: ["2 PM"], count: 5, plotWidth: 306, typeSize: .large) == 1)
+        #expect(QuotaPaceSection.labelStep(for: ["2 PM"], count: 5, plotWidth: 306, typeSize: .accessibility5) > 1)
+        let widest = QuotaPaceSection.labelStep(for: ["10 AM"], count: 6, plotWidth: 255, typeSize: .accessibility4)
+        #expect(QuotaPaceSection.labelStep(for: ["9 AM", "10 AM", "1 PM"], count: 6, plotWidth: 255, typeSize: .accessibility4) == widest)
     }
 
     @Test func planGoesUnderTheProviderNameInLargeText() {

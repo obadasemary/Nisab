@@ -14,8 +14,9 @@ struct QuotaPaceSection: View {
         plotWidth * end.timeIntervalSince(date) / end.timeIntervalSince(start) >= width(of: label, typeSize: typeSize)
     }
 
-    static func labelStep(for label: String, count: Int, plotWidth: CGFloat, typeSize: DynamicTypeSize) -> Int {
-        max(1, Int((width(of: label, typeSize: typeSize) * CGFloat(count) / plotWidth).rounded(.up)))
+    static func labelStep(for labels: [String], count: Int, plotWidth: CGFloat, typeSize: DynamicTypeSize) -> Int {
+        let widest = labels.map { width(of: $0, typeSize: typeSize) }.max() ?? 0
+        return max(1, Int((widest * CGFloat(count) / plotWidth).rounded(.up)))
     }
 
     private static func width(of label: String, typeSize: DynamicTypeSize) -> CGFloat {
@@ -65,10 +66,14 @@ private struct QuotaPaceChart: View {
             : QuotaPaceSection.hourLabel(date, locale: locale, timeZone: timeZone)
     }
 
+    private var possibleLabels: [String] {
+        stride(from: series.start, through: series.end, by: showsDates ? 86_400 : 3_600).map(label)
+    }
+
     private func hasRoom(at date: Date, _ value: AxisValue) -> Bool {
         guard let plotWidth, plotWidth > 0 else { return true }
         if typeSize.isAccessibilitySize {
-            let step = QuotaPaceSection.labelStep(for: label(date), count: value.count, plotWidth: plotWidth, typeSize: typeSize)
+            let step = QuotaPaceSection.labelStep(for: possibleLabels, count: value.count, plotWidth: plotWidth, typeSize: typeSize)
             guard value.index.isMultiple(of: step) else { return false }
         }
         return QuotaPaceSection.hasRoom(for: label(date), at: date, from: series.start, to: series.end, plotWidth: plotWidth, typeSize: typeSize)

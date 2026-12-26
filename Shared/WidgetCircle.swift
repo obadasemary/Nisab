@@ -54,7 +54,7 @@ struct WidgetCircle: View {
                 .widgetAccentable()
                 .privacySensitive()
             VStack(spacing: 0) {
-                caption(provider)
+                caption(provider, isSmall: isSmall)
                     .minimumScaleFactor(isSmall ? 0.6 : 1)
                     .frame(maxWidth: isSmall ? 34 : nil)
                 Text(window.widgetPercent(locale: locale))
@@ -70,10 +70,18 @@ struct WidgetCircle: View {
         .accessibilityElement(children: .ignore)
     }
 
-    private func caption(_ provider: WidgetContent.ProviderEntry) -> some View {
+    static func oldReading(_ readingDate: Date?, at date: Date, isSmall: Bool, locale: Locale) -> String? {
+        guard let readingDate else { return nil }
+        guard locale.displayCalendar().isDate(readingDate, inSameDayAs: date) else {
+            return WidgetReadingDate.day(readingDate, locale: locale)
+        }
+        return isSmall ? readingDate.formatted(.display(locale: locale).hour().minute()) : nil
+    }
+
+    private func caption(_ provider: WidgetContent.ProviderEntry, isSmall: Bool) -> some View {
         Group {
-            if let readingDate, !locale.displayCalendar().isDate(readingDate, inSameDayAs: date) {
-                Text(WidgetReadingDate.day(readingDate, locale: locale))
+            if let reading = Self.oldReading(readingDate, at: date, isSmall: isSmall, locale: locale) {
+                Text(reading)
                     .foregroundStyle(.secondary)
             } else {
                 Text(provider.title)
