@@ -86,6 +86,7 @@ struct AlertHistoryRow: View {
                 time
             }
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
         .accessibilityElement(children: .combine)
     }
 

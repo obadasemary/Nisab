@@ -10,8 +10,13 @@ struct QuotaPaceSection: View {
         end.timeIntervalSince(start) > 3 * 86_400
     }
 
-    static func hasRoomForLabel(at date: Date, from start: Date, to end: Date) -> Bool {
-        end.timeIntervalSince(date) >= 0.12 * end.timeIntervalSince(start)
+    static func hasRoom(for label: String, at date: Date, from start: Date, to end: Date, plotWidth: CGFloat) -> Bool {
+        let room = plotWidth * end.timeIntervalSince(date) / end.timeIntervalSince(start)
+        return room >= label.size(withAttributes: [.font: UIFont.preferredFont(forTextStyle: .caption2)]).width + 4
+    }
+
+    static func hourLabel(_ date: Date, locale: Locale, timeZone: TimeZone) -> String {
+        date.formatted(.display(locale: locale, timeZone: timeZone).hour())
     }
 
     static func dateLabel(_ date: Date, locale: Locale, timeZone: TimeZone) -> String {
@@ -41,6 +46,17 @@ private struct QuotaPaceChart: View {
 
     @Environment(\.locale) private var locale
     @Environment(\.timeZone) private var timeZone
+    @State private var plotWidth: CGFloat?
+
+    private var showsDates: Bool { QuotaPaceSection.showsDates(from: series.start, to: series.end) }
+
+    private func hasRoom(at date: Date) -> Bool {
+        guard let plotWidth else { return true }
+        let label = showsDates
+            ? QuotaPaceSection.dateLabel(date, locale: locale, timeZone: timeZone)
+            : QuotaPaceSection.hourLabel(date, locale: locale, timeZone: timeZone)
+        return QuotaPaceSection.hasRoom(for: label, at: date, from: series.start, to: series.end, plotWidth: plotWidth)
+    }
 
     private var caption: String {
         let latest = series.latest
@@ -78,8 +94,8 @@ private struct QuotaPaceChart: View {
                 AxisMarks { value in
                     AxisGridLine()
                     AxisTick()
-                    if let date = value.as(Date.self), QuotaPaceSection.hasRoomForLabel(at: date, from: series.start, to: series.end) {
-                        if QuotaPaceSection.showsDates(from: series.start, to: series.end) {
+                    if let date = value.as(Date.self), hasRoom(at: date) {
+                        if showsDates {
                             AxisValueLabel {
                                 Text(verbatim: QuotaPaceSection.dateLabel(date, locale: locale, timeZone: timeZone))
                                     .fixedSize()
@@ -99,6 +115,9 @@ private struct QuotaPaceChart: View {
                         }
                     }
                 }
+            }
+            .chartBackground { proxy in
+                Color.clear.onChange(of: proxy.plotSize.width, initial: true) { _, width in plotWidth = width }
             }
             .frame(height: 140)
             .accessibilityElement(children: .ignore)

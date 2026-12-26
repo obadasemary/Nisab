@@ -24,8 +24,13 @@ struct LanguageLayoutTests {
 
     @Test func paceChartDropsALabelWithNoRoomLeft() {
         let end = start.addingTimeInterval(5 * 3_600)
-        #expect(QuotaPaceSection.hasRoomForLabel(at: end.addingTimeInterval(-3_600), from: start, to: end))
-        #expect(!QuotaPaceSection.hasRoomForLabel(at: end.addingTimeInterval(-300), from: start, to: end))
+        func hasRoom(minutesLeft: Double, plotWidth: CGFloat) -> Bool {
+            QuotaPaceSection.hasRoom(for: "2 PM", at: end.addingTimeInterval(-60 * minutesLeft), from: start, to: end, plotWidth: plotWidth)
+        }
+        #expect(hasRoom(minutesLeft: 60, plotWidth: 306))
+        #expect(!hasRoom(minutesLeft: 10, plotWidth: 306))
+        #expect(hasRoom(minutesLeft: 25, plotWidth: 700))
+        #expect(!hasRoom(minutesLeft: 25, plotWidth: 200))
     }
 
     @Test func planGoesUnderTheProviderNameInLargeText() {
@@ -50,6 +55,8 @@ struct LanguageLayoutTests {
             Text(model.time).font(.caption)
         }
         #expect(height(AlertHistoryRow(model: model), width: 322) == height(stacked, width: 300))
+        let row = UIHostingController(rootView: AlertHistoryRow(model: model).dynamicTypeSize(.accessibility5))
+        #expect(row.sizeThatFits(in: CGSize(width: 900, height: 1_000)).width == 900)
     }
 
     @Test func controlGoesUnderItsLabelInLargeText() {
