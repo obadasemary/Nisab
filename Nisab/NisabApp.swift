@@ -103,6 +103,10 @@ struct NisabApp: App {
                 SettingsView(session: session)
             }
         }
+        .sheet(item: Bindable(demoMode.router).calendarDraft) { draft in
+            ResetCreditEventEditor(event: draft.event)
+                .ignoresSafeArea()
+        }
         .environment(session.repository)
         .environment(session.costs)
         .environment(session.history)

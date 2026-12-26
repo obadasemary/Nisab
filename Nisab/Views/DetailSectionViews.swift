@@ -69,12 +69,7 @@ struct DetailCreditsSection: View {
     let credits: [CreditsCardLine]
     let providerName: String
     let now: Date
-    @State private var draft: Draft?
-
-    private struct Draft: Identifiable {
-        let id = UUID()
-        let event: ResetCreditCalendarEvent
-    }
+    @Environment(AppRouter.self) private var router
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
@@ -94,7 +89,7 @@ struct DetailCreditsSection: View {
                     if ResetCreditCalendarEvent(line: credit, providerName: providerName, now: now) != nil {
                         Button {
                             if let event = ResetCreditCalendarEvent(line: credit, providerName: providerName, now: Date()) {
-                                draft = Draft(event: event)
+                                router.calendarDraft = CalendarDraft(event: event)
                             }
                         } label: {
                             Label("Add to Calendar", systemImage: "calendar.badge.plus")
@@ -111,9 +106,5 @@ struct DetailCreditsSection: View {
             }
         }
         .detailCard()
-        .sheet(item: $draft) { draft in
-            ResetCreditEventEditor(event: draft.event)
-                .ignoresSafeArea()
-        }
     }
 }

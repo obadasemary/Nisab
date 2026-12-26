@@ -23,6 +23,8 @@ struct ProviderPageView: View {
 
     let provider: String
     let data: ProviderPageData
+    let places: ScrollPlaces
+    let isWide: Bool
     var showsStaleBanner = true
 
     var body: some View {
@@ -44,7 +46,9 @@ struct ProviderPageView: View {
                 credits: data.credits[provider],
                 now: data.now,
                 staleMessage: repository.staleMessage,
-                showsStaleBanner: showsStaleBanner
+                showsStaleBanner: showsStaleBanner,
+                places: places,
+                isWide: isWide
             )
         }
     }
@@ -55,8 +59,10 @@ struct ProviderPane: View {
     @Environment(SnapshotRepository.self) private var repository
     @Environment(CostRepository.self) private var costs
     @Environment(HistoryRepository.self) private var history
+    @Environment(AppRouter.self) private var router
 
     let provider: String
+    let tab: AppRouter.Tab
     var showsStaleBanner = true
 
     var body: some View {
@@ -64,6 +70,8 @@ struct ProviderPane: View {
             ProviderPageView(
                 provider: provider,
                 data: ProviderPageData(snapshot: repository.snapshot, costs: costs, now: demoMode.displayDate(at: context.date)),
+                places: router.places(in: tab),
+                isWide: true,
                 showsStaleBanner: showsStaleBanner
             )
             .id(provider)
