@@ -163,7 +163,7 @@ struct TranslatedTextTests {
     static let compactGroup = "The same in a small widget"
 
     @Test func findsTheLanguagesOfTheCatalog() {
-        #expect(Set(TranslatedLanguage.codes).isSuperset(of: ["ar", "es"]))
+        #expect(Set(TranslatedLanguage.codes).isSuperset(of: ["ar", "es", "fr"]))
     }
 
     @Test(arguments: TranslatedLanguage.codes)
@@ -180,18 +180,22 @@ struct TranslatedTextTests {
 
     @Test(arguments: [
         ("es", 0, "0 días"), ("es", 1, "1 día"), ("es", 2, "2 días"), ("es", 100, "100 días"),
+        ("fr", 0, "0 jour"), ("fr", 1, "1 jour"), ("fr", 2, "2 jours"), ("fr", 100, "100 jours"),
     ])
     func countsUseTheFormsOfTheLanguage(_ code: String, _ days: Int, _ text: String) {
         #expect(ShareRange.days(days).text(locale: TranslatedLanguage.locale(code)) == text)
     }
 
-    @Test func wholeMillionsUseTheirOwnFormInSpanish() {
-        #expect(ShareRange.days(1_000_000).text(locale: TranslatedLanguage.locale("es")).hasSuffix("de días"))
+    @Test(arguments: [("es", "de días"), ("fr", "de jours")])
+    func wholeMillionsUseTheirOwnForm(_ code: String, _ ending: String) {
+        #expect(ShareRange.days(1_000_000).text(locale: TranslatedLanguage.locale(code)).hasSuffix(ending))
     }
 
-    @Test(arguments: ["es_ES", "es_MX", "es_US"])
-    func moneyAndPercentagesAreTheSameInEveryRegion(_ identifier: String) {
-        let locale = DisplayLocale.make(language: "es", base: Locale(identifier: identifier))
+    @Test(arguments: [
+        ("es", "es_ES"), ("es", "es_MX"), ("es", "es_US"), ("fr", "fr_FR"), ("fr", "fr_CA"), ("fr", "fr_CH"),
+    ])
+    func moneyAndPercentagesAreTheSameInEveryRegion(_ language: String, _ identifier: String) {
+        let locale = DisplayLocale.make(language: language, base: Locale(identifier: identifier))
         let usage = ProviderCredits.ExtraUsage(used: 1_234.5, limit: 2_000, balance: nil, currencyCode: "USD", period: nil)
         let credits = ProviderCredits(resetCredits: nil, balance: nil, extraUsage: usage)
         let line = CreditsCard.lines(details: [], credits: credits, now: .now, timeZone: .gmt, locale: locale).first

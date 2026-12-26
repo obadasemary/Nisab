@@ -22,6 +22,12 @@
             "state" : "translated",
             "value" : "Nisab guarda en tu fototeca la imagen de uso que compartes."
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nisab enregistre dans votre photothèque l’image d’utilisation que vous partagez."
+          }
         }
       }
     }

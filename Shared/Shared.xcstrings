@@ -21,6 +21,12 @@
             "state" : "translated",
             "value" : "%1$@: %2$@ usado"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ : %2$@ utilisé"
+          }
         }
       }
     },
@@ -44,6 +50,12 @@
             "state" : "translated",
             "value" : "%1$@, última lectura: %2$@"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@, dernier relevé : %2$@"
+          }
         }
       }
     },
@@ -59,6 +71,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sin datos de límites"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucune donnée de limite"
           }
         }
       }
@@ -76,6 +94,12 @@
             "state" : "translated",
             "value" : "Sin proveedores"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucun fournisseur"
+          }
         }
       }
     },
@@ -91,6 +115,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No hay proveedores disponibles"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucun fournisseur disponible"
           }
         }
       }
@@ -108,6 +138,12 @@
             "state" : "translated",
             "value" : "Sin datos"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucune donnée"
+          }
         }
       }
     },
@@ -123,6 +159,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Abre Nisab"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvrez\nNisab"
           }
         }
       }
@@ -140,6 +182,12 @@
             "state" : "translated",
             "value" : "Abre Nisab para conectar"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connectez votre Mac dans Nisab"
+          }
         }
       }
     },
@@ -155,6 +203,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Abre Nisab para conectar tu Mac"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvrez Nisab pour connecter votre Mac"
           }
         }
       }
@@ -172,6 +226,12 @@
             "state" : "translated",
             "value" : "Proveedor"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fournisseur"
+          }
         }
       }
     },
@@ -188,6 +248,12 @@
             "state" : "translated",
             "value" : "No disponible"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non disponible"
+          }
         }
       }
     },
@@ -203,6 +269,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Uso oculto"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Utilisation masquée"
           }
         }
       }
