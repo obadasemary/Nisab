@@ -128,7 +128,7 @@ jobs:
                   takePictures(of: app, pose: "start")
                   guard let hinge = XCUIDevice.shared.hinge else { return }
                   let poses: [(String, CGFloat, UIDeviceOrientation)] = [
-                      ("open", .pi, .portrait), ("open-landscape", .pi, .landscapeLeft), ("closed", 0, .portrait),
+                      ("open", .pi, .portrait), ("open-turned", .pi, .landscapeLeft), ("closed", 0, .portrait),
                   ]
                   for (pose, angle, orientation) in poses {
                       XCUIDevice.shared.orientation = orientation
