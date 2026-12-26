@@ -239,8 +239,21 @@ jobs:
         run: |
           app="$RUNNER_TEMP/app/Build/Products/Debug-iphonesimulator/Nisab.app"
           app_id=$(plutil -extract CFBundleIdentifier raw "$app/Info.plist")
-          udid=$(xcrun simctl list -j \
-            | jq -re --arg name "$DEVICE" --arg os "$PICTURES_OS" '. as $all | [.runtimes[] | select(.platform == "iOS" and .version == $os) | $all.devices[.identifier][]? | select(.isAvailable and .name == $name) | .udid] | first')
+          find_simulator() {
+            xcrun simctl list -j \
+              | jq -re --arg name "$DEVICE" --arg os "$PICTURES_OS" '. as $all | [.runtimes[] | select(.platform == "iOS" and .version == $os) | $all.devices[.identifier][]? | select(.isAvailable and .name == $name) | .udid] | first'
+          }
+          deadline=$((SECONDS + 180))
+          until udid=$(find_simulator); do
+            if (( SECONDS >= deadline )); then
+              xcrun simctl list devices available
+              echo "::error::No $DEVICE simulator with iOS $PICTURES_OS after 3 minutes"
+              exit 1
+            fi
+            echo "Waiting for the $DEVICE simulator with iOS $PICTURES_OS"
+            sleep 2
+          done
+          echo "Using $DEVICE with iOS $PICTURES_OS: $udid"
           xcrun simctl bootstatus "$udid" -b
           xcrun simctl uninstall "$udid" "$app_id" || true
           xcrun simctl install "$udid" "$app"
