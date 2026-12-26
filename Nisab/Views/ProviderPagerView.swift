@@ -15,6 +15,17 @@ struct ProviderPagerView: View {
         _selection = State(initialValue: initialProvider)
     }
 
+    private var providers: [String] { repository.snapshot?.providers.map(\.provider) ?? [] }
+
+    private var page: Binding<Int> {
+        Binding {
+            providers.firstIndex(of: selection) ?? 0
+        } set: { index in
+            guard providers.indices.contains(index) else { return }
+            withAnimation { selection = providers[index] }
+        }
+    }
+
     var body: some View {
         TimelineView(.periodic(from: .now, by: 60)) { context in
             let data = ProviderPageData(snapshot: repository.snapshot, costs: costs, now: demoMode.displayDate(at: context.date))
@@ -24,7 +35,7 @@ struct ProviderPagerView: View {
                         .tag(usage.provider)
                 }
             }
-            .tabViewStyle(.page)
+            .tabViewStyle(.page(indexDisplayMode: .never))
         }
         .task(id: repository.snapshot?.generatedAt) {
             await history.refresh(usages: repository.snapshot?.providers ?? [])
@@ -35,5 +46,18 @@ struct ProviderPagerView: View {
         .demoBar()
         .navigationTitle(ProviderCardModel.title(for: selection))
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .principal) {
+                VStack(spacing: 2) {
+                    Text(verbatim: ProviderCardModel.title(for: selection))
+                        .font(.headline)
+                        .accessibilityAddTraits(.isHeader)
+                    if providers.count > 1 {
+                        PageDots(count: providers.count, index: page)
+                    }
+                }
+                .dynamicTypeSize(.large)
+            }
+        }
     }
 }
