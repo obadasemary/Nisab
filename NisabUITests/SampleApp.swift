@@ -1,0 +1,85 @@
+import XCTest
+
+enum Pose: String {
+    case portrait, landscape
+    case closed, open, half
+    case openTall = "open-tall"
+    case halfTall = "half-tall"
+
+    @MainActor static var all: [Pose] {
+        if XCUIDevice.shared.hinge != nil { return [.closed, .open, .openTall, .half, .halfTall] }
+        return UIDevice.current.userInterfaceIdiom == .pad ? [.portrait, .landscape] : [.portrait]
+    }
+
+    var angle: CGFloat? {
+        switch self {
+        case .portrait, .landscape: nil
+        case .closed: 0
+        case .open, .openTall: .pi
+        case .half, .halfTall: .pi * 0.6
+        }
+    }
+
+    var orientation: UIDeviceOrientation {
+        switch self {
+        case .portrait, .closed, .open, .half: .portrait
+        case .landscape, .openTall, .halfTall: .landscapeLeft
+        }
+    }
+}
+
+enum SampleTab: String, CaseIterable {
+    case limits = "gauge.with.dots.needle.50percent"
+    case cost = "dollarsign.circle"
+    case alerts = "bell.badge"
+    case settings = "gearshape"
+}
+
+struct SampleDataMissing: Error {}
+
+@MainActor
+struct SampleApp {
+    let app = XCUIApplication()
+
+    init(language: String = "en", region: String = "US", largestText: Bool = false) throws {
+        app.launchArguments = ["-AppleLanguages", "(\(language))", "-AppleLocale", "\(language)_\(region)"]
+        if largestText {
+            app.launchArguments += ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"]
+        }
+        XCUIDevice.shared.orientation = .portrait
+        XCUIDevice.shared.hinge?.angle = 0
+        app.launch()
+        let start = app.buttons["sampleData"].firstMatch
+        guard start.waitForExistence(timeout: 180) else { throw SampleDataMissing() }
+        for _ in 0..<30 where start.frame.isEmpty || start.frame.isInfinite { sleep(1) }
+        for _ in 0..<8 where !start.isHittable { app.swipeUp() }
+        start.tap()
+        guard start.waitForNonExistence(timeout: 60) else { throw SampleDataMissing() }
+    }
+
+    func set(_ pose: Pose) {
+        XCUIDevice.shared.orientation = pose.orientation
+        if let angle = pose.angle { XCUIDevice.shared.hinge?.angle = angle }
+        sleep(8)
+    }
+
+    func show(_ tab: SampleTab) {
+        let button = app.buttons[tab.rawValue].firstMatch
+        XCTAssertTrue(button.waitForExistence(timeout: 30), "No \(tab) tab")
+        button.tap()
+        sleep(3)
+    }
+}
+
+extension XCTestCase {
+    @MainActor func keep(_ attachment: XCTAttachment, name: String) {
+        attachment.name = name
+        attachment.lifetime = .keepAlways
+        add(attachment)
+    }
+
+    @MainActor func keepPicture(of app: XCUIApplication, name: String) {
+        keep(XCTAttachment(screenshot: app.screenshot(), quality: .original), name: name)
+        keep(XCTAttachment(string: app.debugDescription), name: "\(name)-elements")
+    }
+}

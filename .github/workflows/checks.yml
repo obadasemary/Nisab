@@ -57,7 +57,7 @@ jobs:
       - name: Build the Mac helper with another team and ID prefix
         run: |
           printf '%s\n' 'DEVELOPMENT_TEAM = ABCDE12345' 'NISAB_ID_PREFIX = com.example' > Config/Signing.local.xcconfig
-          for target in Nisab NisabWidgets NisabNotificationService NisabTests NisabBridge; do
+          for target in Nisab NisabWidgets NisabNotificationService NisabTests NisabUITests NisabBridge; do
             settings=$(xcodebuild -project Nisab.xcodeproj -target "$target" -showBuildSettings)
             grep -qE '^ +DEVELOPMENT_TEAM = ABCDE12345$' <<< "$settings" || { echo "::error::$target does not use the local team"; exit 1; }
             if grep -E 'KM569NM77P|SamuraiStudios' <<< "$settings"; then echo "::error::$target keeps an ID of the maintainer"; exit 1; fi

@@ -3,6 +3,7 @@ import SwiftUI
 struct ProviderSplitView<List: View, Detail: View>: View {
     private let title: LocalizedStringKey
     private let listWidth: CGFloat?
+    private let fold: ClosedRange<CGFloat>?
     private let path: Binding<[String]>
     private let list: List
     private let detail: Detail
@@ -10,12 +11,14 @@ struct ProviderSplitView<List: View, Detail: View>: View {
     init(
         title: LocalizedStringKey,
         listWidth: CGFloat?,
+        fold: ClosedRange<CGFloat>?,
         path: Binding<[String]>,
         @ViewBuilder list: () -> List,
         @ViewBuilder detail: () -> Detail
     ) {
         self.title = title
         self.listWidth = listWidth
+        self.fold = fold
         self.path = path
         self.list = list()
         self.detail = detail()
@@ -30,13 +33,17 @@ struct ProviderSplitView<List: View, Detail: View>: View {
                     .safeAreaBar(edge: .top, spacing: 0) {
                         if isWide { header }
                     }
+                    .ignoresSafeArea(.container, edges: isWide ? .trailing : [])
             }
             .frame(width: listWidth)
             .transaction(value: isWide) { $0.disablesAnimations = true }
             if isWide {
                 Divider()
                     .ignoresSafeArea()
-                NavigationStack { detail }
+                    .frame(width: fold?.length)
+                NavigationStack {
+                    detail.ignoresSafeArea(.container, edges: .leading)
+                }
             }
         }
         .demoBarAbovePanes(isShown: isWide)

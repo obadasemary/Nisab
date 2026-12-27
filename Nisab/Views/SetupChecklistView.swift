@@ -119,6 +119,7 @@ struct SetupChecklistView: View {
 
             Button("Try with sample data", action: demoMode.start)
                 .buttonStyle(.bordered)
+                .accessibilityIdentifier("sampleData")
         }
     }
 

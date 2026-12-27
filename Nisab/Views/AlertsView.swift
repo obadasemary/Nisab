@@ -13,7 +13,7 @@ struct AlertsView: View {
 
     var body: some View {
         GeometryReader { proxy in
-            panes(listWidth: listWidth(available: proxy.size.width))
+            panes(listWidth: listWidth(available: proxy.size.width, fold: proxy.fold), fold: proxy.fold)
         }
         .task {
             await permission.requestIfNeeded()
@@ -24,14 +24,14 @@ struct AlertsView: View {
         }
     }
 
-    private func listWidth(available: CGFloat) -> CGFloat? {
+    private func listWidth(available: CGFloat, fold: ClosedRange<CGFloat>?) -> CGFloat? {
         guard sizeClass == .regular else { return nil }
-        return PaneWidths.list(available: available, isAccessibilitySize: dynamicTypeSize.isAccessibilitySize)
+        return PaneWidths.list(available: available, isAccessibilitySize: dynamicTypeSize.isAccessibilitySize, fold: fold)
     }
 
-    private func panes(listWidth: CGFloat?) -> some View {
+    private func panes(listWidth: CGFloat?, fold: ClosedRange<CGFloat>?) -> some View {
         let isWide = listWidth != nil
-        return ProviderSplitView(title: "Alerts", listWidth: listWidth, path: router.listPathBinding(in: .alerts, isWide: isWide)) {
+        return ProviderSplitView(title: "Alerts", listWidth: listWidth, fold: fold, path: router.listPathBinding(in: .alerts, isWide: isWide)) {
             list(onSelect: isWide ? { router.select($0, in: .alerts, shown: router.alertsSelection()) } : nil)
                 .demoBar(isShown: !isWide)
                 .navigationDestination(for: String.self) { provider in

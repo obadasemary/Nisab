@@ -51,6 +51,8 @@ xcodebuild test -project Nisab.xcodeproj -scheme Nisab \
 
 Nisab runs on iPad too. If you change a screen, run the same tests on an iPad Simulator, for example with `name=iPad mini (A17 Pro)`.
 
+The `NisabUITests` scheme takes pictures of every tab with sample data, in English and Arabic and at the largest text size. On iPhone Duo it also folds and opens the phone. It needs Xcode 27.3, and folding needs the iOS 27.3 Simulator, so it is not part of the `Nisab` scheme. The maintainer runs it on iPhone Duo, iPhone 18 Pro and iPad mini by starting the Xcode 27 workflow by hand.
+
 Use any iPhone Simulator with iOS 26 or later that you have. Keep the three signing settings: they sign the app for this Mac only. With `CODE_SIGNING_ALLOWED=NO` the app builds, but it crashes when it opens because it has no iCloud entitlement.
 
 The same build runs in the Simulator. Tap **Try with sample data** to see every screen without a Mac or an iCloud account.
@@ -114,7 +116,7 @@ If you cannot test something on a real iPhone or iPad, say so in the pull reques
 ## Pull requests
 
 - Add or update tests for any change in behaviour.
-- Keep the tests passing and SwiftLint clean. On every pull request, GitHub uses Xcode 27.3 to run the package tests, SwiftLint and the app tests in English and Arabic on iPhone 18 Pro and iPhone Duo with iOS 27.2. It builds the Mac helper with the maintainer's IDs and with made-up ones, and makes Release archives of both apps without signing them. One job uses Xcode 26.3 to run the app tests on iOS 26.2, so the app has to compile with both. The translation check runs too. It does not run the iPad tests.
+- Keep the tests passing and SwiftLint clean. On every pull request, GitHub uses Xcode 27.3 to run the package tests, SwiftLint and the app tests in English and Arabic on iPhone 18 Pro and iPhone Duo with iOS 27.2. It builds the Mac helper with the maintainer's IDs and with made-up ones, and makes Release archives of both apps without signing them. One job uses Xcode 26.3 to run the app tests on iOS 26.2, so the app has to compile with both. The translation check runs too. It does not run the iPad tests or `NisabUITests`.
 - Write a commit message that says what changed and why.
 - Say in the pull request if you change the CloudKit schema. It has to be deployed before a release.
 - Nisab reads the official CodexBar. Please do not add a fork of it or a copy of its binary.
