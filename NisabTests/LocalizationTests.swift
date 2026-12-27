@@ -57,6 +57,12 @@ struct LocalizationTests {
         }
     }
 
+    @Test(arguments: ["es", "fr", "pt-BR"], ["Mac d’exemple", "Mac de ejemplo", "iMac", "MacBook Pro de Marie"])
+    func macNameStandsAloneAfterTheUpdateTime(_ language: String, _ mac: String) throws {
+        let format = try Self.bundle(in: .main, for: language).localizedString(forKey: "Updated %@ from %@", value: nil, table: nil)
+        #expect(String(format: format, "5 min", mac).hasSuffix(" 5 min · \(mac)"))
+    }
+
     private static func bundle(in bundle: Bundle, for language: String) throws -> Bundle {
         let url = try #require(bundle.url(forResource: language, withExtension: "lproj"))
         return try #require(Bundle(url: url))

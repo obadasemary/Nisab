@@ -61,13 +61,13 @@ struct CostDailyChartSection: View {
 
     @Environment(\.dynamicTypeSize) private var typeSize
 
-    static func axisLabel(_ value: Double, index: Int) -> String {
+    static func axisLabel(_ value: Double, index: Int, locale: Locale = DisplayLocale.current) -> String {
         let step = index > 0 ? value / Double(index) : value
         let decimals = (0...6).first { places in
             let scaled = step * pow(10, Double(places))
             return abs(scaled - scaled.rounded()) < 0.000_1
         }
-        return value.formatted(.number.precision(.fractionLength(decimals ?? 6)).locale(Locale(identifier: "en_US")))
+        return value.formatted(.number.precision(.fractionLength(decimals ?? 6)).locale(DisplayLocale.numbers(for: locale)))
     }
 
     var body: some View {

@@ -8,8 +8,8 @@ public struct BudgetFormat: Sendable {
         decimalSeparator = separator == "٫" ? "." : separator
     }
 
-    public func shownText(_ amount: Double?) -> String {
-        amount.map { CostFormatter.currency($0) } ?? ""
+    public func shownText(_ amount: Double?, locale: Locale = DisplayLocale.current) -> String {
+        amount.map { CostFormatter.currency($0, locale: locale) } ?? ""
     }
 
     public func editText(_ amount: Double?) -> String {
@@ -27,7 +27,11 @@ public struct BudgetFormat: Sendable {
     public func parse(_ value: String) throws -> Double {
         var text = String(String.UnicodeScalarView(value.unicodeScalars.filter { !$0.properties.isWhitespace && !$0.properties.isBidiControl }))
         let hasDollar = text.hasPrefix("$")
-        if hasDollar { text.removeFirst() }
+        if hasDollar {
+            text.removeFirst()
+        } else if text.hasSuffix("$") {
+            text.removeLast()
+        }
         let plain = try Self.westernized(text)
         guard let amount = Double(try normalized(plain, hasDollar: hasDollar)) else { throw CocoaError(.formatting) }
         return amount
@@ -40,6 +44,8 @@ public struct BudgetFormat: Sendable {
                 result += String(digit)
             } else if scalar == "." || scalar == "," || scalar == "٬" {
                 result.unicodeScalars.append(scalar)
+            } else if scalar == "’" || scalar == "'" {
+                result += "٬"
             } else if scalar == "٫" {
                 result += "."
             } else {

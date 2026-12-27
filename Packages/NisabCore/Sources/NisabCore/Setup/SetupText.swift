@@ -28,7 +28,7 @@ extension SetupText {
     public static let codexBarUnavailable = Self(LocalizedStringResource("Open the copy of CodexBar already on this Mac, then check again", bundle: .core))
     public static let codexBarInstallFailed = Self(LocalizedStringResource("Nisab couldn’t install CodexBar. Try again.", bundle: .core))
     public static let codexReadingUnavailable = Self(LocalizedStringResource("Nisab couldn’t read your Codex limits yet", bundle: .core))
-    public static let moveFailed = Self(LocalizedStringResource("Nisab couldn’t move to Applications", bundle: .core))
+    public static let moveFailed = Self(LocalizedStringResource("NisabBridge couldn’t move to Applications", bundle: .core))
     public static let moveBlocked = Self(LocalizedStringResource("An item named NisabBridge already exists in Applications", bundle: .core))
     public static let quitOlderBridge = Self(LocalizedStringResource("Close the older Nisab Bridge, then try again", bundle: .core))
     public static let restoreBridgeFailed = Self(LocalizedStringResource("Nisab couldn’t put the older copy back. Try again to install this one.", bundle: .core))

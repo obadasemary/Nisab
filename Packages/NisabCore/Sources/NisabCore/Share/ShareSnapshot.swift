@@ -77,8 +77,8 @@ public struct ShareSnapshot: Sendable, Equatable, Encodable {
             topModels: models.kept,
             hasHiddenModels: models.hidden,
             dataThroughDay: windowEnd,
-            tokensText: DisplayText.isolated(prefix + CostFormatter.tokens(overview.totalTokens), locale: locale),
-            spendText: DisplayText.isolated(prefix + CostFormatter.currency(overview.totalCost), locale: locale),
+            tokensText: DisplayText.isolated(prefix + CostFormatter.tokens(overview.totalTokens, locale: locale), locale: locale),
+            spendText: DisplayText.isolated(prefix + CostFormatter.currency(overview.totalCost, locale: locale), locale: locale),
             subscriptionSummary: String(localized: LocalizedStringResource("\(rows.count) subscriptions", locale: locale, bundle: .core, comment: "Number of AI plans in the image")),
             modelsDetail: modelsDetail(count: models.kept.count, hidden: models.hidden, locale: locale),
             modelsEmptyText: models.kept.isEmpty && models.hidden
@@ -140,8 +140,8 @@ public struct ShareSnapshot: Sendable, Equatable, Encodable {
         let figures = ProviderCostSummary(history, now: now, windowEnd: windowEnd, days: overview.dayKeys.count)
         let isStale = history.anchorDay < windowEnd
         let isPartial = figures.hasUnpricedUsage || figures.hasIncompleteData || isStale
-        let tokens = "\(isStale ? "~" : "")\(CostFormatter.tokens(share.tokens))"
-        let cost = "\(isPartial ? "~" : "")\(CostFormatter.currency(share.cost))"
+        let tokens = "\(isStale ? "~" : "")\(CostFormatter.tokens(share.tokens, locale: locale))"
+        let cost = "\(isPartial ? "~" : "")\(CostFormatter.currency(share.cost, locale: locale))"
         let detail = DisplayText.joined([tokens, cost], .dot, locale: locale)
         return Subscription(providerKey: key, name: name, plan: plan, tokens: share.tokens, cost: share.cost, isPartial: isPartial, detail: detail)
     }
@@ -181,7 +181,7 @@ public struct ShareSnapshot: Sendable, Equatable, Encodable {
                 providerNames: DisplayText.joined(entry.providers.map(ShareSanitizer.providerName), .comma, locale: locale),
                 tokens: entry.tokens,
                 cost: entry.cost,
-                detail: DisplayText.isolated(CostFormatter.currency(entry.cost), locale: locale)
+                detail: DisplayText.isolated(CostFormatter.currency(entry.cost, locale: locale), locale: locale)
             ))
         }
         return (kept, hidden)

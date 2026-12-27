@@ -17,7 +17,7 @@ struct SetupTextTests {
         (.codexBarUnavailable, "Open the copy of CodexBar already on this Mac, then check again"),
         (.codexBarInstallFailed, "Nisab couldn’t install CodexBar. Try again."),
         (.codexReadingUnavailable, "Nisab couldn’t read your Codex limits yet"),
-        (.moveFailed, "Nisab couldn’t move to Applications"),
+        (.moveFailed, "NisabBridge couldn’t move to Applications"),
         (.moveBlocked, "An item named NisabBridge already exists in Applications"),
         (.quitOlderBridge, "Close the older Nisab Bridge, then try again"),
         (.restoreBridgeFailed, "Nisab couldn’t put the older copy back. Try again to install this one."),

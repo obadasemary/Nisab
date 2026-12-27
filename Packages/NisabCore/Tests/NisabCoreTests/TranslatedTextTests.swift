@@ -204,14 +204,20 @@ struct TranslatedTextTests {
         ("ja", "ja_JP"), ("ja", "ja_US"), ("ja", "en_US"),
         ("zh-Hans", "zh_CN"), ("zh-Hans", "zh_Hans_SG"), ("zh-Hans", "zh_Hant_TW"), ("zh-Hans", "zh_Hant_HK"), ("zh-Hans", "en_US"),
     ])
-    func moneyAndPercentagesAreTheSameInEveryRegion(_ language: String, _ identifier: String) {
+    func creditsFollowTheRegionAndPercentagesTheLanguage(_ language: String, _ identifier: String) {
         let locale = DisplayLocale.make(language: language, base: Locale(identifier: identifier))
         let usage = ProviderCredits.ExtraUsage(used: 1_234.5, limit: 2_000, balance: nil, currencyCode: "USD", period: nil)
         let credits = ProviderCredits(resetCredits: nil, balance: nil, extraUsage: usage)
         let line = CreditsCard.lines(details: [], credits: credits, now: .now, timeZone: .gmt, locale: locale).first
-        #expect(line?.value.contains("$1,234.50") == true)
-        #expect(line?.value.contains("$2,000.00") == true)
+        #expect(line?.value.contains(CostFormatter.currency(1_234.5, locale: locale)) == true)
+        #expect(line?.value.contains(CostFormatter.currency(2_000, locale: locale)) == true)
         #expect(DisplayText.percent(42, locale: locale) == (language == "tr" ? "%42" : "42%"))
+    }
+
+    @Test func creditCountsFollowTheLanguage() {
+        let credits = ProviderCredits(resetCredits: nil, balance: .init(remaining: 1_234.5, creditsAvailable: true), extraUsage: nil)
+        let line = CreditsCard.lines(details: [], credits: credits, now: .now, timeZone: .gmt, locale: TranslatedLanguage.locale("de")).first
+        #expect(line?.value.contains("1.234,5") == true)
     }
 
     @Test func turkishPutsThePercentSignFirst() {
