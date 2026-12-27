@@ -26,6 +26,7 @@ You need:
 - An iPhone on iOS 26 or an iPad on iPadOS 26, or later.
 - A Mac on macOS 15 or later.
 - The same iCloud account on all of them. That is the whole pairing: no codes and no separate account.
+- A place in the [public TestFlight beta](https://testflight.apple.com/join/DggdUnhn), unless you build the app yourself. Nisab is not on the App Store yet, and places in the beta are limited, so check that you can join before you set up the Mac.
 - Codex on the Mac, signed in. The setup finishes when Nisab reads your Codex limits. You can add Claude, Cursor and others afterwards.
 
 ### 1. On your Mac
@@ -44,9 +45,11 @@ To see Claude, Cursor or another provider, turn it on in CodexBar's settings. It
 
 ### 2. On your iPhone or iPad
 
-Nisab is not on the App Store yet, and there is no public TestFlight link yet. Both are planned, and the links will be added here. Until then, the only way to get the app is to [build it yourself](CONTRIBUTING.md#running-the-apps-with-your-own-team), which needs a paid Apple Developer account. In that case build NisabBridge too: an app you built can't read data from the NisabBridge in the download.
+1. Install [TestFlight](https://apps.apple.com/app/testflight/id899247664), Apple's app for trying beta versions.
+2. Open the [Nisab beta link](https://testflight.apple.com/join/DggdUnhn) on the iPhone or iPad, tap **Accept**, then **Install**. If the page says the beta is full, try again later.
+3. Open Nisab and wait for the three steps on the first screen to turn green. **Try with sample data** shows the app before a Mac is connected.
 
-If you are already testing Nisab through TestFlight, open the app and wait for the three steps on the first screen to turn green. **Try with sample data** shows the app before a Mac is connected.
+You can also [build the app yourself](CONTRIBUTING.md#running-the-apps-with-your-own-team), which needs a paid Apple Developer account but no place in the beta. In that case build NisabBridge too: an app you built can't read data from the NisabBridge in the download.
 
 ### Updates
 
