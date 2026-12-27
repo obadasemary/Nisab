@@ -67,6 +67,9 @@ jobs:
           - device: iPhone 18 Pro
             slug: iphone-18-pro
             pictures: '27.2'
+          - device: iPad mini (A20 Pro)
+            slug: ipad-mini
+            pictures: '27.2'
     env:
       DESTINATION: platform=iOS Simulator,name=${{ matrix.device }},OS=27.2
       DEVICE: ${{ matrix.device }}
@@ -78,16 +81,18 @@ jobs:
       - name: Show Xcode and the simulators
         timeout-minutes: 15
         run: |
-          mkdir -p "$RUNNER_TEMP/results" "$RUNNER_TEMP/pictures"
+          mkdir -p "$RUNNER_TEMP/results"
           xcodebuild -version
           xcrun simctl list devices available
       - name: Build
         id: build
         timeout-minutes: 45
         run: |
-          xcodebuild build-for-testing -project Nisab.xcodeproj -scheme Nisab -destination "$DESTINATION" -destination-timeout 600 \
-            -derivedDataPath "$RUNNER_TEMP/app" -quiet \
-            CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY=- DEVELOPMENT_TEAM= 2>&1 | tee "$RUNNER_TEMP/results/build.log"
+          for scheme in Nisab NisabUITests; do
+            xcodebuild build-for-testing -project Nisab.xcodeproj -scheme "$scheme" -destination "$DESTINATION" -destination-timeout 600 \
+              -derivedDataPath "$RUNNER_TEMP/app" -quiet \
+              CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY=- DEVELOPMENT_TEAM= 2>&1 | tee -a "$RUNNER_TEMP/results/build.log"
+          done
       - name: App tests
         timeout-minutes: 45
         run: |
@@ -110,135 +115,14 @@ jobs:
           } | tee -a "$GITHUB_STEP_SUMMARY"
           passed=$(jq '.passedTests' "$RUNNER_TEMP/results/summary.json" || echo 0)
           [[ "$passed" -gt 0 ]] || { echo "::error::No app test passed"; exit 1; }
-      - name: Write the picture test
-        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
-        working-directory: ${{ runner.temp }}/pictures
-        run: |
-          cat > PictureTests.swift <<'SWIFT'
-          import XCTest
-
-          struct SampleDataMissing: Error {}
-
-          @MainActor
-          final class PictureTests: XCTestCase {
-              private static var retriesLeft = 40
-
-              func testPictures() throws {
-                  let app = try openSampleData()
-                  takePictures(of: app, pose: "start")
-                  guard let hinge = XCUIDevice.shared.hinge else { return }
-                  let poses: [(String, CGFloat, UIDeviceOrientation)] = [
-                      ("open", .pi, .portrait), ("open-turned", .pi, .landscapeLeft), ("closed", 0, .portrait),
-                  ]
-                  for (pose, angle, orientation) in poses {
-                      XCUIDevice.shared.orientation = orientation
-                      hinge.angle = angle
-                      sleep(10)
-                      takePictures(of: app, pose: pose)
-                  }
-              }
-
-              private func openSampleData() throws -> XCUIApplication {
-                  let app = XCUIApplication(bundleIdentifier: try XCTUnwrap(ProcessInfo.processInfo.environment["NISAB_APP_ID"]))
-                  app.launch()
-                  let start = app.buttons["Try with sample data"].firstMatch
-                  guard start.waitForExistence(timeout: 180) else {
-                      attach(app.debugDescription, name: "no-sample-button")
-                      throw SampleDataMissing()
-                  }
-                  start.tap()
-                  guard app.descendants(matching: .any)["Sample data"].firstMatch.waitForExistence(timeout: 60) else {
-                      attach(app.debugDescription, name: "no-sample-data")
-                      throw SampleDataMissing()
-                  }
-                  return app
-              }
-
-              private func takePictures(of app: XCUIApplication, pose: String) {
-                  attach(app.debugDescription, name: "\(pose)-elements")
-                  for (index, tab) in ["Limits", "Cost", "Alerts", "Settings"].enumerated() {
-                      let inBar = app.tabBars.buttons[tab].firstMatch
-                      let button = inBar.exists ? inBar : app.buttons[tab].firstMatch
-                      guard button.waitForExistence(timeout: 30) else {
-                          XCTFail("\(pose): no \(tab) tab")
-                          continue
-                      }
-                      button.tap()
-                      sleep(5)
-                      takePicture(of: app, name: "\(pose)-\(index + 1)-\(tab.lowercased())")
-                  }
-              }
-
-              private func takePicture(of app: XCUIApplication, name: String) {
-                  var shot = app.screenshot()
-                  while Self.retriesLeft > 0, !hasContent(shot.image) {
-                      Self.retriesLeft -= 1
-                      sleep(15)
-                      shot = app.screenshot()
-                  }
-                  XCTAssertTrue(hasContent(shot.image), "\(name) is black")
-                  let attachment = XCTAttachment(screenshot: shot, quality: .original)
-                  attachment.name = name
-                  attachment.lifetime = .keepAlways
-                  add(attachment)
-              }
-
-              private func hasContent(_ image: UIImage) -> Bool {
-                  guard let source = image.cgImage else { return false }
-                  let side = 32
-                  var pixels = [UInt8](repeating: 0, count: side * side * 4)
-                  let drawn = pixels.withUnsafeMutableBytes { buffer -> Bool in
-                      guard let context = CGContext(
-                          data: buffer.baseAddress, width: side, height: side, bitsPerComponent: 8, bytesPerRow: side * 4,
-                          space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue
-                      ) else { return false }
-                      context.draw(source, in: CGRect(x: 0, y: 0, width: side, height: side))
-                      return true
-                  }
-                  return drawn && pixels.enumerated().contains { $0.offset % 4 != 3 && $0.element > 60 }
-              }
-
-              private func attach(_ text: String, name: String) {
-                  let attachment = XCTAttachment(string: text)
-                  attachment.name = name
-                  attachment.lifetime = .keepAlways
-                  add(attachment)
-              }
-          }
-          SWIFT
-          ruby -e "require 'xcodeproj'" 2> /dev/null || gem install xcodeproj -v 1.27.0 --no-document
-          ruby <<'RUBY'
-          require 'xcodeproj'
-
-          project = Xcodeproj::Project.new('Pictures.xcodeproj')
-          target = project.new_target(:ui_test_bundle, 'Pictures', :ios, '26.0')
-          target.frameworks_build_phase.clear
-          target.add_file_references([project.new_file('PictureTests.swift')])
-          target.build_configurations.each do |configuration|
-            configuration.build_settings.merge!(
-              'CODE_SIGN_IDENTITY' => '-',
-              'CODE_SIGN_STYLE' => 'Manual',
-              'GENERATE_INFOPLIST_FILE' => 'YES',
-              'PRODUCT_BUNDLE_IDENTIFIER' => 'com.example.Pictures',
-              'SWIFT_VERSION' => '5.0',
-              'TARGETED_DEVICE_FAMILY' => '1,2'
-            )
-          end
-          project.save
-          scheme = Xcodeproj::XCScheme.new
-          scheme.add_test_target(target)
-          scheme.save_as(project.path, 'Pictures')
-          RUBY
       - name: Download the iOS 27.3 simulator
         if: ${{ !cancelled() && steps.build.outcome == 'success' && matrix.pictures == '27.3' }}
         timeout-minutes: 40
         run: xcodebuild -downloadPlatform iOS -quiet
-      - name: Take pictures of every tab
+      - name: Take pictures and fold iPhone Duo
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         timeout-minutes: 60
         run: |
-          app="$RUNNER_TEMP/app/Build/Products/Debug-iphonesimulator/Nisab.app"
-          app_id=$(plutil -extract CFBundleIdentifier raw "$app/Info.plist")
           find_simulator() {
             xcrun simctl list -j \
               | jq -re --arg name "$DEVICE" --arg os "$PICTURES_OS" '. as $all | [.runtimes[] | select(.platform == "iOS" and .version == $os) | $all.devices[.identifier][]? | select(.isAvailable and .name == $name) | .udid] | first'
@@ -255,23 +139,24 @@ jobs:
           done
           echo "Using $DEVICE with iOS $PICTURES_OS: $udid"
           xcrun simctl bootstatus "$udid" -b
-          xcrun simctl uninstall "$udid" "$app_id" || true
-          xcrun simctl install "$udid" "$app"
-          cd "$RUNNER_TEMP/pictures"
-          TEST_RUNNER_NISAB_APP_ID="$app_id" xcodebuild test -project Pictures.xcodeproj -scheme Pictures \
+          xcodebuild test-without-building -project Nisab.xcodeproj -scheme NisabUITests \
             -destination "platform=iOS Simulator,id=$udid" -destination-timeout 600 -parallel-testing-enabled NO \
-            -derivedDataPath "$RUNNER_TEMP/pictures-build" -resultBundlePath "$RUNNER_TEMP/results/pictures.xcresult" \
+            -derivedDataPath "$RUNNER_TEMP/app" -resultBundlePath "$RUNNER_TEMP/results/pictures.xcresult" \
             -quiet 2>&1 | tee "$RUNNER_TEMP/results/pictures.log"
       - name: Collect the pictures
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         run: |
+          xcrun xcresulttool get test-results summary --path "$RUNNER_TEMP/results/pictures.xcresult" \
+            | jq -r '"### Pictures and folding", "\(.passedTests) passed, \(.failedTests) failed, \(.skippedTests) skipped", (.testFailures[]? | "- \(.testIdentifierString // .testName): \(.failureText | gsub("\\s+"; " "))")' \
+            | tee -a "$GITHUB_STEP_SUMMARY"
           raw="$RUNNER_TEMP/pictures/raw"
           out="$RUNNER_TEMP/pictures/out"
           mkdir -p "$out"
           xcrun xcresulttool export attachments --path "$RUNNER_TEMP/results/pictures.xcresult" --output-path "$raw"
           jq -r '.[].attachments[] | [.exportedFileName, .suggestedHumanReadableName] | @tsv' "$raw/manifest.json" \
             | while IFS=$'\t' read -r file name; do
-                cp "$raw/$file" "$out/$(sed -E 's/_[0-9]+_[0-9A-Fa-f-]{36}//' <<< "$name")"
+                name=$(sed -E 's/_[0-9]+_[0-9A-Fa-f-]{36}//' <<< "$name")
+                if [[ "$name" =~ ^[a-z0-9-]+\.(png|txt)$ ]]; then cp "$raw/$file" "$out/$name"; fi
               done
           for file in "$out"/*.png; do
             sips -g pixelWidth -g pixelHeight "$file" | tr '\n' ' '

@@ -3,8 +3,8 @@ import Testing
 @testable import Nisab
 
 @Suite struct CardColumnsLayoutTests {
-    private func frames(_ columns: [CardColumn], width: CGFloat, stacks: Bool = false) -> [CGRect] {
-        CardColumnsLayout.frames(columns: columns, width: width, stacks: stacks) { index, _ in CGFloat(index + 1) * 10 }
+    private func frames(_ columns: [CardColumn], width: CGFloat, stacks: Bool = false, fold: ClosedRange<CGFloat>? = nil) -> [CGRect] {
+        CardColumnsLayout.frames(columns: columns, width: width, stacks: stacks, fold: fold) { index, _ in CGFloat(index + 1) * 10 }
     }
 
     @Test func narrowKeepsSourceOrder() {
@@ -49,6 +49,19 @@ import Testing
 
     @Test func duoLandscapeUsesTwoColumns() {
         #expect(frames([.leading, .trailing], width: 835).map(\.width) == [409.5, 409.5])
+    }
+
+    @Test func columnsMeetAtTheFold() {
+        #expect(frames([.full, .leading, .trailing], width: 835, fold: 449...469) == [
+            CGRect(x: 0, y: 0, width: 835, height: 10),
+            CGRect(x: 0, y: 26, width: 449, height: 20),
+            CGRect(x: 469, y: 26, width: 366, height: 30),
+        ])
+    }
+
+    @Test func foldIsIgnoredInOneColumn() {
+        #expect(frames([.leading, .trailing], width: 639, fold: 310...330).map(\.width) == [639, 639])
+        #expect(frames([.leading, .trailing], width: 835, stacks: true, fold: 449...469).map(\.width) == [835, 835])
     }
 
     @Test func accessibilityTextStacks() {

@@ -119,6 +119,49 @@ import UIKit
         #expect(await screen.waitUntil { (screen.detailDistanceFromTop ?? 0) > 50 }, "narrow Cost: \(screen.detailState)")
     }
 
+    @Test func panesFillTheirWidthBesideASideBar() async throws {
+        let screen = try ScreenHost { LimitsView() }
+        defer { screen.close() }
+        await screen.resize(isWide: true)
+        try #require(screen.navigationControllers.count == 2)
+        let list = try #require(screen.navigationControllers.first)
+        let details = try #require(screen.navigationControllers.last)
+        let listWidth = screen.contentWidth(of: list)
+        let detailsWidth = screen.contentWidth(of: details)
+        try #require(listWidth > 0 && detailsWidth > 0)
+
+        list.additionalSafeAreaInsets.right = 84
+        details.additionalSafeAreaInsets.left = 84
+        await screen.settle()
+        #expect(screen.contentWidth(of: list) == listWidth)
+        #expect(screen.contentWidth(of: details) == detailsWidth)
+    }
+
+    @Test func shareSheetClosesWhenItsButtonMoves() async throws {
+        let screen = try ScreenHost { LimitsView() }
+        defer { screen.close() }
+        try #require(await screen.listScrollView() != nil)
+        for isWide in [true, false] {
+            let anchor = PopoverAnchor()
+            let popover = try await screen.presentShareSheet(anchor: anchor)
+            #expect(popover.delegate === anchor)
+            await screen.resize(isWide: isWide)
+            #expect(popover.delegate == nil)
+            #expect(await screen.waitUntil { screen.window.rootViewController?.presentedViewController == nil }, "wide: \(isWide)")
+        }
+    }
+
+    @Test func shareSheetOfAnotherTabStays() async throws {
+        let screen = try ScreenHost { LimitsView() }
+        defer { screen.close() }
+        try #require(await screen.listScrollView() != nil)
+        screen.router.selection = .cost
+        let anchor = PopoverAnchor()
+        try await screen.presentShareSheet(anchor: anchor)
+        await screen.resize(isWide: true)
+        #expect(screen.window.rootViewController?.presentedViewController is UIActivityViewController)
+    }
+
     @Test func listFillsTheWindowOnAnIPhone() async throws {
         let screen = try ScreenHost { LimitsView() }
         defer { screen.close() }
@@ -127,6 +170,8 @@ import UIKit
         #expect(view.convert(view.bounds, to: nil) == screen.window.bounds)
     }
 }
+
+private final class PopoverAnchor: NSObject, UIPopoverPresentationControllerDelegate {}
 
 @MainActor
 private final class ScreenHost {
@@ -178,7 +223,11 @@ private final class ScreenHost {
     }
 
     var detailContentWidth: CGFloat {
-        navigationControllers.last?.topViewController?.view.flatMap(visibleScrollView)?.contentSize.width ?? 0
+        navigationControllers.last.map(contentWidth) ?? 0
+    }
+
+    func contentWidth(of navigation: UINavigationController) -> CGFloat {
+        navigation.topViewController?.view.flatMap(visibleScrollView)?.contentSize.width ?? 0
     }
 
     func listScrollView() async -> UIScrollView? {
@@ -199,6 +248,18 @@ private final class ScreenHost {
         await settle()
     }
 
+    @discardableResult
+    func presentShareSheet(anchor: PopoverAnchor) async throws -> UIPopoverPresentationController {
+        let root = try #require(window.rootViewController)
+        let sheet = UIActivityViewController(activityItems: ["Nisab"], applicationActivities: nil)
+        let popover = try #require(sheet.popoverPresentationController)
+        popover.sourceView = root.view
+        popover.delegate = anchor
+        root.present(sheet, animated: false)
+        try #require(await waitUntil { root.presentedViewController === sheet && !sheet.isBeingPresented })
+        return popover
+    }
+
     func settle() async {
         window.layoutIfNeeded()
         try? await Task.sleep(for: .milliseconds(300))
@@ -214,6 +275,7 @@ private final class ScreenHost {
     }
 
     func close() {
+        window.rootViewController?.dismiss(animated: false)
         window.isHidden = true
         window.rootViewController = nil
         defaults.removePersistentDomain(forName: suite)

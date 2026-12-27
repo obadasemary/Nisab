@@ -27,6 +27,13 @@
 			remoteGlobalIDString = B71A0000000000000000A040;
 			remoteInfo = Nisab;
 		};
+		B71A0000000000000000A099 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = B71A0000000000000000A000 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = B71A0000000000000000A040;
+			remoteInfo = Nisab;
+		};
 		B71A0000000000000000A079 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = B71A0000000000000000A000 /* Project object */;
@@ -86,6 +93,7 @@
 		B71A0000000000000000A030 /* NisabCore */ = {isa = PBXFileReference; lastKnownFileType = wrapper; name = NisabCore; path = Packages/NisabCore; sourceTree = "<group>"; };
 		B71A0000000000000000A041 /* Nisab.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Nisab.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		B71A0000000000000000A061 /* NisabTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = NisabTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		B71A0000000000000000A091 /* NisabUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = NisabUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		B71A0000000000000000A071 /* NisabWidgets.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = NisabWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		B71A0000000000000000A081 /* NisabNotificationService.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = NisabNotificationService.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -143,6 +151,11 @@
 			path = NisabTests;
 			sourceTree = "<group>";
 		};
+		B71A0000000000000000A092 /* NisabUITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = NisabUITests;
+			sourceTree = "<group>";
+		};
 		B71A0000000000000000A072 /* NisabWidgets */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
@@ -192,6 +205,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		B71A0000000000000000A093 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		B71A0000000000000000A073 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -219,6 +239,7 @@
 				B71A0000000000000000A012 /* NisabBridge */,
 				B71A0000000000000000A042 /* Nisab */,
 				B71A0000000000000000A062 /* NisabTests */,
+				B71A0000000000000000A092 /* NisabUITests */,
 				B71A0000000000000000A072 /* NisabWidgets */,
 				B71A0000000000000000A082 /* NisabNotificationService */,
 				B71A0000000000000000A07E /* Shared */,
@@ -232,6 +253,7 @@
 				B71A0000000000000000A011 /* NisabBridge.app */,
 				B71A0000000000000000A041 /* Nisab.app */,
 				B71A0000000000000000A061 /* NisabTests.xctest */,
+				B71A0000000000000000A091 /* NisabUITests.xctest */,
 				B71A0000000000000000A071 /* NisabWidgets.appex */,
 				B71A0000000000000000A081 /* NisabNotificationService.appex */,
 			);
@@ -318,6 +340,29 @@
 			productReference = B71A0000000000000000A061 /* NisabTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
 		};
+		B71A0000000000000000A090 /* NisabUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B71A0000000000000000A094 /* Build configuration list for PBXNativeTarget "NisabUITests" */;
+			buildPhases = (
+				B71A0000000000000000A095 /* Sources */,
+				B71A0000000000000000A093 /* Frameworks */,
+				B71A0000000000000000A096 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				B71A0000000000000000A09A /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				B71A0000000000000000A092 /* NisabUITests */,
+			);
+			name = NisabUITests;
+			packageProductDependencies = (
+			);
+			productName = NisabUITests;
+			productReference = B71A0000000000000000A091 /* NisabUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
 		B71A0000000000000000A070 /* NisabWidgets */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = B71A0000000000000000A074 /* Build configuration list for PBXNativeTarget "NisabWidgets" */;
@@ -391,6 +436,10 @@
 						CreatedOnToolsVersion = 26.3;
 						TestTargetID = B71A0000000000000000A040;
 					};
+					B71A0000000000000000A090 = {
+						CreatedOnToolsVersion = 27.3;
+						TestTargetID = B71A0000000000000000A040;
+					};
 				};
 			};
 			buildConfigurationList = B71A0000000000000000A003 /* Build configuration list for PBXProject "Nisab" */;
@@ -421,6 +470,7 @@
 				B71A0000000000000000A010 /* NisabBridge */,
 				B71A0000000000000000A040 /* Nisab */,
 				B71A0000000000000000A060 /* NisabTests */,
+				B71A0000000000000000A090 /* NisabUITests */,
 				B71A0000000000000000A070 /* NisabWidgets */,
 				B71A0000000000000000A080 /* NisabNotificationService */,
 			);
@@ -443,6 +493,13 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		B71A0000000000000000A066 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B71A0000000000000000A096 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -487,6 +544,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		B71A0000000000000000A095 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		B71A0000000000000000A075 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -508,6 +572,11 @@
 			isa = PBXTargetDependency;
 			target = B71A0000000000000000A040 /* Nisab */;
 			targetProxy = B71A0000000000000000A069 /* PBXContainerItemProxy */;
+		};
+		B71A0000000000000000A09A /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = B71A0000000000000000A040 /* Nisab */;
+			targetProxy = B71A0000000000000000A099 /* PBXContainerItemProxy */;
 		};
 		B71A0000000000000000A07A /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
@@ -716,6 +785,28 @@
 			};
 			name = Debug;
 		};
+		B71A0000000000000000A097 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(NISAB_ID_PREFIX).Nisab.uitests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = Nisab;
+			};
+			name = Debug;
+		};
 		B71A0000000000000000A068 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -736,6 +827,28 @@
 				SWIFT_VERSION = 6.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Nisab.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Nisab";
+			};
+			name = Release;
+		};
+		B71A0000000000000000A098 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(NISAB_ID_PREFIX).Nisab.uitests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = Nisab;
 			};
 			name = Release;
 		};
@@ -880,6 +993,15 @@
 			buildConfigurations = (
 				B71A0000000000000000A067 /* Debug */,
 				B71A0000000000000000A068 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		B71A0000000000000000A094 /* Build configuration list for PBXNativeTarget "NisabUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B71A0000000000000000A097 /* Debug */,
+				B71A0000000000000000A098 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

@@ -76,7 +76,7 @@ struct LimitsView: View {
 
     var body: some View {
         GeometryReader { proxy in
-            panes(listWidth: listWidth(available: proxy.size.width))
+            panes(listWidth: listWidth(available: proxy.size.width, fold: proxy.fold), fold: proxy.fold)
         }
         .onChange(of: providerOrder) { _, providers in
             if let selected = router.limitsPath.first, !providers.contains(selected) {
@@ -93,15 +93,15 @@ struct LimitsView: View {
         }
     }
 
-    private func listWidth(available: CGFloat) -> CGFloat? {
+    private func listWidth(available: CGFloat, fold: ClosedRange<CGFloat>?) -> CGFloat? {
         guard sizeClass == .regular, case .cards = screen else { return nil }
-        return PaneWidths.list(available: available, isAccessibilitySize: dynamicTypeSize.isAccessibilitySize)
+        return PaneWidths.list(available: available, isAccessibilitySize: dynamicTypeSize.isAccessibilitySize, fold: fold)
     }
 
-    private func panes(listWidth: CGFloat?) -> some View {
+    private func panes(listWidth: CGFloat?, fold: ClosedRange<CGFloat>?) -> some View {
         let isWide = listWidth != nil
         let selected = isWide ? router.limitsSelection(providers: providerOrder) : nil
-        return ProviderSplitView(title: "Limits", listWidth: listWidth, path: router.listPathBinding(in: .limits, isWide: isWide)) {
+        return ProviderSplitView(title: "Limits", listWidth: listWidth, fold: fold, path: router.listPathBinding(in: .limits, isWide: isWide)) {
             list(selected: selected)
                 .demoBar(isShown: !isWide)
                 .toolbar {
@@ -125,6 +125,7 @@ struct LimitsView: View {
             }
         }
         .onChange(of: isWide, initial: true) { router.setWide(isWide, in: .limits, providers: providerOrder) }
+        .onChange(of: isWide) { if router.selection == .limits { ShareSheet.close() } }
     }
 
     private func list(selected: String?) -> some View {

@@ -9,14 +9,22 @@ struct CardColumnsLayout: Layout {
     static let spacing: CGFloat = 16
 
     var stacks: Bool
+    var fold: ClosedRange<CGFloat>?
 
     static func usesColumns(width: CGFloat, stacks: Bool) -> Bool {
         width >= minimumWidth && !stacks
     }
 
-    static func frames(columns: [CardColumn], width: CGFloat, stacks: Bool, height: (Int, CGFloat) -> CGFloat) -> [CGRect] {
+    static func frames(
+        columns: [CardColumn],
+        width: CGFloat,
+        stacks: Bool,
+        fold: ClosedRange<CGFloat>? = nil,
+        height: (Int, CGFloat) -> CGFloat
+    ) -> [CGRect] {
         let usesColumns = usesColumns(width: width, stacks: stacks)
-        let half = (width - spacing) / 2
+        let leadingWidth = fold?.lowerBound ?? (width - spacing) / 2
+        let trailingX = fold?.upperBound ?? leadingWidth + spacing
         var frames: [CGRect] = []
         var leadingY: CGFloat = 0
         var trailingY: CGFloat = 0
@@ -27,10 +35,10 @@ struct CardColumnsLayout: Layout {
                 leadingY = frames[index].maxY + spacing
                 trailingY = leadingY
             } else if column == .leading {
-                frames.append(CGRect(x: 0, y: leadingY, width: half, height: height(index, half)))
+                frames.append(CGRect(x: 0, y: leadingY, width: leadingWidth, height: height(index, leadingWidth)))
                 leadingY = frames[index].maxY + spacing
             } else {
-                frames.append(CGRect(x: half + spacing, y: trailingY, width: half, height: height(index, half)))
+                frames.append(CGRect(x: trailingX, y: trailingY, width: width - trailingX, height: height(index, width - trailingX)))
                 trailingY = frames[index].maxY + spacing
             }
         }
@@ -59,7 +67,7 @@ struct CardColumnsLayout: Layout {
     }
 
     private func frames(_ subviews: Subviews, width: CGFloat) -> [CGRect] {
-        Self.frames(columns: subviews.map { $0[CardColumnKey.self] }, width: width, stacks: stacks) { index, width in
+        Self.frames(columns: subviews.map { $0[CardColumnKey.self] }, width: width, stacks: stacks, fold: fold) { index, width in
             subviews[index].sizeThatFits(ProposedViewSize(width: width, height: nil)).height
         }
     }
