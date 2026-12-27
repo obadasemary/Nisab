@@ -18,6 +18,7 @@ final class HistoryRepository {
     @ObservationIgnored private var pending: Request?
 
     @ObservationIgnored private let store: any CloudStore
+    @ObservationIgnored private let container: ModelContainer
     @ObservationIgnored private let context: ModelContext
     @ObservationIgnored private let now: @Sendable () -> Date
 
@@ -41,6 +42,7 @@ final class HistoryRepository {
 
     init(store: any CloudStore, context: ModelContext, now: @escaping @Sendable () -> Date = Date.init) {
         self.store = store
+        container = context.container
         self.context = context
         self.now = now
         let rows = (try? context.fetch(FetchDescriptor<CachedHistory>())) ?? []

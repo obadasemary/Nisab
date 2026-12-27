@@ -27,6 +27,7 @@ final class SnapshotRepository {
     private(set) var lastHealthyReadings: [String: ProviderReading] = [:]
 
     @ObservationIgnored private let store: any CloudStore
+    @ObservationIgnored private let container: ModelContainer
     @ObservationIgnored private let context: ModelContext
     @ObservationIgnored let widgetPublisher: WidgetSnapshotPublisher?
     @ObservationIgnored private let now: @Sendable () -> Date
@@ -43,6 +44,7 @@ final class SnapshotRepository {
     ) {
         self.widgetPublisher = widgetPublisher
         self.store = store
+        container = context.container
         self.context = context
         self.now = now
         let cachedSnapshot = (try? context.fetch(FetchDescriptor<CachedSnapshot>()))?.first.flatMap { try? $0.usageSnapshot() }

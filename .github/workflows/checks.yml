@@ -76,6 +76,20 @@ jobs:
             echo "$summary"
             jq -r '.testFailures[]? | "::error::\(.testIdentifierString // .testName): \(.failureText | gsub("\\s+"; " "))"' <<< "$summary"
           done
+      - name: Collect the crash reports
+        if: failure()
+        run: |
+          sleep 15
+          mkdir -p "$RUNNER_TEMP/failure"
+          find ~/Library/Logs/DiagnosticReports -name '*.ips' -exec cp {} "$RUNNER_TEMP/failure/" \; || true
+          find "$RUNNER_TEMP" -maxdepth 1 -name '*.xcresult' -exec cp -R {} "$RUNNER_TEMP/failure/" \;
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: failure()
+        with:
+          name: failure-package
+          path: ${{ runner.temp }}/failure
+          if-no-files-found: ignore
+          retention-days: 7
 
   app:
     name: App tests on ${{ matrix.device }}, iOS ${{ matrix.os }}
@@ -123,6 +137,20 @@ jobs:
             echo "$summary"
             jq -r '.testFailures[]? | "::error::\(.testIdentifierString // .testName): \(.failureText | gsub("\\s+"; " "))"' <<< "$summary"
           done
+      - name: Collect the crash reports
+        if: failure()
+        run: |
+          sleep 15
+          mkdir -p "$RUNNER_TEMP/failure"
+          find ~/Library/Logs/DiagnosticReports -name '*.ips' -exec cp {} "$RUNNER_TEMP/failure/" \; || true
+          find "$RUNNER_TEMP" -maxdepth 1 -name '*.xcresult' -exec cp -R {} "$RUNNER_TEMP/failure/" \;
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: failure()
+        with:
+          name: failure-${{ matrix.device }}
+          path: ${{ runner.temp }}/failure
+          if-no-files-found: ignore
+          retention-days: 7
 
   archive:
     name: Release archives without signing
