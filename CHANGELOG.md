@@ -2,6 +2,16 @@
 
 All notable changes to Nisab are documented in this file. Each section is a TestFlight build or a NisabBridge release, newest first. A heading is `<version>.<build>`: `## 0.1.1` is version 0.1, build 1. Builds made before this repository was public have no tag here. A heading that starts with NisabBridge is a version of the Mac helper alone.
 
+## 1.0.16
+- On iPhone Duo, Nisab fills the inner screen. When the phone is half open, Limits, Alerts and Cost split at the fold instead of running across it.
+- Folding or opening iPhone Duo keeps the provider you chose, your place in its details, and what you typed in the calendar form.
+- Money, token counts and credits follow the number format of Nisab's language, also in the share image. English is unchanged. The budget field also accepts an amount copied from the screen.
+- The page dots sit under the provider's name, so they no longer cover the details.
+- In Spanish, French and Brazilian Portuguese, a dot separates the time of the last update from the name of the Mac.
+- If the share sheet is open in Limits when the layout changes between one and two columns, it closes. Tap Share to open it again.
+- This build is made with Xcode 27.3.
+- When NisabBridge can't move to Applications, its message now names NisabBridge instead of Nisab. This reaches the Mac with the next version of NisabBridge.
+
 ## NisabBridge 1.0
 - NisabBridge is available in French, Turkish, German, Brazilian Portuguese, Japanese and Simplified Chinese. NisabBridge 0.1.14 can update itself to this version.
 - When an update needs a newer macOS, the English message no longer says “macOS” twice.
