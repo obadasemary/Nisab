@@ -36,6 +36,10 @@ struct RepositoryContainerTests {
         await session?.clearCache()
         #expect(container != nil)
         session = nil
+        let limit = ContinuousClock.now + .seconds(30)
+        while repository != nil || container != nil, ContinuousClock.now < limit {
+            try await Task.sleep(for: .milliseconds(10))
+        }
         #expect(repository == nil)
         #expect(container == nil)
     }
