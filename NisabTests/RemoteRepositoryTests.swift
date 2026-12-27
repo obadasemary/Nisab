@@ -202,11 +202,13 @@ struct RemoteRepositoryTests {
         rig.sleeper.advance(130)
         rig.cloud.holdFetches()
         let fetches = rig.cloud.fetchCount
+        let lastFetchAt = rig.snapshots.lastFetchAt
         let follow = Task { await rig.remote.follow() }
         while rig.cloud.fetchCount == fetches { await Task.yield() }
         follow.cancel()
         rig.cloud.releaseFetches()
         await follow.value
+        while rig.snapshots.lastFetchAt == lastFetchAt { await Task.yield() }
         #expect(rig.remote.isWaiting)
         #expect(rig.remote.status == .asking)
     }

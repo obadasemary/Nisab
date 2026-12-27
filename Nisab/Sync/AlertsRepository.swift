@@ -19,6 +19,7 @@ final class AlertsRepository {
     var hasKnownSettings: Bool { canEdit }
 
     @ObservationIgnored private let store: any AlertStore
+    @ObservationIgnored private let container: ModelContainer
     @ObservationIgnored private let context: ModelContext
     @ObservationIgnored private let saveDelay: Duration
     @ObservationIgnored private let retryDelay: Duration
@@ -45,6 +46,7 @@ final class AlertsRepository {
         self.store = store
         self.defaults = defaults
         self.deletions = deletions
+        container = context.container
         self.context = context
         self.saveDelay = saveDelay
         self.retryDelay = retryDelay
