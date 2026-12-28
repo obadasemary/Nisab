@@ -6,6 +6,8 @@ import UserNotifications
 final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDelegate {
     private static let logger = Logger(subsystem: "com.SamuraiStudios.Nisab", category: "push")
 
+    @MainActor static var onLaunch: (@MainActor (AppDelegate) -> Void)?
+
     @MainActor var onOpenProvider: ((String) -> Void)? {
         didSet { deliverPendingProvider() }
     }
