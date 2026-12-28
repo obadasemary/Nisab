@@ -86,6 +86,24 @@ struct FollowModelTests {
         #expect(try model(.weeklyUsedUp).number == nil)
     }
 
+    @Test func aShortRowStartsItsStatusWithACapital() throws {
+        let starts = ["en": "Should", "es": "Debería", "fr": "Devrait", "tr": "Geri", "de": "Sollte", "pt-BR": "Deve"]
+        for (language, start) in starts {
+            let locale = FollowSamples.locale(language)
+            let row = try model(.shouldBeBack, locale: locale)
+            #expect(row.shortStatus(locale: locale)?.hasPrefix(start) == true)
+            #expect(row.status?.hasPrefix(start) == false)
+        }
+        for language in FollowSamples.languages {
+            let locale = FollowSamples.locale(language)
+            for kind in FollowSamples.phases {
+                let status = try model(kind, locale: locale).shortStatus(locale: locale)
+                #expect(status == status.map { $0.prefix(1).uppercased(with: locale) + $0.dropFirst() })
+            }
+        }
+        #expect(try model(.current).shortStatus(locale: english) == nil)
+    }
+
     @Test func aLongLimitShowsDays() throws {
         #expect(try model(.days).time == .days(29))
         #expect(try model(.runOutForDays).time == .days(29))

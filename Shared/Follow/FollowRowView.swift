@@ -52,10 +52,16 @@ struct FollowRowView: View {
     let rows: [FollowRowModel]
     let layout: Layout
 
-    private var statusInLine: String? { layout == .barAndStatus ? nil : row.status }
+    private var statusInLine: String? {
+        switch layout {
+        case .barAndStatus: nil
+        case .barOrStatus, .noBar: row.status
+        case .short: row.shortStatus(locale: locale)
+        }
+    }
     private var alignsWithOtherRows: Bool { statusInLine == nil && layout != .noBar }
     private var showsPercent: Bool {
-        guard statusInLine == nil else { return row.mark == .none }
+        guard statusInLine == nil else { return row.mark == .none && layout != .short }
         return row.percent != nil || alignsWithOtherRows && rows.contains { $0.percent != nil }
     }
     private var showsTime: Bool {

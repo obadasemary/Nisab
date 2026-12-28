@@ -110,10 +110,11 @@ struct FollowImageTests {
     }
 
     private func island(_ sample: Sample, isNarrow: Bool) -> some View {
-        HStack(spacing: isNarrow ? 40 : 124) {
-            FollowCompactView(state: sample.state, isStale: sample.isStale, side: .leading, isNarrow: isNarrow)
-            FollowCompactView(state: sample.state, isStale: sample.isStale, side: .trailing, isNarrow: isNarrow)
-        }
+        IslandSides(
+            spacing: isNarrow ? 40 : 124,
+            leading: FollowCompactView(state: sample.state, isStale: sample.isStale, side: .leading, isNarrow: isNarrow),
+            trailing: FollowCompactView(state: sample.state, isStale: sample.isStale, side: .trailing, isNarrow: isNarrow)
+        )
         .padding(.horizontal, 7)
         .frame(height: 36.67)
         .background(.black, in: .capsule)
@@ -125,5 +126,20 @@ struct FollowImageTests {
             .frame(width: 36.67, height: 36.67)
             .background(.black, in: .circle)
             .environment(\.colorScheme, .dark)
+    }
+}
+
+private struct IslandSides: View {
+    @Environment(\.layoutDirection) private var layoutDirection
+    let spacing: CGFloat
+    let leading: FollowCompactView
+    let trailing: FollowCompactView
+
+    var body: some View {
+        HStack(spacing: spacing) {
+            leading.environment(\.layoutDirection, layoutDirection)
+            trailing.environment(\.layoutDirection, layoutDirection)
+        }
+        .environment(\.layoutDirection, .leftToRight)
     }
 }

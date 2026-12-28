@@ -121,6 +121,13 @@ struct FollowViewTests {
         }
     }
 
+    @Test(arguments: [4, 5])
+    func aShortRowWaitingForAReadingHasNoDash(_ count: Int) {
+        let state = FollowSamples.state(Array(repeating: .resetPassed, count: count))
+        let result = FollowRendering.measure(lockScreen(state), width: 371, locale: FollowSamples.english, size: .large)
+        #expect(result.texts == 2 * count + 2)
+    }
+
     @Test(arguments: ["en", "ar"], [1, 2, 3])
     func compactViewsStayAwayFromTheIslandEdge(_ language: String, _ count: Int) throws {
         let state = FollowSamples.state(Array(repeating: .old, count: count))

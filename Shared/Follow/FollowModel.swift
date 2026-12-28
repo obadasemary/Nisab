@@ -89,6 +89,10 @@ struct FollowRowModel: Equatable, Identifiable {
         spoken = row.spoken
     }
 
+    func shortStatus(locale: Locale) -> String? {
+        status.map { $0.prefix(1).uppercased(with: locale) + $0.dropFirst() }
+    }
+
     var unmarked: Self { Self(self, mark: .none) }
 
     static func days(_ count: Int, locale: Locale) -> String {
