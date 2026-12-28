@@ -106,7 +106,7 @@ public enum AlertRules {
         }
     }
 
-    private static func isShort(_ window: RateWindow) -> Bool {
+    static func isShort(_ window: RateWindow) -> Bool {
         window.windowMinutes.map { $0 <= sessionWindowLimitMinutes } ?? false
     }
 
