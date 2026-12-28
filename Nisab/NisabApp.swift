@@ -23,10 +23,11 @@ struct NisabApp: App {
         let defaults = UserDefaults(suiteName: Self.appGroup) ?? .standard
         _costPreferences = State(initialValue: CostPreferences(defaults: defaults))
         let live = AppSession.live(container: Self.makeContainer(), defaults: defaults)
-        _demoMode = State(initialValue: DemoMode(live: live, router: AppRouter()))
-        _setupProgress = State(
-            initialValue: SetupProgress(defaults: defaults, cachedSnapshot: live.repository.snapshot, cachedHistory: live.history.points)
-        )
+        let demoMode = DemoMode(live: live, router: AppRouter())
+        let setupProgress = SetupProgress(defaults: defaults, cachedSnapshot: live.repository.snapshot, cachedHistory: live.history.points)
+        _demoMode = State(initialValue: demoMode)
+        _setupProgress = State(initialValue: setupProgress)
+        AppDelegate.onLaunch = DelegateWiring(demoMode: demoMode, setupProgress: setupProgress).connect
     }
 
     var body: some Scene {
@@ -44,7 +45,7 @@ struct NisabApp: App {
                 Button("OK", role: .cancel) {}
             }
             .onAppear {
-                connectDelegate()
+                DelegateWiring(demoMode: demoMode, setupProgress: setupProgress).connect(appDelegate)
             }
             .onOpenURL { url in
                 Task { await demoMode.openWidget(url) }
@@ -135,37 +136,6 @@ struct NisabApp: App {
             hasKnownSettings: alerts.hasKnownSettings,
             alertKeys: alerts.days.flatMap(\.events).map(\.key)
         )
-    }
-
-    private func connectDelegate() {
-        let demoMode = demoMode
-        let repository = demoMode.live.repository
-        let alerts = demoMode.live.alerts
-        let scheduler = appDelegate.scheduler
-        let permission = demoMode.live.permission
-        appDelegate.onRemoteRegistration = { permission.remoteRegistrationFailed = !$0 }
-        demoMode.live.deletion?.forgetOthers = { [setupProgress] in
-            setupProgress.reset()
-            await scheduler.forget()
-        }
-        appDelegate.onAlertReceived = {
-            async let snapshotRefresh = repository.refresh()
-            async let alertsRefresh: Void = alerts.refresh()
-            _ = await (snapshotRefresh, alertsRefresh)
-            await repository.widgetPublisher?.finishPendingWork()
-            await scheduler.cancel(forAlerts: alerts.days.flatMap(\.events))
-        }
-        appDelegate.onAlertPush = { push in
-            let primaryLabel = repository.snapshot?.providers.first { $0.provider == push.provider }?.primaryLabel
-            await scheduler.handle(push, from: alerts, primaryLabel: primaryLabel)
-        }
-        appDelegate.onOpenProvider = { provider in
-            demoMode.openNotification(provider: provider)
-            Task {
-                await repository.refresh()
-                await alerts.refresh()
-            }
-        }
     }
 
     private static func makeContainer() -> ModelContainer {

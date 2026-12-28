@@ -18,6 +18,8 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
 
     @MainActor var onAlertReceived: (@MainActor () async -> Void)?
 
+    @MainActor var readingDate: (@MainActor () -> Date?)?
+
     @MainActor var onRemoteRegistration: ((_ succeeded: Bool) -> Void)?
 
     @MainActor var settingsDefaults = UserDefaults(suiteName: NisabApp.appGroup) ?? .standard
@@ -32,6 +34,10 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
         didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil
     ) -> Bool {
         UNUserNotificationCenter.current().delegate = self
+        Self.onLaunch?(self)
+        let state = Self.name(of: application.applicationState)
+        let isConnected = onAlertReceived != nil
+        Self.logger.notice("launch: \(state, privacy: .public), connected: \(isConnected, privacy: .public)")
         return true
     }
 
@@ -126,8 +132,27 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
     @MainActor private func receiveRemoteNotification(_ push: AlertPush?) async -> UIBackgroundFetchResult {
         if let push, await !receive(push) { return .noData }
         guard let onAlertReceived else { return push == nil ? .noData : .newData }
+        let start = ContinuousClock.now
+        let previous = readingDate?() ?? .distantPast
         await Self.run(onAlertReceived, deadline: refreshDeadline)
+        let isNewer = (readingDate?() ?? .distantPast) > previous
+        Self.logHandled(push, took: start.duration(to: .now), isNewer: isNewer)
         return .newData
+    }
+
+    private static func logHandled(_ push: AlertPush?, took: Duration, isNewer: Bool) {
+        let seconds = String(format: "%.1f", took / .seconds(1))
+        let age = push?.firedAt.map { String(format: "%.0f s", Date.now.timeIntervalSince($0)) } ?? "unknown"
+        logger.notice("alert handled: took \(seconds, privacy: .public) s, alert age: \(age, privacy: .public), newer reading: \(isNewer, privacy: .public)")
+    }
+
+    private static func name(of state: UIApplication.State) -> String {
+        switch state {
+        case .active: "active"
+        case .inactive: "inactive"
+        case .background: "background"
+        @unknown default: "unknown"
+        }
     }
 
     @MainActor private static func run(_ work: @escaping @MainActor () async -> Void, deadline: Duration) async {
