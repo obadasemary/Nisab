@@ -14,6 +14,7 @@ struct FollowTimer: View {
 
     var body: some View {
         Text(verbatim: widest)
+            .monospacedDigit()
             .lineLimit(1)
             .hidden()
             .overlay(alignment: alignment) {
@@ -21,6 +22,5 @@ struct FollowTimer: View {
                     .multilineTextAlignment(alignment == .trailing ? .trailing : .center)
                     .lineLimit(1)
             }
-            .monospacedDigit()
     }
 }
