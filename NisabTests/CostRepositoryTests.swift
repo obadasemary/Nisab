@@ -323,3 +323,18 @@ private final class CostBundleToken {}
     }
 
 }
+
+extension CostRepositoryTests {
+    @Test func aFutureRecordIsReplaced() async throws {
+        try seedCache(history("claude", at: capture.addingTimeInterval(7200)))
+        let store = FakeCloudStore()
+        store.seed(try record(history("claude", at: capture)))
+        let repository = CostRepository(store: store, context: context, now: { capture })
+
+        await repository.refresh(providers: ["claude"])
+
+        #expect(repository.histories["claude"]?.capturedAt == capture)
+        let rows = try context.fetch(FetchDescriptor<CachedCostHistory>())
+        #expect(rows.map(\.capturedAt) == [capture])
+    }
+}
