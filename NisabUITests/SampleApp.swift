@@ -41,8 +41,8 @@ struct SampleDataMissing: Error {}
 struct SampleApp {
     let app = XCUIApplication()
 
-    init(language: String = "en", region: String = "US", largestText: Bool = false) throws {
-        app.launchArguments = ["-AppleLanguages", "(\(language))", "-AppleLocale", "\(language)_\(region)"]
+    init(language: String = "en", region: String = "US", largestText: Bool = false, arguments: [String] = []) throws {
+        app.launchArguments = ["-AppleLanguages", "(\(language))", "-AppleLocale", "\(language)_\(region)"] + arguments
         if largestText {
             app.launchArguments += ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"]
         }
