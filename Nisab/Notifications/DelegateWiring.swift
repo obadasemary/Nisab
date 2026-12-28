@@ -10,6 +10,7 @@ struct DelegateWiring {
         let repository = demoMode.live.repository
         let alerts = demoMode.live.alerts
         let scheduler = delegate.scheduler
+        let defaults = delegate.settingsDefaults
         let permission = demoMode.live.permission
         delegate.onRemoteRegistration = { permission.remoteRegistrationFailed = !$0 }
         demoMode.live.deletion?.forgetOthers = { [setupProgress] in
@@ -26,7 +27,11 @@ struct DelegateWiring {
         }
         delegate.onAlertPush = { push in
             let primaryLabel = repository.snapshot?.providers.first { $0.provider == push.provider }?.primaryLabel
-            await scheduler.handle(push, from: alerts, primaryLabel: primaryLabel)
+            if !alerts.hasKnownSettings, let settings = AlertSettingsMirror.read(from: defaults) {
+                await scheduler.handle(push, settings: settings, primaryLabel: primaryLabel)
+            } else {
+                await scheduler.handle(push, from: alerts, primaryLabel: primaryLabel)
+            }
         }
         delegate.onOpenProvider = { provider in
             demoMode.openNotification(provider: provider)
