@@ -115,6 +115,25 @@ struct SnapshotRepositoryTests {
         #expect(repository.lastHealthyReadings == reloaded.lastHealthyReadings)
     }
 
+    @Test func aFutureReadingIsReplaced() async throws {
+        let now = newer
+        let ahead = #"[{"provider":"cursor","usage":{"primary":{"usedPercent":10}}}]"#
+        let current = #"[{"provider":"cursor","usage":{"primary":{"usedPercent":42}}}]"#
+        context.insert(CachedSnapshot(try snapshot(at: now.addingTimeInterval(7200), json: ahead)))
+        try context.save()
+        let store = FakeCloudStore()
+        store.seed(CloudRecords.record(try snapshot(at: now, json: current)))
+        let repository = SnapshotRepository(store: store, context: context, now: { now })
+        #expect(repository.lastHealthyReadings["cursor"]?.observedAt == now.addingTimeInterval(7200))
+
+        await repository.refresh()
+
+        #expect(repository.lastHealthyReadings["cursor"]?.observedAt == now)
+        #expect(repository.lastHealthyReadings["cursor"]?.usage.primary?.usedPercent == 42)
+        let reloaded = SnapshotRepository(store: store, context: ModelContext(container), now: { now })
+        #expect(reloaded.lastHealthyReadings == repository.lastHealthyReadings)
+    }
+
     @Test func notAuthenticatedKeepsCacheAndExplains() async throws {
         try seedCache(at: older)
         let store = FakeCloudStore()
