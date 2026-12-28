@@ -67,6 +67,13 @@ struct LimitsTimelineProvider: AppIntentTimelineProvider {
 }
 
 @main
+struct NisabWidgetBundle: WidgetBundle {
+    var body: some Widget {
+        NisabWidgets()
+        FollowActivityWidget()
+    }
+}
+
 struct NisabWidgets: Widget {
     var body: some WidgetConfiguration {
         AppIntentConfiguration(kind: WidgetData.kind, intent: LimitsWidgetConfiguration.self, provider: LimitsTimelineProvider()) { entry in

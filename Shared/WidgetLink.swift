@@ -2,11 +2,14 @@ import Foundation
 
 struct WidgetLink: Equatable {
     let provider: String?
+    let isSample: Bool
 
     init?(url: URL) {
         guard url.scheme?.lowercased() == "nisab" else { return nil }
-        guard let components = URLComponents(url: url, resolvingAgainstBaseURL: false),
-              components.host?.lowercased() == "provider",
+        let components = URLComponents(url: url, resolvingAgainstBaseURL: false)
+        let host = components?.host?.lowercased()
+        isSample = host == "sample"
+        guard let components, host == "provider" || host == "sample",
               components.user == nil, components.password == nil, components.port == nil,
               components.percentEncodedQuery == nil, components.percentEncodedFragment == nil,
               components.percentEncodedPath.hasPrefix("/"),
@@ -18,9 +21,10 @@ struct WidgetLink: Equatable {
         provider = identifier
     }
 
-    static func url(provider: String? = nil) -> URL? {
-        guard let provider, isProviderIdentifier(provider) else { return URL(string: "nisab://provider") }
-        return URL(string: "nisab://provider/\(provider)")
+    static func url(provider: String? = nil, isSample: Bool = false) -> URL? {
+        let host = isSample ? "sample" : "provider"
+        guard let provider, isProviderIdentifier(provider) else { return URL(string: "nisab://\(host)") }
+        return URL(string: "nisab://\(host)/\(provider)")
     }
 
     private static func isProviderIdentifier(_ value: String) -> Bool {
