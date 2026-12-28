@@ -121,6 +121,20 @@ struct FollowViewTests {
         }
     }
 
+    @Test(arguments: [11.0, 12, 13, 15, 19])
+    func theWidestTimesAreNotCut(_ size: Double) {
+        for weight in [Font.Weight.regular, .semibold] {
+            for (hours, minutes, seconds) in [(4, 44, 44), (8, 48, 48), (14, 44, 44), (18, 48, 48), (20, 40, 40)] {
+                let now = Date.now
+                let end = now.addingTimeInterval(Double(hours * 3_600 + minutes * 60 + seconds) + 0.5)
+                let timer = FollowTimer(range: now...end).font(.system(size: size, weight: weight)).fixedSize()
+                let result = FollowRendering.measure(timer, width: 200, locale: FollowSamples.english, size: .large)
+                #expect(result.texts > 0)
+                #expect(result.cut == 0, "\(hours):\(minutes):\(seconds), \(size)")
+            }
+        }
+    }
+
     @Test(arguments: [4, 5])
     func aShortRowWaitingForAReadingHasNoDash(_ count: Int) {
         let state = FollowSamples.state(Array(repeating: .resetPassed, count: count))
