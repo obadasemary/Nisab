@@ -146,7 +146,7 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
         logger.notice(
             """
             alert handled: app \(name(of: state), privacy: .public), took \(seconds, privacy: .public) s, \
-            alert age: \(age, privacy: .public), newer reading: \(isNewer, privacy: .public)
+            alert age: \(age, privacy: .public), newer reading meanwhile: \(isNewer, privacy: .public)
             """
         )
     }
