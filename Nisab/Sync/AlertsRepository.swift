@@ -79,11 +79,13 @@ final class AlertsRepository {
         do {
             let record = try await settingsRecord
             guard generation == startGeneration else { return }
+            let hadKnownSettings = canEdit
             canEdit = true
             if !startedDirty, revision == startRevision, !hasUnsavedChanges {
                 if let record {
                     try adoptIfNewer(CloudRecords.alertSettings(from: record))
                 } else {
+                    restoreSavedCopy(unless: hadKnownSettings)
                     uploadCachedSettings = try mayUploadCache && markCleanCacheDirty()
                 }
             }
@@ -309,6 +311,11 @@ extension AlertsRepository {
         days = []
         refreshError = nil
         canEdit = true
+    }
+
+    private func restoreSavedCopy(unless hadKnownSettings: Bool) {
+        guard !hadKnownSettings, let saved = defaults.flatMap(AlertSettingsMirror.read) else { return }
+        settings = saved
     }
 
     private static func message(for error: any Error) -> String? {

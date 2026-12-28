@@ -95,6 +95,20 @@ struct DelegateWiringTests {
         #expect(await center.added.map(\.identifier) == ["session-reset-fallback.claude"])
     }
 
+    @Test func savedResetOptOutSurvivesTheRefreshAfterAPush() async {
+        let saved = AlertSettings(sessionResetEnabled: false)
+        AlertSettingsMirror.write(saved, to: defaults)
+        wiring.connect(delegate)
+
+        for _ in 1...2 {
+            _ = await AppDelegateBackgroundTests.deliver(AppDelegateBackgroundTests.thresholdPayload(), to: delegate)
+        }
+
+        #expect(alerts.hasKnownSettings)
+        #expect(await center.added.isEmpty)
+        #expect(AlertSettingsMirror.read(from: defaults) == saved)
+    }
+
     @Test func launchConnectsTheDelegate() {
         let onLaunch = AppDelegate.onLaunch
         let notificationDelegate = UNUserNotificationCenter.current().delegate
