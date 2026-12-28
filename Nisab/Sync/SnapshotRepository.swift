@@ -215,9 +215,10 @@ final class SnapshotRepository {
     private func upsertReadings(from snapshot: UsageSnapshot) throws -> [String: ProviderReading] {
         let stored = try context.fetch(FetchDescriptor<CachedProviderReading>())
         let rows = Dictionary(uniqueKeysWithValues: stored.map { ($0.provider, $0) })
+        let currentDate = now()
         var readings: [String: ProviderReading] = [:]
         for usage in snapshot.providers where usage.error == nil && readings[usage.provider] == nil {
-            if let row = rows[usage.provider], row.observedAt >= snapshot.generatedAt { continue }
+            guard ReadingOrder.accepts(snapshot.generatedAt, over: rows[usage.provider]?.observedAt, now: currentDate) else { continue }
             readings[usage.provider] = ProviderReading(usage: usage, observedAt: snapshot.generatedAt)
         }
         for row in try readings.values.map(CachedProviderReading.init) {
