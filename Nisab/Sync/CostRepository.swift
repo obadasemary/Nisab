@@ -131,7 +131,7 @@ final class CostRepository {
     }
 
     private func merge(_ fetched: CostHistory) throws {
-        if let current = histories[fetched.provider], current.capturedAt >= fetched.capturedAt { return }
+        guard ReadingOrder.accepts(fetched.capturedAt, over: histories[fetched.provider]?.capturedAt, now: now()) else { return }
         let rows = try context.fetch(FetchDescriptor<CachedCostHistory>())
         if let row = rows.first(where: { $0.provider == fetched.provider }) {
             try row.update(from: fetched)
