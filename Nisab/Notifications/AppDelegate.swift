@@ -35,9 +35,8 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
     ) -> Bool {
         UNUserNotificationCenter.current().delegate = self
         Self.onLaunch?(self)
-        let state = Self.name(of: application.applicationState)
         let isConnected = onAlertReceived != nil
-        Self.logger.notice("launch: \(state, privacy: .public), connected: \(isConnected, privacy: .public)")
+        Self.logger.notice("launch: connected: \(isConnected, privacy: .public)")
         return true
     }
 
@@ -133,17 +132,23 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
         if let push, await !receive(push) { return .noData }
         guard let onAlertReceived else { return push == nil ? .noData : .newData }
         let start = ContinuousClock.now
+        let state = UIApplication.shared.applicationState
         let previous = readingDate?() ?? .distantPast
         await Self.run(onAlertReceived, deadline: refreshDeadline)
         let isNewer = (readingDate?() ?? .distantPast) > previous
-        Self.logHandled(push, took: start.duration(to: .now), isNewer: isNewer)
+        Self.logHandled(push, in: state, took: start.duration(to: .now), isNewer: isNewer)
         return .newData
     }
 
-    private static func logHandled(_ push: AlertPush?, took: Duration, isNewer: Bool) {
+    private static func logHandled(_ push: AlertPush?, in state: UIApplication.State, took: Duration, isNewer: Bool) {
         let seconds = String(format: "%.1f", took / .seconds(1))
         let age = push?.firedAt.map { String(format: "%.0f s", Date.now.timeIntervalSince($0)) } ?? "unknown"
-        logger.notice("alert handled: took \(seconds, privacy: .public) s, alert age: \(age, privacy: .public), newer reading: \(isNewer, privacy: .public)")
+        logger.notice(
+            """
+            alert handled: app \(name(of: state), privacy: .public), took \(seconds, privacy: .public) s, \
+            alert age: \(age, privacy: .public), newer reading: \(isNewer, privacy: .public)
+            """
+        )
     }
 
     private static func name(of state: UIApplication.State) -> String {
