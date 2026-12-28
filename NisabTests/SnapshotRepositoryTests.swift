@@ -190,6 +190,33 @@ struct SnapshotRepositoryTests {
         }
     }
 
+    @Test func refreshReportsWhatItFetched() async throws {
+        let store = FakeCloudStore()
+        let repository = SnapshotRepository(store: store, context: context)
+        var outcomes: [SnapshotRepository.FetchOutcome] = []
+        repository.onFetched = { outcomes.append($0) }
+
+        await repository.refresh()
+        store.seed(CloudRecords.record(try snapshot(at: newer)))
+        await repository.refresh()
+        #expect(outcomes == [.noRecord, .readings])
+
+        let unreadable = CloudRecords.record(try snapshot(at: newer))
+        unreadable["schemaVersion"] = CloudRecords.schemaVersion + 1
+        store.seed(unreadable)
+        await repository.refresh()
+        #expect(outcomes.count == 2)
+        #expect(repository.lastOutcome == nil)
+
+        store.failFetches(with: CKError(.networkUnavailable))
+        await repository.refresh()
+        #expect(outcomes.count == 2)
+
+        store.failFetches(with: CKError(.notAuthenticated))
+        await repository.refresh()
+        #expect(outcomes == [.noRecord, .readings, .signedOut])
+    }
+
     @Test func overlappingRefreshIsNotAFailure() async throws {
         let store = FakeCloudStore()
         let repository = SnapshotRepository(store: store, context: context)

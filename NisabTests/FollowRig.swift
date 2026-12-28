@@ -1,0 +1,85 @@
+import CloudKit
+import Foundation
+import NisabCore
+import SwiftData
+import Testing
+@testable import Nisab
+
+@MainActor
+final class FollowRig {
+    static let start = Date(timeIntervalSince1970: 1_798_000_000)
+
+    let client = FakeActivityClient()
+    let account = FakeAccount()
+    let cloud = FakeCloudStore()
+    let defaults: UserDefaults
+    let container: ModelContainer
+    private let clock = Clock()
+    private(set) var repository: SnapshotRepository
+    private(set) var follow: FollowController
+
+    @MainActor
+    private final class Clock {
+        var now = FollowRig.start
+    }
+
+    init(isEnabled: Bool = true) throws {
+        defaults = try #require(UserDefaults(suiteName: "FollowRig-\(UUID())"))
+        let configuration = ModelConfiguration(schema: NisabApp.schema, isStoredInMemoryOnly: true, cloudKitDatabase: .none)
+        container = try ModelContainer(for: NisabApp.schema, configurations: configuration)
+        (repository, follow) = Self.make(
+            cloud: cloud, container: container, client: client, account: account, defaults: defaults, clock: clock, isEnabled: isEnabled
+        )
+    }
+
+    var now: Date { clock.now }
+
+    func advance(_ seconds: TimeInterval) { clock.now += seconds }
+
+    func relaunch(isEnabled: Bool = true) {
+        (repository, follow) = Self.make(
+            cloud: cloud, container: container, client: client, account: account, defaults: defaults, clock: clock, isEnabled: isEnabled
+        )
+    }
+
+    func publish(_ used: [String: Double], failed: [String] = [], at date: Date? = nil, resetsIn: TimeInterval = 7_200) throws {
+        cloud.seed(CloudRecords.record(try Self.snapshot(used, failed: failed, at: date ?? now, resetsAt: Self.start + resetsIn)))
+    }
+
+    @discardableResult
+    func start(_ providers: String...) async -> FollowController.StartResult {
+        await follow.start(FollowChoice(providers)) { [repository] in await repository.newFollowReadings() }
+    }
+
+    static func snapshot(_ used: [String: Double], failed: [String] = [], at date: Date, resetsAt: Date) throws -> UsageSnapshot {
+        let reset = ISO8601DateFormatter().string(from: resetsAt)
+        let healthy = used.sorted { $0.key < $1.key }.map {
+            #"{"provider":"\#($0.key)","usage":{"primary":{"usedPercent":\#($0.value),"resetsAt":"\#(reset)","windowMinutes":300}}}"#
+        }
+        let broken = failed.map { #"{"provider":"\#($0)","error":"Timed out"}"# }
+        return try UsageSnapshot(
+            generatedAt: date, cliVersion: "0.88.0", macName: "Studio", usageJSON: Data("[\((healthy + broken).joined(separator: ","))]".utf8)
+        )
+    }
+
+    private static func make(
+        cloud: FakeCloudStore, container: ModelContainer, client: FakeActivityClient, account: FakeAccount, defaults: UserDefaults, clock: Clock,
+        isEnabled: Bool
+    ) -> (SnapshotRepository, FollowController) {
+        let repository = SnapshotRepository(store: cloud, context: container.mainContext, now: { MainActor.assumeIsolated { clock.now } })
+        let follow = FollowController(
+            client: client, store: FollowStore(defaults: defaults), isSample: false, isEnabled: isEnabled, now: { clock.now },
+            account: { try await account.answer() }
+        )
+        follow.connect(to: repository)
+        return (repository, follow)
+    }
+}
+
+extension FollowState {
+    var used: [String: Double] {
+        Dictionary(uniqueKeysWithValues: rows.map { ($0.provider, $0.usedPercent) })
+    }
+
+    var providers: [String] { rows.map(\.provider) }
+}

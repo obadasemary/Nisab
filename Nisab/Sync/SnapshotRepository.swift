@@ -18,6 +18,8 @@ final class SnapshotRepository {
         case failed
     }
 
+    enum FetchOutcome { case readings, noRecord, signedOut }
+
     static let notAuthenticatedMessage = String(localized: "Sign in to iCloud in Settings to sync from your Mac", locale: DisplayLocale.current)
 
     private(set) var snapshot: UsageSnapshot?
@@ -25,10 +27,12 @@ final class SnapshotRepository {
     private(set) var state: State
     private(set) var lastFetchAt: Date?
     private(set) var lastHealthyReadings: [String: ProviderReading] = [:]
+    @ObservationIgnored private(set) var lastOutcome: FetchOutcome?
 
     @ObservationIgnored private let store: any CloudStore
     @ObservationIgnored private let container: ModelContainer
     @ObservationIgnored private let context: ModelContext
+    @ObservationIgnored var onFetched: (@MainActor (FetchOutcome) async -> Void)?
     @ObservationIgnored let widgetPublisher: WidgetSnapshotPublisher?
     @ObservationIgnored private let now: @Sendable () -> Date
     @ObservationIgnored private var lastRequest = 0
@@ -105,12 +109,17 @@ final class SnapshotRepository {
             let heartbeatRecord = try await heartbeatFetch
             guard accept(request) else { return resultOfNewerRefresh(than: request) }
             lastFetchAt = now()
-            try apply(snapshotRecord: snapshotRecord, heartbeatRecord: heartbeatRecord)
+            lastOutcome = try apply(snapshotRecord: snapshotRecord, heartbeatRecord: heartbeatRecord)
             lastAnsweredRequest = request
+            if let lastOutcome { await onFetched?(lastOutcome) }
             return .answered
         } catch {
             guard request >= oldestAcceptedRequest else { return resultOfNewerRefresh(than: request) }
             handleFailure(error, request: request)
+            if (error as? CKError)?.code == .notAuthenticated {
+                lastOutcome = .signedOut
+                await onFetched?(.signedOut)
+            }
             return .failed
         }
     }
@@ -125,7 +134,7 @@ final class SnapshotRepository {
         return true
     }
 
-    private func apply(snapshotRecord: CKRecord?, heartbeatRecord: CKRecord?) throws {
+    private func apply(snapshotRecord: CKRecord?, heartbeatRecord: CKRecord?) throws -> FetchOutcome? {
         let snapshotResult = snapshotRecord.map { record in Result { try CloudRecords.snapshot(from: record) } }
         let heartbeatResult = heartbeatRecord.map { record in Result { try CloudRecords.heartbeat(from: record) } }
         let fetchedSnapshot = try? snapshotResult?.get()
@@ -143,15 +152,17 @@ final class SnapshotRepository {
         if let fetchedSnapshot { snapshot = fetchedSnapshot }
         if let fetchedHeartbeat { heartbeat = fetchedHeartbeat }
         if let fetchedSnapshot { widgetPublisher?.save(fetchedSnapshot) }
+        let outcome: FetchOutcome? = fetchedSnapshot != nil ? .readings : snapshotRecord == nil ? .noRecord : nil
         if case .failure(let error) = heartbeatResult {
             state = .error(error.localizedDescription)
-            return
+            return outcome
         }
         if case .failure(let mappingError) = snapshotResult {
             state = .error(mappingError.localizedDescription)
         } else {
             state = snapshot == nil ? .empty : .loaded
         }
+        return outcome
     }
 
     private func handleFailure(_ error: any Error, request: Int) {
