@@ -9,15 +9,27 @@ struct DemoData: Sendable {
     let alerts: [AlertEvent]
     let settings: AlertSettings
 
-    init(now: Date, calendar: Calendar = .current, locale: Locale = DisplayLocale.current) {
+    static let providers = ["codex", "claude", "cursor"]
+    static let fiveProviders = ["codex", "claude", "cursor", "gemini", "antigravity"]
+
+    static func shownProviders(arguments: [String] = ProcessInfo.processInfo.arguments) -> [String] {
+        #if DEBUG
+        if arguments.contains("-NisabFiveSampleProviders") { return fiveProviders }
+        #endif
+        return providers
+    }
+
+    init(
+        now: Date, calendar: Calendar = .current, locale: Locale = DisplayLocale.current, providers: [String] = Self.shownProviders()
+    ) {
         let labels = Labels(locale: locale)
-        snapshot = Self.snapshot(at: now, anchor: now, labels: labels)
+        snapshot = Self.snapshot(at: now, anchor: now, labels: labels, providers: providers)
         heartbeat = Heartbeat(lastSeenAt: now, macName: labels.mac, helperVersion: "1.0", lastError: nil, cliVersion: "0.18.0")
         history = (0...96).flatMap { hour in
             let date = now.addingTimeInterval(Double(hour - 96) * 3600)
-            return Self.snapshot(at: date, anchor: now, labels: labels).providers.map { HistoryPoint($0, capturedAt: date) }
+            return Self.snapshot(at: date, anchor: now, labels: labels, providers: providers).providers.map { HistoryPoint($0, capturedAt: date) }
         }
-        costs = ["codex", "claude", "cursor"].enumerated().map {
+        costs = Self.providers.enumerated().map {
             Self.cost(provider: $0.element, index: $0.offset, now: now, calendar: calendar)
         }
         settings = AlertSettings(updatedAt: now)
@@ -72,17 +84,17 @@ struct DemoData: Sendable {
         let secondary: Pace?
     }
 
-    private static func snapshot(at date: Date, anchor: Date, labels: Labels, alert: Bool = false) -> UsageSnapshot {
-        let readings = ["codex", "claude", "cursor"].enumerated().map { index, provider in
+    private static func snapshot(at date: Date, anchor: Date, labels: Labels, providers: [String] = Self.providers, alert: Bool = false) -> UsageSnapshot {
+        let readings = providers.enumerated().map { index, provider in
             let sessionReset = anchor.addingTimeInterval(2 * 3600)
             let weeklyReset = anchor.addingTimeInterval(72 * 3600)
             let elapsedHours = date.timeIntervalSince(anchor) / 3600
             let primary = elapsedHours >= -3 ? RateWindow(
-                usedPercent: (alert ? 85 : [42.0, 67, 83][index]) * (elapsedHours + 3) / 3,
+                usedPercent: (alert ? 85 : [42.0, 67, 83, 35, 18][index]) * (elapsedHours + 3) / 3,
                 resetsAt: sessionReset, windowMinutes: 300
             ) : nil
             let secondary = RateWindow(
-                usedPercent: [58.0, 72, 46][index] * (elapsedHours + 96) / 96,
+                usedPercent: [58.0, 72, 46, 40, 27][index] * (elapsedHours + 96) / 96,
                 resetsAt: weeklyReset, windowMinutes: 10080
             )
             return Reading(

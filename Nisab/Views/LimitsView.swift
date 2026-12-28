@@ -72,11 +72,17 @@ struct LimitsView: View {
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
+    @State private var isChoosingFollowed = false
+
     nonisolated static let refreshInterval: Duration = .seconds(60)
 
     var body: some View {
         GeometryReader { proxy in
             panes(listWidth: listWidth(available: proxy.size.width, fold: proxy.fold), fold: proxy.fold)
+        }
+        .sheet(isPresented: $isChoosingFollowed) {
+            FollowSheet(follow: demoMode.activeSession.follow, providers: providerOrder)
+                .displayEnvironment()
         }
         .onChange(of: providerOrder) { _, providers in
             if let selected = router.limitsPath.first, !providers.contains(selected) {
@@ -195,6 +201,7 @@ struct LimitsView: View {
         let screen = screen
         if case .cards(let snapshot) = screen {
             header(snapshot, now: now)
+            FollowButton(follow: demoMode.activeSession.follow) { isChoosingFollowed = true }
         }
         let messages = screen.bannerMessages(state: repository.state, heartbeat: repository.heartbeat, staleMessage: repository.staleMessage)
         ForEach(Array(messages.enumerated()), id: \.offset) { StaleBanner(message: $0.element.text, details: $0.element.details) }

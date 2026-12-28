@@ -20,6 +20,7 @@ final class CloudDataDeletion {
     /// Changes when a deletion ends or another account signs in. Never at the start, which would cancel uploads on their way.
     private(set) var uploadRound = 0
     @ObservationIgnored var forgetOthers: (() async -> Void)?
+    @ObservationIgnored var stopFollowing: (() async -> Void)?
 
     @ObservationIgnored private let store: (_ owner: String) -> any CloudEraseStore
     @ObservationIgnored private let log: DeletionLog
@@ -203,6 +204,7 @@ final class CloudDataDeletion {
         try history.forget()
         try alerts.forgetHistory()
         remote.forget()
+        await stopFollowing?()
         await forgetOthers?()
         guard await !snapshots.hasWidgetCopy() else { throw CocoaError(.fileWriteUnknown) }
     }

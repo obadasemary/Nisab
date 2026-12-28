@@ -288,7 +288,7 @@ struct WidgetIntegrationTests {
                 alerts: AlertsRepository(store: FakeAlertStore(), context: context, defaults: nil),
                 budget: BudgetStore(monthlyBudget: 0), permission: NotificationPermission(),
                 remote: RemoteRepository(store: nil, snapshots: repository, defaults: nil),
-                sampleDate: nil
+                follow: .sample(client: FakeActivityClient()), sampleDate: nil
             )
             mode = DemoMode(live: session, router: AppRouter())
         }

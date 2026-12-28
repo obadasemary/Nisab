@@ -1,0 +1,58 @@
+import Foundation
+import NisabCore
+
+@MainActor
+final class FollowStore {
+    private enum Key {
+        static let lastChoice = "follow.lastChoice"
+        static let account = "follow.account"
+    }
+
+    private let defaults: UserDefaults?
+    private var memory: [String: Data] = [:]
+
+    init(defaults: UserDefaults?) {
+        self.defaults = defaults
+    }
+
+    var followed: FollowChoice? { choice(FollowStorage.choiceKey) }
+    var lastChoice: FollowChoice? { choice(Key.lastChoice) }
+    var account: String? { data(Key.account).flatMap { String(bytes: $0, encoding: .utf8) } }
+
+    func follow(_ choice: FollowChoice, account: String) {
+        let data = try? JSONEncoder().encode(choice)
+        set(data, for: Key.lastChoice)
+        set(Data(account.utf8), for: Key.account)
+        set(data, for: FollowStorage.choiceKey)
+    }
+
+    func stop() {
+        set(nil, for: FollowStorage.choiceKey)
+        set(nil, for: Key.account)
+    }
+
+    func forget() {
+        stop()
+        set(nil, for: Key.lastChoice)
+    }
+
+    private func choice(_ key: String) -> FollowChoice? {
+        data(key).flatMap { try? JSONDecoder().decode(FollowChoice.self, from: $0) }
+    }
+
+    private func data(_ key: String) -> Data? {
+        defaults.map { $0.data(forKey: key) } ?? memory[key]
+    }
+
+    private func set(_ data: Data?, for key: String) {
+        guard let defaults else {
+            memory[key] = data
+            return
+        }
+        if let data {
+            defaults.set(data, forKey: key)
+        } else {
+            defaults.removeObject(forKey: key)
+        }
+    }
+}

@@ -51,6 +51,7 @@ struct DelegateWiringTests {
             budget: BudgetStore(defaults: defaults),
             permission: NotificationPermission(client: FakeNotificationCenter(status: .authorized)) { true },
             remote: RemoteRepository(store: FakeRemoteStore(), snapshots: repository, defaults: defaults),
+            follow: .sample(client: FakeActivityClient()),
             sampleDate: nil
         )
         wiring = DelegateWiring(demoMode: DemoMode(live: live, router: router), setupProgress: SetupProgress(defaults: defaults))
