@@ -7,7 +7,7 @@ import UIKit
 @MainActor
 struct AppDelegateBackgroundTests {
     private static let resetsAt = Date(timeIntervalSince1970: 1_793_221_200)
-    private static let firedAt = resetsAt.addingTimeInterval(-3600)
+    static let firedAt = resetsAt.addingTimeInterval(-3600)
 
     private static func payload(recordName: String, fields: [String: Any]) -> [AnyHashable: Any] {
         [
@@ -29,7 +29,7 @@ struct AppDelegateBackgroundTests {
         ]
     }
 
-    private static func thresholdPayload() -> [AnyHashable: Any] {
+    static func thresholdPayload() -> [AnyHashable: Any] {
         let key = AlertKey.make(provider: "claude", window: "session", rule: .sessionThreshold, threshold: 80, resetsAt: resetsAt)
         return payload(recordName: "alert-" + key, fields: [
             "provider": "claude",
@@ -38,7 +38,7 @@ struct AppDelegateBackgroundTests {
         ])
     }
 
-    private static func deliver(_ payload: [AnyHashable: Any], to delegate: AppDelegate) async -> UIBackgroundFetchResult? {
+    static func deliver(_ payload: [AnyHashable: Any], to delegate: AppDelegate) async -> UIBackgroundFetchResult? {
         let (completed, continuation) = AsyncStream.makeStream(of: UIBackgroundFetchResult.self)
         delegate.application(UIApplication.shared, didReceiveRemoteNotification: payload) { continuation.yield($0) }
         for await result in completed {

@@ -6,6 +6,8 @@ import UserNotifications
 final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDelegate {
     private static let logger = Logger(subsystem: "com.SamuraiStudios.Nisab", category: "push")
 
+    @MainActor static var onLaunch: (@MainActor (AppDelegate) -> Void)?
+
     @MainActor var onOpenProvider: ((String) -> Void)? {
         didSet { deliverPendingProvider() }
     }
@@ -15,6 +17,8 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
     }
 
     @MainActor var onAlertReceived: (@MainActor () async -> Void)?
+
+    @MainActor var readingDate: (@MainActor () -> Date?)?
 
     @MainActor var onRemoteRegistration: ((_ succeeded: Bool) -> Void)?
 
@@ -30,6 +34,9 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
         didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil
     ) -> Bool {
         UNUserNotificationCenter.current().delegate = self
+        Self.onLaunch?(self)
+        let isConnected = onAlertReceived != nil
+        Self.logger.notice("launch: connected: \(isConnected, privacy: .public)")
         return true
     }
 
@@ -124,8 +131,33 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
     @MainActor private func receiveRemoteNotification(_ push: AlertPush?) async -> UIBackgroundFetchResult {
         if let push, await !receive(push) { return .noData }
         guard let onAlertReceived else { return push == nil ? .noData : .newData }
+        let start = ContinuousClock.now
+        let state = UIApplication.shared.applicationState
+        let previous = readingDate?() ?? .distantPast
         await Self.run(onAlertReceived, deadline: refreshDeadline)
+        let isNewer = (readingDate?() ?? .distantPast) > previous
+        Self.logHandled(push, in: state, took: start.duration(to: .now), isNewer: isNewer)
         return .newData
+    }
+
+    private static func logHandled(_ push: AlertPush?, in state: UIApplication.State, took: Duration, isNewer: Bool) {
+        let seconds = String(format: "%.1f", took / .seconds(1))
+        let age = push?.firedAt.map { String(format: "%.0f s", Date.now.timeIntervalSince($0)) } ?? "unknown"
+        logger.notice(
+            """
+            alert handled: app \(name(of: state), privacy: .public), took \(seconds, privacy: .public) s, \
+            alert age: \(age, privacy: .public), newer reading meanwhile: \(isNewer, privacy: .public)
+            """
+        )
+    }
+
+    private static func name(of state: UIApplication.State) -> String {
+        switch state {
+        case .active: "active"
+        case .inactive: "inactive"
+        case .background: "background"
+        @unknown default: "unknown"
+        }
     }
 
     @MainActor private static func run(_ work: @escaping @MainActor () async -> Void, deadline: Duration) async {
