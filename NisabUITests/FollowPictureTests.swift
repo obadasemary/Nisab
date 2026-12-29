@@ -34,6 +34,7 @@ final class FollowPictureTests: XCTestCase {
     private var locale: Locale { Locale(identifier: Locale.preferredLanguages.first ?? "en-US") }
     private var language: String { locale.language.languageCode?.identifier ?? "en" }
     private var activity: XCUIElement { springboard.staticTexts["Codex"].firstMatch }
+    private var lockScreen: XCUIElement { springboard.descendants(matching: .any)["lockscreen-date-view"].firstMatch }
 
     private func launch(count: Int) throws -> SampleApp {
         try SampleApp(
@@ -90,18 +91,26 @@ final class FollowPictureTests: XCTestCase {
         keep(XCTAttachment(string: springboard.debugDescription), name: "\(name)-notifications-elements")
         XCUIDevice.shared.press(.home)
         guard isShown else { return XCTFail("The Live Activity did not appear") }
-        sleep(4)
-        if UIDevice.current.userInterfaceIdiom == .phone {
-            keepScreen(name: "\(name)-island")
-            springboard.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.03)).press(forDuration: 1.5)
-            sleep(2)
-            keepScreen(name: "\(name)-expanded")
-            XCUIDevice.shared.press(.home)
-            sleep(2)
+        if lockScreen.waitForNonExistence(timeout: 15) {
+            if UIDevice.current.userInterfaceIdiom == .phone { takeIslandPictures(name: name) }
+            openNotificationCenter()
+        } else if XCUIDevice.shared.hinge != nil {
+            report(.warning, "Home did not close the notification screen, so there are no Dynamic Island pictures")
+        } else {
+            XCTFail("Home did not close the notification screen")
         }
-        openNotificationCenter()
         XCTAssertTrue(activity.waitForExistence(timeout: 15), "The Live Activity is gone")
         XCUIDevice.shared.press(.home)
+    }
+
+    private func takeIslandPictures(name: String) {
+        sleep(4)
+        keepScreen(name: "\(name)-island")
+        springboard.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.03)).press(forDuration: 1.5)
+        sleep(2)
+        keepScreen(name: "\(name)-expanded")
+        XCUIDevice.shared.press(.home)
+        sleep(2)
     }
 
     private func follow(_ count: Int, in app: XCUIApplication, name: String) -> Date {
