@@ -238,7 +238,7 @@ private extension FollowController {
 
     @discardableResult
     func send(_ readings: [String: FollowReading], keptRows: KeptRows, round: Int) async -> Publication {
-        let publication = await serialized { controller in
+        let publication = await serialized { controller -> Publication in
             guard round == controller.round else { return .unchanged }
             return await controller.publish(readings, keptRows: keptRows)
         }
