@@ -47,7 +47,7 @@ struct FollowUpdatesTests {
 
     @Test func allAlertsOffPointToTheAlerts() throws {
         let updates = try updates(settings: Self.everythingOff)
-        #expect(updates.text == "Alerts are off, so numbers only update when you open Nisab.")
+        #expect(updates.text == "Alerts are off, so numbers may only update when you open Nisab.")
         #expect(updates.action == .openAlerts)
     }
 
@@ -67,7 +67,7 @@ struct FollowUpdatesTests {
 
     @Test func quietHoursAddALine() throws {
         let quiet = AlertSettings(quietHoursEnabled: true)
-        let line = "In quiet hours, numbers only update when you open Nisab."
+        let line = "In quiet hours, numbers may only update when you open Nisab."
         #expect(try updates(settings: quiet).quietText == line)
         #expect(try updates(settings: quiet, permission: .denied).quietText == line)
         #expect(try updates(settings: quiet, refreshes: false).quietText == line)
