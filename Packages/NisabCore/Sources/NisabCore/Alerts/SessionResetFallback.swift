@@ -66,33 +66,37 @@ public enum SessionResetFallback {
 
     public static func reconcile(
         pending: [FallbackReminder],
+        restored: [FallbackReminder] = [],
         snapshot: UsageSnapshot?,
         settings: AlertSettings,
         now: Date,
         resetAlertKeys: Set<String>,
+        isCovered: (_ provider: String, _ resetsAt: Date) -> Bool = { _, _ in false },
         locale: Locale = DisplayLocale.current
     ) -> (add: [FallbackReminder], remove: [String]) {
-        var surviving: [FallbackReminder] = []
-        var remove: [String] = []
-        for reminder in pending {
-            if refuses(reminder, settings: settings)
-                || snapshot.map({ macSawReset(reminder, snapshot: $0, settings: settings) }) == true
-                || snapshot.map({ fellBelowThreshold(reminder, snapshot: $0, settings: settings) }) == true {
-                remove.append(reminder.identifier)
-            } else {
-                surviving.append(reminder)
-            }
+        func isOver(_ reminder: FallbackReminder) -> Bool {
+            isCovered(reminder.provider, reminder.resetsAt)
+                || refuses(reminder, settings: settings)
+                || snapshot.map { macSawReset(reminder, snapshot: $0, settings: settings) } == true
+                || snapshot.map { fellBelowThreshold(reminder, snapshot: $0, settings: settings) } == true
         }
-        guard let snapshot else { return ([], remove) }
+        let surviving = pending.filter { !isOver($0) }
+        let remove = pending.filter(isOver).map(\.identifier)
         var add: [FallbackReminder] = []
-        for usage in snapshot.providers {
+        for usage in snapshot?.providers ?? [] {
+            guard let snapshot else { break }
             guard let desired = reminder(for: usage, observedAt: snapshot.generatedAt, settings: settings, now: now, locale: locale)
             else { continue }
             let current = surviving.filter { $0.provider == desired.provider }.max { $0.observedAt < $1.observedAt }
             guard accept(desired, over: current),
+                  !isCovered(desired.provider, desired.resetsAt),
                   !resetAlertKeys.contains(where: { cancels(desired, alertKey: $0, provider: desired.provider) })
             else { continue }
             add.append(desired)
+        }
+        add += restored.filter { reminder in
+            !isOver(reminder) && !(surviving + add).contains { $0.provider == reminder.provider }
+                && !resetAlertKeys.contains { cancels(reminder, alertKey: $0, provider: reminder.provider) }
         }
         let added = Set(add.map(\.identifier))
         return (add, remove.filter { !added.contains($0) })
