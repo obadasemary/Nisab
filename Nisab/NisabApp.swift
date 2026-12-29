@@ -27,7 +27,7 @@ struct NisabApp: App {
         let setupProgress = SetupProgress(defaults: defaults, cachedSnapshot: live.repository.snapshot, cachedHistory: live.history.points)
         _demoMode = State(initialValue: demoMode)
         _setupProgress = State(initialValue: setupProgress)
-        AppDelegate.onLaunch = DelegateWiring(demoMode: demoMode, setupProgress: setupProgress).connect
+        AppDelegate.onLaunch = DelegateWiring(demoMode: demoMode, setupProgress: setupProgress).launch
         FollowWiring(demoMode: demoMode).connect()
     }
 

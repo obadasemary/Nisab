@@ -77,8 +77,10 @@ final class FollowController {
         }
     }
 
+    var isFollowed: Bool { isEnabled && (status == .following || (status == .off && store.followed != nil)) }
+
     func alertResult(since earlier: Progress) -> AlertResult {
-        guard status == .following || (status == .off && store.followed != nil) else { return .noActivity }
+        guard isFollowed else { return .noActivity }
         if progress.sends != earlier.sends { return .updated }
         return progress.answers == earlier.answers ? .failed : .unchanged
     }
@@ -141,14 +143,18 @@ final class FollowController {
         await stop()
     }
 
-    func resume() async {
-        guard isEnabled else { return }
+    func isRunning() async -> Bool {
+        guard isEnabled else { return false }
         await serialized { controller in
             guard await controller.running() == nil, controller.store.followed == nil else { return }
             controller.status = controller.client.isAllowed ? .off : .notAllowed
         }
         await reportFollowing()
-        guard status == .following, await checkAccount() else { return }
+        return status == .following
+    }
+
+    func resume() async {
+        guard await isRunning(), await checkAccount() else { return }
         _ = await serialized { await $0.publish([:], keptRows: .show) }
     }
 
