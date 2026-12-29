@@ -12053,6 +12053,427 @@
           }
         }
       }
+    },
+    "Alerts are off for %@, so numbers update less often." : {
+      "comment" : "One or more AI providers, such as Claude and Codex",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "التنبيهات متوقفة لـ %@، لذلك تتحدّث الأرقام بوتيرة أقل."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hinweise sind für %@ deaktiviert, daher werden die Zahlen seltener aktualisiert."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las alertas están desactivadas para %@, así que los datos se actualizan con menos frecuencia."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les alertes sont désactivées pour %@ : les chiffres sont donc mis à jour moins souvent."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@のアラートがオフのため、数値の更新頻度が下がります。"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Os alertas estão desativados para %@, então os números são atualizados com menos frequência."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Şunlar için uyarılar kapalı: %@. Bu nedenle sayılar daha seyrek güncellenir."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@的提醒已关闭，因此数字更新频率会降低。"
+          }
+        }
+      }
+    },
+    "Alerts are off, so numbers only update when you open Nisab." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "التنبيهات متوقفة، لذلك لا تتحدّث الأرقام إلا عند فتح Nisab."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hinweise sind deaktiviert, daher werden die Zahlen nur aktualisiert, wenn du Nisab öffnest."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las alertas están desactivadas, así que los datos solo se actualizan cuando abres Nisab."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les alertes sont désactivées : les chiffres ne sont donc mis à jour que lorsque vous ouvrez Nisab."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "アラートがオフのため、数値はNisabを開いたときにのみ更新されます。"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Os alertas estão desativados, então os números só são atualizados quando você abre o Nisab."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uyarılar kapalı, bu nedenle sayılar yalnızca Nisab’ı açtığınızda güncellenir."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "提醒已关闭，因此数字仅在你打开Nisab时更新。"
+          }
+        }
+      }
+    },
+    "Background App Refresh is off, so numbers may only update when you open Nisab." : {
+      "comment" : "Background App Refresh is the name of the iOS setting",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تحديث التطبيقات في الخلفية متوقف، لذلك قد لا تتحدّث الأرقام إلا عند فتح Nisab."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Hintergrundaktualisierung ist deaktiviert, daher werden die Zahlen möglicherweise nur aktualisiert, wenn du Nisab öffnest."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La actualización en segundo plano está desactivada, así que es posible que los datos solo se actualicen cuando abras Nisab."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’actualisation en arrière-plan est désactivée : les chiffres peuvent n’être mis à jour que lorsque vous ouvrez Nisab."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“アプリのバックグラウンド更新”がオフのため、数値はNisabを開いたときにしか更新されない場合があります。"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A Atualização em 2º Plano está desativada, então os números talvez só sejam atualizados quando você abrir o Nisab."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arka Planda Uygulama Yenileme kapalı, bu nedenle sayılar yalnızca Nisab’ı açtığınızda güncellenebilir."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“后台App刷新”已关闭，因此数字可能仅在你打开Nisab时更新。"
+          }
+        }
+      }
+    },
+    "In quiet hours, numbers only update when you open Nisab." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "خلال ساعات الهدوء، لا تتحدّث الأرقام إلا عند فتح Nisab."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In der Ruhezeit werden die Zahlen nur aktualisiert, wenn du Nisab öffnest."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En las horas de silencio, los datos solo se actualizan cuando abres Nisab."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pendant les heures calmes, les chiffres ne sont mis à jour que lorsque vous ouvrez Nisab."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "サイレント時間中は、Nisabを開いたときにのみ数値が更新されます。"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No horário de silêncio, os números só são atualizados quando você abre o Nisab."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sessiz saatlerde sayılar yalnızca Nisab’ı açtığınızda güncellenir."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在免打扰时段，数字仅在你打开Nisab时更新。"
+          }
+        }
+      }
+    },
+    "Notifications are off, so numbers may only update when you open Nisab." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الإشعارات متوقفة، لذلك قد لا تتحدّث الأرقام إلا عند فتح Nisab."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mitteilungen sind deaktiviert, daher werden die Zahlen möglicherweise nur aktualisiert, wenn du Nisab öffnest."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las notificaciones están desactivadas, así que es posible que los datos solo se actualicen cuando abras Nisab."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les notifications sont désactivées : les chiffres peuvent n’être mis à jour que lorsque vous ouvrez Nisab."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "通知がオフのため、数値はNisabを開いたときにしか更新されない場合があります。"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "As notificações estão desativadas, então os números talvez só sejam atualizados quando você abrir o Nisab."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bildirimler kapalı, bu nedenle sayılar yalnızca Nisab’ı açtığınızda güncellenebilir."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "通知已关闭，因此数字可能仅在你打开Nisab时更新。"
+          }
+        }
+      }
+    },
+    "Numbers update with your alerts and when you open Nisab. Turn on more alert levels to update more often." : {
+      "comment" : "Alert levels are the percentages in the Alerts tab",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تتحدّث الأرقام مع تنبيهاتك وعند فتح Nisab. فعّل المزيد من مستويات التنبيه لتحديثها أكثر."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Zahlen werden mit deinen Hinweisen und beim Öffnen von Nisab aktualisiert. Aktiviere weitere Hinweisstufen, um sie häufiger zu aktualisieren."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Los datos se actualizan con tus alertas y cuando abres Nisab. Activa más niveles de alerta para actualizarlos más a menudo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les chiffres sont mis à jour avec vos alertes et lorsque vous ouvrez Nisab. Activez davantage de niveaux d’alerte pour des mises à jour plus fréquentes."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "数値はアラートが届いたときとNisabを開いたときに更新されます。オンにするアラートのレベルを増やすと、更新頻度が上がります。"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Os números são atualizados com seus alertas e quando você abre o Nisab. Ative mais níveis de alerta para atualizar com mais frequência."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sayılar uyarılarınızla birlikte ve Nisab’ı açtığınızda güncellenir. Daha sık güncellemek için daha fazla uyarı düzeyi açın."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "数字会随提醒更新，也会在你打开Nisab时更新。开启更多提醒级别可提高更新频率。"
+          }
+        }
+      }
+    },
+    "Open Alerts" : {
+      "comment" : "Button. Alerts is the name of the tab",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "فتح التنبيهات"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hinweise öffnen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abrir Alertas"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvrir Alertes"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“アラート”を開く"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abrir Alertas"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uyarılar’ı Aç"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "打开“提醒”"
+          }
+        }
+      }
+    },
+    "Turn On Notifications" : {
+      "comment" : "Button. Shows the iOS question about notifications",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تفعيل الإشعارات"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mitteilungen aktivieren"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Activar notificaciones"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Activer les notifications"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "通知をオンにする"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ativar Notificações"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bildirimleri Aç"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "打开通知"
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

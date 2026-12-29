@@ -18,6 +18,14 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
 
     @MainActor var onAlertReceived: (@MainActor () async -> Void)?
 
+    @MainActor var follow: FollowController?
+
+    static func activityLine(_ result: FollowController.AlertResult, firedAt: Date?, sentAt: Date?, now: Date) -> String {
+        let end = result == .updated ? sentAt ?? now : now
+        let seconds = firedAt.map { String(format: "%.0f s", end.timeIntervalSince($0)) } ?? "unknown time"
+        return "activity \(result.rawValue), \(seconds) after the alert"
+    }
+
     @MainActor var readingDate: (@MainActor () -> Date?)?
 
     @MainActor var onRemoteRegistration: ((_ succeeded: Bool) -> Void)?
@@ -134,9 +142,14 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
         let start = ContinuousClock.now
         let state = UIApplication.shared.applicationState
         let previous = readingDate?() ?? .distantPast
+        let progress = follow?.progress
         await Self.run(onAlertReceived, deadline: refreshDeadline)
         let isNewer = (readingDate?() ?? .distantPast) > previous
         Self.logHandled(push, in: state, took: start.duration(to: .now), isNewer: isNewer)
+        if push != nil, let follow, let progress {
+            let line = Self.activityLine(follow.alertResult(since: progress), firedAt: push?.firedAt, sentAt: follow.progress.sentAt, now: .now)
+            Self.logger.notice("\(line, privacy: .public)")
+        }
         return .newData
     }
 

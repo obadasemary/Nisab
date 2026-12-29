@@ -10,12 +10,19 @@ struct FollowSheet: View {
     @Environment(\.scenePhase) private var scenePhase
 
     let follow: FollowController
+    private let canRefreshInBackground: @MainActor () -> Bool
     @State private var picker: FollowPicker
     @State private var isStarting = false
     @State private var hasFailed = false
+    @State private var isBackgroundRefreshOn: Bool
 
-    init(follow: FollowController, providers: [String]) {
+    init(
+        follow: FollowController, providers: [String],
+        canRefreshInBackground: @escaping @MainActor () -> Bool = { UIApplication.shared.backgroundRefreshStatus == .available }
+    ) {
         self.follow = follow
+        self.canRefreshInBackground = canRefreshInBackground
+        _isBackgroundRefreshOn = State(initialValue: canRefreshInBackground())
         _picker = State(initialValue: FollowPicker(saved: follow.choice, available: providers))
     }
 
@@ -23,6 +30,9 @@ struct FollowSheet: View {
         NavigationStack {
             List {
                 notice
+                if let updates = demoMode.followUpdates(for: picker.choice, canRefreshInBackground: isBackgroundRefreshOn) {
+                    FollowUpdatesSection(updates: updates)
+                }
                 chosen
                 others
                 actions
@@ -38,7 +48,11 @@ struct FollowSheet: View {
         }
         .task(id: scenePhase) {
             guard scenePhase == .active else { return }
+            isBackgroundRefreshOn = canRefreshInBackground()
             await follow.resume()
+        }
+        .onReceive(NotificationCenter.default.publisher(for: UIApplication.backgroundRefreshStatusDidChangeNotification)) { _ in
+            isBackgroundRefreshOn = canRefreshInBackground()
         }
         .onDisappear { follow.dismissStopped() }
     }

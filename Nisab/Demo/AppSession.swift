@@ -27,7 +27,12 @@ struct AppSession {
             try await firstAnswer(within: .seconds(15)) { try await CloudKitEraseStore.currentUser() }
         }
         let alertStore = CloudKitAlertStore()
-        let registrar = PushRegistrar(store: alertStore) { UIApplication.shared.registerForRemoteNotifications() }
+        let registrar = PushRegistrar(store: alertStore) {
+            UIApplication.shared.registerForRemoteNotifications()
+        } unregisterForRemoteNotifications: {
+            UIApplication.shared.unregisterForRemoteNotifications()
+        }
+        let permission = NotificationPermission(client: SystemNotificationCenter()) { await registrar.register() }
         let repository = SnapshotRepository(
             store: CloudKitStore(), context: context, widgetPublisher: WidgetData.file.map { WidgetSnapshotPublisher(store: $0) }
         )
@@ -39,6 +44,7 @@ struct AppSession {
             try await deletions.currentAccount()
         }
         follow.connect(to: repository)
+        FollowRegistration(registrar: registrar, permission: permission, defaults: defaults).connect(to: follow)
         let deletion = CloudDataDeletion(
             store: { CloudKitEraseStore(owner: $0) }, log: deletions, snapshots: repository, costs: costs, history: history,
             alerts: alerts, remote: remote
@@ -51,7 +57,7 @@ struct AppSession {
             history: history,
             alerts: alerts,
             budget: BudgetStore(defaults: defaults),
-            permission: NotificationPermission(client: SystemNotificationCenter()) { await registrar.register() },
+            permission: permission,
             remote: remote,
             follow: follow,
             sampleDate: nil,

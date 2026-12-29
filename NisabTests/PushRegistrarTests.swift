@@ -6,7 +6,7 @@ import Testing
 @MainActor
 struct PushRegistrarTests {
     private func registrar(_ store: FakeAlertStore, counter: CallCounter) -> PushRegistrar {
-        PushRegistrar(store: store) { counter.count += 1 }
+        PushRegistrar(store: store) { counter.count += 1 } unregisterForRemoteNotifications: {}
     }
 
     @Test func firstRegisterSavesSubscription() async {
@@ -99,6 +99,18 @@ struct PushRegistrarTests {
 
         #expect(counter.count == 3)
         #expect(store.subscriptionSaveAttempts == 1)
+    }
+
+    @Test func unregisteringKeepsTheSubscription() async {
+        let store = FakeAlertStore()
+        let unregistered = CallCounter()
+        let registrar = PushRegistrar(store: store) {} unregisterForRemoteNotifications: { unregistered.count += 1 }
+        await registrar.register()
+
+        registrar.unregister()
+
+        #expect(unregistered.count == 1)
+        #expect(store.savedSubscriptionIDs == ["alert-created"])
     }
 
     @Test func overlappingRegistersSaveOnce() async {

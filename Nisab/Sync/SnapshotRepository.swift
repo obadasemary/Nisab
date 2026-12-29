@@ -32,7 +32,7 @@ final class SnapshotRepository {
     @ObservationIgnored private let store: any CloudStore
     @ObservationIgnored private let container: ModelContainer
     @ObservationIgnored private let context: ModelContext
-    @ObservationIgnored var onFetched: (@MainActor (FetchOutcome) async -> Void)?
+    @ObservationIgnored var onFetched: (@MainActor (FetchOutcome, UsageSnapshot?) async -> Void)?
     @ObservationIgnored let widgetPublisher: WidgetSnapshotPublisher?
     @ObservationIgnored private let now: @Sendable () -> Date
     @ObservationIgnored private var lastRequest = 0
@@ -100,27 +100,48 @@ final class SnapshotRepository {
     func refresh() async -> RefreshResult {
         lastRequest += 1
         let request = lastRequest
+        var reporting: Task<Void, Never>?
         do {
             async let snapshotFetch = store.fetch(recordName: CloudRecords.Snapshot.recordName)
             async let heartbeatFetch = store.fetch(recordName: CloudRecords.Heartbeat.recordName)
             let snapshotRecord = try await snapshotFetch
             guard accept(request) else { return resultOfNewerRefresh(than: request) }
             if snapshotRecord == nil { widgetPublisher?.remove() }
+            let fetched = snapshotRecord.map { record in Result { try CloudRecords.snapshot(from: record) } }
+            reporting = report(fetched)
             let heartbeatRecord = try await heartbeatFetch
-            guard accept(request) else { return resultOfNewerRefresh(than: request) }
+            guard accept(request) else {
+                await reporting?.value
+                return resultOfNewerRefresh(than: request)
+            }
             lastFetchAt = now()
-            lastOutcome = try apply(snapshotRecord: snapshotRecord, heartbeatRecord: heartbeatRecord)
+            lastOutcome = try apply(snapshotResult: fetched, heartbeatRecord: heartbeatRecord)
             lastAnsweredRequest = request
-            if let lastOutcome { await onFetched?(lastOutcome) }
+            await reporting?.value
             return .answered
         } catch {
             guard request >= oldestAcceptedRequest else { return resultOfNewerRefresh(than: request) }
             handleFailure(error, request: request)
             if (error as? CKError)?.code == .notAuthenticated {
                 lastOutcome = .signedOut
-                await onFetched?(.signedOut)
+                await onFetched?(.signedOut, nil)
             }
+            await reporting?.value
             return .failed
+        }
+    }
+
+    private func report(_ fetched: Result<UsageSnapshot, any Error>?) -> Task<Void, Never>? {
+        guard let onFetched, let outcome = Self.outcome(of: fetched) else { return nil }
+        let snapshot = try? fetched?.get()
+        return Task { await onFetched(outcome, snapshot) }
+    }
+
+    private static func outcome(of fetched: Result<UsageSnapshot, any Error>?) -> FetchOutcome? {
+        switch fetched {
+        case .success: .readings
+        case .failure: nil
+        case nil: .noRecord
         }
     }
 
@@ -134,8 +155,7 @@ final class SnapshotRepository {
         return true
     }
 
-    private func apply(snapshotRecord: CKRecord?, heartbeatRecord: CKRecord?) throws -> FetchOutcome? {
-        let snapshotResult = snapshotRecord.map { record in Result { try CloudRecords.snapshot(from: record) } }
+    private func apply(snapshotResult: Result<UsageSnapshot, any Error>?, heartbeatRecord: CKRecord?) throws -> FetchOutcome? {
         let heartbeatResult = heartbeatRecord.map { record in Result { try CloudRecords.heartbeat(from: record) } }
         let fetchedSnapshot = try? snapshotResult?.get()
         let fetchedHeartbeat = try? heartbeatResult?.get()
@@ -152,7 +172,7 @@ final class SnapshotRepository {
         if let fetchedSnapshot { snapshot = fetchedSnapshot }
         if let fetchedHeartbeat { heartbeat = fetchedHeartbeat }
         if let fetchedSnapshot { widgetPublisher?.save(fetchedSnapshot) }
-        let outcome: FetchOutcome? = fetchedSnapshot != nil ? .readings : snapshotRecord == nil ? .noRecord : nil
+        let outcome = Self.outcome(of: snapshotResult)
         if case .failure(let error) = heartbeatResult {
             state = .error(error.localizedDescription)
             return outcome

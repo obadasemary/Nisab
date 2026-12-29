@@ -9,6 +9,7 @@ final class FakeNotificationCenter: NotificationCenterClient {
         var status: UNAuthorizationStatus
         var grants: Bool
         var events: [String] = []
+        var gate: Gate?
     }
 
     private let state: Mutex<State>
@@ -20,11 +21,17 @@ final class FakeNotificationCenter: NotificationCenterClient {
     var events: [String] { state.withLock { $0.events } }
     var requests: Int { state.withLock { $0.events.filter { $0 == "request" }.count } }
 
+    func set(_ status: UNAuthorizationStatus) { state.withLock { $0.status = status } }
+    func holdNextStatus(at gate: Gate) { state.withLock { $0.gate = gate } }
+
     func authorizationStatus() async -> UNAuthorizationStatus {
-        state.withLock { s in
+        let (status, gate) = state.withLock { s in
             s.events.append("status")
-            return s.status
+            defer { s.gate = nil }
+            return (s.status, s.gate)
         }
+        await gate?.pass()
+        return status
     }
 
     func requestAuthorization() async throws -> Bool {
@@ -137,6 +144,20 @@ struct NotificationPermissionTests {
         #expect(client.requests == 0)
         #expect(permission.state == .denied)
         #expect(counter.count == 0)
+    }
+
+    @Test func readingThePermissionChangesNothing() async {
+        let client = FakeNotificationCenter(status: .authorized)
+        let counter = CallCounter()
+        let permission = permission(client, counter: counter)
+
+        #expect(await permission.isGrantedNow())
+        client.set(.denied)
+        #expect(await !permission.isGrantedNow())
+
+        #expect(permission.state == .unknown)
+        #expect(counter.count == 0)
+        #expect(client.requests == 0)
     }
 
     @Test func grantedDoesNotAskAgain() async {
