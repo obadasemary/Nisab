@@ -64,6 +64,7 @@ final class DemoMode {
 
     private func show(_ sample: AppSession) {
         router.resetPaths()
+        live.registrar?.pause()
         session = sample
         if let opening { openSample(opening) }
         opening = nil
@@ -72,7 +73,13 @@ final class DemoMode {
     func stop() {
         guard isOn || pendingStart != nil else { return }
         opening = nil
-        if isOn { leaving = Task { [sampleFollow] in await sampleFollow.stop() } }
+        if isOn {
+            let hasHeldSave = live.registrar?.resume() ?? false
+            leaving = Task { [sampleFollow, live] in
+                await sampleFollow.stop()
+                if hasHeldSave { await live.permission.refresh() }
+            }
+        }
         pendingStart?.cancel()
         pendingStart = nil
         router.resetPaths()

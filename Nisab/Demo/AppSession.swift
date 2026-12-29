@@ -18,6 +18,7 @@ struct AppSession {
     var deletion: CloudDataDeletion?
     var followRefresh: FollowRefresh?
     var returns: ReturnScheduler?
+    var registrar: PushRegistrar?
 
     var accountStatus: SettingsAccountStatus {
         sampleDate == nil ? .live : .sample
@@ -29,11 +30,11 @@ struct AppSession {
             try await firstAnswer(within: .seconds(15)) { try await CloudKitEraseStore.currentUser() }
         }
         let alertStore = CloudKitAlertStore()
-        let registrar = PushRegistrar(store: alertStore) {
-            UIApplication.shared.registerForRemoteNotifications()
-        } unregisterForRemoteNotifications: {
-            UIApplication.shared.unregisterForRemoteNotifications()
-        }
+        let registrar = PushRegistrar(
+            store: alertStore, account: { try await deletions.currentAccount() },
+            registerForRemoteNotifications: { UIApplication.shared.registerForRemoteNotifications() },
+            unregisterForRemoteNotifications: { UIApplication.shared.unregisterForRemoteNotifications() }
+        )
         let permission = NotificationPermission(client: SystemNotificationCenter()) { await registrar.register() }
         let repository = SnapshotRepository(
             store: CloudKitStore(), context: context, widgetPublisher: WidgetData.file.map { WidgetSnapshotPublisher(store: $0) }
@@ -66,7 +67,8 @@ struct AppSession {
             follow: follow,
             sampleDate: nil,
             deletion: deletion,
-            followRefresh: followRefresh
+            followRefresh: followRefresh,
+            registrar: registrar
         )
         if ReturnPreview.seconds().isEmpty {
             let returns = ReturnScheduler(center: SystemReturnCenter(), activities: SystemActivityClient(), session: session, defaults: defaults)
@@ -96,6 +98,11 @@ struct AppSession {
             follow: follow ?? .sample(client: SystemActivityClient()),
             sampleDate: now
         )
+    }
+
+    func accountChanged() async {
+        registrar?.accountChanged()
+        await permission.refresh()
     }
 
     func clearCache() async {

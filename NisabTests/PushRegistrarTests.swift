@@ -6,7 +6,9 @@ import Testing
 @MainActor
 struct PushRegistrarTests {
     private func registrar(_ store: FakeAlertStore, counter: CallCounter) -> PushRegistrar {
-        PushRegistrar(store: store) { counter.count += 1 } unregisterForRemoteNotifications: {}
+        PushRegistrar(
+            store: store, account: { "A" }, registerForRemoteNotifications: { counter.count += 1 }, unregisterForRemoteNotifications: {}
+        )
     }
 
     @Test func firstRegisterSavesSubscription() async {
@@ -104,7 +106,9 @@ struct PushRegistrarTests {
     @Test func unregisteringKeepsTheSubscription() async {
         let store = FakeAlertStore()
         let unregistered = CallCounter()
-        let registrar = PushRegistrar(store: store) {} unregisterForRemoteNotifications: { unregistered.count += 1 }
+        let registrar = PushRegistrar(
+            store: store, account: { "A" }, registerForRemoteNotifications: {}, unregisterForRemoteNotifications: { unregistered.count += 1 }
+        )
         await registrar.register()
 
         registrar.unregister()

@@ -51,7 +51,7 @@ final class FollowRig {
 
     func mode(
         permission: NotificationPermission = NotificationPermission(), publisher: WidgetSnapshotPublisher? = nil, followRefresh: FollowRefresh? = nil,
-        returns: (AppSession) -> ReturnScheduler? = { _ in nil }
+        registrar: PushRegistrar? = nil, returns: (AppSession) -> ReturnScheduler? = { _ in nil }
     ) -> DemoMode {
         let context = container.mainContext
         var live = AppSession(
@@ -67,6 +67,7 @@ final class FollowRig {
             sampleDate: nil
         )
         live.followRefresh = followRefresh
+        live.registrar = registrar
         live.returns = returns(live)
         let sample = FollowController.sample(client: client) { self.now }
         return DemoMode(live: live, router: AppRouter(), sampleFollow: sample) { self.now }

@@ -25,6 +25,8 @@ final class FakeAlertStore: AlertStore {
         var saveWaiters: [CheckedContinuation<Void, Never>] = []
         var fetchWaiters: [CheckedContinuation<Void, Never>] = []
         var savedSubscriptionIDs: [String] = []
+        var subscriptionOwner: FakeAccount?
+        var subscribedAccounts: [String] = []
         var subscriptionSaveAttempts = 0
         var subscriptionSaveFailure: (any Error)?
         var subscriptionGate: Gate?
@@ -42,6 +44,7 @@ final class FakeAlertStore: AlertStore {
     var savedSettings: [AlertSettings] { state.withLock { $0.savedSettings } }
     var saveAttempts: Int { state.withLock { $0.saveAttempts } }
     var savedSubscriptionIDs: [String] { state.withLock { $0.savedSubscriptionIDs } }
+    var subscribedAccounts: [String] { state.withLock { $0.subscribedAccounts } }
     var subscriptionSaveAttempts: Int { state.withLock { $0.subscriptionSaveAttempts } }
 
     func seed(_ event: AlertEvent) {
@@ -75,6 +78,10 @@ final class FakeAlertStore: AlertStore {
 
     func holdSubscriptionSaves(at gate: Gate) {
         state.withLock { $0.subscriptionGate = gate }
+    }
+
+    func saveSubscriptions(in account: FakeAccount) {
+        state.withLock { $0.subscriptionOwner = account }
     }
 
     func seedSubscription(_ id: CKSubscription.ID) {
@@ -195,10 +202,12 @@ final class FakeAlertStore: AlertStore {
 
     func saveSubscription(_ subscription: CKSubscription) async throws {
         let id = subscription.subscriptionID
+        let owner = Result { try state.withLock(\.subscriptionOwner)?.current() }
         await state.withLock(\.subscriptionGate)?.pass()
         try state.withLock { s in
             s.subscriptionSaveAttempts += 1
             if let error = s.subscriptionSaveFailure { throw error }
+            if let owner = try owner.get() { s.subscribedAccounts.append(owner) }
             s.savedSubscriptionIDs.append(id)
         }
     }
@@ -206,6 +215,7 @@ final class FakeAlertStore: AlertStore {
     func hasSubscription(_ id: CKSubscription.ID) async throws -> Bool {
         try state.withLock { s in
             if let error = s.subscriptionLookupFailure { throw error }
+            if let owner = s.subscriptionOwner { return s.subscribedAccounts.contains(try owner.current()) }
             return s.savedSubscriptionIDs.contains(id) || s.seededSubscriptionIDs.contains(id)
         }
     }

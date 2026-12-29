@@ -29,6 +29,7 @@ struct NisabApp: App {
         _setupProgress = State(initialValue: setupProgress)
         AppDelegate.onLaunch = DelegateWiring(demoMode: demoMode, setupProgress: setupProgress).launch
         FollowWiring(demoMode: demoMode).connect()
+        AccountWiring(live: live).connect()
     }
 
     var body: some Scene {
