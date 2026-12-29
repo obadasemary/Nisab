@@ -80,8 +80,15 @@ public struct AlertSettings: Sendable, Equatable, Codable {
         !disabledProviders.contains(provider)
     }
 
+    public var hasQuietHours: Bool {
+        quietHoursEnabled && quietStartMinute != quietEndMinute
+    }
+
+    var alertsOnSessions: Bool { !sessionThresholds.isEmpty || sessionResetEnabled }
+    var alertsOnLongWindows: Bool { weeklyDeficitEnabled || runsOutEnabled }
+
     public func isQuiet(at date: Date) -> Bool {
-        guard quietHoursEnabled, quietStartMinute != quietEndMinute else { return false }
+        guard hasQuietHours else { return false }
         var calendar = Calendar(identifier: .gregorian)
         calendar.timeZone = TimeZone(identifier: quietTimeZone ?? "") ?? .current
         let parts = calendar.dateComponents([.hour, .minute], from: date)

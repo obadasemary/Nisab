@@ -51,6 +51,13 @@ public enum AlertRules {
         }
     }
 
+    static func canAlert(_ usage: ProviderUsage, settings: AlertSettings) -> Bool {
+        guard settings.isEnabled(provider: usage.provider) else { return false }
+        guard usage.error == nil else { return settings.alertsOnSessions || settings.alertsOnLongWindows }
+        return (settings.alertsOnSessions && !sessionWindows(usage).isEmpty)
+            || (settings.alertsOnLongWindows && !weeklyWindows(usage, now: .distantPast).isEmpty)
+    }
+
     public static func observations(in snapshot: UsageSnapshot) -> [String: SessionObservation] {
         var result: [String: SessionObservation] = [:]
         for usage in snapshot.providers where usage.error == nil {
