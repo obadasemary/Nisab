@@ -72,6 +72,12 @@ final class AppRouter {
         clearPlaces(opening: .alerts)
     }
 
+    func openAlerts() {
+        selection = .alerts
+        alertsPath = []
+        alertsPaged = nil
+    }
+
     func select(_ provider: String, in tab: Tab, shown: String? = nil) {
         if provider != shown { places(in: tab).clear() }
         switch tab {
