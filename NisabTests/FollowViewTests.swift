@@ -135,6 +135,17 @@ struct FollowViewTests {
         }
     }
 
+    @Test func onlyTheVisibleTimeOfARowIsLive() {
+        let start = FollowSamples.evening
+        let hour = 3_600.0
+        func widest(_ seconds: TimeInterval) -> Text {
+            FollowRowView.widest(.timer(start...start.addingTimeInterval(seconds)), locale: FollowSamples.english)
+        }
+        #expect(widest(9.9 * hour) == Text(verbatim: "0:00:00").monospacedDigit())
+        #expect(widest(10 * hour) == Text(verbatim: "00:00:00").monospacedDigit())
+        #expect(widest(hour) != Text(timerInterval: start...start.addingTimeInterval(hour), countsDown: true))
+    }
+
     @Test(arguments: [4, 5])
     func aShortRowWaitingForAReadingHasNoDash(_ count: Int) {
         let state = FollowSamples.state(Array(repeating: .resetPassed, count: count))

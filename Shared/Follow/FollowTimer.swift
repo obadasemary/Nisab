@@ -4,8 +4,8 @@ struct FollowTimer: View {
     let range: ClosedRange<Date>
     var alignment = Alignment.trailing
 
-    private var widest: String {
-        Self.isLong(range) ? "00:00:00" : "0:00:00"
+    static func widest(_ range: ClosedRange<Date>) -> Text {
+        Text(verbatim: isLong(range) ? "00:00:00" : "0:00:00").monospacedDigit()
     }
 
     static func isLong(_ range: ClosedRange<Date>) -> Bool {
@@ -13,8 +13,7 @@ struct FollowTimer: View {
     }
 
     var body: some View {
-        Text(verbatim: widest)
-            .monospacedDigit()
+        Self.widest(range)
             .lineLimit(1)
             .hidden()
             .overlay(alignment: alignment) {
