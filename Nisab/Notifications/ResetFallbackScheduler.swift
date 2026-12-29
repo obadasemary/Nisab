@@ -60,7 +60,7 @@ final class ResetFallbackScheduler {
     private let now: @Sendable () -> Date
     private var evidence: FallbackEvidence
     private var forgottenAt: Date?
-    private var tail: Task<Void, Never>?
+    var queue = SerialQueue()
     private var generation = 0
 
     init(center: any FallbackNotificationCenter, defaults: UserDefaults? = nil, now: @escaping @Sendable () -> Date = Date.init) {
@@ -116,6 +116,17 @@ final class ResetFallbackScheduler {
         }
     }
 
+    func knowsReset(of item: PlannedReturn) -> Bool {
+        let keys = AlertKey.lookupKeys(
+            provider: item.provider, window: AlertRules.mainSessionID, rule: .sessionReset, threshold: nil, resetsAt: item.resetsAt
+        )
+        return !evidence.knownResetKeys.isDisjoint(with: keys)
+    }
+
+    private func isCovered(_ reminder: FallbackReminder) -> Bool {
+        AnnouncedReturns.load(from: defaults).covers(provider: reminder.provider, resetsAt: reminder.resetsAt)
+    }
+
     private static func alertKey(_ push: AlertPush) -> String? {
         let prefix = CloudRecords.Alert.prefix
         guard push.recordName.hasPrefix(prefix) else { return nil }
@@ -142,13 +153,7 @@ final class ResetFallbackScheduler {
     }
 
     private func serialized(_ operation: @escaping @MainActor @Sendable (ResetFallbackScheduler) async -> Void) async {
-        let previous = tail
-        let task = Task { @MainActor in
-            await previous?.value
-            await operation(self)
-        }
-        tail = task
-        await task.value
+        await queue.run { await operation(self) }
     }
 
     private func updateEvidence(_ change: (inout FallbackEvidence) -> Void) {
@@ -163,12 +168,15 @@ final class ResetFallbackScheduler {
             updateEvidence { $0.record(snapshot) }
         }
         let pending = await center.pendingReminders()
+        let returns = AnnouncedReturns.load(from: defaults)
         let plan = SessionResetFallback.reconcile(
             pending: pending,
+            restored: reminders(for: returns, snapshot: snapshot, settings: settings),
             snapshot: snapshot,
             settings: settings,
             now: now(),
-            resetAlertKeys: evidence.knownResetKeys
+            resetAlertKeys: evidence.knownResetKeys,
+            isCovered: returns.covers
         )
         if !plan.remove.isEmpty {
             await center.remove(identifiers: plan.remove)
@@ -176,6 +184,22 @@ final class ResetFallbackScheduler {
         for reminder in plan.add {
             await add(reminder)
         }
+    }
+
+    private func reminders(for returns: AnnouncedReturns, snapshot: UsageSnapshot?, settings: AlertSettings) -> [FallbackReminder] {
+        let now = now()
+        return returns.cancelled.filter { $0.item.resetsAt > now }.compactMap { entry in
+            let usage = snapshot?.providers.first { $0.provider == entry.item.provider }
+            return SessionResetFallback.reminder(
+                provider: entry.item.provider,
+                windowMinutes: nil,
+                resetsAt: entry.item.resetsAt,
+                observedAt: entry.observedAt,
+                primaryLabel: usage?.primaryLabel ?? ProviderUsage.defaultPrimaryLabel,
+                settings: settings,
+                now: now
+            )
+        }.filter { !evidence.contradicts($0, settings: settings) }
     }
 
     private func schedule(from push: AlertPush, settings: AlertSettings, primaryLabel: String?) async {
@@ -197,7 +221,7 @@ final class ResetFallbackScheduler {
                   now: now
               )
         else { return }
-        guard !evidence.contradicts(reminder, settings: settings) else { return }
+        guard !evidence.contradicts(reminder, settings: settings), !isCovered(reminder) else { return }
         let current = await center.pendingReminders()
             .filter { $0.provider == push.provider }
             .max { $0.observedAt < $1.observedAt }
