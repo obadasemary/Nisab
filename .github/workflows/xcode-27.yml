@@ -16,6 +16,7 @@ defaults:
 
 env:
   DEVELOPER_DIR: /Applications/Xcode_27.3.app/Contents/Developer
+  DRAWING_LOG: process == "chronod" AND (eventMessage CONTAINS "getActivities" OR eventMessage CONTAINS "activity archive" OR eventMessage CONTAINS "StopFollowingIntent")
 
 jobs:
   package:
@@ -139,13 +140,17 @@ jobs:
           done
           echo "Using $DEVICE with iOS $PICTURES_OS: $udid"
           xcrun simctl bootstatus "$udid" -b
+          started=$(date '+%Y-%m-%d %H:%M:%S')
+          failed=0
           xcodebuild test-without-building -project Nisab.xcodeproj -scheme NisabUITests \
             -destination "platform=iOS Simulator,id=$udid" -destination-timeout 600 -parallel-testing-enabled NO \
             -derivedDataPath "$RUNNER_TEMP/app" -resultBundlePath "$RUNNER_TEMP/results/pictures.xcresult" \
-            -quiet 2>&1 | tee "$RUNNER_TEMP/results/pictures.log"
+            -quiet 2>&1 | tee "$RUNNER_TEMP/results/pictures.log" || failed=1
+          xcrun simctl spawn "$udid" log show --start "$started" --style compact --predicate "$DRAWING_LOG" > "$RUNNER_TEMP/results/drawing.txt" || true
+          exit "$failed"
       - name: Take pictures of the Live Activity in other languages and sizes
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}
-        timeout-minutes: 60
+        timeout-minutes: 90
         run: |
           udid=$(xcrun simctl list devices booted -j | jq -re --arg name "$DEVICE" '[.devices[][] | select(.name == $name) | .udid] | first')
           failed=0
@@ -156,10 +161,12 @@ jobs:
             xcrun simctl shutdown "$udid"
             xcrun simctl bootstatus "$udid" -b
             xcrun simctl ui "$udid" content_size "$size"
+            started=$(date '+%Y-%m-%d %H:%M:%S')
             xcodebuild test-without-building -project Nisab.xcodeproj -scheme NisabUITests -only-testing:NisabUITests/FollowPictureTests \
               -destination "platform=iOS Simulator,id=$udid" -destination-timeout 600 -parallel-testing-enabled NO \
               -derivedDataPath "$RUNNER_TEMP/app" -resultBundlePath "$RUNNER_TEMP/results/pictures-$language-$size.xcresult" \
               -quiet 2>&1 | tee "$RUNNER_TEMP/results/pictures-$language-$size.log" || failed=1
+            xcrun simctl spawn "$udid" log show --start "$started" --style compact --predicate "$DRAWING_LOG" > "$RUNNER_TEMP/results/drawing-$language-$size.txt" || true
           done
           exit "$failed"
       - name: Collect the pictures
@@ -172,14 +179,31 @@ jobs:
             xcrun xcresulttool get test-results summary --path "$bundle" \
               | jq -r --arg title "$title" '"### \($title)", "\(.passedTests) passed, \(.failedTests) failed, \(.skippedTests) skipped", (.testFailures[]? | "- \(.testIdentifierString // .testName): \(.failureText | gsub("\\s+"; " "))")' \
               | tee -a "$GITHUB_STEP_SUMMARY"
+            xcrun xcresulttool get test-results tests --path "$bundle" \
+              | jq -r --arg title "$title" '.. | objects | select(.nodeType? == "Test Case") | [$title, (.nodeIdentifier // .name), .result] | @tsv' >> "$RUNNER_TEMP/results/ui-tests.tsv"
             raw="$RUNNER_TEMP/pictures/$title"
             xcrun xcresulttool export attachments --path "$bundle" --output-path "$raw"
             jq -r '.[].attachments[] | [.exportedFileName, .suggestedHumanReadableName] | @tsv' "$raw/manifest.json" \
               | while IFS=$'\t' read -r file name; do
                   name=$(sed -E 's/_[0-9]+_[0-9A-Fa-f-]{36}//' <<< "$name")
+                  if [[ "$name" == warning.txt || "$name" == timing.txt ]]; then continue; fi
                   if [[ "$name" =~ ^[a-z0-9-]+\.(png|txt)$ ]]; then cp "$raw/$file" "$out/$name"; fi
                 done
+            for kind in warning timing; do
+              jq -r --arg kind "$kind" '.[] | .testIdentifier as $test | .attachments[] | select(.suggestedHumanReadableName | test("^\($kind)(_[0-9]+_[0-9A-Fa-f-]{36})?\\.txt$")) | [.exportedFileName, $test] | @tsv' "$raw/manifest.json" \
+                | while IFS=$'\t' read -r file test; do echo "- $kind: $test: $(tr '\n' ' ' < "$raw/$file")"; done > "$raw/$kind.md"
+              cat "$raw/$kind.md" | tee -a "$GITHUB_STEP_SUMMARY"
+            done
+            if [[ -s "$raw/warning.md" ]]; then
+              echo "::warning title=$DEVICE $title::$(sed 's/%/%25/g' "$raw/warning.md" | awk 'NR > 1 { printf "%%0A" } { printf "%s", $0 }')"
+            fi
           done
+          {
+            echo "### UI tests on $DEVICE"
+            echo '| Test | Passed | Runs | Not passed in |'
+            echo '|---|---|---|---|'
+            jq -Rrs 'split("\n") | map(select(length > 0) | split("\t")) | group_by(.[1])[] | "| \(.[0][1]) | \(map(select(.[2] == "Passed")) | length) | \(length) | \(map(select(.[2] != "Passed") | "\(.[0]) (\(.[2]))") | join(", ")) |"' "$RUNNER_TEMP/results/ui-tests.tsv"
+          } | tee -a "$GITHUB_STEP_SUMMARY"
           for file in "$out"/*.png; do
             sips -g pixelWidth -g pixelHeight "$file" | tr '\n' ' '
             echo

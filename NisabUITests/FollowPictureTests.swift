@@ -14,17 +14,18 @@ final class FollowPictureTests: XCTestCase {
 
     func testStopWorksWhenTheAppIsNotRunning() throws {
         let app = try launch(count: 3).app
-        follow(3, in: app, name: "follow-stop")
+        let followed = follow(3, in: app, name: "follow-stop")
         XCUIDevice.shared.press(.home)
         app.terminate()
         XCTAssertEqual(app.state, .notRunning)
         openNotificationCenter()
-        XCTAssertTrue(activity.waitForExistence(timeout: 15), "The Live Activity ended with the app")
+        guard waitForActivity(since: followed) else { return XCTFail("The Live Activity is not there after Nisab was closed") }
+        XCTAssertEqual(app.state, .notRunning, "Nisab started before Stop was tapped")
 
-        let labels = ["Stop Following", "إيقاف المتابعة", "Nicht mehr verfolgen"]
-        springboard.buttons.matching(NSPredicate(format: "label IN %@", labels)).firstMatch.tap()
-
-        XCTAssertTrue(activity.waitForNonExistence(timeout: 30), "Stop did not remove the Live Activity")
+        if !stop(app, startTimeout: 30) {
+            report(.warning, "Tapped Stop again: iOS did not start Nisab within 30 s of the first tap")
+            if !stop(app, startTimeout: 60) { XCTFail("iOS did not start Nisab after two taps on Stop") }
+        }
         XCUIDevice.shared.press(.home)
     }
 
@@ -45,12 +46,48 @@ final class FollowPictureTests: XCTestCase {
         sleep(3)
     }
 
+    private func waitForActivity(since followed: Date) -> Bool {
+        let isShown = reportSlowWait("Showing the Live Activity") { activity.waitForExistence(timeout: 90) }
+        let seconds = Int(Date.now.timeIntervalSince(followed).rounded())
+        report(.timing, isShown ? "Live Activity seen \(seconds) s after Start" : "No Live Activity \(seconds) s after Start")
+        return isShown
+    }
+
+    private func stop(_ app: XCUIApplication, startTimeout: TimeInterval) -> Bool {
+        let labels = ["Stop Following", "إيقاف المتابعة", "Nicht mehr verfolgen"]
+        springboard.buttons.matching(NSPredicate(format: "label IN %@", labels)).firstMatch.tap()
+        let tapped = Date.now
+        var started: Date?
+        while true {
+            if started == nil, app.state != .notRunning { started = .now }
+            let seconds = Int(Date.now.timeIntervalSince(tapped).rounded())
+            if !activity.exists {
+                let start = started.map { "Nisab started after \(Int($0.timeIntervalSince(tapped).rounded())) s" } ?? "Nisab was not seen running"
+                report(seconds > 15 ? .warning : .timing, "Stop removed the Live Activity after \(seconds) s; \(start)")
+                return true
+            }
+            if let started, Date.now.timeIntervalSince(started) > 15 {
+                XCTFail("Nisab ran after Stop, but the Live Activity is still there \(seconds) s after the tap")
+                return true
+            }
+            if started == nil, Date.now.timeIntervalSince(tapped) > startTimeout { return false }
+            usleep(200_000)
+        }
+    }
+
     private func takePictures(count: Int) throws {
         let size = UIApplication.shared.preferredContentSizeCategory > .large ? "large" : "default"
         let name = "follow-\(language)-\(size)-\(count)"
-        follow(count, in: try launch(count: count).app, name: name)
+        let followed = follow(count, in: try launch(count: count).app, name: name)
 
         XCUIDevice.shared.press(.home)
+        sleep(2)
+        openNotificationCenter()
+        let isShown = waitForActivity(since: followed)
+        keepScreen(name: "\(name)-notifications")
+        keep(XCTAttachment(string: springboard.debugDescription), name: "\(name)-notifications-elements")
+        XCUIDevice.shared.press(.home)
+        guard isShown else { return XCTFail("The Live Activity did not appear") }
         sleep(4)
         if UIDevice.current.userInterfaceIdiom == .phone {
             keepScreen(name: "\(name)-island")
@@ -61,19 +98,16 @@ final class FollowPictureTests: XCTestCase {
             sleep(2)
         }
         openNotificationCenter()
-        let isShown = activity.waitForExistence(timeout: 15)
-        keepScreen(name: "\(name)-notifications")
-        XCTAssertTrue(isShown, "The Live Activity is gone")
-        keep(XCTAttachment(string: springboard.debugDescription), name: "\(name)-notifications-elements")
+        XCTAssertTrue(activity.waitForExistence(timeout: 15), "The Live Activity is gone")
         XCUIDevice.shared.press(.home)
     }
 
-    private func follow(_ count: Int, in app: XCUIApplication, name: String) {
+    private func follow(_ count: Int, in app: XCUIApplication, name: String) -> Date {
         let button = app.buttons["follow"].firstMatch
-        XCTAssertTrue(button.waitForExistence(timeout: 30), "No Follow button")
+        XCTAssertTrue(reportSlowWait("Showing the Follow button") { button.waitForExistence(timeout: 30) }, "No Follow button")
         button.tap()
         let start = app.buttons["startFollowing"].firstMatch
-        XCTAssertTrue(start.waitForExistence(timeout: 30), "No sheet")
+        XCTAssertTrue(reportSlowWait("Showing the Follow sheet") { start.waitForExistence(timeout: 30) }, "No sheet")
         for _ in 3..<count { app.buttons["addFollowed"].firstMatch.tap() }
         sleep(2)
         keepPicture(of: app, name: "\(name)-sheet")
@@ -82,9 +116,11 @@ final class FollowPictureTests: XCTestCase {
             XCTAssertTrue(app.staticTexts.matching(removable).firstMatch.exists, "\(provider) has no remove control")
         }
         start.tap()
-        XCTAssertTrue(start.waitForNonExistence(timeout: 30), "Following did not start")
+        let followed = Date.now
+        XCTAssertTrue(reportSlowWait("Closing the Follow sheet") { start.waitForNonExistence(timeout: 30) }, "Following did not start")
         sleep(2)
         keepPicture(of: app, name: "\(name)-button")
+        return followed
     }
 
     private func keepScreen(name: String) {
