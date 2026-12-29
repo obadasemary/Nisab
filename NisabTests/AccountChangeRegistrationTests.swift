@@ -85,7 +85,7 @@ struct AccountChangeRegistrationTests {
         let gate = Gate()
         account.holdNextAnswer(at: gate)
         let first = Task { await registrar.register() }
-        for _ in 0..<1_000 where account.lookupCount == 0 { await Task.yield() }
+        await gate.waitUntilReached()
 
         account.signIn("B")
         registrar.accountChanged()
@@ -238,6 +238,27 @@ struct AccountChangeRegistrationTests {
         mode.stop()
         await mode.leaving?.value
         #expect(store.subscribedAccounts == ["A", "B"])
+    }
+
+    @Test(arguments: [true, false])
+    func aSaveHeldByDemoModeRunsWithoutPermissionWhileFollowing(stopsFollowing: Bool) async {
+        let mode = mode(FakeNotificationCenter(status: .denied))
+        let registration = FollowRegistration(registrar: registrar, permission: mode.live.permission, defaults: rig.defaults)
+        registration.connect(to: rig.follow)
+        store.failSubscriptionSaves(with: FakeAlertStoreError(message: "offline"))
+        #expect(await rig.start("claude") == .started)
+        await registration.saving?.value
+        store.stopFailingSubscriptionSaves()
+        mode.start()
+        await rig.follow.resume()
+        await registration.saving?.value
+        #expect(store.subscribedAccounts.isEmpty)
+        if stopsFollowing { await rig.follow.stop() }
+
+        mode.stop()
+        await mode.leaving?.value
+
+        #expect(store.subscribedAccounts == (stopsFollowing ? [] : ["A"]))
     }
 
     @Test func demoModeStartedDuringASaveStopsTheNextOne() async {

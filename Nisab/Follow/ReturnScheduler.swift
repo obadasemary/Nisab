@@ -120,6 +120,7 @@ private extension ReturnScheduler {
         var saved: AnnouncedReturns
         var activities: [ReturnActivity] = []
         var refusals = 0
+        var needsReminder = false
     }
 
     func performStop(forgets: Bool) async {
@@ -178,7 +179,7 @@ private extension ReturnScheduler {
                 """
             )
         }
-        return hasChanged || round.refusals > 0
+        return hasChanged || round.refusals > 0 || round.needsReminder
     }
 
     func announce(_ target: Target, in round: inout Round) async {
@@ -229,6 +230,7 @@ private extension ReturnScheduler {
             return
         }
         cancel(target.item, in: &round)
+        round.needsReminder = true
         await removeNotification(for: target, in: round)
     }
 

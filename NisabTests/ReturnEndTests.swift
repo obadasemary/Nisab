@@ -192,15 +192,44 @@ struct ReturnEndTests {
         try rig.publish(["claude": Usage()])
         let refresh = Task { await rig.rig.repository.refresh() }
         await gate.waitUntilReached()
-        let stop = Task { await rig.mode.stopFollowing(isSample: false) }
-        let late = Task { await rig.returns?.plan() }
-        await Task.yield()
+        let submitted = CallCounter()
+        let stop = Task {
+            submitted.count += 1
+            await rig.mode.stopFollowing(isSample: false)
+        }
+        let late = Task {
+            submitted.count += 1
+            await rig.returns?.plan()
+        }
+        for _ in 0..<1_000 where submitted.count < 2 { await Task.yield() }
+        #expect(submitted.count == 2)
         await gate.open()
         _ = await (refresh.value, stop.value, late.value)
 
         #expect(rig.center.pending.isEmpty)
         #expect(rig.saved.pending.isEmpty)
         #expect(await rig.reminderResets() == [ReturnRig.reset])
+    }
+
+    @Test func startingAgainDuringASlowStopKeepsTheNewActivity() async throws {
+        let rig = try ReturnRig()
+        try await rig.follow("claude", usages: ["claude": Usage(used: 40)])
+        let gate = Gate()
+        rig.center.holdNextAdd(at: gate)
+        rig.rig.advance(300)
+        try rig.publish(["claude": Usage()])
+        let refresh = Task { await rig.rig.repository.refresh() }
+        await gate.waitUntilReached()
+        let stop = Task { await rig.mode.stopFollowing(isSample: false) }
+        for _ in 0..<1_000 where rig.rig.follow.status == .following { await Task.yield() }
+        #expect(rig.rig.follow.status == .off)
+        let start = Task { await rig.rig.start("claude") }
+        await gate.open()
+        _ = await (refresh.value, stop.value)
+
+        #expect(await start.value == .started)
+        #expect(rig.rig.client.running.count == 1)
+        #expect(rig.center.pending == [ReturnRig.item()])
     }
 
     @Test func aReminderWaitsForThePlanInProgress() async throws {
@@ -212,8 +241,13 @@ struct ReturnEndTests {
         try rig.publish(["claude": Usage()])
         let refresh = Task { await rig.rig.repository.refresh() }
         await gate.waitUntilReached()
-        let reconcile = Task { await rig.reconcile() }
-        for _ in 0..<100 { await Task.yield() }
+        let submitted = CallCounter()
+        let reconcile = Task {
+            submitted.count += 1
+            await rig.reconcile()
+        }
+        for _ in 0..<1_000 where submitted.count == 0 { await Task.yield() }
+        #expect(submitted.count == 1)
         await gate.open()
         _ = await (refresh.value, reconcile.value)
         #expect(await rig.reminders.added.isEmpty)
