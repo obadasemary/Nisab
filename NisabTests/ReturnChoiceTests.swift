@@ -109,6 +109,16 @@ struct ReturnChoiceTests {
         await Self.expectOneAnnouncement(rig, isCovered: false)
     }
 
+    @Test func liveActivityOnlyInTheBackgroundAddsTheReminderOnceTheLevelIsReached() async throws {
+        let rig = try await Self.following(FollowSettings(announce: .liveActivity), ["claude": Usage(used: 40)], isActive: false)
+        #expect(await rig.reminderResets().isEmpty)
+
+        try await rig.read(["claude": Usage()])
+
+        #expect(await rig.reminderResets() == [ReturnRig.reset])
+        #expect(rig.saved.covered.isEmpty)
+    }
+
     @Test func liveActivityOnlyIsRememberedByAnAppStartedInTheBackground() async throws {
         let rig = try await Self.following(FollowSettings(announce: .liveActivity), ["claude": Usage(used: 40)])
         rig.relaunch()

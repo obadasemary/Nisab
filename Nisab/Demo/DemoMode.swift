@@ -77,7 +77,9 @@ final class DemoMode {
             let hasHeldSave = live.registrar?.resume() ?? false
             leaving = Task { [sampleFollow, live] in
                 await sampleFollow.stop()
-                if hasHeldSave { await live.permission.refresh() }
+                guard hasHeldSave else { return }
+                await live.registrar?.register()
+                await live.permission.refresh()
             }
         }
         pendingStart?.cancel()

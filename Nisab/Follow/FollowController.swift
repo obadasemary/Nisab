@@ -145,12 +145,13 @@ final class FollowController {
         store.stop()
         status = .off
         heldRows = []
-        await onStop?(forgetsReturns)
-        await serialized { controller in
+        let removal = enqueue { controller in
             for follow in await controller.ownFollows() {
                 await controller.client.remove(follow.id)
             }
         }
+        await onStop?(forgetsReturns)
+        await removal.value
         await reportFollowing()
     }
 
@@ -356,13 +357,17 @@ private extension FollowController {
     }
 
     func serialized<Value: Sendable>(_ operation: @escaping @MainActor (FollowController) async -> Value) async -> Value {
+        await enqueue(operation).value
+    }
+
+    func enqueue<Value: Sendable>(_ operation: @escaping @MainActor (FollowController) async -> Value) -> Task<Value, Never> {
         let previous = tail
         let task = Task { @MainActor in
             await previous?.value
             return await operation(self)
         }
         tail = Task { _ = await task.value }
-        return await task.value
+        return task
     }
 
     static func hash(_ account: String) -> String {

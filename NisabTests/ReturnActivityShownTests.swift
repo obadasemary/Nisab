@@ -24,6 +24,7 @@ struct ReturnActivityShownTests {
         rig.isActive = false
         try rig.publish(["claude": Usage(used: 3, resetsIn: 25_200)], at: ReturnRig.reset - 30)
         rig.rig.advance(7_202)
+        await rig.rig.repository.refresh()
         await rig.returns?.plan()
         #expect(rig.rig.client.returns.count == 1)
         try await rig.read(["claude": Usage(used: 100)], after: 60)

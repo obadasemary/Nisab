@@ -37,6 +37,7 @@ final class PushRegistrar {
     }
 
     func unregister() {
+        isHeld = false
         unregisterForRemoteNotifications()
     }
 
