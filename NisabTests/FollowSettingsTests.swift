@@ -156,7 +156,10 @@ struct FollowSettingsTests {
         let store = FakeAlertStore()
         let registered = CallCounter()
         let unregistered = CallCounter()
-        let registrar = PushRegistrar(store: store) { registered.count += 1 } unregisterForRemoteNotifications: { unregistered.count += 1 }
+        let registrar = PushRegistrar(
+            store: store, account: { "A" }, registerForRemoteNotifications: { registered.count += 1 },
+            unregisterForRemoteNotifications: { unregistered.count += 1 }
+        )
         let permission = NotificationPermission(client: FakeNotificationCenter(status: .denied)) { await registrar.register() }
         FollowRegistration(registrar: registrar, permission: permission, defaults: rig.defaults).connect(to: rig.follow)
         let scheduler = FakeRefreshScheduler()

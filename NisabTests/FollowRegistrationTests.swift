@@ -19,11 +19,10 @@ struct FollowRegistrationTests {
 
     @discardableResult
     private func connect(_ center: FakeNotificationCenter) -> NotificationPermission {
-        let registrar = PushRegistrar(store: store) { [registered] in
-            registered.count += 1
-        } unregisterForRemoteNotifications: { [unregistered] in
-            unregistered.count += 1
-        }
+        let registrar = PushRegistrar(
+            store: store, account: { "A" }, registerForRemoteNotifications: { [registered] in registered.count += 1 },
+            unregisterForRemoteNotifications: { [unregistered] in unregistered.count += 1 }
+        )
         let permission = NotificationPermission(client: center) { await registrar.register() }
         registration = FollowRegistration(registrar: registrar, permission: permission, defaults: rig.defaults)
         registration?.connect(to: rig.follow)
