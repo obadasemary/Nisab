@@ -13,6 +13,7 @@ struct AppSession {
     let budget: BudgetStore
     let permission: NotificationPermission
     let remote: RemoteRepository
+    let follow: FollowController
     let sampleDate: Date?
     var deletion: CloudDataDeletion?
 
@@ -34,6 +35,15 @@ struct AppSession {
         let history = HistoryRepository(store: CloudKitStore(), context: context)
         let alerts = AlertsRepository(store: alertStore, context: context, defaults: defaults, deletions: deletions)
         let remote = RemoteRepository(store: CloudKitRemoteStore(), snapshots: repository, defaults: defaults, deletions: deletions)
+        let follow = FollowController(client: SystemActivityClient(), store: FollowStore(defaults: defaults), isSample: false) {
+            try await deletions.currentAccount()
+        }
+        follow.connect(to: repository)
+        let deletion = CloudDataDeletion(
+            store: { CloudKitEraseStore(owner: $0) }, log: deletions, snapshots: repository, costs: costs, history: history,
+            alerts: alerts, remote: remote
+        )
+        deletion.stopFollowing = { await follow.forget() }
         return Self(
             container: container,
             repository: repository,
@@ -43,15 +53,13 @@ struct AppSession {
             budget: BudgetStore(defaults: defaults),
             permission: NotificationPermission(client: SystemNotificationCenter()) { await registrar.register() },
             remote: remote,
+            follow: follow,
             sampleDate: nil,
-            deletion: CloudDataDeletion(
-                store: { CloudKitEraseStore(owner: $0) }, log: deletions, snapshots: repository, costs: costs, history: history,
-                alerts: alerts, remote: remote
-            )
+            deletion: deletion
         )
     }
 
-    static func demo(now: Date) throws -> Self {
+    static func demo(now: Date, follow: FollowController? = nil) throws -> Self {
         let configuration = ModelConfiguration(schema: NisabApp.schema, isStoredInMemoryOnly: true, cloudKitDatabase: .none)
         let container = try ModelContainer(for: NisabApp.schema, configurations: configuration)
         let context = container.mainContext
@@ -68,6 +76,7 @@ struct AppSession {
             budget: BudgetStore(monthlyBudget: 150),
             permission: NotificationPermission(),
             remote: RemoteRepository(store: nil, snapshots: repository, defaults: nil),
+            follow: follow ?? .sample(client: SystemActivityClient()),
             sampleDate: now
         )
     }

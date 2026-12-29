@@ -292,6 +292,8 @@ PLACES = {
     "PhoneSetup.swift": ("Setup", "First screen, the hint under the steps"),
     "DemoBar.swift": ("Setup", "Bar at the top while sample data is on"),
     "LimitsView.swift": ("Limits", "Limits tab"),
+    "FollowButton.swift": ("Limits", "Top of the Limits tab, starts the Live Activity"),
+    "FollowSheet.swift": ("Limits", "Screen for choosing what the Live Activity shows"),
     "SyncNowHeader.swift": ("Limits", "Top of the Limits tab, or Settings for this device's sync"),
     "RemoteRepository.swift": ("Limits", "Top of the Limits tab, when a sync request fails"),
     "WindowLabel.swift": ("Limits", "Beside the bar of a limit"),

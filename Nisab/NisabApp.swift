@@ -28,6 +28,7 @@ struct NisabApp: App {
         _demoMode = State(initialValue: demoMode)
         _setupProgress = State(initialValue: setupProgress)
         AppDelegate.onLaunch = DelegateWiring(demoMode: demoMode, setupProgress: setupProgress).connect
+        FollowWiring(demoMode: demoMode).connect()
     }
 
     var body: some Scene {
@@ -61,6 +62,10 @@ struct NisabApp: App {
                 await live.deletion?.checkAccount()
                 await live.alerts.refresh()
             }
+            .task(id: scenePhase) {
+                guard scenePhase == .active else { return }
+                await demoMode.appBecameActive()
+            }
             .task(id: registrationKey) {
                 guard scenePhase == .active, !demoMode.isOn else { return }
                 await live.remote.registerDevice(.current(now: .now))
@@ -71,6 +76,7 @@ struct NisabApp: App {
             }
             .onReceive(NotificationCenter.default.publisher(for: .CKAccountChanged).receive(on: RunLoop.main)) { _ in
                 Task { await live.deletion?.checkAccount() }
+                Task { await live.follow.checkAccount() }
             }
             .onChange(of: scenePhase, initial: true) { _, phase in
                 guard phase == .active else { return }

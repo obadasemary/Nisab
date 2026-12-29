@@ -1,4 +1,5 @@
 import Foundation
+import NisabCore
 import Observation
 
 @Observable @MainActor
@@ -8,10 +9,15 @@ final class DemoMode {
     private let now: () -> Date
     @ObservationIgnored private var pendingStart: Task<Void, Never>?
     @ObservationIgnored private var widgetLink: WidgetLink?
+    @ObservationIgnored private var opening: WidgetLink?
     private(set) var session: AppSession?
     var showsStartError = false
 
-    init(live: AppSession, router: AppRouter, now: @escaping () -> Date = Date.init) {
+    let sampleFollow: FollowController
+    @ObservationIgnored private(set) var leaving: Task<Void, Never>?
+
+    init(live: AppSession, router: AppRouter, sampleFollow: FollowController? = nil, now: @escaping () -> Date = Date.init) {
+        self.sampleFollow = sampleFollow ?? .sample(client: SystemActivityClient(), now: now)
         self.live = live
         self.router = router
         self.now = now
@@ -40,7 +46,7 @@ final class DemoMode {
     func start() {
         guard !isOn, pendingStart == nil else { return }
         do {
-            let sample = try AppSession.demo(now: now())
+            let sample = try AppSession.demo(now: now(), follow: sampleFollow)
             if let write = live.repository.widgetPublisher?.pause() {
                 pendingStart = Task { [weak self] in
                     await write.value
@@ -59,10 +65,14 @@ final class DemoMode {
     private func show(_ sample: AppSession) {
         router.resetPaths()
         session = sample
+        if let opening { openSample(opening) }
+        opening = nil
     }
 
     func stop() {
         guard isOn || pendingStart != nil else { return }
+        opening = nil
+        if isOn, sampleFollow.isEnabled { leaving = Task { [sampleFollow] in await sampleFollow.stop() } }
         pendingStart?.cancel()
         pendingStart = nil
         router.resetPaths()
@@ -73,6 +83,10 @@ final class DemoMode {
     func openWidget(_ url: URL) async {
         guard let link = WidgetLink(url: url) else { return }
         widgetLink = link
+        if link.isSample, sampleFollow.isEnabled {
+            openSample(link)
+            return
+        }
         stop()
         let repository = live.repository
         if let provider = link.provider, repository.snapshot?.providers.contains(where: { $0.provider == provider }) == true {
@@ -88,6 +102,38 @@ final class DemoMode {
         if repository.snapshot?.providers.contains(where: { $0.provider == provider }) == true {
             router.openLimits(provider: provider)
         }
+    }
+
+    private func openSample(_ link: WidgetLink) {
+        guard let session else {
+            opening = link
+            start()
+            return
+        }
+        let providers = session.repository.snapshot?.providers.map(\.provider) ?? []
+        router.openLimits(provider: link.provider.flatMap { providers.contains($0) ? $0 : nil })
+    }
+
+    func startFollowing(_ choice: FollowChoice) async -> FollowController.StartResult {
+        guard isOn else {
+            return await live.follow.start(choice) { [live] in await live.repository.newFollowReadings() }
+        }
+        return await sampleFollow.start(choice) { DemoData(now: now().addingTimeInterval(-60)).snapshot.followReadings }
+    }
+
+    func stopFollowing(isSample: Bool) async {
+        await (isSample ? sampleFollow : live.follow).stop()
+    }
+
+    func resumeFollowing() async {
+        await live.follow.resume()
+        await sampleFollow.resume()
+    }
+
+    func appBecameActive() async {
+        await resumeFollowing()
+        guard live.follow.status == .following else { return }
+        await live.repository.refresh()
     }
 
     func openNotification(provider: String) {

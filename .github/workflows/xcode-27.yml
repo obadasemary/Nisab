@@ -143,21 +143,45 @@ jobs:
             -destination "platform=iOS Simulator,id=$udid" -destination-timeout 600 -parallel-testing-enabled NO \
             -derivedDataPath "$RUNNER_TEMP/app" -resultBundlePath "$RUNNER_TEMP/results/pictures.xcresult" \
             -quiet 2>&1 | tee "$RUNNER_TEMP/results/pictures.log"
+      - name: Take pictures of the Live Activity in other languages and sizes
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        timeout-minutes: 60
+        run: |
+          udid=$(xcrun simctl list devices booted -j | jq -re --arg name "$DEVICE" '[.devices[][] | select(.name == $name) | .udid] | first')
+          failed=0
+          for setup in 'en US extra-extra-extra-large' 'ar EG large' 'ar EG extra-extra-extra-large' 'de DE large' 'de DE extra-extra-extra-large'; do
+            read -r language region size <<< "$setup"
+            xcrun simctl spawn "$udid" defaults write -g AppleLanguages -array "$language-$region"
+            xcrun simctl spawn "$udid" defaults write -g AppleLocale "${language}_$region"
+            xcrun simctl shutdown "$udid"
+            xcrun simctl bootstatus "$udid" -b
+            xcrun simctl ui "$udid" content_size "$size"
+            xcodebuild test-without-building -project Nisab.xcodeproj -scheme NisabUITests -only-testing:NisabUITests/FollowPictureTests \
+              -destination "platform=iOS Simulator,id=$udid" -destination-timeout 600 -parallel-testing-enabled NO \
+              -derivedDataPath "$RUNNER_TEMP/app" -resultBundlePath "$RUNNER_TEMP/results/pictures-$language-$size.xcresult" \
+              -quiet 2>&1 | tee "$RUNNER_TEMP/results/pictures-$language-$size.log" || failed=1
+          done
+          exit "$failed"
       - name: Collect the pictures
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         run: |
-          xcrun xcresulttool get test-results summary --path "$RUNNER_TEMP/results/pictures.xcresult" \
-            | jq -r '"### Pictures and folding", "\(.passedTests) passed, \(.failedTests) failed, \(.skippedTests) skipped", (.testFailures[]? | "- \(.testIdentifierString // .testName): \(.failureText | gsub("\\s+"; " "))")' \
-            | tee -a "$GITHUB_STEP_SUMMARY"
-          raw="$RUNNER_TEMP/pictures/raw"
           out="$RUNNER_TEMP/pictures/out"
           mkdir -p "$out"
-          xcrun xcresulttool export attachments --path "$RUNNER_TEMP/results/pictures.xcresult" --output-path "$raw"
-          jq -r '.[].attachments[] | [.exportedFileName, .suggestedHumanReadableName] | @tsv' "$raw/manifest.json" \
-            | while IFS=$'\t' read -r file name; do
-                name=$(sed -E 's/_[0-9]+_[0-9A-Fa-f-]{36}//' <<< "$name")
-                if [[ "$name" =~ ^[a-z0-9-]+\.(png|txt)$ ]]; then cp "$raw/$file" "$out/$name"; fi
-              done
+          for bundle in "$RUNNER_TEMP"/results/pictures*.xcresult; do
+            title=$(basename "$bundle" .xcresult)
+            xcrun xcresulttool get test-results summary --path "$bundle" \
+              | jq -r --arg title "$title" '"### \($title)", "\(.passedTests) passed, \(.failedTests) failed, \(.skippedTests) skipped", (.testFailures[]? | "- \(.testIdentifierString // .testName): \(.failureText | gsub("\\s+"; " "))")' \
+              | tee -a "$GITHUB_STEP_SUMMARY"
+            raw="$RUNNER_TEMP/pictures/$title"
+            xcrun xcresulttool export attachments --path "$bundle" --output-path "$raw"
+            jq -r '.[].attachments[] | [.exportedFileName, .suggestedHumanReadableName] | @tsv' "$raw/manifest.json" \
+              | while IFS=$'\t' read -r file name; do
+                  name=$(sed -E 's/_[0-9]+_[0-9A-Fa-f-]{36}//' <<< "$name")
+                  if [[ ! "$name" =~ ^[a-z0-9-]+\.(png|txt)$ ]]; then continue; fi
+                  if [[ -e "$out/$name" ]]; then name="$title-$name"; fi
+                  cp "$raw/$file" "$out/$name"
+                done
+          done
           for file in "$out"/*.png; do
             sips -g pixelWidth -g pixelHeight "$file" | tr '\n' ' '
             echo

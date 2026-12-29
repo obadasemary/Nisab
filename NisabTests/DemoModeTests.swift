@@ -243,6 +243,7 @@ struct DemoModeTests {
                     return true
                 },
                 remote: RemoteRepository(store: FakeRemoteStore(), snapshots: repository, defaults: defaults),
+                follow: .sample(client: FakeActivityClient()),
                 sampleDate: nil
             )
             mode = DemoMode(live: live, router: router, now: { now })
