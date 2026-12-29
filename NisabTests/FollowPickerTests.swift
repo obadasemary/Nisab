@@ -5,6 +5,15 @@ import Testing
 struct FollowPickerTests {
     private let six = ["claude", "codex", "cursor", "gemini", "antigravity", "copilot"]
 
+    @Test func aRepeatedProviderIsOfferedOnce() {
+        var picker = FollowPicker(saved: FollowChoice([]), available: ["claude", "claude", "codex", "cursor", "gemini", "antigravity"])
+        #expect(picker.chosen == ["claude", "codex", "cursor"])
+        #expect(picker.others == ["gemini", "antigravity"])
+        picker.add("gemini")
+        picker.add("antigravity")
+        #expect(picker.choice.providers.count == 5)
+    }
+
     @Test func firstTimeSuggestsTheFirstThree() {
         let picker = FollowPicker(saved: FollowChoice([]), available: six)
         #expect(picker.chosen == ["claude", "codex", "cursor"])

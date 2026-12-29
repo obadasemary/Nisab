@@ -8,7 +8,8 @@ struct FollowPicker: Equatable {
     private let available: [String]
 
     init(saved: FollowChoice, available: [String]) {
-        self.available = available.filter { FollowChoice([$0]).providers == [$0] }
+        var seen: Set<String> = []
+        self.available = available.filter { FollowChoice([$0]).providers == [$0] && seen.insert($0).inserted }
         chosen = saved.providers.isEmpty ? Array(self.available.prefix(Self.suggested)) : saved.providers
     }
 
