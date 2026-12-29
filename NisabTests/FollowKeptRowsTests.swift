@@ -93,6 +93,27 @@ struct FollowKeptRowsTests {
         #expect(rig.client.started.last?.state.used == ["claude": 5])
     }
 
+    @Test func anUpdateFromBeforeAStopNeverReachesTheNextActivity() async throws {
+        rig.setPatience(.zero)
+        let resetsAt = rig.now + 7_200
+        let earlier = try FollowRig.snapshot(["claude": 25], at: rig.now, resetsAt: resetsAt).followReadings
+        let other = try FollowRig.snapshot(["claude": 5, "cursor": 50], at: rig.now - 100, resetsAt: resetsAt).followReadings
+        let gate = Gate()
+        rig.account.holdNextAnswer(at: gate)
+        let update = Task { await rig.follow.update(earlier) }
+        while rig.client.updates.isEmpty { await Task.yield() }
+
+        await rig.follow.stop()
+        rig.account.signIn("B")
+        #expect(await rig.follow.start(FollowChoice(["claude", "cursor"])) { other } == .started)
+        await rig.follow.update(other)
+        await gate.open()
+        await update.value
+
+        #expect(rig.client.updates.map(\.used) == [["claude": 25]])
+        #expect(rig.client.running.map(\.state.used) == [["claude": 5, "cursor": 50]])
+    }
+
     @Test func aQuickLookupUpdatesOnce() async throws {
         try rig.publish(["claude": 25])
         await rig.repository.refresh()

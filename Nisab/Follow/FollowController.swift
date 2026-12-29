@@ -118,15 +118,16 @@ final class FollowController {
     func update(_ readings: [String: FollowReading]) async {
         guard isEnabled, store.followed != nil else { return }
         progress.answers += 1
-        let isWaiting = await send(readings, keptRows: .wait) == .waiting
+        let round = round
+        let isWaiting = await send(readings, keptRows: .wait, round: round) == .waiting
         await reportFollowing()
         guard status == .following else { return }
         let lookup = Task { await checkAccount() }
         if isWaiting, (try? await firstAnswer(within: patience) { await lookup.value }) != true {
-            await send(readings, keptRows: .drop)
+            await send(readings, keptRows: .drop, round: round)
         }
         guard await lookup.value, isWaiting else { return }
-        await send(readings, keptRows: .show)
+        await send(readings, keptRows: .show, round: round)
     }
 
     func stop() async {
@@ -236,8 +237,11 @@ private extension FollowController {
     }
 
     @discardableResult
-    func send(_ readings: [String: FollowReading], keptRows: KeptRows) async -> Publication {
-        let publication = await serialized { await $0.publish(readings, keptRows: keptRows) }
+    func send(_ readings: [String: FollowReading], keptRows: KeptRows, round: Int) async -> Publication {
+        let publication = await serialized { controller in
+            guard round == controller.round else { return .unchanged }
+            return await controller.publish(readings, keptRows: keptRows)
+        }
         if publication == .sent {
             progress.sends += 1
             progress.sentAt = now()
