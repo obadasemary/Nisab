@@ -157,7 +157,9 @@ struct FollowRowView: View {
     private var time: some View {
         ZStack(alignment: .trailing) {
             if alignsWithOtherRows {
-                ForEach(rows) { time($0).hidden() }
+                ForEach(rows) { row in
+                    if let time = row.time { Self.widest(time, locale: locale).lineLimit(1).hidden() }
+                }
             }
             time(row)
         }
@@ -171,6 +173,13 @@ struct FollowRowView: View {
         case let .timer(range): FollowTimer(range: range)
         case let .days(count): Text(FollowRowModel.days(count, locale: locale)).lineLimit(1)
         case nil: EmptyView()
+        }
+    }
+
+    static func widest(_ time: FollowRowModel.Time, locale: Locale) -> Text {
+        switch time {
+        case let .timer(range): FollowTimer.widest(range)
+        case let .days(count): Text(FollowRowModel.days(count, locale: locale))
         }
     }
 

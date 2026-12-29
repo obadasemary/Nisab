@@ -36,6 +36,7 @@ enum SampleTab: String, CaseIterable {
 }
 
 struct SampleDataMissing: Error {}
+struct LaunchArgumentsMissing: Error { let missing: [String] }
 
 @MainActor
 struct SampleApp {
@@ -48,13 +49,30 @@ struct SampleApp {
         }
         XCUIDevice.shared.orientation = .portrait
         XCUIDevice.shared.hinge?.angle = 0
-        app.launch()
+        try launch()
         let start = app.buttons["sampleData"].firstMatch
-        guard start.waitForExistence(timeout: 180) else { throw SampleDataMissing() }
+        guard reportSlowWait("Waiting for the sample data button", { start.waitForExistence(timeout: 180) }) else { throw SampleDataMissing() }
         for _ in 0..<30 where start.frame.isEmpty || start.frame.isInfinite { sleep(1) }
         for _ in 0..<8 where !start.isHittable { app.swipeUp() }
         start.tap()
-        guard start.waitForNonExistence(timeout: 60) else { throw SampleDataMissing() }
+        guard reportSlowWait("Opening the sample data", { start.waitForNonExistence(timeout: 60) }) else { throw SampleDataMissing() }
+    }
+
+    private func launch() throws {
+        app.launch()
+        guard let missing = missingArguments(), !missing.isEmpty else { return }
+        report(.warning, "Started Nisab again: it was launched without \(missing.joined(separator: " "))")
+        app.terminate()
+        app.launch()
+        if let missing = missingArguments(), !missing.isEmpty { throw LaunchArgumentsMissing(missing: missing) }
+    }
+
+    private func missingArguments() -> [String]? {
+        guard let arguments = LaunchedArguments(of: app) else {
+            report(.warning, "Could not read the launch arguments of Nisab, so it was not started again")
+            return nil
+        }
+        return arguments.missing(from: app.launchArguments)
     }
 
     func set(_ pose: Pose) {
@@ -69,6 +87,29 @@ struct SampleApp {
         button.tap()
         sleep(3)
     }
+}
+
+enum ReportKind: String {
+    case warning, timing
+}
+
+@MainActor
+func report(_ kind: ReportKind, _ text: String) {
+    XCTContext.runActivity(named: text) { activity in
+        let attachment = XCTAttachment(string: text)
+        attachment.name = kind.rawValue
+        attachment.lifetime = .keepAlways
+        activity.add(attachment)
+    }
+}
+
+@MainActor
+func reportSlowWait(_ what: String, _ wait: () -> Bool) -> Bool {
+    let start = Date.now
+    let succeeded = wait()
+    let seconds = Date.now.timeIntervalSince(start)
+    if seconds > 15 { report(.warning, "\(what) took \(Int(seconds.rounded())) s\(succeeded ? "" : " and did not succeed")") }
+    return succeeded
 }
 
 extension XCTestCase {
