@@ -27,6 +27,7 @@ struct StopFollowingIntent: LiveActivityIntent {
         for activity in Activity<FollowAttributes>.activities where activity.attributes.isSample == isSample {
             await activity.end(nil, dismissalPolicy: .immediate)
         }
+        if !isSample { await ReturnAttributes.end() }
         let defaults = UserDefaults(suiteName: WidgetData.appGroup)
         Self.clearChoice(isSample: isSample, in: defaults)
         let returns = Self.cancelReturns(isSample: isSample, in: defaults, now: .now)

@@ -15,6 +15,12 @@ final class FakeActivityClient: ActivityClient {
         var removed: [String] = []
         var lookups = 0
         var updateGate: Gate?
+        var returns: [ReturnActivity] = []
+        var scheduled: [ReturnActivity] = []
+        var endedReturns: [PlannedReturn] = []
+        var refusedReturns: Set<String> = []
+        var returnLimit = Int.max
+        var scheduleGate: Gate?
     }
 
     private let state = Mutex(State())
@@ -26,6 +32,16 @@ final class FakeActivityClient: ActivityClient {
     var running: [RunningFollow] { state.withLock { $0.follows.filter { !$0.hasEnded } } }
     var lookups: Int { state.withLock(\.lookups) }
     var published: [FollowState] { started.map(\.state) + updates }
+
+    var returns: [ReturnActivity] { state.withLock { $0.returns.sorted { $0.item.provider < $1.item.provider } } }
+    var scheduled: [ReturnActivity] { state.withLock(\.scheduled) }
+    var endedReturns: [PlannedReturn] { state.withLock(\.endedReturns) }
+
+    func refuseReturns(_ providers: String...) { state.withLock { $0.refusedReturns = Set(providers) } }
+    func limitReturns(to limit: Int) { state.withLock { $0.returnLimit = limit } }
+    func holdNextSchedule(at gate: Gate) { state.withLock { $0.scheduleGate = gate } }
+    func seed(_ item: ReturnActivity) { state.withLock { $0.returns.append(item) } }
+    func dismissReturns() { state.withLock { $0.returns = [] } }
 
     func allow(_ isAllowed: Bool) { state.withLock { $0.isAllowed = isAllowed } }
     func refuse(_ refuses: Bool) { state.withLock { $0.refuses = refuses } }
@@ -75,6 +91,31 @@ final class FakeActivityClient: ActivityClient {
         state.withLock {
             $0.follows.removeAll { $0.id == id }
             $0.removed.append(id)
+        }
+    }
+
+    func scheduledReturns() async -> [ReturnActivity] { state.withLock(\.returns) }
+
+    func scheduleReturn(_ item: PlannedReturn, relevance: Double, hasSound: Bool) async throws -> ReturnActivity {
+        let gate = state.withLock { state in
+            defer { state.scheduleGate = nil }
+            return state.scheduleGate
+        }
+        await gate?.pass()
+        return try state.withLock {
+            guard $0.isAllowed, !$0.refusedReturns.contains(item.provider) else { throw Refused() }
+            guard $0.returns.count < $0.returnLimit else { throw ActivityLimitReached() }
+            let activity = ReturnActivity(id: "return-\($0.scheduled.count + 1)", item: item, relevance: relevance, hasSound: hasSound)
+            $0.returns.append(activity)
+            $0.scheduled.append(activity)
+            return activity
+        }
+    }
+
+    func endReturn(_ id: String) async {
+        state.withLock { state in
+            state.endedReturns += state.returns.filter { $0.id == id }.map(\.item)
+            state.returns.removeAll { $0.id == id }
         }
     }
 }

@@ -165,6 +165,12 @@ enum FollowText {
         text(LocalizedStringResource("Back at \(time)", table: "Shared", locale: locale, comment: "Live Activity: when a used-up session can be used again"))
     }
 
+    static func backSince(_ time: String, _ locale: Locale) -> String {
+        text(LocalizedStringResource(
+            "Back since \(time)", table: "Shared", locale: locale, comment: "Live Activity: the time a session was due to reset, 15 minutes or more ago"
+        ))
+    }
+
     static func runsOut(_ time: String, _ locale: Locale) -> String {
         text(LocalizedStringResource("Runs out around \(time)", table: "Shared", locale: locale, comment: "Live Activity: the time a session is expected to be used up"))
     }
