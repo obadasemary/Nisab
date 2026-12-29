@@ -114,6 +114,14 @@ final class DemoMode {
         router.openLimits(provider: link.provider.flatMap { providers.contains($0) ? $0 : nil })
     }
 
+    func followUpdates(for choice: FollowChoice, canRefreshInBackground: Bool) -> FollowUpdates? {
+        guard !isOn, live.follow.status != .notAllowed else { return nil }
+        return FollowUpdates(
+            choice: choice, snapshot: live.repository.snapshot, settings: live.alerts.hasKnownSettings ? live.alerts.settings : nil,
+            permission: live.permission.state, canRefreshInBackground: canRefreshInBackground
+        )
+    }
+
     func startFollowing(_ choice: FollowChoice) async -> FollowController.StartResult {
         guard isOn else {
             return await live.follow.start(choice) { [live] in await live.repository.newFollowReadings() }
