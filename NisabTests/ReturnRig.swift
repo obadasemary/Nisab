@@ -14,6 +14,7 @@ final class FakeReturnCenter: ReturnNotificationCenter {
         var removed: [String] = []
         var refused: Set<String> = []
         var gate: Gate?
+        var refusesSilence = false
     }
 
     private let state = Mutex(State())
@@ -24,6 +25,7 @@ final class FakeReturnCenter: ReturnNotificationCenter {
     var removed: [String] { state.withLock(\.removed) }
 
     func refuse(_ providers: String...) { state.withLock { $0.refused = Set(providers) } }
+    func refuseSilence() { state.withLock { $0.refusesSilence = true } }
     func holdNextAdd(at gate: Gate) { state.withLock { $0.gate = gate } }
     func seed(_ request: ReturnRequest) { state.withLock { $0.pending[request.item.identifier] = request } }
     func deliver(_ provider: String) { state.withLock { $0.pending[PlannedReturn.identifierPrefix + provider] = nil } }
@@ -37,7 +39,7 @@ final class FakeReturnCenter: ReturnNotificationCenter {
         }
         await gate?.pass()
         try state.withLock {
-            if $0.refused.contains(request.item.provider) { throw Refused() }
+            if $0.refused.contains(request.item.provider) || ($0.refusesSilence && !request.hasSound) { throw Refused() }
             $0.added.append(request)
             $0.pending[request.item.identifier] = request
         }
@@ -69,8 +71,11 @@ final class ReturnRig {
     private(set) var delegate = AppDelegate()
     private(set) var mode: DemoMode
     private(set) var returns: ReturnScheduler?
+    var sound: ReturnSound
+    var isActive = true
 
-    init(settings: AlertSettings? = .defaults, isEnabled: Bool = true) throws {
+    init(settings: AlertSettings? = .defaults, isEnabled: Bool = true, sound: ReturnSound = .choice) throws {
+        self.sound = sound
         rig = try FollowRig(isEnabled: isEnabled)
         if let settings { AlertSettingsMirror.write(settings, to: rig.defaults) }
         mode = rig.mode()
@@ -87,9 +92,12 @@ final class ReturnRig {
 
     private func connect() {
         let rig = rig
-        mode = rig.mode(permission: NotificationPermission(client: permission) { true }) { [center] live in
+        mode = rig.mode(permission: NotificationPermission(client: permission) { true }) { [center, sound] live in
             guard live.follow.isEnabled else { return nil }
-            let returns = ReturnScheduler(center: center, session: live, defaults: rig.defaults) { rig.now }
+            let returns = ReturnScheduler(
+                center: center, activities: rig.client, session: live, defaults: rig.defaults, sound: sound, isActive: { [weak self] in self?.isActive == true },
+                now: { rig.now }
+            )
             returns.connect()
             return returns
         }
@@ -134,6 +142,11 @@ final class ReturnRig {
     func change(_ settings: AlertSettings) async {
         AlertSettingsMirror.write(settings, to: rig.defaults)
         await returns?.plan()
+    }
+
+    func sounds(_ provider: String = "claude") -> Int {
+        center.requests.count { $0.item.provider == provider && $0.hasSound }
+            + rig.client.returns.count { $0.item.provider == provider && $0.item.resetsAt > rig.now && $0.hasSound && !$0.hasEnded }
     }
 
     func reminderResets() async -> [Date] { await reminders.pending.values.map(\.resetsAt) }
