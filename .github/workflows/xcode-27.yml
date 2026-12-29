@@ -16,7 +16,7 @@ defaults:
 
 env:
   DEVELOPER_DIR: /Applications/Xcode_27.3.app/Contents/Developer
-  DRAWING_LOG: process == "chronod" AND (eventMessage CONTAINS "getActivities" OR eventMessage CONTAINS "activity archive" OR eventMessage CONTAINS "StopFollowingIntent")
+  DRAWING_LOG: process == "chronod" AND (eventMessage CONTAINS "getActivities" OR eventMessage CONTAINS "activity archive" OR eventMessage CONTAINS "StopFollowingIntent" OR eventMessage CONTAINS "Failed to execute LNAction")
 
 jobs:
   package:
@@ -194,6 +194,12 @@ jobs:
                 | while IFS=$'\t' read -r file test; do echo "- $kind: $test: $(tr '\n' ' ' < "$raw/$file")"; done > "$raw/$kind.md"
               cat "$raw/$kind.md" | tee -a "$GITHUB_STEP_SUMMARY"
             done
+            { grep -h 'Successfully ran action.*StopFollowingIntent' "$RUNNER_TEMP/results/drawing${title#pictures}.txt" || true; } \
+              | sed -E 's/^[^ ]+ ([0-9:]+).*/- timing: iOS finished Stop at \1/' \
+              | tee -a "$GITHUB_STEP_SUMMARY"
+            { grep -h 'Failed to execute LNAction' "$RUNNER_TEMP/results/drawing${title#pictures}.txt" || true; } \
+              | sed -E 's/^[^ ]+ ([0-9:]+).*Domain=([^ ]+) Code=([0-9]+) "([^"]*)".*/- warning: iOS refused a tap at \1: \4 (\2 \3)/' \
+              | tee -a "$raw/warning.md" "$GITHUB_STEP_SUMMARY"
             if [[ -s "$raw/warning.md" ]]; then
               echo "::warning title=$DEVICE $title::$(sed 's/%/%25/g' "$raw/warning.md" | awk 'NR > 1 { printf "%%0A" } { printf "%s", $0 }')"
             fi

@@ -22,10 +22,12 @@ final class FollowPictureTests: XCTestCase {
         guard waitForActivity(since: followed) else { return XCTFail("The Live Activity is not there after Nisab was closed") }
         XCTAssertEqual(app.state, .notRunning, "Nisab started before Stop was tapped")
 
-        if !stop(app, startTimeout: 30) {
-            report(.warning, "Tapped Stop again: iOS did not start Nisab within 30 s of the first tap")
-            if !stop(app, startTimeout: 60) { XCTFail("iOS did not start Nisab after two taps on Stop") }
+        let waits: [TimeInterval] = [30, 180, 60]
+        let ran = waits.enumerated().contains { index, wait in
+            if index > 0 { report(.warning, "Tapped Stop again: iOS did not start Nisab within \(Int(waits[index - 1])) s of tap \(index)") }
+            return stop(app, startTimeout: wait)
         }
+        XCTAssertTrue(ran, "iOS did not start Nisab after \(waits.count) taps on Stop")
         XCUIDevice.shared.press(.home)
     }
 
@@ -63,7 +65,7 @@ final class FollowPictureTests: XCTestCase {
             let seconds = Int(Date.now.timeIntervalSince(tapped).rounded())
             if !activity.exists {
                 let start = started.map { "Nisab started after \(Int($0.timeIntervalSince(tapped).rounded())) s" } ?? "Nisab was not seen running"
-                report(seconds > 15 ? .warning : .timing, "Stop removed the Live Activity after \(seconds) s; \(start)")
+                report(started == nil || seconds > 15 ? .warning : .timing, "Stop removed the Live Activity after \(seconds) s; \(start)")
                 return true
             }
             if let started, Date.now.timeIntervalSince(started) > 15 {
