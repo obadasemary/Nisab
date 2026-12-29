@@ -95,7 +95,7 @@ final class FollowRefresh {
     }
 
     private func run(_ task: any RefreshTask) {
-        guard follow.isEnabled, let work else {
+        guard let work else {
             task.complete(success: true)
             return
         }

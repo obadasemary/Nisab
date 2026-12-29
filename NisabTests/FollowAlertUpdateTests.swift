@@ -179,10 +179,4 @@ struct FollowAlertUpdateTests {
         #expect(AppDelegate.activityLine(.noActivity, firedAt: firedAt, sentAt: nil, now: firedAt + 20) == "activity none, 20 s after the alert")
         #expect(AppDelegate.activityLine(.failed, firedAt: nil, sentAt: nil, now: firedAt) == "activity failed, unknown time after the alert")
     }
-
-    @Test func withoutTheFeatureNothingIsLogged() throws {
-        rig.relaunch(isEnabled: false)
-        DelegateWiring(demoMode: rig.mode(), setupProgress: SetupProgress(defaults: rig.defaults)).connect(delegate)
-        #expect(delegate.follow == nil)
-    }
 }

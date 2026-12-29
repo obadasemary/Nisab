@@ -74,9 +74,9 @@ final class ReturnRig {
     var sound: ReturnSound
     var isActive = true
 
-    init(settings: AlertSettings? = .defaults, isEnabled: Bool = true, sound: ReturnSound = .choice) throws {
+    init(settings: AlertSettings? = .defaults, sound: ReturnSound = .choice) throws {
         self.sound = sound
-        rig = try FollowRig(isEnabled: isEnabled)
+        rig = try FollowRig()
         if let settings { AlertSettingsMirror.write(settings, to: rig.defaults) }
         mode = rig.mode()
         connect()
@@ -85,15 +85,14 @@ final class ReturnRig {
     var saved: AnnouncedReturns { AnnouncedReturns.load(from: rig.defaults) }
     var scheduler: ResetFallbackScheduler { delegate.scheduler }
 
-    func relaunch(isEnabled: Bool = true) {
-        rig.relaunch(isEnabled: isEnabled)
+    func relaunch() {
+        rig.relaunch()
         connect()
     }
 
     private func connect() {
         let rig = rig
         mode = rig.mode(permission: NotificationPermission(client: permission) { true }) { [center, sound] live in
-            guard live.follow.isEnabled else { return nil }
             let returns = ReturnScheduler(
                 center: center, activities: rig.client, session: live, defaults: rig.defaults, sound: sound, isActive: { [weak self] in self?.isActive == true },
                 now: { rig.now }

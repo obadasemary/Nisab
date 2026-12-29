@@ -36,6 +36,9 @@ enum SampleTab: String, CaseIterable {
 }
 
 struct SampleDataMissing: Error {}
+struct SampleDataOutOfReach: Error, CustomStringConvertible {
+    let description: String
+}
 struct LaunchArgumentsMissing: Error { let missing: [String] }
 
 @MainActor
@@ -53,9 +56,37 @@ struct SampleApp {
         let start = app.buttons["sampleData"].firstMatch
         guard reportSlowWait("Waiting for the sample data button", { start.waitForExistence(timeout: 180) }) else { throw SampleDataMissing() }
         for _ in 0..<30 where start.frame.isEmpty || start.frame.isInfinite { sleep(1) }
-        for _ in 0..<8 where !start.isHittable { app.swipeUp() }
+        try scroll(to: start)
         start.tap()
         guard reportSlowWait("Opening the sample data", { start.waitForNonExistence(timeout: 60) }) else { throw SampleDataMissing() }
+    }
+
+    private func scroll(to button: XCUIElement) throws {
+        var swipes = 0
+        var swipesWithoutMoving = 0
+        while !isFullyVisible(button) {
+            guard swipes < 12, swipesWithoutMoving < 2 else {
+                throw SampleDataOutOfReach(
+                    description: "The sample data button is at \(button.frame) after \(swipes) swipes, "
+                        + "but must end above \(visibleBottom); the last \(swipesWithoutMoving) swipes did not move it"
+                )
+            }
+            let before = button.frame
+            app.swipeUp()
+            swipes += 1
+            swipesWithoutMoving = button.frame == before ? swipesWithoutMoving + 1 : 0
+        }
+    }
+
+    private func isFullyVisible(_ button: XCUIElement) -> Bool {
+        button.isHittable && button.frame.maxY <= visibleBottom
+    }
+
+    private var visibleBottom: CGFloat {
+        let screen = app.frame
+        let tabBar = app.tabBars.firstMatch
+        guard tabBar.exists, !tabBar.frame.isEmpty, tabBar.frame.minY > screen.midY else { return screen.maxY }
+        return tabBar.frame.minY
     }
 
     private func launch() throws {

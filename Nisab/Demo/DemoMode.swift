@@ -72,7 +72,7 @@ final class DemoMode {
     func stop() {
         guard isOn || pendingStart != nil else { return }
         opening = nil
-        if isOn, sampleFollow.isEnabled { leaving = Task { [sampleFollow] in await sampleFollow.stop() } }
+        if isOn { leaving = Task { [sampleFollow] in await sampleFollow.stop() } }
         pendingStart?.cancel()
         pendingStart = nil
         router.resetPaths()
@@ -83,7 +83,7 @@ final class DemoMode {
     func openWidget(_ url: URL) async {
         guard let link = WidgetLink(url: url) else { return }
         widgetLink = link
-        if link.isSample, sampleFollow.isEnabled {
+        if link.isSample {
             openSample(link)
             return
         }
@@ -114,11 +114,14 @@ final class DemoMode {
         router.openLimits(provider: link.provider.flatMap { providers.contains($0) ? $0 : nil })
     }
 
+    var canNotifyReturns: Bool { isOn || live.permission.state.mayNotify }
+
     func followUpdates(for choice: FollowChoice, canRefreshInBackground: Bool) -> FollowUpdates? {
         guard !isOn, live.follow.status != .notAllowed else { return nil }
         return FollowUpdates(
             choice: choice, snapshot: live.repository.snapshot, settings: live.alerts.hasKnownSettings ? live.alerts.settings : nil,
-            permission: live.permission.state, canRefreshInBackground: canRefreshInBackground
+            permission: live.permission.state, canRefreshInBackground: canRefreshInBackground,
+            announce: live.follow.settings.announce
         )
     }
 

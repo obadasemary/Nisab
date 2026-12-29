@@ -238,15 +238,6 @@ struct ReturnActivityTests {
         #expect(ReturnPreview.seconds(arguments: ["-NisabReturnPreview", "12,-1200"]) == [12, -1_200])
     }
 
-    @Test func withTheFeatureOffNothingIsScheduled() async throws {
-        #expect(!FollowFeature.isEnabled)
-        let rig = try ReturnRig(isEnabled: false)
-        try rig.publish(["claude": Usage()])
-        await rig.rig.repository.refresh()
-        #expect(rig.returns == nil)
-        #expect(rig.rig.client.scheduled.isEmpty)
-    }
-
     @Test func silentSoundIsInTheAppBundle() throws {
         let url = try #require(Bundle.main.url(forResource: SystemActivityClient.silence, withExtension: nil))
         let data = try Data(contentsOf: url)

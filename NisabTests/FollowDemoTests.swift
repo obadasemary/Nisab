@@ -206,19 +206,6 @@ struct FollowDemoTests {
         #expect(mode.router.limitsPath == ["claude"])
     }
 
-    @Test func disabledFeatureIgnoresTheSampleLink() async throws {
-        let rig = try FollowRig(isEnabled: false)
-        let mode = rig.mode()
-        await mode.openWidget(try #require(WidgetLink.url(provider: "codex", isSample: true)))
-        #expect(!mode.isOn)
-        mode.start()
-        #expect(await mode.startFollowing(FollowChoice(["codex"])) == .failed)
-        mode.stop()
-        await mode.leaving?.value
-        await mode.resumeFollowing()
-        #expect(rig.client.lookups == 0)
-    }
-
     @Test func stopWorksBeforeAnyWindow() async throws {
         try await followForReal()
         rig.relaunch()
@@ -264,14 +251,6 @@ struct FollowDemoTests {
         delegate.settingsDefaults = rig.defaults
         delegate.scheduler = ResetFallbackScheduler(center: FakeFallbackCenter())
         return delegate
-    }
-
-    @Test func releaseHidesTheButton() async throws {
-        func size(_ follow: FollowController) -> CGSize {
-            UIHostingController(rootView: FollowButton(follow: follow) {}).sizeThatFits(in: CGSize(width: 400, height: 400))
-        }
-        #expect(size(rig.follow).height > 20)
-        #expect(size(try FollowRig(isEnabled: false).follow) == .zero)
     }
 
     @Test func sampleHasThreeProvidersAndFiveOnlyWhenAsked() {

@@ -37,8 +37,8 @@ struct FollowRegistrationTests {
         nonmutating set { box.registration = newValue }
     }
 
-    private func relaunch(_ center: FakeNotificationCenter, isEnabled: Bool = true) async {
-        rig.relaunch(isEnabled: isEnabled)
+    private func relaunch(_ center: FakeNotificationCenter) async {
+        rig.relaunch()
         connect(center)
         await rig.follow.resume()
         await registration?.saving?.value
@@ -267,20 +267,6 @@ struct FollowRegistrationTests {
         #expect(await rig.start("codex") == .noReading)
 
         #expect(unregistered.count == 0)
-    }
-
-    @Test func theDisabledFeatureNeverRegisters() async {
-        let center = FakeNotificationCenter(status: .denied)
-        connect(center)
-        await start()
-
-        await relaunch(center, isEnabled: false)
-        #expect(await rig.start("claude") == .failed)
-        await rig.repository.refresh()
-
-        #expect(registered.count == 1)
-        #expect(unregistered.count == 0)
-        #expect(center.events.isEmpty)
     }
 
     @Test func aSampleNeverRegisters() async throws {

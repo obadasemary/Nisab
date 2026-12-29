@@ -38,7 +38,7 @@ final class FollowPictureTests: XCTestCase {
     private func launch(count: Int) throws -> SampleApp {
         try SampleApp(
             language: language, region: locale.region?.identifier ?? "US",
-            arguments: ["-NisabFollowPreview"] + (count > 3 ? ["-NisabFiveSampleProviders"] : [])
+            arguments: count > 3 ? ["-NisabFiveSampleProviders"] : []
         )
     }
 

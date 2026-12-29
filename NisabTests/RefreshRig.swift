@@ -29,8 +29,8 @@ final class RefreshRig {
         self.refresh = refresh
     }
 
-    func relaunch(isEnabled: Bool = true) {
-        base.relaunch(isEnabled: isEnabled)
+    func relaunch() {
+        base.relaunch()
         connect()
     }
 

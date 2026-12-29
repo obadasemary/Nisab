@@ -253,6 +253,5 @@ struct FollowEndTests {
         let live = AppSession.live(container: container, defaults: rig.defaults)
         #expect(live.deletion?.stopFollowing != nil)
         #expect(live.repository.onFetched != nil)
-        #expect(live.follow.isEnabled == FollowFeature.isEnabled)
     }
 }

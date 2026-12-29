@@ -35,7 +35,7 @@ final class ReturnPictureTests: XCTestCase {
     private func takePictures(name: String, seconds: Int, stops: Bool, count: Int = 3, wait: UInt32 = 4) throws {
         let app = try SampleApp(
             language: language, region: locale.region?.identifier ?? "US",
-            arguments: ["-NisabFollowPreview", "-NisabReturnPreview", "\(seconds)"] + (count > 3 ? ["-NisabFiveSampleProviders"] : [])
+            arguments: ["-NisabReturnPreview", "\(seconds)"] + (count > 3 ? ["-NisabFiveSampleProviders"] : [])
         ).app
         let button = app.buttons["follow"].firstMatch
         XCTAssertTrue(reportSlowWait("Showing the Follow button") { button.waitForExistence(timeout: 30) }, "No Follow button")

@@ -26,6 +26,8 @@ final class NotificationPermission {
         case notDetermined
         case granted
         case denied
+
+        var mayNotify: Bool { self == .granted || self == .unknown }
     }
 
     private(set) var state: State = .unknown

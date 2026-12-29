@@ -10,10 +10,11 @@ struct FollowUpdates: Equatable {
     private let missesReturns: Bool
 
     init(
-        choice: FollowChoice, snapshot: UsageSnapshot?, settings: AlertSettings?, permission: NotificationPermission.State, canRefreshInBackground: Bool
+        choice: FollowChoice, snapshot: UsageSnapshot?, settings: AlertSettings?, permission: NotificationPermission.State, canRefreshInBackground: Bool,
+        announce: FollowSettings.Announce = .both
     ) {
         notice = FollowNotice.make(
-            choice: choice, usages: snapshot?.providers ?? [], settings: settings, canNotify: permission == .granted || permission == .unknown,
+            choice: choice, usages: snapshot?.providers ?? [], settings: settings, canNotify: permission.mayNotify,
             canRefreshInBackground: canRefreshInBackground
         )
         action = switch notice {
@@ -22,7 +23,7 @@ struct FollowUpdates: Equatable {
         case .alertsOff, .providersOff, .normal: .openAlerts
         }
         isQuietSometimes = settings?.hasQuietHours == true && notice != .alertsOff
-        missesReturns = notice == .notificationsOff && ReturnPlan.canAnnounce(choice, usages: snapshot?.providers ?? [])
+        missesReturns = notice == .notificationsOff && announce != .liveActivity && ReturnPlan.canAnnounce(choice, usages: snapshot?.providers ?? [])
     }
 
     var isLimited: Bool { notice != .normal }
