@@ -194,7 +194,7 @@ struct SnapshotRepositoryTests {
         let store = FakeCloudStore()
         let repository = SnapshotRepository(store: store, context: context)
         var outcomes: [SnapshotRepository.FetchOutcome] = []
-        repository.onFetched = { outcomes.append($0) }
+        repository.onFetched = { outcome, _ in outcomes.append(outcome) }
 
         await repository.refresh()
         store.seed(CloudRecords.record(try snapshot(at: newer)))

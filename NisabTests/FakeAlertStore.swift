@@ -27,6 +27,7 @@ final class FakeAlertStore: AlertStore {
         var savedSubscriptionIDs: [String] = []
         var subscriptionSaveAttempts = 0
         var subscriptionSaveFailure: (any Error)?
+        var subscriptionGate: Gate?
         var seededSubscriptionIDs: Set<String> = []
         var subscriptionLookupFailure: (any Error)?
     }
@@ -70,6 +71,10 @@ final class FakeAlertStore: AlertStore {
 
     func stopFailingSubscriptionSaves() {
         state.withLock { $0.subscriptionSaveFailure = nil }
+    }
+
+    func holdSubscriptionSaves(at gate: Gate) {
+        state.withLock { $0.subscriptionGate = gate }
     }
 
     func seedSubscription(_ id: CKSubscription.ID) {
@@ -190,6 +195,7 @@ final class FakeAlertStore: AlertStore {
 
     func saveSubscription(_ subscription: CKSubscription) async throws {
         let id = subscription.subscriptionID
+        await state.withLock(\.subscriptionGate)?.pass()
         try state.withLock { s in
             s.subscriptionSaveAttempts += 1
             if let error = s.subscriptionSaveFailure { throw error }

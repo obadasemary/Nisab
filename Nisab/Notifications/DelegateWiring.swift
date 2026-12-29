@@ -17,6 +17,7 @@ struct DelegateWiring {
             setupProgress.reset()
             await scheduler.forget()
         }
+        delegate.follow = demoMode.live.follow.isEnabled ? demoMode.live.follow : nil
         delegate.readingDate = { repository.snapshot?.generatedAt }
         delegate.onAlertReceived = {
             async let snapshotRefresh = repository.refresh()

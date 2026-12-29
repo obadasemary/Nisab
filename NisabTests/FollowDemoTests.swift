@@ -14,27 +14,8 @@ struct FollowDemoTests {
 
     init() throws {
         rig = try FollowRig()
-        mode = try Self.mode(rig)
+        mode = rig.mode()
         setupProgress = SetupProgress(defaults: rig.defaults)
-    }
-
-    private static func mode(_ rig: FollowRig, publisher: WidgetSnapshotPublisher? = nil) throws -> DemoMode {
-        let context = rig.container.mainContext
-        let repository = publisher.map { SnapshotRepository(store: rig.cloud, context: context, widgetPublisher: $0) } ?? rig.repository
-        let live = AppSession(
-            container: rig.container,
-            repository: repository,
-            costs: CostRepository(store: rig.cloud, context: context),
-            history: HistoryRepository(store: rig.cloud, context: context),
-            alerts: AlertsRepository(store: FakeAlertStore(), context: context, defaults: rig.defaults),
-            budget: BudgetStore(defaults: rig.defaults),
-            permission: NotificationPermission(),
-            remote: RemoteRepository(store: FakeRemoteStore(), snapshots: rig.repository, defaults: rig.defaults),
-            follow: rig.follow,
-            sampleDate: nil
-        )
-        let sample = FollowController.sample(client: rig.client, isEnabled: rig.follow.isEnabled) { rig.now }
-        return DemoMode(live: live, router: AppRouter(), sampleFollow: sample) { rig.now }
     }
 
     private func followForReal() async throws {
@@ -163,7 +144,7 @@ struct FollowDemoTests {
         let url = FileManager.default.temporaryDirectory.appending(path: "\(UUID()).json")
         defer { try? FileManager.default.removeItem(at: url) }
         let publisher = WidgetSnapshotPublisher(store: SnapshotFileStore(url: url), reload: {})
-        let mode = try Self.mode(rig, publisher: publisher)
+        let mode = rig.mode(publisher: publisher)
         publisher.save(try FollowRig.snapshot(["claude": 20], at: rig.now, resetsAt: rig.now + 60))
 
         await mode.openWidget(try #require(WidgetLink.url(provider: "codex", isSample: true)))
@@ -172,16 +153,41 @@ struct FollowDemoTests {
         #expect(mode.router.limitsPath == ["codex"])
     }
 
-    @Test func openingTheAppRefreshesWhatIsFollowed() async throws {
+    @Test(arguments: [AppRouter.Tab.cost, .alerts, .settings])
+    func openingTheAppRefreshesWhatIsFollowedOnce(on tab: AppRouter.Tab) async throws {
+        mode.router.selection = tab
         await mode.appBecameActive()
         #expect(rig.cloud.fetchCount == 0)
         try await followForReal()
         rig.advance(300)
         try rig.publish(["claude": 82])
+        let before = rig.cloud.fetchCount
 
         await mode.appBecameActive()
 
         #expect(rig.client.updates.map(\.used) == [["claude": 82]])
+        #expect(rig.cloud.fetchCount == before + 2)
+    }
+
+    @Test func openingTheAppOnLimitsLeavesTheRefreshToThatTab() async throws {
+        try await followForReal()
+        let before = rig.cloud.fetchCount
+
+        await mode.appBecameActive()
+
+        #expect(mode.router.selection == .limits)
+        #expect(rig.cloud.fetchCount == before)
+        #expect(rig.follow.status == .following)
+    }
+
+    @Test func openingTheAppInDemoStillRefreshesTheRealActivity() async throws {
+        try await followForReal()
+        mode.start()
+        let before = rig.cloud.fetchCount
+
+        await mode.appBecameActive()
+
+        #expect(rig.cloud.fetchCount == before + 2)
     }
 
     @Test func sampleTapForAnUnknownProviderShowsTheList() async throws {
@@ -202,7 +208,7 @@ struct FollowDemoTests {
 
     @Test func disabledFeatureIgnoresTheSampleLink() async throws {
         let rig = try FollowRig(isEnabled: false)
-        let mode = try Self.mode(rig)
+        let mode = rig.mode()
         await mode.openWidget(try #require(WidgetLink.url(provider: "codex", isSample: true)))
         #expect(!mode.isOn)
         mode.start()
@@ -216,7 +222,7 @@ struct FollowDemoTests {
     @Test func stopWorksBeforeAnyWindow() async throws {
         try await followForReal()
         rig.relaunch()
-        let relaunched = try Self.mode(rig)
+        let relaunched = rig.mode()
         let previous = StopFollowingIntent.stop
         defer { StopFollowingIntent.stop = previous }
 
@@ -234,7 +240,7 @@ struct FollowDemoTests {
     @Test func bothLaunchPathsUpdateTheActivityWithoutAWindow() async throws {
         try await followForReal()
         rig.relaunch()
-        let relaunched = try Self.mode(rig)
+        let relaunched = rig.mode()
         let previous = (StopFollowingIntent.stop, AppDelegate.onLaunch)
         defer { (StopFollowingIntent.stop, AppDelegate.onLaunch) = previous }
         rig.advance(300)

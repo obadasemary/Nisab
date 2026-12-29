@@ -7,7 +7,8 @@ final class FakeCloudStore: CloudStore {
     private let records = Mutex<[String: CKRecord]>([:])
     private let failure = Mutex<(any Error)?>(nil)
     private let recordFailures = Mutex<[String: any Error]>([:])
-    private let gate = Mutex<Gate>(Gate())
+    private let gate = Mutex<Hold>(Hold())
+    private let recordGates = Mutex<[String: Gate]>([:])
     private let historyFailure = Mutex<(any Error)?>(nil)
     private let providerHistoryFailures = Mutex<[String: any Error]>([:])
     private let historyResponses = Mutex<[String: [CKRecord]]>([:])
@@ -18,7 +19,7 @@ final class FakeCloudStore: CloudStore {
         let newerThan: Date
     }
 
-    private struct Gate {
+    private struct Hold {
         var held = false
         var waiting: [CheckedContinuation<Void, Never>] = []
         var count = 0
@@ -41,6 +42,10 @@ final class FakeCloudStore: CloudStore {
             return state.waiting
         }
         for continuation in waiting { continuation.resume() }
+    }
+
+    func holdFetch(recordName: String, at gate: Gate) {
+        recordGates.withLock { $0[recordName] = gate }
     }
 
     func seed(_ record: CKRecord) {
@@ -76,6 +81,7 @@ final class FakeCloudStore: CloudStore {
     func fetch(recordName: String) async throws -> CKRecord? {
         gate.withLock { $0.count += 1 }
         await waitWhileHeld()
+        await recordGates.withLock { $0[recordName] }?.pass()
         if let error = failure.withLock({ $0 }) { throw error }
         if let error = recordFailures.withLock({ $0[recordName] }) { throw error }
         return records.withLock { $0[recordName] }

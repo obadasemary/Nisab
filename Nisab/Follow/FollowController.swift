@@ -15,27 +15,34 @@ final class FollowController {
     private(set) var choice: FollowChoice
     let isEnabled: Bool
 
+    @ObservationIgnored private(set) var progress = Progress()
+    @ObservationIgnored var onFollowing: ((Bool) async -> Void)?
+
     @ObservationIgnored private let client: any ActivityClient
     @ObservationIgnored private let store: FollowStore
     @ObservationIgnored private let isSample: Bool
     @ObservationIgnored private let now: () -> Date
+    @ObservationIgnored private let patience: Duration
     @ObservationIgnored private let account: () async throws -> String
     @ObservationIgnored private var onOtherAccount: (() async -> Void)?
     @ObservationIgnored private var tail: Task<Void, Never>?
     @ObservationIgnored private var round = 0
     @ObservationIgnored private var stops = 0
-    @ObservationIgnored private var newestLookup = 0
+    @ObservationIgnored private var newestLookup: Task<Bool?, Never>?
+    @ObservationIgnored private var lookups = 0
+    @ObservationIgnored private var heldRows: [FollowRow] = []
     @ObservationIgnored private var sent: (id: String, state: FollowState)?
 
     init(
         client: any ActivityClient, store: FollowStore, isSample: Bool, isEnabled: Bool = FollowFeature.isOn(),
-        now: @escaping () -> Date = Date.init, account: @escaping () async throws -> String
+        now: @escaping () -> Date = Date.init, patience: Duration = .seconds(2), account: @escaping () async throws -> String
     ) {
         self.client = client
         self.store = store
         self.isSample = isSample
         self.isEnabled = isEnabled
         self.now = now
+        self.patience = patience
         self.account = account
         choice = store.lastChoice ?? FollowChoice([])
     }
@@ -46,22 +53,45 @@ final class FollowController {
         FollowController(client: client, store: FollowStore(defaults: nil), isSample: true, isEnabled: isEnabled, now: now) { "" }
     }
 
+    struct Progress: Equatable {
+        var answers = 0
+        var sends = 0
+        var sentAt: Date?
+    }
+
+    enum AlertResult: String { case updated, unchanged, failed, noActivity = "none" }
+
+    fileprivate enum KeptRows { case wait, drop, show }
+    fileprivate enum Publication { case sent, unchanged, waiting }
+
     func connect(to repository: SnapshotRepository) {
         onOtherAccount = { [weak repository] in
             try? repository?.forget()
             await repository?.refresh()
         }
-        repository.onFetched = { [weak self, weak repository] outcome in
+        repository.onFetched = { [weak self] outcome, snapshot in
             guard let self, store.followed != nil else { return }
             switch outcome {
-            case .readings: await update(repository?.snapshot?.followReadings ?? [:])
+            case .readings: await update(snapshot?.followReadings ?? [:])
             case .noRecord, .signedOut: await stop()
             }
         }
     }
 
+    func alertResult(since earlier: Progress) -> AlertResult {
+        guard status == .following || (status == .off && store.followed != nil) else { return .noActivity }
+        if progress.sends != earlier.sends { return .updated }
+        return progress.answers == earlier.answers ? .failed : .unchanged
+    }
+
     func start(_ choice: FollowChoice, readings: () async -> [String: FollowReading]?) async -> StartResult {
         guard isEnabled, !choice.providers.isEmpty else { return .failed }
+        let result = await begin(choice, readings: readings)
+        await reportFollowing()
+        return result
+    }
+
+    private func begin(_ choice: FollowChoice, readings: () async -> [String: FollowReading]?) async -> StartResult {
         guard client.isAllowed else {
             status = .notAllowed
             return .notAllowed
@@ -87,9 +117,16 @@ final class FollowController {
 
     func update(_ readings: [String: FollowReading]) async {
         guard isEnabled, store.followed != nil else { return }
-        let needsAccount = await serialized { await $0.publish(readings, keepsRows: false) }
-        guard status == .following, await checkAccount(), needsAccount else { return }
-        _ = await serialized { await $0.publish(readings, keepsRows: true) }
+        progress.answers += 1
+        let isWaiting = await send(readings, keptRows: .wait) == .waiting
+        await reportFollowing()
+        guard status == .following else { return }
+        let lookup = Task { await checkAccount() }
+        if isWaiting, (try? await firstAnswer(within: patience) { await lookup.value }) != true {
+            await send(readings, keptRows: .drop)
+        }
+        guard await lookup.value, isWaiting else { return }
+        await send(readings, keptRows: .show)
     }
 
     func stop() async {
@@ -101,11 +138,13 @@ final class FollowController {
         round += 1
         store.stop()
         status = .off
+        heldRows = []
         await serialized { controller in
             for follow in await controller.ownFollows() {
                 await controller.client.remove(follow.id)
             }
         }
+        await reportFollowing()
     }
 
     func forget() async {
@@ -120,17 +159,30 @@ final class FollowController {
             guard await controller.running() == nil, controller.store.followed == nil else { return }
             controller.status = controller.client.isAllowed ? .off : .notAllowed
         }
+        await reportFollowing()
         guard status == .following, await checkAccount() else { return }
-        _ = await serialized { await $0.publish([:], keepsRows: true) }
+        _ = await serialized { await $0.publish([:], keptRows: .show) }
     }
 
     @discardableResult
     func checkAccount() async -> Bool {
+        var lookup = Task { await isSameAccount() }
+        newestLookup = lookup
+        while true {
+            if let isSame = await lookup.value { return isSame }
+            guard let newestLookup, newestLookup != lookup else { return false }
+            lookup = newestLookup
+        }
+    }
+
+    private func isSameAccount() async -> Bool? {
         guard isEnabled, store.followed != nil else { return false }
-        newestLookup += 1
-        let lookup = newestLookup
+        lookups += 1
+        let lookup = lookups
         let round = round
-        guard let current = try? await account(), lookup == newestLookup, round == self.round, store.followed != nil else { return false }
+        let current = try? await account()
+        guard lookup == lookups else { return nil }
+        guard let current, round == self.round, store.followed != nil else { return false }
         guard Self.hash(current) != store.account else { return true }
         await leaveOtherAccount()
         return false
@@ -146,15 +198,23 @@ final class FollowController {
         store.stop()
         status = .off
     }
+}
 
-    private func publish(_ choice: FollowChoice, readings: [String: FollowReading]?, owner: String) async -> StartResult {
+private extension FollowController {
+    func reportFollowing() async {
+        guard status != .off || store.followed == nil else { return }
+        await onFollowing?(status == .following)
+    }
+
+    func publish(_ choice: FollowChoice, readings: [String: FollowReading]?, owner: String) async -> StartResult {
         let round = round
         let running = await running()
         guard round == self.round else { return .cancelled }
-        guard running != nil || readings != nil, let state = state(choice, readings: readings ?? [:], published: running?.state) else {
+        guard running != nil || readings != nil, let state = state(choice, readings: readings ?? [:], published: running.map(withHeldRows)) else {
             return .noReading
         }
         store.follow(choice, account: owner)
+        heldRows = []
         if let running {
             await send(state, to: running)
         } else {
@@ -175,28 +235,60 @@ final class FollowController {
         return .started
     }
 
-    private func publish(_ readings: [String: FollowReading], keepsRows: Bool) async -> Bool {
-        guard let running = await running(), let choice = store.followed,
-              let state = state(choice, readings: readings, published: running.state) else { return false }
-        guard keepsRows || state.rows.allSatisfy({ readings[$0.provider]?.observedAt == $0.observedAt }) else { return true }
-        if running.state.needsUpdate(to: state, at: now()) { await send(state, to: running) }
-        return false
+    @discardableResult
+    func send(_ readings: [String: FollowReading], keptRows: KeptRows) async -> Publication {
+        let publication = await serialized { await $0.publish(readings, keptRows: keptRows) }
+        if publication == .sent {
+            progress.sends += 1
+            progress.sentAt = now()
+        }
+        return publication
     }
 
-    private func state(_ choice: FollowChoice, readings: [String: FollowReading], published: FollowState?) -> FollowState? {
+    func publish(_ readings: [String: FollowReading], keptRows: KeptRows) async -> Publication {
+        guard let running = await running(), let choice = store.followed,
+              var next = state(choice, readings: readings, published: withHeldRows(running)) else { return .unchanged }
+        let kept = next.rows.filter { readings[$0.provider]?.observedAt != $0.observedAt }
+        if !kept.isEmpty, keptRows != .show {
+            guard keptRows == .drop, let fresh = withoutRows(kept, of: next, readings: readings, published: running.state) else { return .waiting }
+            next = fresh
+            heldRows = kept
+        } else {
+            heldRows = []
+        }
+        guard running.state.needsUpdate(to: next, at: now()) else { return .unchanged }
+        await send(next, to: running)
+        return .sent
+    }
+
+    func withoutRows(
+        _ kept: [FollowRow], of state: FollowState, readings: [String: FollowReading], published: FollowState
+    ) -> FollowState? {
+        let fresh = state.rows.filter { !kept.contains($0) }
+        guard let newest = fresh.map(\.observedAt).max(), kept.allSatisfy({ $0.observedAt <= newest }) else { return nil }
+        return self.state(FollowChoice(fresh.map(\.provider)), readings: readings, published: published)
+    }
+
+    func withHeldRows(_ running: RunningFollow) -> FollowState {
+        let missing = heldRows.filter { row in !running.state.rows.contains { $0.provider == row.provider } }
+        guard !missing.isEmpty else { return running.state }
+        return FollowState(rows: running.state.rows + missing, preparedAt: running.state.preparedAt, oldReadingShows: running.state.oldReadingShows)
+    }
+
+    func state(_ choice: FollowChoice, readings: [String: FollowReading], published: FollowState?) -> FollowState? {
         FollowStateBuilder.state(choice: choice, readings: readings, published: published, oldReadingShows: .resetTimer, now: now())
     }
 
-    private func send(_ state: FollowState, to follow: RunningFollow) async {
+    func send(_ state: FollowState, to follow: RunningFollow) async {
         sent = (follow.id, state)
         await client.update(follow.id, to: state)
     }
 
-    private func ownFollows() async -> [RunningFollow] {
+    func ownFollows() async -> [RunningFollow] {
         await client.follows().filter { $0.isSample == isSample }
     }
 
-    private func running() async -> RunningFollow? {
+    func running() async -> RunningFollow? {
         var newest: RunningFollow?
         for follow in await ownFollows().sorted(by: { $0.startedAt > $1.startedAt }) {
             if newest == nil, !follow.hasEnded, store.followed != nil {
@@ -215,7 +307,7 @@ final class FollowController {
         return RunningFollow(id: newest.id, isSample: isSample, startedAt: newest.startedAt, state: sent.state, hasEnded: false)
     }
 
-    private func serialized<Value: Sendable>(_ operation: @escaping @MainActor (FollowController) async -> Value) async -> Value {
+    func serialized<Value: Sendable>(_ operation: @escaping @MainActor (FollowController) async -> Value) async -> Value {
         let previous = tail
         let task = Task { @MainActor in
             await previous?.value
@@ -225,7 +317,7 @@ final class FollowController {
         return await task.value
     }
 
-    private static func hash(_ account: String) -> String {
+    static func hash(_ account: String) -> String {
         SHA256.hash(data: Data(account.utf8)).map { String(format: "%02x", $0) }.joined()
     }
 }
