@@ -57,6 +57,11 @@ final class NotificationPermission {
         }
     }
 
+    func isGrantedNow() async -> Bool {
+        guard let client else { return true }
+        return Self.state(for: await client.authorizationStatus()) == .granted
+    }
+
     func activate(setupCompleted: Bool) async {
         if setupCompleted {
             await requestIfNeeded()

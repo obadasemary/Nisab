@@ -9,11 +9,16 @@ final class PushRegistrar {
 
     private let store: any AlertStore
     private let registerForRemoteNotifications: @MainActor () -> Void
+    private let unregisterForRemoteNotifications: @MainActor () -> Void
     private var save: Task<Bool, Never>?
 
-    init(store: any AlertStore, registerForRemoteNotifications: @escaping @MainActor () -> Void) {
+    init(
+        store: any AlertStore, registerForRemoteNotifications: @escaping @MainActor () -> Void,
+        unregisterForRemoteNotifications: @escaping @MainActor () -> Void
+    ) {
         self.store = store
         self.registerForRemoteNotifications = registerForRemoteNotifications
+        self.unregisterForRemoteNotifications = unregisterForRemoteNotifications
     }
 
     @discardableResult
@@ -23,6 +28,10 @@ final class PushRegistrar {
         let task = save ?? Task { await saveSubscription() }
         save = task
         return await task.value
+    }
+
+    func unregister() {
+        unregisterForRemoteNotifications()
     }
 
     private func saveSubscription() async -> Bool {

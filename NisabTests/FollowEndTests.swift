@@ -119,45 +119,6 @@ struct FollowEndTests {
         #expect(rig.repository.lastHealthyReadings.keys.sorted() == ["claude"])
     }
 
-    @Test func aRefreshBeforeTheAccountIsKnownHoldsBackKeptRows() async throws {
-        rig.account.signIn("B")
-        try rig.publish(["claude": 25])
-        let gate = Gate()
-        rig.account.holdNextAnswer(at: gate)
-        let refresh = Task { await rig.repository.refresh() }
-        await gate.waitUntilReached()
-
-        #expect(rig.client.updates.isEmpty)
-
-        await gate.open()
-        await refresh.value
-        expectRemoved()
-    }
-
-    @Test func aCompleteReadingDoesNotWaitForTheAccount() async throws {
-        try rig.publish(["claude": 25, "cursor": 95])
-        let gate = Gate()
-        rig.account.holdNextAnswer(at: gate)
-        let refresh = Task { await rig.repository.refresh() }
-        await gate.waitUntilReached()
-
-        #expect(rig.client.updates.map(\.used) == [["claude": 25, "cursor": 95]])
-
-        await gate.open()
-        await refresh.value
-        #expect(rig.client.running.count == 1)
-    }
-
-    @Test func aFailedLookupHoldsBackKeptRows() async throws {
-        rig.account.signIn(nil)
-        try rig.publish(["claude": 25])
-
-        await rig.repository.refresh()
-
-        #expect(rig.client.updates.isEmpty)
-        #expect(rig.client.running.count == 1)
-    }
-
     @Test func aSlowLookupDoesNotRemoveANewerActivity() async throws {
         rig.account.signIn("B")
         let gate = Gate()

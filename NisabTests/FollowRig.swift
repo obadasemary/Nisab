@@ -12,9 +12,11 @@ final class FollowRig {
     let client = FakeActivityClient()
     let account = FakeAccount()
     let cloud = FakeCloudStore()
+    let alertStore = FakeAlertStore()
     let defaults: UserDefaults
     let container: ModelContainer
     private let clock = Clock()
+    private var patience = Duration.never
     private(set) var repository: SnapshotRepository
     private(set) var follow: FollowController
 
@@ -38,8 +40,32 @@ final class FollowRig {
 
     func relaunch(isEnabled: Bool = true) {
         (repository, follow) = Self.make(
-            cloud: cloud, container: container, client: client, account: account, defaults: defaults, clock: clock, isEnabled: isEnabled
+            cloud: cloud, container: container, client: client, account: account, defaults: defaults, clock: clock, isEnabled: isEnabled,
+            patience: patience
         )
+    }
+
+    func setPatience(_ patience: Duration) {
+        self.patience = patience
+        relaunch()
+    }
+
+    func mode(permission: NotificationPermission = NotificationPermission(), publisher: WidgetSnapshotPublisher? = nil) -> DemoMode {
+        let context = container.mainContext
+        let live = AppSession(
+            container: container,
+            repository: publisher.map { SnapshotRepository(store: cloud, context: context, widgetPublisher: $0) } ?? repository,
+            costs: CostRepository(store: cloud, context: context),
+            history: HistoryRepository(store: cloud, context: context),
+            alerts: AlertsRepository(store: alertStore, context: context, defaults: defaults),
+            budget: BudgetStore(defaults: defaults),
+            permission: permission,
+            remote: RemoteRepository(store: FakeRemoteStore(), snapshots: repository, defaults: defaults),
+            follow: follow,
+            sampleDate: nil
+        )
+        let sample = FollowController.sample(client: client, isEnabled: follow.isEnabled) { self.now }
+        return DemoMode(live: live, router: AppRouter(), sampleFollow: sample) { self.now }
     }
 
     func publish(_ used: [String: Double], failed: [String] = [], at date: Date? = nil, resetsIn: TimeInterval = 7_200) throws {
@@ -64,12 +90,12 @@ final class FollowRig {
 
     private static func make(
         cloud: FakeCloudStore, container: ModelContainer, client: FakeActivityClient, account: FakeAccount, defaults: UserDefaults, clock: Clock,
-        isEnabled: Bool
+        isEnabled: Bool, patience: Duration = .never
     ) -> (SnapshotRepository, FollowController) {
         let repository = SnapshotRepository(store: cloud, context: container.mainContext, now: { MainActor.assumeIsolated { clock.now } })
         let follow = FollowController(
             client: client, store: FollowStore(defaults: defaults), isSample: false, isEnabled: isEnabled, now: { clock.now },
-            account: { try await account.answer() }
+            patience: patience, account: { try await account.answer() }
         )
         follow.connect(to: repository)
         return (repository, follow)

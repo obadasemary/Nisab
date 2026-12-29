@@ -132,7 +132,7 @@ final class DemoMode {
 
     func appBecameActive() async {
         await resumeFollowing()
-        guard live.follow.status == .following else { return }
+        guard live.follow.status == .following, isOn || router.selection != .limits else { return }
         await live.repository.refresh()
     }
 
