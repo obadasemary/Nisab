@@ -15,6 +15,7 @@ final class FakeActivityClient: ActivityClient {
         var removed: [String] = []
         var lookups = 0
         var updateGate: Gate?
+        var lookupGate: Gate?
     }
 
     private let state = Mutex(State())
@@ -30,6 +31,7 @@ final class FakeActivityClient: ActivityClient {
     func allow(_ isAllowed: Bool) { state.withLock { $0.isAllowed = isAllowed } }
     func refuse(_ refuses: Bool) { state.withLock { $0.refuses = refuses } }
     func holdNextUpdate(at gate: Gate) { state.withLock { $0.updateGate = gate } }
+    func holdNextLookup(at gate: Gate) { state.withLock { $0.lookupGate = gate } }
     func seed(_ follow: RunningFollow) { state.withLock { $0.follows.append(follow) } }
     func dismissAll() { state.withLock { $0.follows = [] } }
 
@@ -42,10 +44,13 @@ final class FakeActivityClient: ActivityClient {
     }
 
     func follows() async -> [RunningFollow] {
-        state.withLock {
-            $0.lookups += 1
-            return $0.follows
+        let gate = state.withLock { state in
+            defer { state.lookupGate = nil }
+            state.lookups += 1
+            return state.lookupGate
         }
+        await gate?.pass()
+        return state.withLock(\.follows)
     }
 
     func start(_ state: FollowState, isSample: Bool, startedAt: Date) async throws {

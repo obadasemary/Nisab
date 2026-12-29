@@ -177,7 +177,9 @@ jobs:
             jq -r '.[].attachments[] | [.exportedFileName, .suggestedHumanReadableName] | @tsv' "$raw/manifest.json" \
               | while IFS=$'\t' read -r file name; do
                   name=$(sed -E 's/_[0-9]+_[0-9A-Fa-f-]{36}//' <<< "$name")
-                  if [[ "$name" =~ ^[a-z0-9-]+\.(png|txt)$ ]]; then cp "$raw/$file" "$out/$name"; fi
+                  if [[ ! "$name" =~ ^[a-z0-9-]+\.(png|txt)$ ]]; then continue; fi
+                  if [[ -e "$out/$name" ]]; then name="$title-$name"; fi
+                  cp "$raw/$file" "$out/$name"
                 done
           done
           for file in "$out"/*.png; do

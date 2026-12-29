@@ -198,6 +198,55 @@ struct FollowEndTests {
         #expect(rig.client.started.count == 1)
     }
 
+    @Test func startWithoutReadingsNeverKeepsAnotherAccountsRows() async {
+        rig.account.signIn(nil)
+        let gate = Gate()
+        rig.account.holdNextAnswer(at: gate)
+        let start = Task { await rig.follow.start(FollowChoice(["claude", "cursor"])) { nil } }
+        await gate.waitUntilReached()
+        rig.account.signIn("B")
+        await gate.open()
+
+        #expect(await start.value == .noReading)
+
+        expectRemoved()
+        #expect(rig.client.started.count == 1)
+    }
+
+    @Test func stopDuringTheFirstAccountCheckCancelsTheUpdate() async {
+        let gate = Gate()
+        rig.account.holdNextAnswer(at: gate)
+        let start = Task { await rig.start("claude") }
+        await gate.waitUntilReached()
+
+        await rig.follow.stop()
+        await gate.open()
+
+        #expect(await start.value == .cancelled)
+        expectRemoved()
+        #expect(rig.client.started.count == 1)
+    }
+
+    @Test(arguments: [false, true])
+    func stopWhileLookingForTheActivitySavesNothing(_ forgets: Bool) async throws {
+        let readings = try FollowRig.snapshot(["claude": 25], at: rig.now, resetsAt: rig.now + 7_200).followReadings
+        let gate = Gate()
+        rig.client.holdNextLookup(at: gate)
+        let start = Task { await rig.follow.start(FollowChoice(["claude"])) { readings } }
+        await gate.waitUntilReached()
+
+        let stop = Task { await forgets ? rig.follow.forget() : rig.follow.stop() }
+        while rig.follow.status != .off { await Task.yield() }
+        await gate.open()
+
+        #expect(await start.value == .cancelled)
+        await stop.value
+        expectRemoved()
+        #expect(rig.client.started.count == 1)
+        rig.relaunch()
+        #expect(rig.follow.choice.providers == (forgets ? [] : ["claude", "cursor"]))
+    }
+
     @Test func anAccountThatChangesDuringStartShowsNothing() async throws {
         await rig.follow.stop()
         let before = rig.cloud.fetchCount

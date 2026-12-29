@@ -23,6 +23,7 @@ final class FollowController {
     @ObservationIgnored private var onOtherAccount: (() async -> Void)?
     @ObservationIgnored private var tail: Task<Void, Never>?
     @ObservationIgnored private var round = 0
+    @ObservationIgnored private var stops = 0
     @ObservationIgnored private var newestLookup = 0
     @ObservationIgnored private var sent: (id: String, state: FollowState)?
 
@@ -65,14 +66,20 @@ final class FollowController {
             status = .notAllowed
             return .notAllowed
         }
+        let stops = stops
         if store.followed != nil { await checkAccount() }
-        let round = round
+        guard stops == self.stops else { return .cancelled }
+        var round = round
         guard let owner = try? await account() else { return round == self.round ? .noReading : .cancelled }
         let readings = await readings()
         let confirmed = try? await account()
         guard round == self.round else { return .cancelled }
         guard confirmed == owner else { return .noReading }
-        return await serialized { controller in
+        if let saved = store.account, saved != Self.hash(owner) {
+            await leaveOtherAccount()
+            round += 1
+        }
+        return await serialized { [round] controller in
             guard round == controller.round else { return .cancelled }
             return await controller.publish(choice, readings: readings, owner: Self.hash(owner))
         }
@@ -86,6 +93,11 @@ final class FollowController {
     }
 
     func stop() async {
+        stops += 1
+        await end()
+    }
+
+    private func end() async {
         round += 1
         store.stop()
         status = .off
@@ -120,9 +132,13 @@ final class FollowController {
         let round = round
         guard let current = try? await account(), lookup == newestLookup, round == self.round, store.followed != nil else { return false }
         guard Self.hash(current) != store.account else { return true }
-        await stop()
-        await onOtherAccount?()
+        await leaveOtherAccount()
         return false
+    }
+
+    private func leaveOtherAccount() async {
+        await end()
+        await onOtherAccount?()
     }
 
     func dismissStopped() {
@@ -132,11 +148,12 @@ final class FollowController {
     }
 
     private func publish(_ choice: FollowChoice, readings: [String: FollowReading]?, owner: String) async -> StartResult {
+        let round = round
         let running = await running()
+        guard round == self.round else { return .cancelled }
         guard running != nil || readings != nil, let state = state(choice, readings: readings ?? [:], published: running?.state) else {
             return .noReading
         }
-        let round = round
         store.follow(choice, account: owner)
         if let running {
             await send(state, to: running)
