@@ -78,8 +78,10 @@ final class FollowController {
         }
     }
 
+    var isFollowed: Bool { isEnabled && (status == .following || (status == .off && store.followed != nil)) }
+
     func alertResult(since earlier: Progress) -> AlertResult {
-        guard status == .following || (status == .off && store.followed != nil) else { return .noActivity }
+        guard isFollowed else { return .noActivity }
         if progress.sends != earlier.sends { return .updated }
         return progress.answers == earlier.answers ? .failed : .unchanged
     }
@@ -119,15 +121,16 @@ final class FollowController {
         guard isEnabled, store.followed != nil else { return }
         progress.answers += 1
         let round = round
-        let isWaiting = await send(readings, keptRows: .wait, round: round) == .waiting
+        let owner = store.account
+        let isWaiting = await send(readings, keptRows: .wait, round: round, owner: owner) == .waiting
         await reportFollowing()
         guard status == .following else { return }
         let lookup = Task { await checkAccount() }
         if isWaiting, (try? await firstAnswer(within: patience) { await lookup.value }) != true {
-            await send(readings, keptRows: .drop, round: round)
+            await send(readings, keptRows: .drop, round: round, owner: owner)
         }
         guard await lookup.value, isWaiting else { return }
-        await send(readings, keptRows: .show, round: round)
+        await send(readings, keptRows: .show, round: round, owner: owner)
     }
 
     func stop() async {
@@ -154,14 +157,18 @@ final class FollowController {
         await stop()
     }
 
-    func resume() async {
-        guard isEnabled else { return }
+    func isRunning() async -> Bool {
+        guard isEnabled else { return false }
         await serialized { controller in
             guard await controller.running() == nil, controller.store.followed == nil else { return }
             controller.status = controller.client.isAllowed ? .off : .notAllowed
         }
         await reportFollowing()
-        guard status == .following, await checkAccount() else { return }
+        return status == .following
+    }
+
+    func resume() async {
+        guard await isRunning(), await checkAccount() else { return }
         _ = await serialized { await $0.publish([:], keptRows: .show) }
     }
 
@@ -237,9 +244,9 @@ private extension FollowController {
     }
 
     @discardableResult
-    func send(_ readings: [String: FollowReading], keptRows: KeptRows, round: Int) async -> Publication {
+    func send(_ readings: [String: FollowReading], keptRows: KeptRows, round: Int, owner: String?) async -> Publication {
         let publication = await serialized { controller -> Publication in
-            guard round == controller.round else { return .unchanged }
+            guard round == controller.round, owner == controller.store.account else { return .unchanged }
             return await controller.publish(readings, keptRows: keptRows)
         }
         if publication == .sent {

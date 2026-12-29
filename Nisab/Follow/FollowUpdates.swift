@@ -30,7 +30,7 @@ struct FollowUpdates: Equatable {
         case .notificationsOff:
             String(localized: "Notifications are off, so numbers may only update when you open Nisab.", locale: DisplayLocale.current)
         case .alertsOff:
-            String(localized: "Alerts are off, so numbers only update when you open Nisab.", locale: DisplayLocale.current)
+            String(localized: "Alerts are off, so numbers may only update when you open Nisab.", locale: DisplayLocale.current)
         case .backgroundRefreshOff:
             String(
                 localized: "Background App Refresh is off, so numbers may only update when you open Nisab.", locale: DisplayLocale.current,
@@ -51,7 +51,7 @@ struct FollowUpdates: Equatable {
 
     var quietText: String? {
         guard isQuietSometimes else { return nil }
-        return String(localized: "In quiet hours, numbers only update when you open Nisab.", locale: DisplayLocale.current)
+        return String(localized: "In quiet hours, numbers may only update when you open Nisab.", locale: DisplayLocale.current)
     }
 
     private static func names(_ providers: [String]) -> String {
