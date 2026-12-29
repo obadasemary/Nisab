@@ -165,6 +165,59 @@
         }
       }
     },
+    "%@ should be back" : {
+      "comment" : "Notification title: an AI provider, such as Claude, can probably be used again. Nothing has confirmed it yet",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يُفترض أن %@ عاد"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ sollte wieder verfügbar sein"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ debería estar disponible"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ devrait être disponible"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@は再開しているはずです"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ deve estar disponível"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ geri gelmiş olmalı"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@应该已恢复"
+          }
+        }
+      }
+    },
     "%@ tokens" : {
       "comment" : "A short count, such as 1.2M",
       "localizations" : {
@@ -4610,6 +4663,59 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "输入"
+          }
+        }
+      }
+    },
+    "Its session was due to reset at %@" : {
+      "comment" : "Notification text under “Claude should be back”. The value is a time",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "كان موعد تجدد جلسته %@"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Sitzungsreset war für %@ vorgesehen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Su sesión debía restablecerse a esta hora: %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sa session devait être réinitialisée à %@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "セッションのリセット予定時刻は%@でした"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A sessão deveria ser redefinida neste horário: %@"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oturumun sıfırlanması beklenen saat: %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "会话原定于%@重置"
           }
         }
       }
@@ -9608,6 +9714,59 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "你可以通过隔空投送发送此链接。"
+          }
+        }
+      }
+    },
+    "You won’t be told when a session should be back." : {
+      "comment" : "Shown while notifications are off. A session is back when its limit resets",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لن يصلك إشعار عندما يُفترض أن تعود الجلسة."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du wirst nicht benachrichtigt, wenn eine Sitzung wieder verfügbar sein sollte."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No recibirás un aviso cuando una sesión debería estar disponible."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vous ne serez pas averti lorsqu’une session devrait être disponible."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "セッションが再開しているはずの時刻になっても、通知は届きません。"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Você não receberá um aviso quando uma sessão deveria estar disponível."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bir oturumun geri gelmiş olması gerektiğinde bildirim almazsınız."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "会话应该已恢复时，你不会收到通知。"
           }
         }
       }

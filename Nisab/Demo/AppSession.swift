@@ -17,6 +17,7 @@ struct AppSession {
     let sampleDate: Date?
     var deletion: CloudDataDeletion?
     var followRefresh: FollowRefresh?
+    var returns: ReturnScheduler?
 
     var accountStatus: SettingsAccountStatus {
         sampleDate == nil ? .live : .sample
@@ -53,7 +54,7 @@ struct AppSession {
             alerts: alerts, remote: remote
         )
         deletion.stopFollowing = { await follow.forget() }
-        return Self(
+        var session = Self(
             container: container,
             repository: repository,
             costs: costs,
@@ -67,6 +68,12 @@ struct AppSession {
             deletion: deletion,
             followRefresh: followRefresh
         )
+        if follow.isEnabled {
+            let returns = ReturnScheduler(center: SystemReturnCenter(), session: session, defaults: defaults)
+            returns.connect()
+            session.returns = returns
+        }
+        return session
     }
 
     static func demo(now: Date, follow: FollowController? = nil) throws -> Self {

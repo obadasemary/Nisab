@@ -17,6 +17,8 @@ final class FollowController {
 
     @ObservationIgnored private(set) var progress = Progress()
     @ObservationIgnored var onFollowing: ((Bool) async -> Void)?
+    @ObservationIgnored var onStop: ((_ forgetsReturns: Bool) async -> Void)?
+    @ObservationIgnored var hasReturns: () -> Bool = { false }
 
     @ObservationIgnored private let client: any ActivityClient
     @ObservationIgnored private let store: FollowStore
@@ -80,6 +82,8 @@ final class FollowController {
 
     var isFollowed: Bool { isEnabled && (status == .following || (status == .off && store.followed != nil)) }
 
+    var announcedChoice: FollowChoice? { isEnabled && status == .following ? store.followed : nil }
+
     func alertResult(since earlier: Progress) -> AlertResult {
         guard isFollowed else { return .noActivity }
         if progress.sends != earlier.sends { return .updated }
@@ -108,7 +112,7 @@ final class FollowController {
         guard round == self.round else { return .cancelled }
         guard confirmed == owner else { return .noReading }
         if let saved = store.account, saved != Self.hash(owner) {
-            await leaveOtherAccount()
+            await leaveOtherAccount(alwaysRefreshes: true)
             round += 1
         }
         return await serialized { [round] controller in
@@ -133,16 +137,17 @@ final class FollowController {
         await send(readings, keptRows: .show, round: round, owner: owner)
     }
 
-    func stop() async {
+    func stop(forgetsReturns: Bool = false) async {
         stops += 1
-        await end()
+        await end(forgetsReturns: forgetsReturns)
     }
 
-    private func end() async {
+    private func end(forgetsReturns: Bool) async {
         round += 1
         store.stop()
         status = .off
         heldRows = []
+        await onStop?(forgetsReturns)
         await serialized { controller in
             for follow in await controller.ownFollows() {
                 await controller.client.remove(follow.id)
@@ -154,7 +159,7 @@ final class FollowController {
     func forget() async {
         store.forget()
         choice = FollowChoice([])
-        await stop()
+        await stop(forgetsReturns: true)
     }
 
     func isRunning() async -> Bool {
@@ -168,7 +173,11 @@ final class FollowController {
     }
 
     func resume() async {
-        guard await isRunning(), await checkAccount() else { return }
+        guard await isRunning() else {
+            if hasReturns() { await checkAccount() }
+            return
+        }
+        guard await checkAccount() else { return }
         _ = await serialized { await $0.publish([:], keptRows: .show) }
     }
 
@@ -184,26 +193,29 @@ final class FollowController {
     }
 
     private func isSameAccount() async -> Bool? {
-        guard isEnabled, store.followed != nil else { return false }
+        guard isEnabled, hasAccount else { return false }
         lookups += 1
         let lookup = lookups
         let round = round
         let current = try? await account()
         guard lookup == lookups else { return nil }
-        guard let current, round == self.round, store.followed != nil else { return false }
+        guard let current, round == self.round, hasAccount else { return false }
         guard Self.hash(current) != store.account else { return true }
         await leaveOtherAccount()
         return false
     }
 
-    private func leaveOtherAccount() async {
-        await end()
-        await onOtherAccount?()
+    private func leaveOtherAccount(alwaysRefreshes: Bool = false) async {
+        let refreshes = alwaysRefreshes || store.followed != nil
+        await end(forgetsReturns: true)
+        if refreshes { await onOtherAccount?() }
     }
+
+    private var hasAccount: Bool { store.followed != nil || (store.account != nil && hasReturns()) }
 
     func dismissStopped() {
         guard status == .stoppedBySystem else { return }
-        store.stop()
+        store.stop(keepsAccount: hasReturns())
         status = .off
     }
 }

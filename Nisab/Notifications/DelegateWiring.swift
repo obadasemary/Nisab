@@ -17,6 +17,8 @@ struct DelegateWiring {
         let scheduler = delegate.scheduler
         let defaults = delegate.settingsDefaults
         let permission = demoMode.live.permission
+        let returns = demoMode.live.returns
+        returns?.link(scheduler)
         delegate.onRemoteRegistration = { permission.remoteRegistrationFailed = !$0 }
         demoMode.live.deletion?.forgetOthers = { [setupProgress] in
             setupProgress.reset()
@@ -30,6 +32,7 @@ struct DelegateWiring {
             _ = await (snapshotRefresh, alertsRefresh)
             await repository.widgetPublisher?.finishPendingWork()
             await scheduler.cancel(forAlerts: alerts.days.flatMap(\.events))
+            await returns?.plan()
         }
         delegate.onAlertReceived = refresh
         demoMode.live.followRefresh?.work = refresh
@@ -40,6 +43,7 @@ struct DelegateWiring {
             } else {
                 await scheduler.handle(push, from: alerts, primaryLabel: primaryLabel)
             }
+            if push.kind == .sessionReset { await returns?.plan() }
         }
         delegate.onOpenProvider = { provider in
             demoMode.openNotification(provider: provider)

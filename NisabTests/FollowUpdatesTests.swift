@@ -65,6 +65,19 @@ struct FollowUpdatesTests {
         #expect(two.text == "Alerts are off for Claude and Codex, so numbers update less often.")
     }
 
+    @Test(arguments: [NotificationPermission.State.denied, .notDetermined])
+    func notificationsThatAreOffAlsoMeanNoReturn(_ permission: NotificationPermission.State) throws {
+        #expect(try updates(permission: permission).returnText == "You won’t be told when a session should be back.")
+        #expect(try updates(["gemini"], permission: permission).returnText == nil)
+    }
+
+    @Test func theReturnIsOnlyMentionedWhileNotificationsAreOff() throws {
+        #expect(try updates().returnText == nil)
+        #expect(try updates(permission: .unknown).returnText == nil)
+        #expect(try updates(settings: Self.everythingOff).returnText == nil)
+        #expect(try updates(refreshes: false).returnText == nil)
+    }
+
     @Test func quietHoursAddALine() throws {
         let quiet = AlertSettings(quietHoursEnabled: true)
         let line = "In quiet hours, numbers may only update when you open Nisab."

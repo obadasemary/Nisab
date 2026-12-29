@@ -7,6 +7,7 @@ struct FollowUpdates: Equatable {
     let notice: FollowNotice
     let action: Action
     private let isQuietSometimes: Bool
+    private let missesReturns: Bool
 
     init(
         choice: FollowChoice, snapshot: UsageSnapshot?, settings: AlertSettings?, permission: NotificationPermission.State, canRefreshInBackground: Bool
@@ -21,6 +22,7 @@ struct FollowUpdates: Equatable {
         case .alertsOff, .providersOff, .normal: .openAlerts
         }
         isQuietSometimes = settings?.hasQuietHours == true && notice != .alertsOff
+        missesReturns = notice == .notificationsOff && ReturnPlan.canAnnounce(choice, usages: snapshot?.providers ?? [])
     }
 
     var isLimited: Bool { notice != .normal }
@@ -52,6 +54,14 @@ struct FollowUpdates: Equatable {
     var quietText: String? {
         guard isQuietSometimes else { return nil }
         return String(localized: "In quiet hours, numbers may only update when you open Nisab.", locale: DisplayLocale.current)
+    }
+
+    var returnText: String? {
+        guard missesReturns else { return nil }
+        return String(
+            localized: "You won’t be told when a session should be back.", locale: DisplayLocale.current,
+            comment: "Shown while notifications are off. A session is back when its limit resets"
+        )
     }
 
     private static func names(_ providers: [String]) -> String {

@@ -54,6 +54,12 @@ struct NisabApp: App {
             .onChange(of: demoMode.hasLiveSetupEvidence, initial: true) { _, hasEvidence in
                 setupProgress.recordCompletion(if: hasEvidence)
             }
+            .task(id: ReturnKey(
+                settings: live.alerts.settings, hasKnownSettings: live.alerts.hasKnownSettings, permission: live.permission.state,
+                isActive: scenePhase == .active
+            )) {
+                await live.returns?.plan()
+            }
             .task(id: reconcileKey) {
                 await appDelegate.scheduler.reconcile(snapshot: live.repository.snapshot, alerts: live.alerts)
             }
@@ -168,6 +174,13 @@ private struct RegistrationKey: Equatable {
 private struct PermissionKey: Equatable {
     let isActive: Bool
     let setupCompleted: Bool
+}
+
+private struct ReturnKey: Equatable {
+    let settings: AlertSettings
+    let hasKnownSettings: Bool
+    let permission: NotificationPermission.State
+    let isActive: Bool
 }
 
 private struct ReconcileKey: Equatable {

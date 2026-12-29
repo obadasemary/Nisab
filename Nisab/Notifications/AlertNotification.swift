@@ -11,8 +11,6 @@ struct AlertPush: Equatable, Sendable {
 }
 
 enum AlertNotification {
-    private static let millisecondThreshold: Double = 1e11
-
     static func provider(from userInfo: [AnyHashable: Any]) -> String? {
         AlertSubscription.provider(fromUserInfo: userInfo)
     }
@@ -28,9 +26,9 @@ enum AlertNotification {
             recordName: recordName,
             provider: provider,
             kind: (fields["kind"] as? String).flatMap(AlertRule.init(rawValue:)) ?? parsed?.rule,
-            windowResetsAt: date(fields["windowResetsAt"]),
+            windowResetsAt: PushDate.parse(fields["windowResetsAt"]),
             threshold: (fields["threshold"] as? NSNumber)?.doubleValue ?? parsed?.threshold.map(Double.init),
-            firedAt: date(fields["firedAt"])
+            firedAt: PushDate.parse(fields["firedAt"])
         )
     }
 
@@ -38,11 +36,5 @@ enum AlertNotification {
         let prefix = CloudRecords.Alert.prefix
         guard recordName.hasPrefix(prefix) else { return nil }
         return AlertKey.parse(String(recordName.dropFirst(prefix.count)))
-    }
-
-    private static func date(_ value: Any?) -> Date? {
-        if let date = value as? Date { return date }
-        guard let seconds = (value as? NSNumber)?.doubleValue else { return nil }
-        return Date(timeIntervalSince1970: seconds > millisecondThreshold ? seconds / 1000 : seconds)
     }
 }
