@@ -39,7 +39,7 @@ private extension FollowRow {
         let window = limit.window
         let session = AlertRules.sessionWindow(usage)
         let isSession = session != nil || AlertRules.isShort(window)
-        let week = session.flatMap { Self.usedUpWeek(usage, session: $0) }
+        let week = session.flatMap { AlertRules.usedUpWeek(usage, session: $0) }
         self.init(
             provider: usage.provider,
             usedPercent: window.usedPercent,
@@ -50,14 +50,6 @@ private extension FollowRow {
             isWeeklyUsedUp: week != nil,
             runsOutAt: isSession ? Self.runsOutAt(limit, observedAt: reading.observedAt) : nil
         )
-    }
-
-    static func usedUpWeek(_ usage: ProviderUsage, session: RateWindow) -> RateWindow? {
-        guard let week = usage.secondary, !AlertRules.isShort(week), week.usedPercent >= 100 else { return nil }
-        if let weekResetsAt = week.resetsAt, let sessionResetsAt = session.resetsAt, weekResetsAt <= sessionResetsAt {
-            return nil
-        }
-        return week
     }
 
     static func runsOutAt(_ limit: LimitWindow, observedAt: Date) -> Date? {

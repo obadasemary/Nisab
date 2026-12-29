@@ -7,7 +7,7 @@ import Testing
 
 @MainActor
 final class FollowRig {
-    static let start = Date(timeIntervalSince1970: 1_798_000_000)
+    nonisolated static let start = Date(timeIntervalSince1970: 1_798_000_000)
 
     let client = FakeActivityClient()
     let account = FakeAccount()
@@ -51,7 +51,8 @@ final class FollowRig {
     }
 
     func mode(
-        permission: NotificationPermission = NotificationPermission(), publisher: WidgetSnapshotPublisher? = nil, followRefresh: FollowRefresh? = nil
+        permission: NotificationPermission = NotificationPermission(), publisher: WidgetSnapshotPublisher? = nil, followRefresh: FollowRefresh? = nil,
+        returns: (AppSession) -> ReturnScheduler? = { _ in nil }
     ) -> DemoMode {
         let context = container.mainContext
         var live = AppSession(
@@ -67,6 +68,7 @@ final class FollowRig {
             sampleDate: nil
         )
         live.followRefresh = followRefresh
+        live.returns = returns(live)
         let sample = FollowController.sample(client: client, isEnabled: follow.isEnabled) { self.now }
         return DemoMode(live: live, router: AppRouter(), sampleFollow: sample) { self.now }
     }

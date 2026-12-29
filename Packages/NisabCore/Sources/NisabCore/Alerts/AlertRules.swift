@@ -139,6 +139,14 @@ public enum AlertRules {
         return usage.secondary == nil ? nil : primary
     }
 
+    static func usedUpWeek(_ usage: ProviderUsage, session: RateWindow) -> RateWindow? {
+        guard let week = usage.secondary, !isShort(week), week.usedPercent >= 100 else { return nil }
+        if let weekResetsAt = week.resetsAt, let sessionResetsAt = session.resetsAt, weekResetsAt <= sessionResetsAt {
+            return nil
+        }
+        return week
+    }
+
     private static func weeklyWindows(_ usage: ProviderUsage, now: Date) -> [WeeklyWindow] {
         var windows: [WeeklyWindow] = []
         let readsMainWindows = !usage.mainWindowsRepeatExtras

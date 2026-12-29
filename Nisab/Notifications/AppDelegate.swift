@@ -75,10 +75,12 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
         withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void
     ) {
         let push = AlertNotification.push(from: notification.request.content.userInfo)
+        nonisolated(unsafe) let userInfo = notification.request.content.userInfo
         nonisolated(unsafe) let completion = completionHandler
         Task { @MainActor in
+            let options = self.presentationOptions(for: userInfo, now: .now)
             await self.present(push)
-            completion([.banner, .list, .sound])
+            completion(options)
         }
     }
 
@@ -95,6 +97,11 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
             await self.respond(to: push, provider: provider)
             completion()
         }
+    }
+
+    @MainActor func presentationOptions(for userInfo: [AnyHashable: Any], now: Date) -> UNNotificationPresentationOptions {
+        let announced = AnnouncedReturns.load(from: settingsDefaults)
+        return RepeatedReset.matches(userInfo, announced: announced, now: now) ? [.list] : [.banner, .list, .sound]
     }
 
     @MainActor func open(_ provider: String) {

@@ -16,6 +16,9 @@ struct FollowUpdatesSection: View {
             } else {
                 Text(updates.text)
             }
+            if let returnText = updates.returnText {
+                Label(returnText, systemImage: "clock")
+            }
             if let quietText = updates.quietText {
                 Label(quietText, systemImage: "moon")
             }

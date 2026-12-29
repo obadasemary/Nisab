@@ -26,9 +26,9 @@ final class FollowStore {
         set(data, for: FollowStorage.choiceKey)
     }
 
-    func stop() {
+    func stop(keepsAccount: Bool = false) {
         set(nil, for: FollowStorage.choiceKey)
-        set(nil, for: Key.account)
+        if !keepsAccount { set(nil, for: Key.account) }
     }
 
     func forget() {
