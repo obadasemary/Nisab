@@ -3,6 +3,7 @@ import NisabCore
 import SwiftUI
 import Testing
 import UIKit
+import UserNotifications
 @testable import Nisab
 
 @Suite(.serialized, .endsAHang) @MainActor
@@ -81,13 +82,17 @@ final class FollowSheetScreen {
     let rig: FollowRig
     private let window: UIWindow
 
-    init(providers: [String], sample: FollowSheetLayoutTests.Case) async throws {
+    init(
+        providers: [String], sample: FollowSheetLayoutTests.Case, count: Int = 5, following: FollowSettings = FollowSettings(),
+        status: UNAuthorizationStatus = .authorized
+    ) async throws {
         rig = try FollowRig()
-        let chosen = Array(providers.prefix(5))
+        await rig.follow.change(following).value
+        let chosen = Array(providers.prefix(count))
         try rig.publish(Dictionary(uniqueKeysWithValues: providers.map { ($0, 30.0) }))
         let settings = AlertSettings(disabledProviders: Array(chosen.prefix(2)), updatedAt: rig.now, quietHoursEnabled: true, quietTimeZone: "GMT")
         rig.alertStore.settingsRecordToReturn = CloudRecords.record(settings)
-        let permission = NotificationPermission(client: FakeNotificationCenter(status: .authorized)) { true }
+        let permission = NotificationPermission(client: FakeNotificationCenter(status: status)) { true }
         await permission.refresh()
         let start = await rig.follow.start(FollowChoice(chosen)) { [rig] in await rig.repository.newFollowReadings() }
         #expect(start == .started)
@@ -128,6 +133,15 @@ final class FollowSheetScreen {
         ScreenElements.all(in: window).compactMap { $0 as? UICollectionView }.first
     }
 
+    func scrollToTheEnd() async throws {
+        let list = try #require(list)
+        for _ in 0..<5 {
+            let end = list.contentSize.height + list.adjustedContentInset.bottom - list.bounds.height
+            list.setContentOffset(CGPoint(x: 0, y: max(end, -list.adjustedContentInset.top)), animated: false)
+            try await Task.sleep(for: .milliseconds(100))
+        }
+    }
+
     func element(_ identifier: String) async -> NSObject? {
         let end = ContinuousClock.now + .seconds(3)
         while ContinuousClock.now < end {
@@ -135,6 +149,12 @@ final class FollowSheetScreen {
             try? await Task.sleep(for: .milliseconds(50))
         }
         return nil
+    }
+
+    func menu(_ identifier: String) async throws -> UIControl {
+        let row = try #require(await element(identifier), "\(identifier) is not on the screen").accessibilityFrame
+        let controls = ScreenElements.all(in: window).compactMap { $0 as? UIControl }
+        return try #require(controls.first { row.contains($0.convert(CGPoint(x: $0.bounds.midX, y: $0.bounds.midY), to: nil)) }, "\(identifier) has no menu")
     }
 
     func close() {

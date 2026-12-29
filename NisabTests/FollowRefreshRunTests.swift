@@ -205,23 +205,6 @@ struct FollowRefreshRunTests {
         #expect(rig.base.client.updates.map(\.used) == [["claude": 62, "cursor": 91]])
     }
 
-    @Test func theDisabledFeatureOnlyAnswersATaskThatIsLeft() async {
-        await rig.start()
-        rig.relaunch(isEnabled: false)
-        await rig.base.follow.resume()
-        #expect(await rig.base.start("claude") == .failed)
-        let fetches = rig.base.cloud.fetchCount
-
-        let task = rig.scheduler.launch()
-
-        #expect(task.results == [true])
-        for _ in 0..<100 { await Task.yield() }
-        #expect(rig.base.cloud.fetchCount == fetches)
-        #expect(rig.scheduler.submissions.count == 1)
-        #expect(rig.scheduler.pending == nil)
-        #expect(rig.lines.isEmpty)
-    }
-
     @Test func eachRunLogsOneLineWithThePlannedTime() async throws {
         await rig.start()
         let planned = rig.base.now + FollowRefresh.interval

@@ -68,7 +68,7 @@ struct AppSession {
             deletion: deletion,
             followRefresh: followRefresh
         )
-        if follow.isEnabled, ReturnPreview.seconds().isEmpty {
+        if ReturnPreview.seconds().isEmpty {
             let returns = ReturnScheduler(center: SystemReturnCenter(), activities: SystemActivityClient(), session: session, defaults: defaults)
             returns.connect()
             session.returns = returns

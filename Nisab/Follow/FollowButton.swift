@@ -8,24 +8,22 @@ struct FollowButton: View {
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
-        if follow.isEnabled {
-            let layout = dynamicTypeSize.isAccessibilitySize
-                ? AnyLayout(VStackLayout(alignment: .leading, spacing: 8)) : AnyLayout(HStackLayout(spacing: 12))
-            layout {
-                Button(action: action) {
-                    Label("Follow", systemImage: isFollowing ? "checkmark.circle.fill" : "dot.radiowaves.left.and.right")
-                }
-                .buttonStyle(.bordered)
-                .accessibilityValue(isFollowing ? Text("On") : Text(verbatim: ""))
-                .accessibilityIdentifier("follow")
-                if follow.status == .stoppedBySystem {
-                    Text("Following stopped")
-                        .foregroundStyle(.secondary)
-                }
+        let layout = dynamicTypeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 8)) : AnyLayout(HStackLayout(spacing: 12))
+        return layout {
+            Button(action: action) {
+                Label("Follow", systemImage: isFollowing ? "checkmark.circle.fill" : "dot.radiowaves.left.and.right")
             }
-            .font(.subheadline)
-            .wholeText()
+            .buttonStyle(.bordered)
+            .accessibilityValue(isFollowing ? Text("On") : Text(verbatim: ""))
+            .accessibilityIdentifier("follow")
+            if follow.status == .stoppedBySystem {
+                Text("Following stopped")
+                    .foregroundStyle(.secondary)
+            }
         }
+        .font(.subheadline)
+        .wholeText()
     }
 
     private var isFollowing: Bool { follow.status == .following }

@@ -13,7 +13,7 @@ final class FollowController {
 
     private(set) var status = Status.off
     private(set) var choice: FollowChoice
-    let isEnabled: Bool
+    private(set) var settings: FollowSettings
 
     @ObservationIgnored private(set) var progress = Progress()
     @ObservationIgnored var onFollowing: ((Bool) async -> Void)?
@@ -36,23 +36,21 @@ final class FollowController {
     @ObservationIgnored private var sent: (id: String, state: FollowState)?
 
     init(
-        client: any ActivityClient, store: FollowStore, isSample: Bool, isEnabled: Bool = FollowFeature.isOn(),
+        client: any ActivityClient, store: FollowStore, isSample: Bool,
         now: @escaping () -> Date = Date.init, patience: Duration = .seconds(2), account: @escaping () async throws -> String
     ) {
         self.client = client
         self.store = store
         self.isSample = isSample
-        self.isEnabled = isEnabled
         self.now = now
         self.patience = patience
         self.account = account
         choice = store.lastChoice ?? FollowChoice([])
+        settings = store.settings
     }
 
-    static func sample(
-        client: any ActivityClient, isEnabled: Bool = FollowFeature.isOn(), now: @escaping () -> Date = Date.init
-    ) -> FollowController {
-        FollowController(client: client, store: FollowStore(defaults: nil), isSample: true, isEnabled: isEnabled, now: now) { "" }
+    static func sample(client: any ActivityClient, now: @escaping () -> Date = Date.init) -> FollowController {
+        FollowController(client: client, store: FollowStore(defaults: nil), isSample: true, now: now) { "" }
     }
 
     struct Progress: Equatable {
@@ -80,9 +78,9 @@ final class FollowController {
         }
     }
 
-    var isFollowed: Bool { isEnabled && (status == .following || (status == .off && store.followed != nil)) }
+    var isFollowed: Bool { status == .following || (status == .off && store.followed != nil) }
 
-    var announcedChoice: FollowChoice? { isEnabled && status == .following ? store.followed : nil }
+    var announcedChoice: FollowChoice? { status == .following ? store.followed : nil }
 
     func alertResult(since earlier: Progress) -> AlertResult {
         guard isFollowed else { return .noActivity }
@@ -91,7 +89,7 @@ final class FollowController {
     }
 
     func start(_ choice: FollowChoice, readings: () async -> [String: FollowReading]?) async -> StartResult {
-        guard isEnabled, !choice.providers.isEmpty else { return .failed }
+        guard !choice.providers.isEmpty else { return .failed }
         let result = await begin(choice, readings: readings)
         await reportFollowing()
         return result
@@ -122,7 +120,7 @@ final class FollowController {
     }
 
     func update(_ readings: [String: FollowReading]) async {
-        guard isEnabled, store.followed != nil else { return }
+        guard store.followed != nil else { return }
         progress.answers += 1
         let round = round
         let owner = store.account
@@ -163,7 +161,6 @@ final class FollowController {
     }
 
     func isRunning() async -> Bool {
-        guard isEnabled else { return false }
         await serialized { controller in
             guard await controller.running() == nil, controller.store.followed == nil else { return }
             controller.status = controller.client.isAllowed ? .off : .notAllowed
@@ -193,7 +190,7 @@ final class FollowController {
     }
 
     private func isSameAccount() async -> Bool? {
-        guard isEnabled, hasAccount else { return false }
+        guard hasAccount else { return false }
         lookups += 1
         let lookup = lookups
         let round = round
@@ -212,6 +209,17 @@ final class FollowController {
     }
 
     private var hasAccount: Bool { store.followed != nil || (store.account != nil && hasReturns()) }
+
+    @discardableResult
+    func change(_ settings: FollowSettings) -> Task<Void, Never> {
+        guard settings != self.settings else { return Task {} }
+        self.settings = settings
+        store.settings = settings
+        return Task {
+            await showSettings()
+            await reportFollowing()
+        }
+    }
 
     func dismissStopped() {
         guard status == .stoppedBySystem else { return }
@@ -255,6 +263,19 @@ private extension FollowController {
         return .started
     }
 
+    func showSettings() async {
+        guard store.followed != nil else { return }
+        await serialized { controller in
+            guard let running = await controller.running(), let choice = controller.store.followed,
+                  let next = controller.state(
+                      FollowChoice(running.state.rows.map(\.provider)), readings: [:], published: running.state, shows: controller.settings.oldReadingShows(for: choice)
+                  ),
+                  next.oldReadingShows != running.state.oldReadingShows
+            else { return }
+            await controller.send(next, to: running)
+        }
+    }
+
     @discardableResult
     func send(_ readings: [String: FollowReading], keptRows: KeptRows, round: Int, owner: String?) async -> Publication {
         let publication = await serialized { controller -> Publication in
@@ -289,7 +310,7 @@ private extension FollowController {
     ) -> FollowState? {
         let fresh = state.rows.filter { !kept.contains($0) }
         guard let newest = fresh.map(\.observedAt).max(), kept.allSatisfy({ $0.observedAt <= newest }) else { return nil }
-        return self.state(FollowChoice(fresh.map(\.provider)), readings: readings, published: published)
+        return self.state(FollowChoice(fresh.map(\.provider)), readings: readings, published: published, shows: state.oldReadingShows)
     }
 
     func withHeldRows(_ running: RunningFollow) -> FollowState {
@@ -298,8 +319,12 @@ private extension FollowController {
         return FollowState(rows: running.state.rows + missing, preparedAt: running.state.preparedAt, oldReadingShows: running.state.oldReadingShows)
     }
 
-    func state(_ choice: FollowChoice, readings: [String: FollowReading], published: FollowState?) -> FollowState? {
-        FollowStateBuilder.state(choice: choice, readings: readings, published: published, oldReadingShows: .resetTimer, now: now())
+    func state(
+        _ choice: FollowChoice, readings: [String: FollowReading], published: FollowState?, shows: OldReadingShows? = nil
+    ) -> FollowState? {
+        FollowStateBuilder.state(
+            choice: choice, readings: readings, published: published, oldReadingShows: shows ?? settings.oldReadingShows(for: choice), now: now()
+        )
     }
 
     func send(_ state: FollowState, to follow: RunningFollow) async {

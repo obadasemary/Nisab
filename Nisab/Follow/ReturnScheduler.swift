@@ -7,8 +7,6 @@ import UIKit
 final class ReturnScheduler {
     private static let logger = Logger(subsystem: "com.SamuraiStudios.Nisab", category: "follow")
 
-    var timing = ReturnTiming.afterAlertLevel
-
     private let center: any ReturnNotificationCenter
     private let activities: any ActivityClient
     private let sound: ReturnSound
@@ -114,6 +112,10 @@ private extension ReturnScheduler {
         let requests: [ReturnRequest]
         let targets: [Target]
         let isFollowing: Bool
+        let isAllowed: Bool
+        let settings: AlertSettings?
+        let following: FollowSettings
+        let sound: ReturnSound
         let relevance: Double
         var saved: AnnouncedReturns
         var activities: [ReturnActivity] = []
@@ -138,11 +140,14 @@ private extension ReturnScheduler {
         let now = now()
         let settings = settings()
         let choice = follow.announcedChoice
+        let following = follow.settings
+        let isActivityOnly = following.announce == .liveActivity
         let earlier = saved
         var saved = earlier
         saved.settle(now: now)
         let targets = (choice?.providers ?? saved.pending.map(\.item.provider)).compactMap { provider in
-            isAllowed ? target(for: provider, saved: saved, settings: settings, isFollowing: choice != nil, now: now) : nil
+            isAllowed || isActivityOnly
+                ? target(for: provider, saved: saved, settings: settings, timing: following.timing, isFollowing: choice != nil, now: now) : nil
         }
         saved.block(blocked(for: choice, saved: saved, now: now))
         let kept = Set(targets.map(\.item))
@@ -156,11 +161,12 @@ private extension ReturnScheduler {
 
         var round = Round(
             requests: requests, targets: targets.enumerated().sorted { ($0.element.item.resetsAt, $0.offset) < ($1.element.item.resetsAt, $1.offset) }.map(\.element),
-            isFollowing: choice != nil, relevance: (choice?.providers.count ?? 1) > 1 ? 25 : 100, saved: saved
+            isFollowing: choice != nil, isAllowed: isAllowed, settings: settings, following: following, sound: isActivityOnly ? .activity : sound,
+            relevance: (choice?.providers.count ?? 1) > 1 ? 25 : 100, saved: saved
         )
         await endFinishedActivities(in: &round)
-        for target in round.targets where await announce(target, in: &round) {
-            await showActivity(for: target, in: &round)
+        for target in round.targets {
+            await announce(target, in: &round)
         }
         showsReturns = !round.activities.isEmpty
         let hasChanged = round.saved.covered != earlier.covered
@@ -175,9 +181,20 @@ private extension ReturnScheduler {
         return hasChanged || round.refusals > 0
     }
 
-    func announce(_ target: Target, in round: inout Round) async -> Bool {
+    func announce(_ target: Target, in round: inout Round) async {
+        switch round.following.announce {
+        case .notification:
+            if await addNotification(for: target, in: &round) { await endActivities(for: target, in: &round) }
+        case .both:
+            if await addNotification(for: target, in: &round) { await showActivity(for: target, in: &round) }
+        case .liveActivity:
+            await announceWithActivityOnly(target, in: &round)
+        }
+    }
+
+    func addNotification(for target: Target, in round: inout Round) async -> Bool {
         let earlier = round.saved
-        let request = ReturnRequest(target.item, hasSound: activity(for: target, in: round)?.hasSound != true)
+        let request = ReturnRequest(target.item, hasSound: round.following.announce == .notification || activity(for: target, in: round)?.hasSound != true)
         if !round.requests.contains(request) || !round.saved.pending.contains(where: { $0.item == target.item }) {
             do {
                 try await center.add(request)
@@ -196,7 +213,55 @@ private extension ReturnScheduler {
         return true
     }
 
-    func target(for provider: String, saved: AnnouncedReturns, settings: AlertSettings?, isFollowing: Bool, now: Date) -> Target? {
+    func announceWithActivityOnly(_ target: Target, in round: inout Round) async {
+        if activities.isAllowed, let kept = activity(for: target, in: round) {
+            await endActivities(for: target, except: kept, in: &round)
+            return await acceptActivity(for: target, in: &round)
+        }
+        if !round.requests.contains(where: { $0.item == target.item && $0.hasSound }) { cancel(target.item, in: &round) }
+        let hadActivity = await endActivities(for: target, in: &round)
+        if isActive(), target.item.resetsAt > now(), round.isFollowing || hadActivity {
+            if await schedule(target.item, in: &round) { return await acceptActivity(for: target, in: &round) }
+            round.refusals += 1
+        }
+        if round.isAllowed, !hasNormalAlert(target, in: round) {
+            _ = await addNotification(for: target, in: &round)
+            return
+        }
+        cancel(target.item, in: &round)
+        await removeNotification(for: target, in: round)
+    }
+
+    func acceptActivity(for target: Target, in round: inout Round) async {
+        let earlier = round.saved
+        round.saved.accept(target.item, observedAt: target.observedAt)
+        if round.saved != earlier { round.saved.save(to: defaults) }
+        await removeNotification(for: target, in: round)
+    }
+
+    func cancel(_ item: PlannedReturn, in round: inout Round) {
+        let earlier = round.saved
+        round.saved.cancel(item, now: now())
+        if round.saved != earlier { round.saved.save(to: defaults) }
+    }
+
+    func removeNotification(for target: Target, in round: Round) async {
+        guard round.requests.contains(where: { $0.item.provider == target.item.provider }) else { return }
+        await center.remove(identifiers: [target.item.identifier])
+    }
+
+    func hasNormalAlert(_ target: Target, in round: Round) -> Bool {
+        guard round.following.timing == .everyReset else { return true }
+        let provider = target.item.provider
+        guard let settings = round.settings, let snapshot = arrived ?? repository.snapshot,
+              let reading = readings[provider] ?? snapshot.followReadings[provider]
+        else { return false }
+        return !ReturnPlan.returns(
+            choice: FollowChoice([provider]), readings: [provider: reading], settings: settings, timing: .afterAlertLevel, now: now()
+        ).isEmpty
+    }
+
+    func target(for provider: String, saved: AnnouncedReturns, settings: AlertSettings?, timing: ReturnTiming, isFollowing: Bool, now: Date) -> Target? {
         let current = saved.pending.first { $0.item.provider == provider }
         let kept = current.map { Target(item: $0.item, observedAt: $0.observedAt) }
         guard let settings else { return kept }
@@ -235,9 +300,10 @@ private extension ReturnScheduler {
     func activity(for target: Target, in round: Round) -> ReturnActivity? {
         let matching = round.activities.filter { activity in
             activity.item.provider == target.item.provider && activity.isWithin(Self.activityTolerance, of: target.item)
+                && (round.following.announce != .liveActivity || activity.hasSound)
         }
         guard isActive(), let first = matching.first, first.item.resetsAt > now() else { return matching.first }
-        return matching.first { $0.hasSound == (sound == .activity) && (!round.isFollowing || $0.relevance == round.relevance) }
+        return matching.first { $0.hasSound == (round.sound == .activity) && (!round.isFollowing || $0.relevance == round.relevance) }
     }
 
     func endFinishedActivities(in round: inout Round) async {
@@ -268,7 +334,7 @@ private extension ReturnScheduler {
         let kept = activity(for: target, in: round)
         let hadActivity = await endActivities(for: target, except: kept, in: &round)
         guard kept == nil, isActive(), target.item.resetsAt > now(), round.isFollowing || hadActivity else { return }
-        guard await schedule(target.item, in: &round), sound == .activity else { return }
+        guard await schedule(target.item, in: &round), round.sound == .activity else { return }
         do {
             try await center.add(ReturnRequest(target.item, hasSound: false))
         } catch {
@@ -280,7 +346,7 @@ private extension ReturnScheduler {
         var canMakeRoom = true
         while true {
             do {
-                round.activities.append(try await activities.scheduleReturn(item, relevance: round.relevance, hasSound: sound == .activity))
+                round.activities.append(try await activities.scheduleReturn(item, relevance: round.relevance, hasSound: round.sound == .activity))
                 return true
             } catch {
                 if error is ActivityLimitReached, canMakeRoom, await endLastActivity(after: item, in: &round) {
@@ -297,7 +363,9 @@ private extension ReturnScheduler {
         guard let last = round.activities.filter({ $0.item.resetsAt > item.resetsAt }).max(by: { $0.item.resetsAt < $1.item.resetsAt }),
               let target = round.targets.first(where: { $0.item.provider == last.item.provider && $0.item.resetsAt > item.resetsAt })
         else { return false }
-        if last.hasSound {
+        if round.following.announce == .liveActivity {
+            cancel(target.item, in: &round)
+        } else if last.hasSound {
             guard (try? await center.add(ReturnRequest(target.item))) != nil else { return false }
         }
         await endActivities(for: target, in: &round)

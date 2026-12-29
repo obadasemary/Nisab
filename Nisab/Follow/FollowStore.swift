@@ -6,6 +6,7 @@ final class FollowStore {
     private enum Key {
         static let lastChoice = "follow.lastChoice"
         static let account = "follow.account"
+        static let settings = "follow.settings"
     }
 
     private let defaults: UserDefaults?
@@ -18,6 +19,11 @@ final class FollowStore {
     var followed: FollowChoice? { choice(FollowStorage.choiceKey) }
     var lastChoice: FollowChoice? { choice(Key.lastChoice) }
     var account: String? { data(Key.account).flatMap { String(bytes: $0, encoding: .utf8) } }
+
+    var settings: FollowSettings {
+        get { data(Key.settings).flatMap { try? JSONDecoder().decode(FollowSettings.self, from: $0) } ?? FollowSettings() }
+        set { set(try? JSONEncoder().encode(newValue), for: Key.settings) }
+    }
 
     func follow(_ choice: FollowChoice, account: String) {
         let data = try? JSONEncoder().encode(choice)

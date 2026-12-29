@@ -35,6 +35,9 @@ struct FollowSheet: View {
                 }
                 chosen
                 others
+                FollowSettingsView(
+                    settings: follow.settings, canNotify: demoMode.canNotifyReturns, followsOne: picker.chosen.count == 1
+                ) { follow.change($0) }
             }
             .environment(\.editMode, .constant(.active))
             .safeAreaBar(edge: .bottom) { actions }

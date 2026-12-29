@@ -13,6 +13,7 @@ The name: ***Nisab*** **(نِصَابٌ)** is the threshold at which a rule star
 - **Cost:** today, or up to 180 days, in money or tokens, with a monthly budget and a token heatmap.
 - **Alerts:** notifications for weekly pace, running out before a reset, and session limits, with quiet hours.
 - **Widgets:** your limits on the home screen and the Lock Screen.
+- **Following:** up to five providers in a Live Activity on the Lock Screen and in the Dynamic Island, with their usage, reset times and the time of the last reading. The numbers update with your alerts, when you open Nisab, and in between if iOS allows it. Nisab can also tell you when a session should be back.
 - **Demo mode:** try the app with sample data before you set anything up.
 - **Share:** a usage image with no account details in it.
 - **Languages:** the app, its widgets, its alerts and NisabBridge are in English, Arabic, Spanish, French, Turkish, German, Brazilian Portuguese, Japanese and Simplified Chinese. NisabBridge needs version 0.1.13 for Arabic, 0.1.14 for Spanish and 1.0 for French, Turkish, German, Brazilian Portuguese, Japanese and Simplified Chinese.

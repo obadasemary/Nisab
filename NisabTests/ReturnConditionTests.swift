@@ -126,10 +126,8 @@ struct ReturnConditionTests {
         #expect(rig.center.pending == [ReturnRig.item()])
     }
 
-    @Test(arguments: [true, false])
-    func whoDoesNotFollowSeesNoChange(_ isEnabled: Bool) async throws {
-        let rig = try ReturnRig(isEnabled: isEnabled)
-        #expect((rig.returns == nil) == !isEnabled)
+    @Test func whoDoesNotFollowSeesNoChange() async throws {
+        let rig = try ReturnRig()
         try rig.publish(["claude": Usage()])
         _ = await AppDelegateBackgroundTests.deliver(ReturnRig.alertPayload(.sessionThreshold, firedAt: rig.rig.now), to: rig.delegate)
         await rig.reconcile()
@@ -145,17 +143,10 @@ struct ReturnConditionTests {
         #expect(await rig.reminders.pending.isEmpty)
     }
 
-    @Test func withoutTheFeatureStartingPlansNothing() async throws {
-        let rig = try ReturnRig(isEnabled: false)
-        try rig.publish(["claude": Usage()])
-        #expect(await rig.mode.startFollowing(FollowChoice(["claude"])) == .failed)
-        #expect(rig.center.added.isEmpty)
-    }
-
-    @Test func theLiveSessionHasNoReturnsWithoutTheFeature() throws {
+    @Test func theLiveSessionPlansReturns() throws {
         let rig = try FollowRig()
         let live = AppSession.live(container: rig.container, defaults: rig.defaults)
-        #expect((live.returns != nil) == FollowFeature.isEnabled)
+        #expect(live.returns != nil)
     }
 
     @Test func aRepeatedAlertInTheForegroundOnlyJoinsTheList() async throws {

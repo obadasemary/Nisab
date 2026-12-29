@@ -318,29 +318,3 @@ struct FollowControllerTests {
         #expect(rig.client.updates.isEmpty)
     }
 }
-
-@MainActor @Suite(.endsAHang)
-struct FollowFeatureTests {
-    @Test func disabledFeatureStartsAndUpdatesNothing() async throws {
-        let rig = try FollowRig()
-        try rig.publish(["claude": 20])
-        #expect(await rig.start("claude") == .started)
-        let lookups = (rig.client.lookups, rig.account.lookupCount)
-        rig.relaunch(isEnabled: false)
-        try rig.publish(["claude": 82])
-
-        await rig.follow.resume()
-        await rig.repository.refresh()
-        #expect(await rig.start("claude") == .failed)
-
-        #expect(rig.client.started.count == 1)
-        #expect(rig.client.updates.isEmpty)
-        #expect(rig.client.lookups == lookups.0)
-        #expect(rig.account.lookupCount == lookups.1)
-    }
-
-    @Test func featureIsOff() {
-        #expect(!FollowFeature.isEnabled)
-        #expect(!FollowFeature.isOn(arguments: ["Nisab"]))
-    }
-}
