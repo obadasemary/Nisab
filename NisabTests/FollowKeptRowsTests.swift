@@ -93,7 +93,8 @@ struct FollowKeptRowsTests {
         #expect(rig.client.started.last?.state.used == ["claude": 5])
     }
 
-    @Test func anUpdateFromBeforeAStopNeverReachesTheNextActivity() async throws {
+    @Test(arguments: [false, true])
+    func anUpdateFromAnEarlierFollowNeverReachesTheNextActivity(_ endedBySystem: Bool) async throws {
         rig.setPatience(.zero)
         let resetsAt = rig.now + 7_200
         let earlier = try FollowRig.snapshot(["claude": 25], at: rig.now, resetsAt: resetsAt).followReadings
@@ -102,8 +103,16 @@ struct FollowKeptRowsTests {
         rig.account.holdNextAnswer(at: gate)
         let update = Task { await rig.follow.update(earlier) }
         while rig.client.updates.isEmpty { await Task.yield() }
+        await gate.waitUntilReached()
 
-        await rig.follow.stop()
+        if endedBySystem {
+            rig.client.dismissAll()
+            await rig.follow.resume()
+            #expect(rig.follow.status == .stoppedBySystem)
+            rig.follow.dismissStopped()
+        } else {
+            await rig.follow.stop()
+        }
         rig.account.signIn("B")
         #expect(await rig.follow.start(FollowChoice(["claude", "cursor"])) { other } == .started)
         await rig.follow.update(other)

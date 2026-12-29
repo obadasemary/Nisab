@@ -16,6 +16,7 @@ struct AppSession {
     let follow: FollowController
     let sampleDate: Date?
     var deletion: CloudDataDeletion?
+    var followRefresh: FollowRefresh?
 
     var accountStatus: SettingsAccountStatus {
         sampleDate == nil ? .live : .sample
@@ -45,6 +46,8 @@ struct AppSession {
         }
         follow.connect(to: repository)
         FollowRegistration(registrar: registrar, permission: permission, defaults: defaults).connect(to: follow)
+        let followRefresh = FollowRefresh(scheduler: SystemRefreshScheduler(), follow: follow, defaults: defaults)
+        followRefresh.connect()
         let deletion = CloudDataDeletion(
             store: { CloudKitEraseStore(owner: $0) }, log: deletions, snapshots: repository, costs: costs, history: history,
             alerts: alerts, remote: remote
@@ -61,7 +64,8 @@ struct AppSession {
             remote: remote,
             follow: follow,
             sampleDate: nil,
-            deletion: deletion
+            deletion: deletion,
+            followRefresh: followRefresh
         )
     }
 

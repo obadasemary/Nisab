@@ -35,9 +35,10 @@ struct FollowSheet: View {
                 }
                 chosen
                 others
-                actions
             }
             .environment(\.editMode, .constant(.active))
+            .safeAreaBar(edge: .bottom) { actions }
+            .scrollEdgeEffectStyle(.hard, for: .bottom)
             .navigationTitle("Follow")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -111,27 +112,12 @@ struct FollowSheet: View {
     }
 
     private var actions: some View {
-        Section {
-            Button(action: start) {
-                HStack {
-                    Text(follow.status == .following ? "Update" : "Start Following")
-                    if isStarting {
-                        Spacer()
-                        ProgressView().accessibilityHidden(true)
-                    }
-                }
-            }
-            .disabled(isStarting || follow.status == .notAllowed || !picker.canSubmit(isFollowing: follow.status == .following, current: follow.choice))
-            .accessibilityIdentifier("startFollowing")
-            if follow.status == .following {
-                Button(role: .destructive) {
-                    Task { await follow.stop() }
-                } label: {
-                    Text("Stop Following", tableName: "Shared")
-                }
-            }
-        } footer: {
-            if hasFailed { Text(Self.failure) }
+        FollowActions(
+            isFollowing: follow.status == .following, isStarting: isStarting,
+            canSubmit: follow.status != .notAllowed && picker.canSubmit(isFollowing: follow.status == .following, current: follow.choice),
+            hasFailed: hasFailed, start: start
+        ) {
+            Task { await follow.stop() }
         }
     }
 

@@ -50,9 +50,11 @@ final class FollowRig {
         relaunch()
     }
 
-    func mode(permission: NotificationPermission = NotificationPermission(), publisher: WidgetSnapshotPublisher? = nil) -> DemoMode {
+    func mode(
+        permission: NotificationPermission = NotificationPermission(), publisher: WidgetSnapshotPublisher? = nil, followRefresh: FollowRefresh? = nil
+    ) -> DemoMode {
         let context = container.mainContext
-        let live = AppSession(
+        var live = AppSession(
             container: container,
             repository: publisher.map { SnapshotRepository(store: cloud, context: context, widgetPublisher: $0) } ?? repository,
             costs: CostRepository(store: cloud, context: context),
@@ -64,6 +66,7 @@ final class FollowRig {
             follow: follow,
             sampleDate: nil
         )
+        live.followRefresh = followRefresh
         let sample = FollowController.sample(client: client, isEnabled: follow.isEnabled) { self.now }
         return DemoMode(live: live, router: AppRouter(), sampleFollow: sample) { self.now }
     }
