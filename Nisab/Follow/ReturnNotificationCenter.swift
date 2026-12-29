@@ -6,10 +6,11 @@ struct ReturnRequest: Equatable, Sendable {
     let item: PlannedReturn
     let title: String
     let body: String
+    let hasSound: Bool
 }
 
 extension ReturnRequest {
-    init(_ item: PlannedReturn) {
+    init(_ item: PlannedReturn, hasSound: Bool = true) {
         let time = ReadingTimestamp(item.resetsAt, now: item.resetsAt).time
         self.init(
             item: item,
@@ -20,7 +21,8 @@ extension ReturnRequest {
             body: String(
                 localized: "Its session was due to reset at \(time)", locale: DisplayLocale.current,
                 comment: "Notification text under “Claude should be back”. The value is a time"
-            )
+            ),
+            hasSound: hasSound
         )
     }
 }
@@ -49,7 +51,7 @@ struct SystemReturnCenter: ReturnNotificationCenter {
         let content = UNMutableNotificationContent()
         content.title = request.title
         content.body = request.body
-        content.sound = .default
+        content.sound = request.hasSound ? .default : nil
         content.userInfo = ["provider": item.provider, "resetsAt": item.resetsAt.timeIntervalSinceReferenceDate]
         content.threadIdentifier = item.provider
         let trigger = UNTimeIntervalNotificationTrigger(timeInterval: max(1, item.resetsAt.timeIntervalSince(now)), repeats: false)
@@ -63,6 +65,6 @@ struct SystemReturnCenter: ReturnNotificationCenter {
               let resetsAt = content.userInfo["resetsAt"] as? Double
         else { return nil }
         let item = PlannedReturn(provider: provider, resetsAt: Date(timeIntervalSinceReferenceDate: resetsAt))
-        return ReturnRequest(item: item, title: content.title, body: content.body)
+        return ReturnRequest(item: item, title: content.title, body: content.body, hasSound: content.sound != nil)
     }
 }

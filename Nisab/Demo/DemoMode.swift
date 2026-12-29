@@ -126,7 +126,9 @@ final class DemoMode {
         guard isOn else {
             return await live.follow.start(choice) { [live] in await live.repository.newFollowReadings() }
         }
-        return await sampleFollow.start(choice) { DemoData(now: now().addingTimeInterval(-60)).snapshot.followReadings }
+        let result = await sampleFollow.start(choice) { DemoData(now: now().addingTimeInterval(-60)).snapshot.followReadings }
+        if result == .started { await ReturnPreview.schedule(for: choice, now: now()) }
+        return result
     }
 
     func stopFollowing(isSample: Bool) async {

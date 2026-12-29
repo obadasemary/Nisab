@@ -34,7 +34,6 @@ final class FollowPictureTests: XCTestCase {
     private var locale: Locale { Locale(identifier: Locale.preferredLanguages.first ?? "en-US") }
     private var language: String { locale.language.languageCode?.identifier ?? "en" }
     private var activity: XCUIElement { springboard.staticTexts["Codex"].firstMatch }
-    private var lockScreen: XCUIElement { springboard.descendants(matching: .any)["lockscreen-date-view"].firstMatch }
 
     private func launch(count: Int) throws -> SampleApp {
         try SampleApp(
@@ -81,7 +80,8 @@ final class FollowPictureTests: XCTestCase {
     private func takePictures(count: Int) throws {
         let size = UIApplication.shared.preferredContentSizeCategory > .large ? "large" : "default"
         let name = "follow-\(language)-\(size)-\(count)"
-        let followed = follow(count, in: try launch(count: count).app, name: name)
+        let app = try launch(count: count).app
+        let followed = follow(count, in: app, name: name)
 
         XCUIDevice.shared.press(.home)
         sleep(2)
@@ -91,14 +91,8 @@ final class FollowPictureTests: XCTestCase {
         keep(XCTAttachment(string: springboard.debugDescription), name: "\(name)-notifications-elements")
         XCUIDevice.shared.press(.home)
         guard isShown else { return XCTFail("The Live Activity did not appear") }
-        if lockScreen.waitForNonExistence(timeout: 15) {
-            if UIDevice.current.userInterfaceIdiom == .phone { takeIslandPictures(name: name) }
-            openNotificationCenter()
-        } else if XCUIDevice.shared.hinge != nil {
-            report(.warning, "Home did not close the notification screen, so there are no Dynamic Island pictures")
-        } else {
-            XCTFail("Home did not close the notification screen")
-        }
+        if app.isHomeScreenShown(), UIDevice.current.userInterfaceIdiom == .phone { takeIslandPictures(name: name) }
+        if !XCUIApplication.isNotificationScreenOpen { openNotificationCenter() }
         XCTAssertTrue(activity.waitForExistence(timeout: 15), "The Live Activity is gone")
         XCUIDevice.shared.press(.home)
     }

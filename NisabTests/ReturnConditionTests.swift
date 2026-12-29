@@ -168,7 +168,7 @@ struct ReturnConditionTests {
     }
 
     @Test func theSystemRequestKeepsTheReturn() throws {
-        let request = ReturnRequest(item: ReturnRig.item(at: ReturnRig.reset + 0.123456), title: "Claude should be back", body: "x")
+        let request = ReturnRequest(item: ReturnRig.item(at: ReturnRig.reset + 0.123456), title: "Claude should be back", body: "x", hasSound: true)
         let system = SystemReturnCenter.notification(for: request, now: ReturnRig.start)
         #expect(system.identifier == "follow-return.claude")
         #expect(system.content.sound == .default)

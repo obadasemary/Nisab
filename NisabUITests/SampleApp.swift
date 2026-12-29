@@ -112,6 +112,28 @@ func reportSlowWait(_ what: String, _ wait: () -> Bool) -> Bool {
     return succeeded
 }
 
+extension XCUIApplication {
+    @MainActor static var springboard: XCUIApplication { XCUIApplication(bundleIdentifier: "com.apple.springboard") }
+    @MainActor static var isNotificationScreenOpen: Bool { springboard.descendants(matching: .any)["lockscreen-date-view"].firstMatch.exists }
+
+    @MainActor func isHomeScreenShown() -> Bool {
+        let end = Date.now + 15
+        var problem: String
+        repeat {
+            let isOpen = Self.isNotificationScreenOpen
+            if !isOpen, state != .runningForeground { return true }
+            problem = isOpen ? "Home did not close the notification screen" : "Home did not leave Nisab"
+            usleep(500_000)
+        } while Date.now < end
+        if XCUIDevice.shared.hinge != nil {
+            report(.warning, "\(problem), so there are no Dynamic Island pictures")
+        } else {
+            XCTFail(problem)
+        }
+        return false
+    }
+}
+
 extension XCTestCase {
     @MainActor func keep(_ attachment: XCTAttachment, name: String) {
         attachment.name = name

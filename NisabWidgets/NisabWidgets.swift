@@ -71,6 +71,7 @@ struct NisabWidgetBundle: WidgetBundle {
     var body: some Widget {
         NisabWidgets()
         FollowActivityWidget()
+        ReturnActivityWidget()
     }
 }
 

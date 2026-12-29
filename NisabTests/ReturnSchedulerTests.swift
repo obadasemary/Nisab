@@ -227,7 +227,7 @@ struct ReturnSchedulerTests {
         let rig = try ReturnRig()
         try await rig.follow("claude")
         let request = try #require(rig.center.requests.first)
-        rig.center.seed(ReturnRequest(item: request.item, title: "Claude 应该可以用了", body: "x"))
+        rig.center.seed(ReturnRequest(item: request.item, title: "Claude 应该可以用了", body: "x", hasSound: true))
         await rig.returns?.plan()
         #expect(rig.center.requests == [request])
         await rig.returns?.plan()
