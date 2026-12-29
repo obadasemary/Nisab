@@ -118,7 +118,7 @@ struct FollowModel: Equatable {
 
     init(_ state: FollowState, isStale: Bool, isHidden: Bool = false, locale: Locale) {
         rows = state.rows.map { FollowRowModel($0, in: state, isStale: isStale, isHidden: isHidden, locale: locale) }
-        let phases = state.rows.map { state.phase(of: $0, isStale: isStale) }
+        let phases = state.rows.map { isHidden ? .current : state.phase(of: $0, isStale: isStale) }
         let isOld = phases.contains { $0.hasOldReading }
         self.isOld = isOld
         let reference = state.shownAt(isStale: isStale)

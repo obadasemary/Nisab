@@ -228,6 +228,18 @@ struct FollowModelTests {
         let usedUp = try model(.weeklyUsedUp, isHidden: true)
         #expect(usedUp == row)
     }
+
+    @Test(arguments: [(FollowSamples.Kind.current, false), (.current, true), (.old, false), (.resetPassed, false)])
+    func hiddenUsageDoesNotShowThatTheLimitWasReached(_ kind: FollowSamples.Kind, _ isStale: Bool) {
+        let afternoon = now.addingTimeInterval(-8 * 3_600)
+        let models = [62.0, 100.0].map { used in
+            let state = FollowSamples.state(FollowSamples.row(kind, used: used, now: afternoon), now: afternoon, shows: .readingTime)
+            return FollowModel(state, isStale: isStale, isHidden: true, locale: english)
+        }
+        #expect(models[0] == models[1])
+        #expect(!models[0].isOld)
+        #expect(models[0].oldReadingClock == nil)
+    }
 }
 
 @MainActor

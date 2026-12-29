@@ -130,11 +130,12 @@ private struct FollowReadingLabel: View {
 
 struct FollowReadingTime: View {
     @Environment(\.locale) private var locale
+    @Environment(\.redactionReasons) private var redactionReasons
     let state: FollowState
     let isStale: Bool
 
     var body: some View {
-        let model = FollowModel(state, isStale: isStale, locale: locale)
+        let model = FollowModel(state, isStale: isStale, isHidden: redactionReasons.contains(.privacy), locale: locale)
         HStack(spacing: 3) {
             Image(systemName: model.isOld ? "clock.fill" : "clock")
             Text(model.shortReadingTime)
