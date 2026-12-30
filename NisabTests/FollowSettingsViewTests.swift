@@ -57,6 +57,19 @@ struct FollowSettingsViewTests {
         }
     }
 
+    @Test(arguments: ["After the lowest alert level", "Nach der niedrigsten Warnstufe"])
+    func aLongChoiceIsShownInFullInTheLargestText(_ choice: String) {
+        let menu = FollowSettingMenu(
+            title: Text(verbatim: "Announce"), options: [.init(value: 1, text: Text(verbatim: choice))], selection: .constant(1)
+        )
+        func height(_ view: some View) -> CGFloat {
+            UIHostingController(rootView: view.dynamicTypeSize(.accessibility5)).sizeThatFits(in: CGSize(width: 330, height: .infinity)).height
+        }
+        let value = height(Text(verbatim: choice))
+        #expect(value > height(Text(verbatim: "Announce")) * 1.5)
+        #expect(height(menu) >= height(Text(verbatim: "Announce")) + 8 + value)
+    }
+
     @Test(.enabled(if: directory != nil), arguments: samples)
     func writesSamplesWhenAsked(_ sample: Sample) async throws {
         let directory = URL(fileURLWithPath: try #require(Self.directory), isDirectory: true)
