@@ -5,14 +5,36 @@ import Foundation
 struct SystemRefreshScheduler: RefreshScheduler {
     static let identifier = (Bundle.main.bundleIdentifier ?? "") + ".follow-refresh"
     private(set) static var isRegistered = false
+    private static var handler: (@MainActor (any RefreshTask) -> Void)?
+    private static var onEarlyTask: (@MainActor () -> Void)?
 
     func register(_ handler: @escaping @MainActor (any RefreshTask) -> Void) -> Bool {
-        guard !Self.isRegistered else { return false }
-        Self.isRegistered = BGTaskScheduler.shared.register(forTaskWithIdentifier: Self.identifier, using: .main) { @Sendable task in
+        guard Self.handler == nil else { return false }
+        Self.handler = handler
+        return Self.listen()
+    }
+
+    static func listen(onEarlyTask: @escaping @MainActor () -> Void) {
+        self.onEarlyTask = onEarlyTask
+        listen()
+    }
+
+    @discardableResult private static func listen() -> Bool {
+        guard !isRegistered else { return true }
+        isRegistered = BGTaskScheduler.shared.register(forTaskWithIdentifier: identifier, using: .main) { @Sendable task in
             nonisolated(unsafe) let task = task
-            MainActor.assumeIsolated { handler(SystemRefreshTask(task)) }
+            MainActor.assumeIsolated { run(SystemRefreshTask(task)) }
         }
-        return Self.isRegistered
+        return isRegistered
+    }
+
+    private static func run(_ task: any RefreshTask) {
+        if handler == nil { onEarlyTask?() }
+        guard let handler else {
+            task.complete(success: false)
+            return
+        }
+        handler(task)
     }
 
     func submit(earliest: Date) throws {
