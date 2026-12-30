@@ -6,6 +6,17 @@ struct DisplayTextTests {
     private static let english = Locale(identifier: "en_US")
     private let october3 = Date(timeIntervalSince1970: 1_791_028_800)
 
+    @Test(arguments: [("en", "Oct\u{A0}3"), ("de", "3.\u{A0}Okt."), ("pt-BR", "3\u{A0}de\u{A0}out.")])
+    func aDateStaysOnOneLine(_ language: String, _ text: String) {
+        let locale = DisplayLocale.make(language: language, base: Self.english)
+        #expect(DisplayText.unbroken(DisplayDate.text(october3, .monthDay, timeZone: .gmt, locale: locale)) == text)
+    }
+
+    @Test(arguments: [("365 etkin gün", "365\u{A0}etkin gün"), ("使用365天", "使用365天")])
+    func aCountStaysWithItsUnit(_ text: String, _ expected: String) {
+        #expect(DisplayText.keepingCount(text) == expected)
+    }
+
     @Test func arabicDatesIgnoreAHijriPhone() {
         let phone = Locale(identifier: "ar_SA@calendar=islamic-umalqura")
         let locale = DisplayLocale.make(language: "ar", base: phone)

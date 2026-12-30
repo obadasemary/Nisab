@@ -23,10 +23,12 @@ struct TokenHeatmapSection: View {
         return columns
     }
 
-    private var caption: String {
+    private var caption: String { Self.caption(for: heatmap) }
+
+    static func caption(for heatmap: TokenHeatmap) -> String {
         let tokens = String(localized: "\(CostFormatter.tokens(heatmap.totalTokens)) tokens", locale: DisplayLocale.current, comment: "A short count, such as 1.2M")
         let days = String(localized: "\(heatmap.activeDays) active days", locale: DisplayLocale.current, comment: "Number of days with any usage")
-        return DisplayText.joined([tokens, days], .dot)
+        return DisplayText.joined([tokens, DisplayText.keepingCount(days)], .dot)
     }
 
     var body: some View {
