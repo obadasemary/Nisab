@@ -4,14 +4,14 @@ All notable changes to Nisab are documented in this file. Each section is a Test
 
 ## 1.0.17
 - Follow up to five providers in a Live Activity on the Lock Screen and in the Dynamic Island. It shows how much you have used, when it resets and when the numbers were read. Tap Follow on Limits to choose the providers and their order.
-- When a session you follow should be back, Nisab tells you at that moment, with a notification, a Live Activity or both. Your Mac's later alert for the same reset then arrives without a sound.
+- When a session you follow should be back, Nisab tells you at that moment, with a notification, a Live Activity or both. Your Mac's later alert for the same reset then arrives without a sound. At first, Nisab only does this for a session that reached your lowest alert level; you can choose every reset instead. It stays silent in quiet hours, when reset alerts or the provider's alerts are off, and when the weekly limit is used up.
 - In the Follow sheet, choose how and when Nisab announces a return, and what the small view shows when the numbers are old.
 - Numbers update when you open Nisab. In between they can update with your alerts or on their own, but iOS decides when. The Follow sheet says what limits this, for example when alerts are off.
-- iOS ends a Live Activity after some hours. Open Nisab and tap Follow to start it again.
+- iOS ends a Live Activity after some hours. Open Nisab, tap Follow, then tap Start Following to start it again.
 - With "Live Activity" only, the return can go unannounced if you turn Live Activities off, or remove the waiting one, and don't open Nisab before the reset.
 - An alert can now also refresh your numbers while Nisab isn't open, when iOS allows it.
 - After you change the iCloud account on your device, alerts for the new account arrive without restarting Nisab.
-- A saved reading with a time in the future no longer keeps newer numbers from showing.
+- A saved reading with a time more than five minutes in the future no longer keeps newer numbers from showing.
 
 ## 1.0.16
 - On iPhone Duo, Nisab fills the inner screen. When the phone is half open, Limits, Alerts and Cost split at the fold instead of running across it.
