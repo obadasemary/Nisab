@@ -8,6 +8,7 @@ struct RunningFollow: Equatable, Sendable {
     let startedAt: Date
     let state: FollowState
     let hasEnded: Bool
+    var isDismissed = false
 }
 
 struct ReturnActivity: Equatable, Sendable {
@@ -47,7 +48,7 @@ struct SystemActivityClient: ActivityClient {
         Activity<FollowAttributes>.activities.map { activity in
             RunningFollow(
                 id: activity.id, isSample: activity.attributes.isSample, startedAt: activity.attributes.startedAt, state: activity.content.state,
-                hasEnded: activity.activityState == .ended || activity.activityState == .dismissed
+                hasEnded: activity.activityState == .ended || activity.activityState == .dismissed, isDismissed: activity.activityState == .dismissed
             )
         }
     }

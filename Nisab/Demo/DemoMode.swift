@@ -152,8 +152,13 @@ final class DemoMode {
         await sampleFollow.resume()
     }
 
+    func renewFollowing() async {
+        await live.follow.resume { [live] in live.repository.snapshot?.followReadings ?? [:] }
+        await sampleFollow.resume()
+    }
+
     func appBecameActive() async {
-        await resumeFollowing()
+        await renewFollowing()
         guard live.follow.status == .following, isOn || router.selection != .limits else { return }
         await live.repository.refresh()
     }

@@ -16,6 +16,7 @@ final class FakeActivityClient: ActivityClient {
         var lookups = 0
         var updateGate: Gate?
         var lookupGate: Gate?
+        var startGate: Gate?
         var returns: [ReturnActivity] = []
         var scheduled: [ReturnActivity] = []
         var endedReturns: [PlannedReturn] = []
@@ -47,9 +48,18 @@ final class FakeActivityClient: ActivityClient {
     func allow(_ isAllowed: Bool) { state.withLock { $0.isAllowed = isAllowed } }
     func refuse(_ refuses: Bool) { state.withLock { $0.refuses = refuses } }
     func holdNextUpdate(at gate: Gate) { state.withLock { $0.updateGate = gate } }
+    func holdNextStart(at gate: Gate) { state.withLock { $0.startGate = gate } }
     func holdNextLookup(at gate: Gate) { state.withLock { $0.lookupGate = gate } }
     func seed(_ follow: RunningFollow) { state.withLock { $0.follows.append(follow) } }
     func dismissAll() { state.withLock { $0.follows = [] } }
+
+    func swipeAll() {
+        state.withLock { state in
+            state.follows = state.follows.map {
+                RunningFollow(id: $0.id, isSample: $0.isSample, startedAt: $0.startedAt, state: $0.state, hasEnded: true, isDismissed: true)
+            }
+        }
+    }
 
     func endAll() {
         state.withLock { state in
@@ -70,6 +80,11 @@ final class FakeActivityClient: ActivityClient {
     }
 
     func start(_ state: FollowState, isSample: Bool, startedAt: Date) async throws {
+        let gate = self.state.withLock { state in
+            defer { state.startGate = nil }
+            return state.startGate
+        }
+        await gate?.pass()
         try self.state.withLock {
             if $0.refuses { throw Refused() }
             let follow = RunningFollow(id: "new-\($0.started.count + 1)", isSample: isSample, startedAt: startedAt, state: state, hasEnded: false)

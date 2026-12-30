@@ -7,6 +7,7 @@ final class FollowStore {
         static let lastChoice = "follow.lastChoice"
         static let account = "follow.account"
         static let settings = "follow.settings"
+        static let timedOut = "follow.timedOut"
     }
 
     private let defaults: UserDefaults?
@@ -20,6 +21,11 @@ final class FollowStore {
     var lastChoice: FollowChoice? { choice(Key.lastChoice) }
     var account: String? { data(Key.account).flatMap { String(bytes: $0, encoding: .utf8) } }
 
+    var hasTimedOut: Bool {
+        get { data(Key.timedOut) != nil }
+        set { set(newValue ? Data() : nil, for: Key.timedOut) }
+    }
+
     var settings: FollowSettings {
         get { data(Key.settings).flatMap { try? JSONDecoder().decode(FollowSettings.self, from: $0) } ?? FollowSettings() }
         set { set(try? JSONEncoder().encode(newValue), for: Key.settings) }
@@ -30,10 +36,12 @@ final class FollowStore {
         set(data, for: Key.lastChoice)
         set(Data(account.utf8), for: Key.account)
         set(data, for: FollowStorage.choiceKey)
+        hasTimedOut = false
     }
 
     func stop(keepsAccount: Bool = false) {
         set(nil, for: FollowStorage.choiceKey)
+        hasTimedOut = false
         if !keepsAccount { set(nil, for: Key.account) }
     }
 
