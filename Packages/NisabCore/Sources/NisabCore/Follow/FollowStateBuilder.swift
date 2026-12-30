@@ -48,8 +48,31 @@ private extension FollowRow {
             observedAt: reading.observedAt,
             weeklyReturnsAt: week?.resetsAt,
             isWeeklyUsedUp: week != nil,
-            runsOutAt: isSession ? Self.runsOutAt(limit, observedAt: reading.observedAt) : nil
+            runsOutAt: isSession ? Self.runsOutAt(limit, observedAt: reading.observedAt) : nil,
+            windowMinutes: Self.length(window),
+            week: isSession ? Self.week(usage) : nil
         )
+    }
+
+    static func week(_ usage: ProviderUsage) -> Week? {
+        let window = usage.mainWindowsRepeatExtras ? weekOfTheFirstModels(usage.extraRateWindows) : usage.secondary
+        guard let window, length(window).map(weekLengths.contains) ?? true else { return nil }
+        return Week(usedPercent: window.usedPercent, resetsAt: window.resetsAt, windowMinutes: length(window))
+    }
+
+    private static let weekLengths = (6 * 1440)...(8 * 1440)
+
+    private static func weekOfTheFirstModels(_ extras: [ExtraRateWindow]) -> RateWindow? {
+        guard let shown = extras.first.flatMap(models) else { return nil }
+        return extras.first { models($0) == shown && length($0.window).map(weekLengths.contains) ?? false }?.window
+    }
+
+    private static func models(_ extra: ExtraRateWindow) -> Substring? {
+        extra.id.lastIndex(of: "-").map { extra.id[..<$0] }
+    }
+
+    private static func length(_ window: RateWindow) -> Int? {
+        window.windowMinutes.flatMap { $0 > 0 ? $0 : nil }
     }
 
     static func runsOutAt(_ limit: LimitWindow, observedAt: Date) -> Date? {
@@ -63,15 +86,8 @@ private extension FollowRow {
     }
 
     func keepingRunOut(_ keeps: Bool, now: Date) -> FollowRow {
-        FollowRow(
-            provider: provider,
-            usedPercent: usedPercent,
-            resetsAt: resetsAt,
-            isSession: isSession,
-            observedAt: observedAt,
-            weeklyReturnsAt: weeklyReturnsAt,
-            isWeeklyUsedUp: isWeeklyUsedUp,
-            runsOutAt: keeps ? runsOutAt.flatMap { $0 > now ? $0 : nil } : nil
-        )
+        var row = self
+        row.runsOutAt = keeps ? runsOutAt.flatMap { $0 > now ? $0 : nil } : nil
+        return row
     }
 }

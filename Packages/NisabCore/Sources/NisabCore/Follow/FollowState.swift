@@ -9,6 +9,18 @@ public struct FollowRow: Codable, Hashable, Sendable {
         case current, old, runOut, shouldBeBack, resetPassed, weeklyUsedUp
     }
 
+    public struct Week: Codable, Hashable, Sendable {
+        public let usedPercent: Double?
+        public let resetsAt: Date?
+        public let windowMinutes: Int?
+
+        public init(usedPercent: Double?, resetsAt: Date?, windowMinutes: Int?) {
+            self.usedPercent = usedPercent
+            self.resetsAt = resetsAt
+            self.windowMinutes = windowMinutes
+        }
+    }
+
     public let provider: String
     public let usedPercent: Double
     public let resetsAt: Date?
@@ -16,11 +28,14 @@ public struct FollowRow: Codable, Hashable, Sendable {
     public let observedAt: Date
     public let weeklyReturnsAt: Date?
     public let isWeeklyUsedUp: Bool
-    public let runsOutAt: Date?
+    public internal(set) var runsOutAt: Date?
+    public let windowMinutes: Int?
+    let week: Week?
 
     public init(
         provider: String, usedPercent: Double, resetsAt: Date?, isSession: Bool, observedAt: Date,
-        weeklyReturnsAt: Date? = nil, isWeeklyUsedUp: Bool = false, runsOutAt: Date? = nil
+        weeklyReturnsAt: Date? = nil, isWeeklyUsedUp: Bool = false, runsOutAt: Date? = nil,
+        windowMinutes: Int? = nil, week: Week? = nil
     ) {
         self.provider = provider
         self.usedPercent = usedPercent
@@ -30,6 +45,8 @@ public struct FollowRow: Codable, Hashable, Sendable {
         self.weeklyReturnsAt = weeklyReturnsAt
         self.isWeeklyUsedUp = isWeeklyUsedUp
         self.runsOutAt = runsOutAt
+        self.windowMinutes = windowMinutes
+        self.week = week
     }
 
     public func phase(at date: Date) -> Phase {
@@ -69,8 +86,9 @@ public struct FollowState: Codable, Hashable, Sendable {
         self.rows = rows
         self.preparedAt = preparedAt
         self.oldReadingShows = oldReadingShows
-        changesAt = rows.compactMap { $0.nextChange(after: preparedAt) }.min()
-            .map { max($0, preparedAt.addingTimeInterval(Self.redrawMargin)) }
+        let change = rows.compactMap { $0.nextChange(after: preparedAt) }.min()
+            ?? rows.compactMap(\.week?.resetsAt).filter { $0 > preparedAt }.min()
+        changesAt = change.map { max($0, preparedAt.addingTimeInterval(Self.redrawMargin)) }
     }
 
     public var oldestReadingAt: Date? {
@@ -81,6 +99,16 @@ public struct FollowState: Codable, Hashable, Sendable {
         guard isStale, let changesAt else { return row.phase(at: preparedAt) }
         let phase = row.phase(at: changesAt.addingTimeInterval(Self.redrawMargin))
         return phase == .current ? .old : phase
+    }
+
+    public func week(of row: FollowRow, isStale: Bool) -> FollowRow.Week? {
+        guard let week = row.week, let resetsAt = week.resetsAt else { return row.week }
+        let drawnAt = isStale ? changesAt?.addingTimeInterval(Self.redrawMargin) ?? preparedAt : preparedAt
+        guard resetsAt > drawnAt else {
+            return FollowRow.Week(usedPercent: nil, resetsAt: nil, windowMinutes: week.windowMinutes)
+        }
+        let outlastsTheDrawing = isStale || changesAt.map { resetsAt >= $0 } ?? true
+        return FollowRow.Week(usedPercent: outlastsTheDrawing ? week.usedPercent : nil, resetsAt: resetsAt, windowMinutes: week.windowMinutes)
     }
 
     public func needsUpdate(to new: FollowState, at now: Date) -> Bool {
