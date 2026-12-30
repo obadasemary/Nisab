@@ -63,7 +63,7 @@ struct FollowSettingsViewTests {
             title: Text(verbatim: "Announce"), options: [.init(value: 1, text: Text(verbatim: choice))], selection: .constant(1)
         )
         func height(_ view: some View) -> CGFloat {
-            UIHostingController(rootView: view.dynamicTypeSize(.accessibility5)).sizeThatFits(in: CGSize(width: 330, height: .infinity)).height
+            UIHostingController(rootView: view.dynamicTypeSize(.accessibility5)).sizeThatFits(in: CGSize(width: 330, height: CGFloat.infinity)).height
         }
         let value = height(Text(verbatim: choice))
         #expect(value > height(Text(verbatim: "Announce")) * 1.5)
