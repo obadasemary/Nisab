@@ -35,6 +35,7 @@ final class SnapshotRepository {
     @ObservationIgnored var onFetched: (@MainActor (FetchOutcome, UsageSnapshot?) async -> Void)?
     @ObservationIgnored let widgetPublisher: WidgetSnapshotPublisher?
     @ObservationIgnored private let now: @Sendable () -> Date
+    @ObservationIgnored private let isSignedOut: () async -> Bool
     @ObservationIgnored private var lastRequest = 0
     @ObservationIgnored private var generation = 0
     @ObservationIgnored private var oldestAcceptedRequest = 0
@@ -44,8 +45,10 @@ final class SnapshotRepository {
         store: any CloudStore,
         context: ModelContext,
         now: @escaping @Sendable () -> Date = Date.init,
-        widgetPublisher: WidgetSnapshotPublisher? = nil
+        widgetPublisher: WidgetSnapshotPublisher? = nil,
+        isSignedOut: @escaping () async -> Bool = { true }
     ) {
+        self.isSignedOut = isSignedOut
         self.widgetPublisher = widgetPublisher
         self.store = store
         container = context.container
@@ -122,7 +125,7 @@ final class SnapshotRepository {
         } catch {
             guard request >= oldestAcceptedRequest else { return resultOfNewerRefresh(than: request) }
             handleFailure(error, request: request)
-            if (error as? CKError)?.code == .notAuthenticated {
+            if (error as? CKError)?.code == .notAuthenticated, await isSignedOut(), request >= oldestAcceptedRequest {
                 lastOutcome = .signedOut
                 await onFetched?(.signedOut, nil)
             }

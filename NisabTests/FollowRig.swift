@@ -15,6 +15,7 @@ final class FollowRig {
     let alertStore = FakeAlertStore()
     let defaults: UserDefaults
     let container: ModelContainer
+    let signOut = SignOut()
     private let clock = Clock()
     private var patience = Duration.never
     private(set) var repository: SnapshotRepository
@@ -25,12 +26,24 @@ final class FollowRig {
         var now = FollowRig.start
     }
 
+    @MainActor
+    final class SignOut {
+        var isConfirmed = true
+        var gate: Gate?
+
+        func answer() async -> Bool {
+            let isConfirmed = isConfirmed
+            await gate?.pass()
+            return isConfirmed
+        }
+    }
+
     init() throws {
         defaults = try #require(UserDefaults(suiteName: "FollowRig-\(UUID())"))
         let configuration = ModelConfiguration(schema: NisabApp.schema, isStoredInMemoryOnly: true, cloudKitDatabase: .none)
         container = try ModelContainer(for: NisabApp.schema, configurations: configuration)
         (repository, follow) = Self.make(
-            cloud: cloud, container: container, client: client, account: account, defaults: defaults, clock: clock
+            cloud: cloud, container: container, client: client, account: account, defaults: defaults, clock: clock, signOut: signOut
         )
     }
 
@@ -40,7 +53,8 @@ final class FollowRig {
 
     func relaunch() {
         (repository, follow) = Self.make(
-            cloud: cloud, container: container, client: client, account: account, defaults: defaults, clock: clock, patience: patience
+            cloud: cloud, container: container, client: client, account: account, defaults: defaults, clock: clock, signOut: signOut,
+            patience: patience
         )
     }
 
@@ -95,9 +109,11 @@ final class FollowRig {
 
     private static func make(
         cloud: FakeCloudStore, container: ModelContainer, client: FakeActivityClient, account: FakeAccount, defaults: UserDefaults, clock: Clock,
-        patience: Duration = .never
+        signOut: SignOut, patience: Duration = .never
     ) -> (SnapshotRepository, FollowController) {
-        let repository = SnapshotRepository(store: cloud, context: container.mainContext, now: { MainActor.assumeIsolated { clock.now } })
+        let repository = SnapshotRepository(
+            store: cloud, context: container.mainContext, now: { MainActor.assumeIsolated { clock.now } }, isSignedOut: { await signOut.answer() }
+        )
         let follow = FollowController(
             client: client, store: FollowStore(defaults: defaults), isSample: false, now: { clock.now },
             patience: patience, account: { try await account.answer() }

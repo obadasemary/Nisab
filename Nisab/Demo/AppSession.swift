@@ -37,7 +37,8 @@ struct AppSession {
         )
         let permission = NotificationPermission(client: SystemNotificationCenter()) { await registrar.register() }
         let repository = SnapshotRepository(
-            store: CloudKitStore(), context: context, widgetPublisher: WidgetData.file.map { WidgetSnapshotPublisher(store: $0) }
+            store: CloudKitStore(), context: context, widgetPublisher: WidgetData.file.map { WidgetSnapshotPublisher(store: $0) },
+            isSignedOut: { await CloudKitStore.isSignedOut() }
         )
         let costs = CostRepository(store: CloudKitStore(), context: context)
         let history = HistoryRepository(store: CloudKitStore(), context: context)

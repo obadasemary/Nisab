@@ -10,6 +10,15 @@ public final class CloudKitStore: CloudStore {
         database = CKContainer(identifier: containerIdentifier).privateCloudDatabase
     }
 
+    public static func isSignedOut(containerIdentifier: String = CloudRecords.container) async -> Bool {
+        guard let status = try? await CKContainer(identifier: containerIdentifier).accountStatus() else { return false }
+        return meansSignedOut(status)
+    }
+
+    static func meansSignedOut(_ status: CKAccountStatus) -> Bool {
+        status == .noAccount || status == .restricted
+    }
+
     public func save(_ records: [CKRecord]) async throws {
         let (saveResults, _) = try await database.modifyRecords(saving: records, deleting: [], savePolicy: .allKeys)
         for result in saveResults.values {
