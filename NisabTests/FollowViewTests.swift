@@ -303,7 +303,7 @@ enum FollowRendering {
         return (CGFloat(first) / renderer.scale, CGFloat(image.width - 1 - last) / renderer.scale)
     }
 
-    private static func count(_ image: CGImage, where matches: (Int, Int, UnsafePointer<UInt8>) -> Bool) throws -> Int {
+    static func count(_ image: CGImage, where matches: (Int, Int, UnsafePointer<UInt8>) -> Bool) throws -> Int {
         let context = try #require(CGContext(
             data: nil, width: image.width, height: image.height, bitsPerComponent: 8, bytesPerRow: image.width * 4,
             space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue

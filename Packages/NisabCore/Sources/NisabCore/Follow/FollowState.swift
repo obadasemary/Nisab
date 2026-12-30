@@ -103,12 +103,24 @@ public struct FollowState: Codable, Hashable, Sendable {
 
     public func week(of row: FollowRow, isStale: Bool) -> FollowRow.Week? {
         guard let week = row.week, let resetsAt = week.resetsAt else { return row.week }
-        let drawnAt = isStale ? changesAt?.addingTimeInterval(Self.redrawMargin) ?? preparedAt : preparedAt
-        guard resetsAt > drawnAt else {
+        guard resetsAt > drawnAt(isStale: isStale) else {
             return FollowRow.Week(usedPercent: nil, resetsAt: nil, windowMinutes: week.windowMinutes)
         }
-        let outlastsTheDrawing = isStale || changesAt.map { resetsAt >= $0 } ?? true
-        return FollowRow.Week(usedPercent: outlastsTheDrawing ? week.usedPercent : nil, resetsAt: resetsAt, windowMinutes: week.windowMinutes)
+        let isShown = outlastsTheDrawing(resetsAt, isStale: isStale)
+        return FollowRow.Week(usedPercent: isShown ? week.usedPercent : nil, resetsAt: resetsAt, windowMinutes: week.windowMinutes)
+    }
+
+    public func sessionPercent(of row: FollowRow, isStale: Bool) -> Double? {
+        guard let resetsAt = row.resetsAt else { return row.usedPercent }
+        return resetsAt > drawnAt(isStale: isStale) && outlastsTheDrawing(resetsAt, isStale: isStale) ? row.usedPercent : nil
+    }
+
+    private func drawnAt(isStale: Bool) -> Date {
+        isStale ? changesAt?.addingTimeInterval(Self.redrawMargin) ?? preparedAt : preparedAt
+    }
+
+    private func outlastsTheDrawing(_ resetsAt: Date, isStale: Bool) -> Bool {
+        isStale || changesAt.map { resetsAt >= $0 } ?? true
     }
 
     public func needsUpdate(to new: FollowState, at now: Date) -> Bool {

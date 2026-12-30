@@ -10,17 +10,17 @@ struct FollowActivityWidget: Widget {
                 .widgetURL(context.firstProviderLink)
                 .displayEnvironment()
         } dynamicIsland: { context in
-            let isShort = FollowLockScreenView.isShort(providers: context.state.rows.count)
+            let hasTopLine = FollowLockScreenView.hasTopLine(context.state)
             return DynamicIsland {
                 DynamicIslandExpandedRegion(.leading) {
-                    if isShort {
+                    if hasTopLine {
                         FollowReadingTime(state: context.state, isStale: context.isStale)
                             .padding(.leading, 6)
                             .displayEnvironment()
                     }
                 }
                 DynamicIslandExpandedRegion(.trailing) {
-                    if isShort {
+                    if hasTopLine {
                         FollowStopButton(isSample: context.attributes.isSample, isBesideSensor: true)
                             .padding(.trailing, 6)
                             .displayEnvironment()

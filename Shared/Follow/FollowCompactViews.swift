@@ -37,6 +37,8 @@ struct FollowCompactView: View {
     private func leading(_ row: FollowRowModel, isAlone: Bool) -> some View {
         if isNarrow {
             FollowRing(row: row, size: 24)
+        } else if FollowCompactStack.fits(row) {
+            FollowCompactStack(row: row, showsCountdown: !isAlone)
         } else if isAlone {
             figure(row)
         } else {
@@ -61,7 +63,13 @@ struct FollowCompactView: View {
 
     @ViewBuilder
     private func countdownOrFigure(_ row: FollowRowModel) -> some View {
-        if let timer = row.countdown { countdown(timer, row) } else { figure(row) }
+        if FollowCompactStack.fits(row) {
+            FollowCompactStack(row: row, showsCountdown: true)
+        } else if let timer = row.countdown {
+            FollowCompactCountdown(range: timer, row: row)
+        } else {
+            figure(row)
+        }
     }
 
     @ViewBuilder
@@ -82,18 +90,11 @@ struct FollowCompactView: View {
                 .opacity(FollowRowView.dimmed)
         } else {
             switch row.time {
-            case let .timer(range): countdown(range, row)
+            case let .timer(range): FollowCompactCountdown(range: range, row: row)
             case let .days(count): Text(DisplayDuration.short(.days(count, hours: 0), locale: locale)).fixedSize()
             case nil: EmptyView()
             }
         }
-    }
-
-    private func countdown(_ range: ClosedRange<Date>, _ row: FollowRowModel) -> some View {
-        FollowTimer(range: range, alignment: .center)
-            .font(.system(size: FollowTimer.isLong(range) ? 11 : 12, weight: .semibold))
-            .fixedSize()
-            .foregroundStyle(row.mark == .waiting ? AnyShapeStyle(ProviderStyle.accent(row.provider)) : AnyShapeStyle(.primary))
     }
 
     private func figure(_ row: FollowRowModel) -> some View {
@@ -128,7 +129,7 @@ struct FollowCompactMargin: ViewModifier {
     }
 }
 
-private extension FollowRowModel {
+extension FollowRowModel {
     var countdown: ClosedRange<Date>? {
         guard mark == .waiting, case let .timer(range) = time else { return nil }
         return range
