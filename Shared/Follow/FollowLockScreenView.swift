@@ -8,8 +8,14 @@ enum FollowPlace {
     func maximumHeight(hasTopLine: Bool) -> CGFloat {
         switch self {
         case .lockScreen: 160 - 2 * padding
-        case .expanded: (hasTopLine ? 109 : 116) - cornerInset
+        case .expanded: (hasTopLine ? 100 : 116) - cornerInsets(hasTopLine: hasTopLine).bottom
         }
+    }
+
+    func cornerInsets(hasTopLine: Bool) -> EdgeInsets {
+        self == .expanded && hasTopLine
+            ? EdgeInsets(top: 0, leading: 13, bottom: 5.5, trailing: 13)
+            : EdgeInsets(top: 0, leading: 0, bottom: cornerInset, trailing: 0)
     }
 
     var padding: CGFloat { self == .lockScreen ? 14 : 0 }
@@ -34,20 +40,25 @@ struct FollowLockScreenView: View {
             Self(layout: .oneLimit(.barOrStatus), spacing: 0),
             Self(layout: .oneLimit(.noBar), spacing: 0)
         ]
-        static let short = [Self(layout: .oneLimit(.short), spacing: 4), Self(layout: .oneLimit(.short), spacing: 2), Self(layout: .oneLimit(.short), spacing: 0)]
-        static let columns = [4, 1.5, 0, -0.8].map { Self(layout: .columns, spacing: $0) }
+        static let short = [4, 2, 0, -2].map { Self(layout: .oneLimit(.short), spacing: $0) }
+        static let columns = [4, 1.5, 0, -0.8, -1.4].map { Self(layout: .columns, spacing: $0) }
         static let twoBars = [
             Self(layout: .twoBars(putsStatusBelow: true), spacing: 7),
             Self(layout: .twoBars(putsStatusBelow: true), spacing: 4),
             Self(layout: .twoBars(putsStatusBelow: false), spacing: 7),
             Self(layout: .twoBars(putsStatusBelow: false), spacing: 4)
         ]
+        static let closeTwoBars = Self(layout: .twoBars(putsStatusBelow: true), spacing: 3)
         static let smallWeek = Self(layout: .twoBars(putsStatusBelow: false, keepsWeekSmall: true), spacing: 3)
+        static let closeSmallWeek = Self(layout: .twoBars(putsStatusBelow: false, keepsWeekSmall: true), spacing: 1)
 
-        @MainActor static func all(_ model: FollowModel, size: DynamicTypeSize) -> [Self] {
+        @MainActor static func all(_ model: FollowModel, size: DynamicTypeSize, place: FollowPlace, hasTopLine: Bool) -> [Self] {
             let isShort = FollowLockScreenView.isShort(providers: model.rows.count)
             guard model.rows.contains(where: { $0.week != nil }) else { return isShort ? short : bars }
-            return isShort ? columns : twoBars + (size <= .xLarge ? [smallWeek] : []) + columns
+            guard !isShort else { return columns }
+            guard size <= .xLarge else { return (place == .expanded && hasTopLine ? [] : twoBars) + columns }
+            guard place == .expanded else { return twoBars + [smallWeek] + columns }
+            return twoBars.prefix(2) + [closeTwoBars] + twoBars.dropFirst(2) + [smallWeek, closeSmallWeek] + columns
         }
     }
 
@@ -75,15 +86,16 @@ struct FollowLockScreenView: View {
 
     var body: some View {
         let model = FollowModel(state, isStale: isStale, isHidden: redactionReasons.contains(.privacy), locale: locale)
-        LimitedSize(height: place.maximumHeight(hasTopLine: Self.hasTopLine(state))) {
+        let hasTopLine = Self.hasTopLine(state)
+        LimitedSize(height: place.maximumHeight(hasTopLine: hasTopLine)) {
             ViewThatFits(in: .vertical) {
-                ForEach(Arrangement.all(model, size: dynamicTypeSize), id: \.self) { arrangement in
+                ForEach(Arrangement.all(model, size: dynamicTypeSize, place: place, hasTopLine: hasTopLine), id: \.self) { arrangement in
                     content(model, arrangement)
                 }
             }
         }
         .padding(place.padding)
-        .padding(.bottom, place.cornerInset)
+        .padding(place.cornerInsets(hasTopLine: hasTopLine))
         .dynamicTypeSize(...Self.maximumTextSize(providers: model.rows.count))
     }
 

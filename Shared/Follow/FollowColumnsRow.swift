@@ -48,6 +48,7 @@ struct FollowColumnsRow: View {
             Text(row.title)
                 .fontWeight(.semibold)
                 .lineLimit(1)
+                .minimumScaleFactor(0.75)
                 .layoutPriority(1)
             if let status = status(row) {
                 Text(status)

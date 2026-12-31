@@ -38,7 +38,7 @@ struct FollowBothLimitsViewTests {
         for size in Self.sizes where size <= FollowLockScreenView.maximumTextSize(providers: item.kinds.count) {
             for (place, width) in Self.widths {
                 let result = FollowRendering.measure(rows(state, place: place), width: width, locale: FollowSamples.locale(language), size: size)
-                let height = place == .lockScreen ? 160.0 : FollowLockScreenView.hasTopLine(state) ? 109 : 116
+                let height = place == .lockScreen ? 160.0 : FollowLockScreenView.hasTopLine(state) ? 100 : 116
                 if result.size.height > height || result.size.width > width || result.cut > 0 || result.texts == 0 {
                     problems.append("\(size), \(place), \(width) wide: \(result)")
                 }
