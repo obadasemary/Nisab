@@ -5,36 +5,66 @@ import SwiftUI
 enum FollowPlace {
     case lockScreen, expanded
 
-    func maximumHeight(isShort: Bool) -> CGFloat {
+    func maximumHeight(hasTopLine: Bool) -> CGFloat {
         switch self {
         case .lockScreen: 160 - 2 * padding
-        case .expanded: (isShort ? 109 : 116) - cornerInset
+        case .expanded: (hasTopLine ? 100 : 116) - cornerInsets(hasTopLine: hasTopLine).bottom
         }
+    }
+
+    func cornerInsets(hasTopLine: Bool) -> EdgeInsets {
+        self == .expanded && hasTopLine
+            ? EdgeInsets(top: 0, leading: 13, bottom: 5.5, trailing: 13)
+            : EdgeInsets(top: 0, leading: 0, bottom: cornerInset, trailing: 0)
     }
 
     var padding: CGFloat { self == .lockScreen ? 14 : 0 }
     var cornerInset: CGFloat { self == .lockScreen ? 0 : 7 }
 }
 
+enum FollowRowsLayout: Hashable {
+    case oneLimit(FollowRowView.Layout), twoBars(putsStatusBelow: Bool, keepsWeekSmall: Bool = false), columns
+}
+
 struct FollowLockScreenView: View {
     private struct Arrangement: Hashable {
-        let layout: FollowRowView.Layout
+        let layout: FollowRowsLayout
         let spacing: CGFloat
         var minimumRowHeight: CGFloat = 0
 
         static let bars = [
-            Self(layout: .barAndStatus, spacing: 0, minimumRowHeight: 33),
-            Self(layout: .barAndStatus, spacing: 3),
-            Self(layout: .barAndStatus, spacing: 0),
-            Self(layout: .barOrStatus, spacing: 3),
-            Self(layout: .barOrStatus, spacing: 0),
-            Self(layout: .noBar, spacing: 0)
+            Self(layout: .oneLimit(.barAndStatus), spacing: 0, minimumRowHeight: 33),
+            Self(layout: .oneLimit(.barAndStatus), spacing: 3),
+            Self(layout: .oneLimit(.barAndStatus), spacing: 0),
+            Self(layout: .oneLimit(.barOrStatus), spacing: 3),
+            Self(layout: .oneLimit(.barOrStatus), spacing: 0),
+            Self(layout: .oneLimit(.noBar), spacing: 0)
         ]
-        static let short = [Self(layout: .short, spacing: 4), Self(layout: .short, spacing: 2), Self(layout: .short, spacing: 0)]
+        static let short = [4, 2, 0, -2].map { Self(layout: .oneLimit(.short), spacing: $0) }
+        static let columns = [4, 1.5, 0, -0.8, -1.4].map { Self(layout: .columns, spacing: $0) }
+        static let twoBars = [
+            Self(layout: .twoBars(putsStatusBelow: true), spacing: 7),
+            Self(layout: .twoBars(putsStatusBelow: true), spacing: 4),
+            Self(layout: .twoBars(putsStatusBelow: false), spacing: 7),
+            Self(layout: .twoBars(putsStatusBelow: false), spacing: 4)
+        ]
+        static let closeTwoBars = Self(layout: .twoBars(putsStatusBelow: true), spacing: 3)
+        static let smallWeek = Self(layout: .twoBars(putsStatusBelow: false, keepsWeekSmall: true), spacing: 3)
+        static let closeSmallWeek = Self(layout: .twoBars(putsStatusBelow: false, keepsWeekSmall: true), spacing: 1)
+
+        @MainActor static func all(_ model: FollowModel, size: DynamicTypeSize, place: FollowPlace, hasTopLine: Bool) -> [Self] {
+            let isShort = FollowLockScreenView.isShort(providers: model.rows.count)
+            guard model.rows.contains(where: { $0.week != nil }) else { return isShort ? short : bars }
+            guard !isShort else { return columns }
+            guard size <= .xLarge else { return (place == .expanded && hasTopLine ? [] : twoBars) + columns }
+            guard place == .expanded else { return twoBars + [smallWeek] + columns }
+            return twoBars.prefix(2) + [closeTwoBars] + twoBars.dropFirst(2) + [smallWeek, closeSmallWeek] + columns
+        }
     }
 
     @Environment(\.locale) private var locale
     @Environment(\.redactionReasons) private var redactionReasons
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     let state: FollowState
     let isStale: Bool
     let isSample: Bool
@@ -50,26 +80,34 @@ struct FollowLockScreenView: View {
 
     static func isShort(providers: Int) -> Bool { providers > 3 }
 
+    static func hasTopLine(_ state: FollowState) -> Bool {
+        isShort(providers: state.rows.count) || state.rows.count == 3 && state.rows.contains { state.week(of: $0, isStale: false) != nil }
+    }
+
     var body: some View {
         let model = FollowModel(state, isStale: isStale, isHidden: redactionReasons.contains(.privacy), locale: locale)
-        LimitedHeight(maximum: place.maximumHeight(isShort: Self.isShort(providers: model.rows.count))) {
+        let hasTopLine = Self.hasTopLine(state)
+        LimitedSize(height: place.maximumHeight(hasTopLine: hasTopLine)) {
             ViewThatFits(in: .vertical) {
-                ForEach(Self.isShort(providers: model.rows.count) ? Arrangement.short : Arrangement.bars, id: \.self) { arrangement in
+                ForEach(Arrangement.all(model, size: dynamicTypeSize, place: place, hasTopLine: hasTopLine), id: \.self) { arrangement in
                     content(model, arrangement)
                 }
             }
         }
         .padding(place.padding)
-        .padding(.bottom, place.cornerInset)
+        .padding(place.cornerInsets(hasTopLine: hasTopLine))
         .dynamicTypeSize(...Self.maximumTextSize(providers: model.rows.count))
     }
 
     private func content(_ model: FollowModel, _ arrangement: Arrangement) -> some View {
-        VStack(alignment: .leading, spacing: arrangement.spacing == 0 && arrangement.minimumRowHeight == 0 ? 1 : 4) {
+        VStack(alignment: .leading, spacing: arrangement.spacing <= 0 && arrangement.minimumRowHeight == 0 ? 1 : 4) {
             VStack(alignment: .leading, spacing: arrangement.spacing) {
+                if arrangement.layout == .columns {
+                    FollowColumnsRow(content: .headings, rows: model.rows)
+                }
                 ForEach(model.rows) { row in
                     link(row) {
-                        FollowRowView(row: row, rows: model.rows, layout: arrangement.layout)
+                        self.row(row, rows: model.rows, arrangement.layout)
                             .frame(minHeight: arrangement.minimumRowHeight)
                     }
                 }
@@ -78,7 +116,7 @@ struct FollowLockScreenView: View {
                 Label(pace, systemImage: "exclamationmark.triangle.fill")
                     .labelStyle(FollowPaceStyle())
             }
-            if place == .lockScreen || !Self.isShort(providers: model.rows.count) {
+            if place == .lockScreen || !Self.hasTopLine(state) {
                 HStack(spacing: 8) {
                     FollowReadingLabel(text: model.readingTime)
                         .frame(maxWidth: .infinity, alignment: .leading)
@@ -87,6 +125,15 @@ struct FollowLockScreenView: View {
             }
         }
         .fixedSize(horizontal: false, vertical: true)
+    }
+
+    @ViewBuilder
+    private func row(_ row: FollowRowModel, rows: [FollowRowModel], _ layout: FollowRowsLayout) -> some View {
+        switch layout {
+        case let .oneLimit(layout): FollowRowView(row: row, rows: rows, layout: layout)
+        case let .twoBars(putsStatusBelow, keepsWeekSmall): FollowTwoBarRow(row: row, rows: rows, putsStatusBelow: putsStatusBelow, keepsWeekSmall: keepsWeekSmall)
+        case .columns: FollowColumnsRow(content: .row(row), rows: rows)
+        }
     }
 
     @ViewBuilder

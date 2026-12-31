@@ -45,7 +45,7 @@ struct FollowViewTests {
     func expandedFits(_ language: String, _ item: Case) {
         let state = FollowSamples.state(item.kinds)
         for size in Self.sizes where size <= FollowLockScreenView.maximumTextSize(providers: item.kinds.count) {
-            check(lockScreen(state, place: .expanded), width: 335, height: item.kinds.count > 3 ? 109 : 116, language, size, item.testDescription)
+            check(lockScreen(state, place: .expanded), width: 335, height: item.kinds.count > 3 ? 100 : 116, language, size, item.testDescription)
         }
     }
 
@@ -55,7 +55,7 @@ struct FollowViewTests {
         for size in [DynamicTypeSize.large, .xxxLarge, .accessibility5] {
             for (lockScreenWidth, expandedWidth) in [(371.0, 335.0), (408, 372), (425, 338)] {
                 check(lockScreen(state), width: lockScreenWidth, height: 160, language, size, "\(count) providers")
-                check(lockScreen(state, place: .expanded), width: expandedWidth, height: count > 3 ? 109 : 116, language, size, "\(count) providers")
+                check(lockScreen(state, place: .expanded), width: expandedWidth, height: count > 3 ? 100 : 116, language, size, "\(count) providers")
             }
         }
     }
@@ -303,7 +303,7 @@ enum FollowRendering {
         return (CGFloat(first) / renderer.scale, CGFloat(image.width - 1 - last) / renderer.scale)
     }
 
-    private static func count(_ image: CGImage, where matches: (Int, Int, UnsafePointer<UInt8>) -> Bool) throws -> Int {
+    static func count(_ image: CGImage, where matches: (Int, Int, UnsafePointer<UInt8>) -> Bool) throws -> Int {
         let context = try #require(CGContext(
             data: nil, width: image.width, height: image.height, bitsPerComponent: 8, bytesPerRow: image.width * 4,
             space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue

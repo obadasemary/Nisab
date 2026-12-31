@@ -15,25 +15,37 @@ struct FollowRing: View {
     }
 
     var body: some View {
-        let line = size * 0.16
+        let line = size * (row.week == nil ? 0.16 : 0.13)
+        ZStack {
+            circle(row.mark == .back ? 1 : row.fraction, color: row.mark == .back ? .green : ProviderStyle.accent(row.provider), line: line)
+                .opacity(row.isDimmed ? FollowRowView.dimmed : 1)
+            if let week = row.week {
+                circle(week.fraction, color: ProviderStyle.accent(row.provider), line: line)
+                    .padding(line * 1.4)
+                    .opacity(week.isDimmed ? FollowRowView.dimmed : 1)
+            }
+            if let symbol {
+                Image(systemName: symbol)
+                    .font(.system(size: size * (row.week == nil ? 0.42 : 0.3), weight: .bold))
+                    .foregroundStyle(row.mark == .back ? .green : .primary)
+                    .opacity(row.isDimmed ? FollowRowView.dimmed : 1)
+            }
+        }
+        .frame(width: size, height: size)
+    }
+
+    private func circle(_ fraction: Double, color: Color, line: CGFloat) -> some View {
         ZStack {
             Circle()
                 .inset(by: line / 2)
                 .stroke(.primary.opacity(0.22), lineWidth: line)
             Circle()
                 .inset(by: line / 2)
-                .trim(from: 0, to: row.mark == .back ? 1 : row.fraction)
-                .stroke(row.mark == .back ? .green : ProviderStyle.accent(row.provider), style: StrokeStyle(lineWidth: line, lineCap: .round))
+                .trim(from: 0, to: fraction)
+                .stroke(color, style: StrokeStyle(lineWidth: line, lineCap: .round))
                 .rotationEffect(.degrees(-90))
                 .environment(\.layoutDirection, .leftToRight)
-            if let symbol {
-                Image(systemName: symbol)
-                    .font(.system(size: size * 0.42, weight: .bold))
-                    .foregroundStyle(row.mark == .back ? .green : .primary)
-            }
         }
-        .frame(width: size, height: size)
-        .opacity(row.isDimmed ? FollowRowView.dimmed : 1)
     }
 }
 
@@ -75,14 +87,14 @@ struct FollowRowView: View {
                 name
                 if let statusInLine {
                     HStack(spacing: 3) {
-                        if layout != .short { statusSymbol }
+                        if layout != .short { FollowMark(row: row) }
                         Text(statusInLine)
                             .lineLimit(1)
                             .minimumScaleFactor(layout == .short ? 0.7 : 0.65)
                     }
                     .frame(maxWidth: .infinity, alignment: .trailing)
                 } else if layout.hasBar {
-                    bar
+                    FollowBar(provider: row.provider, fraction: row.fraction, height: 6)
                 } else {
                     Spacer(minLength: 0)
                 }
@@ -91,7 +103,7 @@ struct FollowRowView: View {
             }
             if layout == .barAndStatus, let status = row.status {
                 HStack(spacing: 3) {
-                    statusSymbol
+                    FollowMark(row: row)
                     Text(status)
                         .lineLimit(1)
                         .minimumScaleFactor(0.75)
@@ -118,40 +130,15 @@ struct FollowRowView: View {
         .layoutPriority(1)
     }
 
-    private var bar: some View {
-        GeometryReader { geometry in
-            Capsule()
-                .fill(.primary.opacity(0.15))
-                .overlay(alignment: .leading) {
-                    Capsule()
-                        .fill(ProviderStyle.accent(row.provider))
-                        .frame(width: geometry.size.width * row.fraction)
-                }
-        }
-        .frame(minWidth: 40)
-        .frame(height: 6)
-    }
-
     private var percent: some View {
         ZStack(alignment: .trailing) {
             if alignsWithOtherRows {
-                ForEach(rows) { percent($0).hidden() }
+                ForEach(rows) { FollowPercent(row: $0).hidden() }
             }
-            percent(row)
+            FollowPercent(row: row)
         }
         .fixedSize()
         .privacySensitive()
-    }
-
-    private func percent(_ row: FollowRowModel) -> some View {
-        HStack(spacing: 2) {
-            if row.mark == .old {
-                Image(systemName: "clock.fill")
-                    .font(.caption2)
-            }
-            Text(row.percent ?? "")
-                .monospacedDigit()
-        }
     }
 
     private var time: some View {
@@ -192,19 +179,10 @@ struct FollowRowView: View {
     private var symbol: some View {
         Group {
             switch row.mark {
-            case .waiting, .back: statusSymbol
+            case .waiting, .back: FollowMark(row: row)
             case .none, .old: FollowRing(row: row.unmarked, size: 13)
             }
         }
         .frame(width: 14)
-    }
-
-    @ViewBuilder
-    private var statusSymbol: some View {
-        switch row.mark {
-        case .waiting: Image(systemName: "hourglass").foregroundStyle(ProviderStyle.accent(row.provider))
-        case .back: Image(systemName: "checkmark.circle.fill").foregroundStyle(.green)
-        case .none, .old: EmptyView()
-        }
     }
 }
