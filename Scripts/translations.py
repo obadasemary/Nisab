@@ -109,6 +109,24 @@ def save(name, catalog):
     path.write_text(text + ending, encoding="utf-8")
 
 
+def key_order():
+    return {name: list(load(name)["strings"]) for name in catalog_paths()}
+
+
+def in_order(strings, order):
+    keys = [key for key in order if key in strings]
+    for key in sorted(strings.keys() - set(keys)):
+        keys.insert(next((index for index, other in enumerate(keys) if other > key), len(keys)), key)
+    return {key: strings[key] for key in keys}
+
+
+def restore_order(orders):
+    for name in catalog_paths():
+        catalog = load(name)
+        save(name, {**catalog, "strings": in_order(catalog["strings"], orders.get(name, []))})
+    return 0
+
+
 def units(localization):
     if "stringUnit" in localization:
         return {None: localization["stringUnit"]}
@@ -617,11 +635,19 @@ def main():
     page_parser.add_argument("--out", required=True)
     approve_parser = commands.add_parser("approve", help="mark one language as approved; only after the owner approves")
     approve_parser.add_argument("language", choices=LANGUAGES)
+    commands.add_parser("order", help="print the order of the keys in every catalog")
+    restore_parser = commands.add_parser("restore-order", help="put the keys back in a printed order, with new keys in between")
+    restore_parser.add_argument("file")
     arguments = parser.parse_args()
     if arguments.command == "check":
         return check(arguments.allow_unreviewed)
     if arguments.command == "page":
         return page(arguments.language, arguments.samples, arguments.doubts, arguments.out)
+    if arguments.command == "order":
+        print(json.dumps(key_order()))
+        return 0
+    if arguments.command == "restore-order":
+        return restore_order(json.loads(Path(arguments.file).read_text(encoding="utf-8")))
     return approve(arguments.language)
 
 

@@ -82,14 +82,12 @@ CORE_MAC="$INTERMEDIATES/NisabCore.build/Debug/NisabCore.build"
 BRIDGE="$INTERMEDIATES/Nisab.build/Debug/NisabBridge.build"
 
 require_shared_table "$APP" "$WIDGETS"
+KEY_ORDER="$(mktemp)"
+trap 'rm -f "$KEY_ORDER"' EXIT
+python3 Scripts/translations.py order > "$KEY_ORDER"
 sync_catalog Packages/NisabCore/Sources/NisabCore/Localizable.xcstrings "$CORE" "$CORE_MAC"
 sync_catalog Nisab/Localizable.xcstrings "$APP"
 sync_catalog NisabBridge/Localizable.xcstrings "$BRIDGE"
 sync_catalog NisabWidgets/Localizable.xcstrings "$WIDGETS"
 sync_catalog Shared/Shared.xcstrings "$APP" "$WIDGETS"
-perl -0pi -e 's/\{\n\n\s*\}/{}/g' \
-  Packages/NisabCore/Sources/NisabCore/Localizable.xcstrings \
-  Nisab/Localizable.xcstrings \
-  NisabBridge/Localizable.xcstrings \
-  NisabWidgets/Localizable.xcstrings \
-  Shared/Shared.xcstrings
+python3 Scripts/translations.py restore-order "$KEY_ORDER"

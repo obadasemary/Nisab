@@ -36,7 +36,7 @@ struct ArabicAppTests {
         )
         let model = BudgetSectionModel(spend: spend, budget: 2_000)
         #expect(model.headline.withoutIsolates == "1,234.50\u{A0}$ من 2,000.00\u{A0}$")
-        #expect(model.detail.withoutIsolates == "استُخدم 62% · المتوقع بنهاية الشهر 1,851.75\u{A0}$ · البيانات حتى 20 نوفمبر")
+        #expect(model.detail.withoutIsolates == "استُخدم 62% · المتوقع بنهاية الشهر 1,851.75\u{A0}$ · البيانات حتى 20\u{A0}نوفمبر")
         #expect(model.accessibilityLabel.withoutIsolates.hasPrefix("الميزانية الشهرية، 1,234.50\u{A0}$"))
     }
 

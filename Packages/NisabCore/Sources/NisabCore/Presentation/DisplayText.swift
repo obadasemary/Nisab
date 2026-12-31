@@ -30,6 +30,14 @@ public enum DisplayText {
         locale.language.languageCode == .turkish ? "%" + number : number + "%"
     }
 
+    public static func unbroken(_ text: String) -> String {
+        text.replacing(" ", with: "\u{A0}")
+    }
+
+    public static func keepingCount(_ text: String) -> String {
+        text.replacing(" ", with: "\u{A0}", maxReplacements: 1)
+    }
+
     public static func isolated(_ text: String, locale: Locale = DisplayLocale.current) -> String {
         locale.isArabic ? "\u{2068}\(text)\u{2069}" : text
     }

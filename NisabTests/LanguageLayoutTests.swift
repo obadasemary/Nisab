@@ -22,6 +22,23 @@ struct LanguageLayoutTests {
         #expect(!QuotaPaceSection.showsDates(from: start, to: start.addingTimeInterval(5 * 3_600)))
     }
 
+    @Test func aSessionAcrossMidnightShowsOnlyHours() {
+        let evening = start.addingTimeInterval(-3 * 3_600)
+        #expect(QuotaPaceSection.showsOnlyHours(from: evening, to: evening.addingTimeInterval(5 * 3_600)))
+        #expect(!QuotaPaceSection.showsOnlyHours(from: evening, to: evening.addingTimeInterval(3_600)))
+        #expect(!QuotaPaceSection.showsOnlyHours(from: evening, to: evening.addingTimeInterval(2 * 86_400)))
+        let labels = (0...4).map { hour in
+            QuotaPaceSection.hourLabel(evening.addingTimeInterval(Double(hour) * 3_600), locale: Locale(identifier: "en_US"), timeZone: .gmt)
+                .replacing("\u{202F}", with: " ")
+        }
+        #expect(labels == ["9 PM", "10 PM", "11 PM", "12 AM", "1 AM"])
+    }
+
+    @Test func heatmapCaptionKeepsTheCountWithItsDays() {
+        let heatmap = TokenHeatmap(histories: DemoData(now: start).costs, now: start)
+        #expect(TokenHeatmapSection.caption(for: heatmap).contains(" · \(heatmap.activeDays)\u{A0}"))
+    }
+
     @Test func paceChartDropsALabelWithNoRoomLeft() {
         let end = start.addingTimeInterval(5 * 3_600)
         func hasRoom(minutesLeft: Double, plotWidth: CGFloat) -> Bool {

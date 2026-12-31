@@ -10,6 +10,10 @@ struct QuotaPaceSection: View {
         end.timeIntervalSince(start) > 3 * 86_400
     }
 
+    static func showsOnlyHours(from start: Date, to end: Date) -> Bool {
+        (4 * 3_600...86_400).contains(end.timeIntervalSince(start))
+    }
+
     static func hasRoom(for label: String, at date: Date, from start: Date, to end: Date, plotWidth: CGFloat, typeSize: DynamicTypeSize) -> Bool {
         plotWidth * end.timeIntervalSince(date) / end.timeIntervalSince(start) >= width(of: label, typeSize: typeSize)
     }
@@ -59,6 +63,8 @@ private struct QuotaPaceChart: View {
     @State private var plotWidth: CGFloat?
 
     private var showsDates: Bool { QuotaPaceSection.showsDates(from: series.start, to: series.end) }
+
+    private var showsOnlyHours: Bool { QuotaPaceSection.showsOnlyHours(from: series.start, to: series.end) }
 
     private func label(_ date: Date) -> String {
         showsDates
@@ -116,7 +122,7 @@ private struct QuotaPaceChart: View {
                     AxisGridLine()
                     AxisTick()
                     if let date = value.as(Date.self), hasRoom(at: date, value) {
-                        if showsDates || typeSize.isAccessibilitySize {
+                        if showsDates || showsOnlyHours || typeSize.isAccessibilitySize {
                             AxisValueLabel {
                                 Text(verbatim: label(date))
                                     .fixedSize()

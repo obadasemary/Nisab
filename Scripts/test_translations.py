@@ -601,5 +601,28 @@ class PageTests(unittest.TestCase):
             self.assertEqual(written, text.rstrip("\n"), name)
 
 
+class OrderTests(unittest.TestCase):
+    def test_new_keys_go_between_the_keys_that_keep_their_order(self):
+        strings = {key: {} for key in ["A", "B", "b", "c", "z"]}
+        self.assertEqual(list(translations.in_order(strings, ["b", "gone", "A", "c"])), ["B", "b", "A", "c", "z"])
+
+    def test_a_sync_that_only_reorders_leaves_the_file_as_it_was(self):
+        strings = {"b": {}, "a": {"comment": "First"}, "%@": {}}
+        name = "Test.xcstrings"
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / name
+            with mock.patch.object(translations, "ROOT", Path(folder)), \
+                    mock.patch.object(translations, "catalog_paths", return_value=[name]):
+                path.write_text("\n", encoding="utf-8")
+                translations.save(name, {"sourceLanguage": "en", "strings": strings, "version": "1.0"})
+                before = path.read_text(encoding="utf-8")
+                orders = translations.key_order()
+                synced = {"sourceLanguage": "en", "strings": dict(sorted(strings.items())), "version": "1.0"}
+                path.write_text(json.dumps(synced, indent=2, separators=(",", " : ")).replace("{}", "{\n\n    }") + "\n", encoding="utf-8")
+                self.assertNotEqual(path.read_text(encoding="utf-8"), before)
+                translations.restore_order(orders)
+                self.assertEqual(path.read_text(encoding="utf-8"), before)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -10,7 +10,7 @@ import Testing
     @Test func underBudgetCopy() {
         let model = BudgetSectionModel(spend: spend(spent: 312.40, projected: 468.60), budget: 500)
         #expect(model.headline == "$312.40 of $500.00")
-        #expect(model.detail == "62% used · on track for $468.60 · data through Nov 20")
+        #expect(model.detail == "62% used · on track for $468.60 · data through Nov\u{A0}20")
         #expect(model.level == .under)
     }
 
@@ -22,14 +22,14 @@ import Testing
 
     @Test func overBudgetCopy() {
         let model = BudgetSectionModel(spend: spend(spent: 512.40, projected: 700), budget: 500)
-        #expect(model.detail == "$12.40 over budget · data through Nov 20")
+        #expect(model.detail == "$12.40 over budget · data through Nov\u{A0}20")
         #expect(model.fraction == 1)
         #expect(model.level == .over)
     }
 
     @Test func noProjectionCopy() {
         let model = BudgetSectionModel(spend: spend(spent: 100, projected: nil), budget: 500)
-        #expect(model.detail == "20% used · data through Nov 20")
+        #expect(model.detail == "20% used · data through Nov\u{A0}20")
         #expect(!model.detail.contains("on track"))
     }
 

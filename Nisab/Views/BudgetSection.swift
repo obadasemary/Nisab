@@ -44,7 +44,7 @@ struct BudgetSectionModel: Equatable {
         parser.timeZone = .gmt
         parser.dateFormat = "yyyy-MM-dd"
         guard let date = parser.date(from: key) else { return nil }
-        return DisplayDate.text(date, .monthDay, timeZone: .gmt)
+        return DisplayText.unbroken(DisplayDate.text(date, .monthDay, timeZone: .gmt))
     }
 }
 
