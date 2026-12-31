@@ -254,8 +254,9 @@ struct FollowBuild17Tests {
                 weeklyReturnsAt: $0.weeklyReturnsAt, isWeeklyUsedUp: $0.isWeeklyUsedUp, runsOutAt: $0.runsOutAt, windowMinutes: 300, week: week
             )
         }
-        let new = try encoded(FollowState(rows: rows, preparedAt: old.preparedAt, oldReadingShows: old.oldReadingShows))
-        #expect(new != Self.full)
+        let look = FollowLook(shows: .week, compact: .rings, besideOne: .nothing, layout: .columns)
+        let new = try encoded(FollowState(rows: rows, preparedAt: old.preparedAt, oldReadingShows: old.oldReadingShows, look: look))
+        #expect(new.contains("\"look\""))
         let read = try JSONDecoder().decode(State.self, from: Data(new.utf8))
         #expect(try encoded(read) == Self.full)
     }

@@ -38,19 +38,11 @@ struct FollowSettingsViewTests {
         return screen
     }
 
-    @Test(arguments: [1, 2, 3])
-    func theOldReadingChoiceNeedsExactlyOneProvider(_ count: Int) async throws {
-        let screen = try await Self.screen(Sample(description: "\(count)", count: count))
-        defer { screen.close() }
-        #expect(try await screen.menu("followTiming").isEnabled)
-        #expect(try await screen.menu("followOldReading").isEnabled == (count == 1))
-    }
-
     @Test(arguments: ["en", "ar", "de"], [DynamicTypeSize.large, .accessibility5])
     func theLastSettingScrollsAboveTheActions(_ language: String, _ size: DynamicTypeSize) async throws {
         let screen = try await Self.screen(Sample(description: language, size: size), language: language)
         defer { screen.close() }
-        let last = try #require(await screen.element("followOldReading")).accessibilityFrame
+        let last = try #require(await screen.element("followLook")).accessibilityFrame
         for identifier in ["startFollowing", "stopFollowing"] {
             let action = try #require(await screen.element(identifier)).accessibilityFrame
             #expect(last.maxY <= action.minY, "\(identifier) covers the last setting")

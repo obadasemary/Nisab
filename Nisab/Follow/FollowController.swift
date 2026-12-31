@@ -271,7 +271,7 @@ private extension FollowController {
                   let next = controller.state(
                       FollowChoice(running.state.rows.map(\.provider)), readings: [:], published: running.state, shows: controller.settings.oldReadingShows(for: choice)
                   ),
-                  next.oldReadingShows != running.state.oldReadingShows
+                  next.oldReadingShows != running.state.oldReadingShows || next.look != running.state.look
             else { return }
             await controller.send(next, to: running)
         }
@@ -325,7 +325,7 @@ private extension FollowController {
     ) -> FollowState? {
         FollowStateBuilder.state(
             choice: choice, readings: readings, published: published, oldReadingShows: shows ?? settings.oldReadingShows(for: choice), now: now()
-        )
+        )?.looking(settings.look)
     }
 
     func send(_ state: FollowState, to follow: RunningFollow) async {

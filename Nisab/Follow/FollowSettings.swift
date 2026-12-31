@@ -7,10 +7,15 @@ struct FollowSettings: Codable, Equatable, Sendable {
     var announce = Announce.both
     var timing = ReturnTiming.afterAlertLevel
     var oldReadingShows = OldReadingShows.resetTimer
+    var look = FollowLook()
 
     func oldReadingShows(for choice: FollowChoice) -> OldReadingShows {
         choice.providers.count == 1 ? oldReadingShows : .resetTimer
     }
+
+    var hasDefaultLook: Bool { self == withDefaultLook }
+
+    var withDefaultLook: FollowSettings { FollowSettings(announce: announce, timing: timing) }
 
     func note(canNotify: Bool) -> String? {
         switch (announce, canNotify) {
@@ -44,5 +49,6 @@ extension FollowSettings {
         announce = value(.announce, or: announce)
         timing = value(.timing, or: timing)
         oldReadingShows = value(.oldReadingShows, or: oldReadingShows)
+        look = value(.look, or: look)
     }
 }

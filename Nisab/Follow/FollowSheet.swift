@@ -14,6 +14,7 @@ struct FollowSheet: View {
     @State private var picker: FollowPicker
     @State private var isStarting = false
     @State private var hasFailed = false
+    @State private var showsLook = false
     @State private var isBackgroundRefreshOn: Bool
 
     init(
@@ -36,12 +37,17 @@ struct FollowSheet: View {
                 chosen
                 others
                 FollowSettingsView(
-                    settings: follow.settings, canNotify: demoMode.canNotifyReturns, followsOne: picker.chosen.count == 1
-                ) { follow.change($0) }
+                    settings: follow.settings, canNotify: demoMode.canNotifyReturns, hasIsland: DeviceIsland.isPresent
+                ) {
+                    showsLook = true
+                } change: {
+                    follow.change($0)
+                }
             }
             .environment(\.editMode, .constant(.active))
             .safeAreaBar(edge: .bottom) { actions }
             .scrollEdgeEffectStyle(.hard, for: .bottom)
+            .navigationDestination(isPresented: $showsLook) { FollowLookView(follow: follow) }
             .navigationTitle("Follow")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

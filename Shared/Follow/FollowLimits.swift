@@ -68,14 +68,14 @@ struct FollowSpeech {
     private let preparedAt: Date
     private let locale: Locale
 
-    init(_ row: FollowRow, in state: FollowState, isStale: Bool, phase: FollowRow.Phase, locale: Locale) {
+    init(_ row: FollowRow, in state: FollowState, isStale: Bool, phase: FollowRow.Phase, hasWeek: Bool, locale: Locale) {
         name = row.provider.prefix(1).uppercased() + row.provider.dropFirst()
         self.locale = locale
         preparedAt = state.preparedAt
         reading = FollowText.reading(
             WidgetReadingDate.formatted(row.observedAt, relativeTo: state.shownAt(isStale: isStale), locale: locale), isOld: phase.hasOldReading, locale: locale
         )
-        week = state.week(of: row, isStale: isStale).map { week in
+        week = (hasWeek ? state.week(of: row, isStale: isStale) : nil).map { week in
             let name = FollowLimitName.week.spoken(locale)
             let resets = Self.resets(week.resetsAt, from: state.preparedAt, locale)
             guard let used = week.usedPercent else { return [name, resets ?? FollowText.resetWithoutReading(locale)] }
