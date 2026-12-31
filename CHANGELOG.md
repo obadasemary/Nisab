@@ -2,6 +2,19 @@
 
 All notable changes to Nisab are documented in this file. Each section is a TestFlight build or a NisabBridge release, newest first. A heading is `<version>.<build>`: `## 0.1.1` is version 0.1, build 1. Builds made before this repository was public have no tag here. A heading that starts with NisabBridge is a version of the Mac helper alone.
 
+## 1.0.18
+- The Live Activity shows the 5-hour and the weekly limit of each provider together, on the Lock Screen and in the Dynamic Island. When the weekly limit is used up, it says so. A provider with one limit keeps one number.
+- A new page in Settings and in the Follow sheet lets you choose what the Live Activity shows: the 5-hour limit, the weekly limit or both, numbers or rings in the small view, and the layout. A preview shows each choice, and Reset to defaults brings the original look back.
+- When you follow one provider, you can choose what appears beside its usage in the Dynamic Island. The choice for old readings moved to this page.
+- A limit that is used up is always shown, even if you chose the other one.
+- Opening Nisab starts a fresh Live Activity when the current one is at least an hour old, or when iOS ended it after eight hours. You don't have to tap Start Following again. Your providers, settings and planned returns stay as they are.
+- Nisab doesn't start it again after you tap Stop or swipe it away. If Nisab didn't run between the eight hours and the moment iOS removed the Live Activity, tap Follow, then Start Following.
+- A short sign-in error from iCloud no longer stops following.
+- After a restart, Nisab no longer crashes if iOS opens it before you unlock the device for the first time. It waits for the unlock.
+- The date under the budget and the counts under the token chart stay on one line with the word they belong to.
+- When a session crosses midnight, the hours under its pace chart are no longer cut off.
+- With the largest text sizes, long choices in the Follow sheet are shown in full.
+
 ## 1.0.17
 - Follow up to five providers in a Live Activity on the Lock Screen and in the Dynamic Island. It shows how much you have used, when it resets and when the numbers were read. Tap Follow on Limits to choose the providers and their order.
 - When a session you follow should be back, Nisab tells you at that moment, with a notification, a Live Activity or both. Your Mac's later alert for the same reset then arrives without a sound. At first, Nisab only does this for a session that reached your lowest alert level; you can choose every reset instead. It stays silent in quiet hours, when reset alerts or the provider's alerts are off, and when the weekly limit is used up.
