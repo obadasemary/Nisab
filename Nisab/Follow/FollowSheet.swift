@@ -59,7 +59,7 @@ struct FollowSheet: View {
         .task(id: scenePhase) {
             guard scenePhase == .active else { return }
             isBackgroundRefreshOn = canRefreshInBackground()
-            await follow.resume()
+            await demoMode.renewFollowing()
         }
         .onReceive(NotificationCenter.default.publisher(for: UIApplication.backgroundRefreshStatusDidChangeNotification)) { _ in
             isBackgroundRefreshOn = canRefreshInBackground()

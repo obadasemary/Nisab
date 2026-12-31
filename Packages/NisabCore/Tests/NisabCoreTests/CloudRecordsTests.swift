@@ -125,3 +125,10 @@ import Testing
     #expect(CloudKitStore.batches([String](), size: 400).isEmpty)
     #expect(CloudKitStore.batches(Array(names.prefix(400)), size: 400).map(\.count) == [400])
 }
+
+@Test(arguments: [
+    (CKAccountStatus.noAccount, true), (.restricted, true), (.available, false), (.temporarilyUnavailable, false), (.couldNotDetermine, false),
+])
+func onlyAMissingAccountMeansSignedOut(_ status: CKAccountStatus, _ isSignedOut: Bool) {
+    #expect(CloudKitStore.meansSignedOut(status) == isSignedOut)
+}

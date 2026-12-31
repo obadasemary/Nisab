@@ -52,7 +52,7 @@ final class FakeCloudStore: CloudStore {
         records.withLock { $0[record.recordID.recordName] = record }
     }
 
-    func failFetches(with error: any Error) {
+    func failFetches(with error: (any Error)?) {
         failure.withLock { $0 = error }
     }
 
