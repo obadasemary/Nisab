@@ -10,8 +10,9 @@ struct FollowPreview {
     }
 
     static let width: CGFloat = 371
+    static let corner: CGFloat = 48
+    private static let regionCorner: CGFloat = 28
     private static let known = ["claude", "codex", "cursor", "gemini", "antigravity"]
-    private static let monthly: Set = ["cursor"]
     private static let samples = [
         Sample(used: 62, week: 41, resetsIn: 6_062, days: 3),
         Sample(used: 35, week: 72, resetsIn: 11_560, days: 5),
@@ -29,11 +30,10 @@ struct FollowPreview {
 
     static func state(_ choice: FollowChoice, count: Int, isOld: Bool = false, settings: FollowSettings, now: Date) -> FollowState {
         let rows = zip(providers(for: choice), samples).prefix(count).map { provider, sample in
-            let isMonthly = monthly.contains(provider)
-            return FollowRow(
-                provider: provider, usedPercent: sample.used, resetsAt: now.addingTimeInterval(isMonthly ? 12.5 * 86_400 : sample.resetsIn),
-                isSession: !isMonthly, observedAt: now.addingTimeInterval(isOld ? -Freshness.staleAfter - 60 : 0), windowMinutes: isMonthly ? 43_200 : 300,
-                week: isMonthly ? nil : .init(usedPercent: sample.week, resetsAt: now.addingTimeInterval(sample.days * 86_400 + 3_600), windowMinutes: 10_080)
+            FollowRow(
+                provider: provider, usedPercent: sample.used, resetsAt: now.addingTimeInterval(sample.resetsIn),
+                isSession: true, observedAt: now.addingTimeInterval(isOld ? -Freshness.staleAfter - 60 : 0), windowMinutes: 300,
+                week: .init(usedPercent: sample.week, resetsAt: now.addingTimeInterval(sample.days * 86_400 + 3_600), windowMinutes: 10_080)
             )
         }
         return FollowState(rows: rows, preparedAt: now, oldReadingShows: count == 1 ? settings.oldReadingShows : .resetTimer, look: settings.look)
@@ -47,21 +47,24 @@ extension FollowPreview {
     }
 
     @MainActor var expanded: some View {
-        VStack(spacing: 0) {
+        let hasTopLine = FollowLockScreenView.hasTopLine(state)
+        let regionCorner = hasTopLine ? Self.regionCorner : 0
+        return VStack(spacing: 0) {
             HStack {
-                if FollowLockScreenView.hasTopLine(state) {
+                if hasTopLine {
                     FollowReadingTime(state: state, isStale: isStale).padding(.leading, 6)
                     Spacer(minLength: 0)
                     FollowStopButton(isSample: true, isBesideSensor: true).padding(.trailing, 6)
                 }
             }
-            .frame(height: 36.67)
+            .frame(height: hasTopLine ? 46.33 : 36.67)
             FollowLockScreenView(state: state, isStale: isStale, isSample: true, place: .expanded)
+                .clipShape(.rect(bottomLeadingRadius: regionCorner, bottomTrailingRadius: regionCorner))
         }
-        .padding(.horizontal, 18)
+        .padding(.horizontal, 16.5)
         .padding(.bottom, 13)
         .frame(maxWidth: Self.width)
-        .background(.black, in: .rect(cornerRadius: 40))
+        .background(.black, in: .rect(cornerRadius: Self.corner))
         .environment(\.colorScheme, .dark)
     }
 

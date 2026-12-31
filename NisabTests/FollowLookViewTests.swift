@@ -30,7 +30,7 @@ struct FollowLookViewTests {
                 for (place, width) in Self.widths {
                     let view = FollowLockScreenView(state: state, isStale: false, isSample: false, place: place)
                     let result = FollowRendering.measure(view, width: width, locale: FollowSamples.locale(language), size: size)
-                    let height = place == .lockScreen ? 160.0 : FollowLockScreenView.hasTopLine(state) ? 109 : 116
+                    let height = place == .lockScreen ? 160.0 : FollowLockScreenView.hasTopLine(state) ? 100 : 116
                     if result.size.height > height || result.size.width > width || result.cut > 0 || result.texts == 0 {
                         problems.append("\(look.shows) \(look.layout), \(size), \(place): \(result)")
                     }
@@ -38,6 +38,18 @@ struct FollowLookViewTests {
             }
         }
         #expect(problems.isEmpty, "\(problems)")
+    }
+
+    @Test(arguments: FollowSamples.languages, kinds.filter { $0.count >= 3 })
+    func noChoiceIsCutByTheIsland(_ language: String, _ kinds: [Kind]) throws {
+        for look in Self.rowLooks {
+            let state = state(kinds, look)
+            guard FollowLockScreenView.hasTopLine(state) else { continue }
+            for size in [DynamicTypeSize.large, .xLarge, FollowLockScreenView.maximumTextSize(providers: kinds.count)] {
+                let view = FollowLockScreenView(state: state, isStale: false, isSample: false, place: .expanded)
+                #expect(try FollowRendering.pixelsCutByTheIsland(view, locale: FollowSamples.locale(language), size: size) == 0, "\(look), \(size)")
+            }
+        }
     }
 
     @Test(arguments: FollowSamples.languages, kinds.filter { $0.count <= 3 })

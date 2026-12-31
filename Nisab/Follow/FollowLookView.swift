@@ -212,7 +212,7 @@ private struct FollowLookPreview: View {
                 }
                 if hasIsland, large == .expanded {
                     preview.expanded
-                        .overlay { RoundedRectangle(cornerRadius: 40).strokeBorder(.gray.opacity(0.35)) }
+                        .overlay { RoundedRectangle(cornerRadius: FollowPreview.corner).strokeBorder(.gray.opacity(0.35)) }
                 } else {
                     preview.lockScreen
                         .background(Color(uiColor: .secondarySystemGroupedBackground), in: .rect(cornerRadius: 24))

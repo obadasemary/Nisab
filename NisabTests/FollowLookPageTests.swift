@@ -40,6 +40,12 @@ struct FollowLookPageTests {
         #expect(!sample.isOld)
     }
 
+    @Test func thePreviewShowsBothLimitsForEveryProvider() {
+        let state = FollowPreview.state(FollowChoice([]), count: 5, settings: FollowSettings(), now: FollowSamples.evening)
+        #expect(state.rows.count == 5)
+        #expect(state.rows.allSatisfy { state.shows(of: $0, isStale: false) == .both })
+    }
+
     @Test func thePreviewCarriesTheSettings() {
         let settings = FollowSettings(oldReadingShows: .readingTime, look: FollowLook(shows: .week, compact: .rings))
         func state(_ count: Int, isOld: Bool = false) -> FollowState {
