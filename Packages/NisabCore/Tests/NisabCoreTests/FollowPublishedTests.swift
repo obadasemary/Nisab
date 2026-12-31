@@ -105,7 +105,8 @@ struct FollowSizeTests {
         let rows = choice.providers.map {
             FollowRow(
                 provider: $0, usedPercent: 33.333_333_333_333_336, resetsAt: date, isSession: false, observedAt: date,
-                weeklyReturnsAt: date, isWeeklyUsedUp: false, runsOutAt: date
+                weeklyReturnsAt: date, isWeeklyUsedUp: false, runsOutAt: date, windowMinutes: 44_640,
+                week: .init(usedPercent: 33.333_333_333_333_336, resetsAt: date, windowMinutes: 10_080)
             )
         }
         let state = FollowState(rows: rows, preparedAt: date.addingTimeInterval(-60), oldReadingShows: .readingTime)
