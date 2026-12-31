@@ -1570,13 +1570,13 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Une limite épuisée est toujours affichée, et un fournisseur qui n’a qu’une limite affiche celle-ci. « Automatique » utilise des barres jusqu’à 3 fournisseurs et des colonnes au-delà."
+            "value" : "Une limite épuisée est toujours affichée, et un fournisseur qui n’a qu’une limite affiche celle-ci. « Automatique » utilise des barres jusqu’à 3 fournisseurs et des colonnes au-delà."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "使い切った制限は常に表示され、制限が1つだけのプロバイダーはその制限を表示します。「自動」では3つまではバー、それより多い場合は列で表示します。"
+            "value" : "使い切った制限は常に表示され、制限が1つだけのプロバイダーはその制限を表示します。“自動”では3つまではバー、それより多い場合は列で表示します。"
           }
         },
         "pt-BR" : {
@@ -8840,7 +8840,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "示例数字。您跟踪的第一个提供商显示在主要位置。"
+            "value" : "示例数字。你跟踪的第一个提供商显示在主要位置。"
           }
         }
       }
