@@ -30,7 +30,9 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
 
     @MainActor var onRemoteRegistration: ((_ succeeded: Bool) -> Void)?
 
-    @MainActor var settingsDefaults = UserDefaults(suiteName: NisabApp.appGroup) ?? .standard
+    @MainActor var isOpen: () -> Bool = { true }
+
+    @MainActor lazy var settingsDefaults = UserDefaults(suiteName: NisabApp.appGroup) ?? .standard
     @MainActor lazy var scheduler = ResetFallbackScheduler(center: SystemFallbackCenter(), defaults: settingsDefaults)
     @MainActor var refreshDeadline: Duration = .seconds(25)
 
@@ -113,6 +115,10 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
     }
 
     @MainActor @discardableResult func receive(_ push: AlertPush) async -> Bool {
+        guard isOpen() else {
+            pendingPushes.append(push)
+            return false
+        }
         if let onAlertPush {
             await onAlertPush(push)
             return true
@@ -144,6 +150,7 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
     }
 
     @MainActor private func receiveRemoteNotification(_ push: AlertPush?) async -> UIBackgroundFetchResult {
+        guard isOpen() || push != nil else { return .noData }
         if let push, await !receive(push) { return .noData }
         guard let onAlertReceived else { return push == nil ? .noData : .newData }
         let start = ContinuousClock.now
