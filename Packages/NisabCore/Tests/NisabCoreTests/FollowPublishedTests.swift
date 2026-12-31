@@ -109,7 +109,10 @@ struct FollowSizeTests {
                 week: .init(usedPercent: 33.333_333_333_333_336, resetsAt: date, windowMinutes: 10_080)
             )
         }
-        let state = FollowState(rows: rows, preparedAt: date.addingTimeInterval(-60), oldReadingShows: .readingTime)
+        let state = FollowState(
+            rows: rows, preparedAt: date.addingTimeInterval(-60), oldReadingShows: .readingTime,
+            look: FollowLook(shows: .session, compact: .rings, besideOne: .nothing, layout: .columns)
+        )
         #expect(state.changesAt != nil)
         let payload = Payload(attributes: .init(isSample: false, startedAt: date), state: state)
         let size = try JSONEncoder().encode(payload).count

@@ -35,7 +35,7 @@ struct FollowCompactView: View {
 
     @ViewBuilder
     private func leading(_ row: FollowRowModel, isAlone: Bool) -> some View {
-        if isNarrow {
+        if isNarrow || state.look.compact == .rings {
             FollowRing(row: row, size: 24)
         } else if FollowCompactStack.fits(row) {
             FollowCompactStack(row: row, showsCountdown: !isAlone)
@@ -50,8 +50,8 @@ struct FollowCompactView: View {
     private func trailing(_ rows: [FollowRowModel], clock: String?) -> some View {
         if rows.count == 1 {
             alone(rows[0], clock: clock)
-        } else if isNarrow {
-            if rows.count > 1 { FollowRing(row: rows[1], size: 24) }
+        } else if isNarrow || rows.count == 2 && state.look.compact == .rings {
+            FollowRing(row: rows[1], size: 24)
         } else if rows.count == 2 {
             countdownOrFigure(rows[1])
         } else {
@@ -88,7 +88,7 @@ struct FollowCompactView: View {
                 .frame(maxWidth: 52)
                 .fixedSize(horizontal: false, vertical: true)
                 .opacity(FollowRowView.dimmed)
-        } else {
+        } else if state.look.besideOne == .resetTimer || row.mark == .waiting {
             switch row.time {
             case let .timer(range): FollowCompactCountdown(range: range, row: row)
             case let .days(count): Text(DisplayDuration.short(.days(count, hours: 0), locale: locale)).fixedSize()

@@ -52,9 +52,10 @@ struct FollowLockScreenView: View {
         static let smallWeek = Self(layout: .twoBars(putsStatusBelow: false, keepsWeekSmall: true), spacing: 3)
         static let closeSmallWeek = Self(layout: .twoBars(putsStatusBelow: false, keepsWeekSmall: true), spacing: 1)
 
-        @MainActor static func all(_ model: FollowModel, size: DynamicTypeSize, place: FollowPlace, hasTopLine: Bool) -> [Self] {
-            let isShort = FollowLockScreenView.isShort(providers: model.rows.count)
-            guard model.rows.contains(where: { $0.week != nil }) else { return isShort ? short : bars }
+        @MainActor static func all(_ model: FollowModel, look: FollowLook, size: DynamicTypeSize, place: FollowPlace, hasTopLine: Bool) -> [Self] {
+            let isShort = look.layout == .columns || FollowLockScreenView.isShort(providers: model.rows.count)
+            let hasLabels = model.rows.contains { $0.week != nil || look.shows != .both && $0.label != nil }
+            guard hasLabels else { return isShort ? short : bars }
             guard !isShort else { return columns }
             guard size <= .xLarge else { return (place == .expanded && hasTopLine ? [] : twoBars) + columns }
             guard place == .expanded else { return twoBars + [smallWeek] + columns }
@@ -81,7 +82,7 @@ struct FollowLockScreenView: View {
     static func isShort(providers: Int) -> Bool { providers > 3 }
 
     static func hasTopLine(_ state: FollowState) -> Bool {
-        isShort(providers: state.rows.count) || state.rows.count == 3 && state.rows.contains { state.week(of: $0, isStale: false) != nil }
+        isShort(providers: state.rows.count) || state.rows.count == 3 && state.rows.contains { state.shows(of: $0, isStale: false) == .both }
     }
 
     var body: some View {
@@ -89,7 +90,7 @@ struct FollowLockScreenView: View {
         let hasTopLine = Self.hasTopLine(state)
         LimitedSize(height: place.maximumHeight(hasTopLine: hasTopLine)) {
             ViewThatFits(in: .vertical) {
-                ForEach(Arrangement.all(model, size: dynamicTypeSize, place: place, hasTopLine: hasTopLine), id: \.self) { arrangement in
+                ForEach(Arrangement.all(model, look: state.look, size: dynamicTypeSize, place: place, hasTopLine: hasTopLine), id: \.self) { arrangement in
                     content(model, arrangement)
                 }
             }
@@ -102,7 +103,7 @@ struct FollowLockScreenView: View {
     private func content(_ model: FollowModel, _ arrangement: Arrangement) -> some View {
         VStack(alignment: .leading, spacing: arrangement.spacing <= 0 && arrangement.minimumRowHeight == 0 ? 1 : 4) {
             VStack(alignment: .leading, spacing: arrangement.spacing) {
-                if arrangement.layout == .columns {
+                if arrangement.layout == .columns, model.rows.contains(where: { $0.week != nil }) {
                     FollowColumnsRow(content: .headings, rows: model.rows)
                 }
                 ForEach(model.rows) { row in

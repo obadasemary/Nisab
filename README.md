@@ -16,6 +16,7 @@ The name: ***Nisab*** **(نِصَابٌ)** is the threshold at which a rule star
 - **Following:** up to five providers in a Live Activity on the Lock Screen and in the Dynamic Island, with their usage, reset times and the time of the last reading. The numbers update with your alerts, when you open Nisab, and in between if iOS allows it. Nisab can also tell you when a session should be back.
 - **Demo mode:** try the app with sample data before you set anything up.
 - **Share:** a usage image with no account details in it.
+- **Customise:** choose in Settings which limits the Live Activity shows, and how.
 - **Languages:** the app, its widgets, its alerts and NisabBridge are in English, Arabic, Spanish, French, Turkish, German, Brazilian Portuguese, Japanese and Simplified Chinese. NisabBridge needs version 0.1.13 for Arabic, 0.1.14 for Spanish and 1.0 for French, Turkish, German, Brazilian Portuguese, Japanese and Simplified Chinese.
 
 <img src="docs/images/limits.png" width="260" alt="The Limits screen in Nisab, with sample data">

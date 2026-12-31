@@ -4,7 +4,8 @@ import SwiftUI
 struct FollowSettingsView: View {
     let settings: FollowSettings
     let canNotify: Bool
-    let followsOne: Bool
+    let hasIsland: Bool
+    let showLook: () -> Void
     let change: (FollowSettings) -> Void
 
     var body: some View {
@@ -41,19 +42,20 @@ struct FollowSettingsView: View {
                 selection: binding(\.timing)
             )
             .accessibilityIdentifier("followTiming")
-            FollowSettingMenu<OldReadingShows>(
-                title: Text(
-                    "When the reading is old, the small view shows",
-                    comment: "Setting: what the Dynamic Island shows. Followed by Reset timer or Time of the reading"
-                ),
-                options: [
-                    .init(value: .resetTimer, text: Text("Reset timer", comment: "Choice for the small view of the Live Activity: the time left until the reset")),
-                    .init(value: .readingTime, text: Text("Time of the reading", comment: "Choice for the small view of the Live Activity")),
-                ],
-                selection: binding(\.oldReadingShows)
-            )
-            .disabled(!followsOne)
-            .accessibilityIdentifier("followOldReading")
+            Button(action: showLook) {
+                HStack {
+                    FollowLookView.title(hasIsland: hasIsland)
+                        .foregroundStyle(.primary)
+                    Spacer()
+                    Image(systemName: "chevron.forward")
+                        .font(.footnote.weight(.semibold))
+                        .foregroundStyle(.tertiary)
+                        .accessibilityHidden(true)
+                }
+                .contentShape(.rect)
+            }
+            .buttonStyle(.plain)
+            .accessibilityIdentifier("followLook")
         }
     }
 

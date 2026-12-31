@@ -26,15 +26,28 @@ struct FollowRowModel: Equatable, Identifiable {
     let spoken: String
 
     var isBlocked: Bool { week?.isUsedUp == true }
+}
 
+extension FollowRowModel {
     init(_ row: FollowRow, in state: FollowState, isStale: Bool, isHidden: Bool = false, locale: Locale) {
         let phase = isHidden ? .current : state.phase(of: row, isStale: isStale)
+        let shows = isHidden ? state.look.shows : state.shows(of: row, isStale: isStale)
+        if shows == .week, let limit = state.week(of: row, isStale: isStale) {
+            self.init(limit, of: row, in: state, isStale: isStale, phase: phase, isHidden: isHidden, locale: locale)
+        } else {
+            self.init(row, showsWeek: shows == .both, in: state, isStale: isStale, phase: phase, isHidden: isHidden, locale: locale)
+        }
+    }
+
+    private init(
+        _ row: FollowRow, showsWeek: Bool, in state: FollowState, isStale: Bool, phase: FollowRow.Phase, isHidden: Bool, locale: Locale
+    ) {
         let used = Self.clamped(row.usedPercent)
         let percent = DisplayText.percent(used, locale: locale)
         let time = Self.time(until: row.resetsAt, from: state.preparedAt)
-        let week = FollowWeekModel(row, in: state, isStale: isStale, phase: phase, isHidden: isHidden, locale: locale)
-        let speech = FollowSpeech(row, in: state, isStale: isStale, phase: phase, locale: locale)
-        let label = FollowLimitName(minutes: row.windowMinutes, hasWeek: week != nil)
+        let week = showsWeek ? FollowWeekModel(row, in: state, isStale: isStale, phase: phase, isHidden: isHidden, locale: locale) : nil
+        let speech = FollowSpeech(row, in: state, isStale: isStale, phase: phase, hasWeek: week != nil, locale: locale)
+        let label = FollowLimitName(minutes: row.windowMinutes, hasWeek: state.week(of: row, isStale: isStale) != nil)
         provider = row.provider
         title = speech.name
         isDimmed = phase == .old
@@ -81,6 +94,33 @@ struct FollowRowModel: Equatable, Identifiable {
             self.time = nil
             status = FollowText.status(phase, isSession: row.isSession, locale)
             spoken = speech.joined([speech.name, status] + speech.week)
+        }
+    }
+
+    private init(
+        _ limit: FollowRow.Week, of row: FollowRow, in state: FollowState, isStale: Bool, phase: FollowRow.Phase, isHidden: Bool, locale: Locale
+    ) {
+        let isUsedUp = phase == .weeklyUsedUp
+        let used = isHidden ? nil : isUsedUp ? 100 : limit.usedPercent.map(Self.clamped)
+        let speech = FollowSpeech(row, in: state, isStale: isStale, phase: phase, hasWeek: true, locale: locale)
+        let status = isUsedUp ? FollowText.status(phase, isSession: row.isSession, locale) : nil
+        provider = row.provider
+        title = speech.name
+        mark = isUsedUp ? .waiting : phase.hasOldReading ? .old : .none
+        isDimmed = phase.hasOldReading
+        fraction = (used ?? 0) / 100
+        percent = used.map { DisplayText.percent($0, locale: locale) } ?? Self.unknownPercent
+        number = isUsedUp ? nil : used?.formatted(.number.precision(.fractionLength(0)).locale(locale)) ?? Self.unknownPercent
+        self.status = status
+        time = Self.time(until: limit.resetsAt, from: state.preparedAt)
+        label = .week
+        week = nil
+        spoken = if isHidden {
+            speech.joined([speech.name, FollowText.usageHidden(locale)])
+        } else if isUsedUp {
+            speech.joined([speech.name, status, speech.resets(row.weeklyReturnsAt)])
+        } else {
+            speech.joined([speech.name] + speech.week)
         }
     }
 
@@ -134,7 +174,7 @@ struct FollowModel: Equatable {
         let isAlone = state.rows.count == 1
         oldReadingClock = isAlone && phases == [.old] && state.oldReadingShows == .readingTime
             ? shortReadingTime : nil
-        pace = isAlone && phases == [.current] && !isHidden
+        pace = isAlone && phases == [.current] && !isHidden && rows.first?.label != .week
             ? state.rows.first?.runsOutAt.map { Self.pace($0, changesAt: state.changesAt, locale: locale) } : nil
     }
 

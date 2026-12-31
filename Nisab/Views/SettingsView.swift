@@ -38,6 +38,7 @@ struct SettingsView: View {
                 icloudSection
                 macSection
                 NotificationsSection()
+                followingSection
                 budgetSection
                 dataSection
                 if let deletion = session.deletion {
@@ -136,6 +137,18 @@ struct SettingsView: View {
         switch heartbeat.compatibility {
         case .degraded, .unreadable: RawEnglishText(text: status)
         case .ok, nil: Text(status)
+        }
+    }
+
+    private var followingSection: some View {
+        Section("Following") {
+            NavigationLink {
+                FollowLookView(follow: session.follow)
+                    .demoBar()
+            } label: {
+                FollowLookView.title(hasIsland: DeviceIsland.isPresent)
+            }
+            .accessibilityIdentifier("followLook")
         }
     }
 
