@@ -1,6 +1,6 @@
 # Nisab privacy policy
 
-Last updated: December 30, 2026 · [العربية](#سياسة-الخصوصية)
+Last updated: December 31, 2026 · [العربية](#سياسة-الخصوصية)
 
 This policy covers the Nisab app for iPhone and iPad, and NisabBridge, its Mac helper.
 
@@ -18,7 +18,7 @@ NisabBridge reads usage data that the CodexBar app produces on your Mac, and sav
 
 The app keeps a copy on your iPhone or iPad so it works offline. Your monthly budget stays on that device. If you delete your iCloud data from the app, it also keeps a scrambled form of your iCloud account ID and the time of the deletion on that device, to know which account the deletion belongs to and to ignore older alerts.
 
-If you follow providers in a Live Activity, your choice, its settings and the returns already announced stay on that device. When you follow providers, the app also keeps a scrambled form of your iCloud account ID on that device, to know which account they belong to.
+If you follow providers in a Live Activity, your choice, its settings, the returns already announced and whether iOS ended the Live Activity stay on that device. When you follow providers, the app also keeps a scrambled form of your iCloud account ID on that device, to know which account they belong to.
 
 If CodexBar returns data that NisabBridge can't fully read, NisabBridge keeps that answer in a file on your Mac for about 30 days, to help find the problem. It can include your account email. It is never sent anywhere unless you send it yourself.
 
@@ -42,7 +42,7 @@ Only to show your usage, to sync when you ask, and to send you alerts. Nisab has
 
 You, on any iPhone, iPad or Mac that uses your iCloud account. The developer has no server and cannot read your private iCloud database. Apple stores it as part of iCloud, under [Apple's privacy policy](https://www.apple.com/legal/privacy/).
 
-While you follow a provider, its name, percentage and reset time appear on your Lock Screen and in the Dynamic Island. iOS can also show them on your Apple Watch, on your Mac and in CarPlay. Anyone who can see those screens can read them. Stop following to remove them.
+While you follow a provider, its name, percentages and reset times appear on your Lock Screen and in the Dynamic Island. iOS can also show them on your Apple Watch, on your Mac and in CarPlay. Anyone who can see those screens can read them. Stop following to remove them.
 
 NisabBridge contacts GitHub about once a day to look for its own updates, and when you check for updates, install an update or install CodexBar. An update check sends the NisabBridge version and your Mac's language, and GitHub sees your IP address, as with any web request. It sends no account, name or device ID, and accepts no cookies. It installs an update only after you agree. To stop the daily check, turn off "Check for updates automatically" in the NisabBridge settings. Links in the app and in NisabBridge, such as Privacy Policy and Support, open GitHub in your browser. GitHub then sees an ordinary web request, under [its own privacy statement](https://docs.github.com/site-policy/privacy-policies/github-privacy-statement).
 
@@ -97,7 +97,7 @@ Changes appear on this page with a new date. Questions: nisab.support@gmail.com
 
 # سياسة الخصوصية
 
-آخر تحديث: 30 ديسمبر 2026
+آخر تحديث: 31 ديسمبر 2026
 
 تشمل هذه السياسة تطبيق Nisab على iPhone وiPad، وتطبيق NisabBridge المساعد على Mac.
 
@@ -115,7 +115,7 @@ Changes appear on this page with a new date. Questions: nisab.support@gmail.com
 
 يحتفظ التطبيق بنسخة على iPhone أو iPad ليعمل من دون إنترنت. وتبقى الميزانية الشهرية على ذلك الجهاز. وإذا حذفت بيانات iCloud من التطبيق، فإنه يحتفظ أيضًا على ذلك الجهاز ببصمة رقمية لمعرّف حسابك على iCloud وبوقت الحذف، ليعرف الحساب الذي يخصه الحذف ويتجاهل التنبيهات الأقدم.
 
-إذا تابعت خدمات في نشاط مباشر، يبقى اختيارك وإعداداته ومواعيد العودة التي أُعلنت على ذلك الجهاز. وعند متابعة خدمات، يحتفظ التطبيق أيضًا على ذلك الجهاز ببصمة رقمية لمعرّف حسابك على iCloud، ليعرف الحساب الذي تخصه.
+إذا تابعت خدمات في نشاط مباشر، يبقى على ذلك الجهاز اختيارك وإعداداته ومواعيد العودة التي أُعلنت وما إذا كان iOS قد أنهى النشاط المباشر. وعند متابعة خدمات، يحتفظ التطبيق أيضًا على ذلك الجهاز ببصمة رقمية لمعرّف حسابك على iCloud، ليعرف الحساب الذي تخصه.
 
 إذا أرسل CodexBar بيانات لا يستطيع NisabBridge قراءتها كاملة، يحفظها في ملف على جهاز Mac لنحو 30 يومًا للمساعدة على معرفة السبب. قد يتضمن الملف بريد حسابك. لا يُرسل الملف إلى أي جهة إلا إذا أرسلته بنفسك.
 
@@ -139,7 +139,7 @@ Changes appear on this page with a new date. Questions: nisab.support@gmail.com
 
 أنت، على أي جهاز iPhone أو iPad أو Mac يستخدم حسابك على iCloud. ليس لدى المطوّر خادم، ولا يستطيع قراءة قاعدة بياناتك الخاصة في iCloud. تخزّنها Apple ضمن iCloud وفق [سياسة الخصوصية لدى Apple](https://www.apple.com/legal/privacy/).
 
-أثناء متابعة خدمة، يظهر اسمها ونسبة استخدامها وموعد إعادة تعيينها على شاشة القفل وفي Dynamic Island. وقد يعرضها iOS أيضًا على Apple Watch وعلى جهاز Mac وفي CarPlay. يستطيع قراءتها كل من يرى هذه الشاشات. أوقف المتابعة لإزالتها.
+أثناء متابعة خدمة، يظهر اسمها ونسب استخدامها ومواعيد إعادة تعيينها على شاشة القفل وفي Dynamic Island. وقد يعرضها iOS أيضًا على Apple Watch وعلى جهاز Mac وفي CarPlay. يستطيع قراءتها كل من يرى هذه الشاشات. أوقف المتابعة لإزالتها.
 
 يتصل NisabBridge بموقع GitHub مرة في اليوم تقريبًا للتحقق من تحديثاته، وعندما تتحقق من التحديثات بنفسك أو تثبّت تحديثًا أو تثبّت CodexBar. يرسل التحقق من التحديثات إصدار NisabBridge ولغة جهاز Mac، ويرى GitHub عنوان IP الخاص بك كما في أي طلب ويب. ولا يرسل حسابك أو اسمك أو معرّف جهازك، ولا يقبل ملفات تعريف الارتباط (cookies). ولا يثبّت NisabBridge أي تحديث إلا بعد موافقتك. لإيقاف التحقق اليومي، أوقف «التحقق من التحديثات تلقائيًا» في إعدادات NisabBridge. وتفتح الروابط في التطبيق وفي NisabBridge، مثل سياسة الخصوصية والدعم، موقع GitHub في المتصفح. يتلقى GitHub عندها طلب ويب عاديًا وفق [بيان الخصوصية الخاص به](https://docs.github.com/site-policy/privacy-policies/github-privacy-statement).
 
