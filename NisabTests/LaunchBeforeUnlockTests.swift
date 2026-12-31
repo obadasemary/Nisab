@@ -26,7 +26,7 @@ final class LaunchBeforeUnlockTests {
     }
 
     private func makeLaunch() -> AppLaunch {
-        AppLaunch(canOpen: { self.isUnlocked }, make: {
+        AppLaunch(canOpen: { self.isUnlocked }, client: rig.rig.client, make: {
             self.opened += 1
             return OpenedApp(
                 demoMode: self.rig.mode, setupProgress: SetupProgress(defaults: self.rig.rig.defaults),
@@ -129,6 +129,21 @@ final class LaunchBeforeUnlockTests {
         await launch.heldStops?.value
 
         #expect(!rig.rig.follow.isFollowed)
+    }
+
+    @Test func stopTappedBeforeTheUnlockRemovesTheCardEvenWhenIOSEndsNisabFirst() async throws {
+        try await rig.follow("claude")
+        let launch = makeLaunch()
+        launch.finish(delegate, center: NotificationCenter())
+
+        await StopFollowingIntent.stop?(false)
+        #expect(launch.app == nil)
+        #expect(rig.rig.client.running.isEmpty)
+
+        rig.relaunch()
+        await rig.mode.appBecameActive()
+        #expect(rig.rig.client.started.count == 1)
+        #expect(rig.rig.client.running.isEmpty)
     }
 
     @Test func aLiveCardSurvivesALaunchBeforeTheUnlock() async throws {

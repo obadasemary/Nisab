@@ -10,6 +10,7 @@ final class AppLaunch {
     @ObservationIgnored private(set) var heldStops: Task<Void, Never>?
 
     @ObservationIgnored private let canOpen: @MainActor () -> Bool
+    @ObservationIgnored private let client: any ActivityClient
     @ObservationIgnored private let make: @MainActor () -> OpenedApp
     @ObservationIgnored private var delegate: AppDelegate?
     @ObservationIgnored private var stops: [Bool] = []
@@ -19,9 +20,11 @@ final class AppLaunch {
         canOpen: @escaping @MainActor () -> Bool = {
             LocalStore.canOpen(LocalStore.url, isProtectedDataAvailable: UIApplication.shared.isProtectedDataAvailable)
         },
+        client: any ActivityClient = SystemActivityClient(),
         make: @escaping @MainActor () -> OpenedApp = OpenedApp.live
     ) {
         self.canOpen = canOpen
+        self.client = client
         self.make = make
     }
 
@@ -54,6 +57,7 @@ final class AppLaunch {
                 await app.demoMode.stopFollowing(isSample: isSample)
             } else {
                 stops.append(isSample)
+                await removeCards(isSample: isSample)
             }
         }
         let names = [
@@ -66,6 +70,12 @@ final class AppLaunch {
             }
         }
         stopWaiting = { observers.forEach(center.removeObserver) }
+    }
+
+    private func removeCards(isSample: Bool) async {
+        for card in await client.follows() where card.isSample == isSample {
+            await client.remove(card.id)
+        }
     }
 
     private func finishStops(in app: OpenedApp) {
