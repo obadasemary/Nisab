@@ -2,7 +2,7 @@
 
 All notable changes to Nisab are documented in this file. Each section is a TestFlight build or a NisabBridge release, newest first. A heading is `<version>.<build>`: `## 0.1.1` is version 0.1, build 1. Builds made before this repository was public have no tag here. A heading that starts with NisabBridge is a version of the Mac helper alone.
 
-## 1.0.19
+## 1.1.0.19
 - Choose how Nisab looks. Settings has a new Appearance section, where the Theme page shows each theme before you pick it: Classic, Ink, Midnight, Paper, Terminal, Aurora, Sand, Violet and Solarized.
 - A theme changes the app, its widgets, the Lock Screen card and the colors in the Dynamic Island. Tinted, clear and Lock Screen widgets keep the system's colors. Midnight is dark only. Classic is the look you had, and stays chosen until you change it.
 - The Dynamic Island page moved to the Appearance section.
