@@ -24,6 +24,10 @@ struct WidgetImageTests {
         }
     }
 
+    private var theme: Theme {
+        ProcessInfo.processInfo.environment["NISAB_SURFACE_THEME"].flatMap(ThemeFixtures.named) ?? .classic
+    }
+
     private func render(_ samples: [WidgetSample], family: Family, colorScheme: ColorScheme, to file: URL) throws {
         let canvas = VStack(alignment: .leading, spacing: 16) {
             ForEach(Array(samples.enumerated()), id: \.offset) { _, sample in
@@ -32,8 +36,9 @@ struct WidgetImageTests {
                     WidgetFace(entry: sample.entry, family: family.kind)
                         .redacted(reason: sample.isHidden ? .privacy : [])
                         .frame(width: family.width, height: family.height)
-                        .background(family.isAccessory ? Color.clear : Color(uiColor: .secondarySystemBackground))
+                        .background { if !family.isAccessory { WidgetPage() } }
                         .clipShape(.rect(cornerRadius: family.isAccessory ? 0 : 28))
+                        .widgetTheme(theme, isAccessory: family.isAccessory)
                         .displayEnvironment()
                 }
             }
