@@ -116,14 +116,17 @@ final class ThemeScreenHost {
         _ = await element("themePreview")
         let list = try #require(ScreenElements.all(in: window).compactMap { $0 as? UICollectionView }.last)
         var found: [String: CGRect] = [:]
-        for _ in 0..<60 {
-            try await Task.sleep(for: .milliseconds(120))
-            for name in names where found[name] == nil {
-                if let element = ScreenElements.first(name, in: window), !element.accessibilityFrame.isEmpty { found[name] = element.accessibilityFrame }
+        for pause in [120, 300, 800] where found.count < names.count {
+            list.setContentOffset(CGPoint(x: 0, y: -list.adjustedContentInset.top), animated: false)
+            for _ in 0..<60 {
+                try await Task.sleep(for: .milliseconds(pause))
+                for name in names where found[name] == nil {
+                    if let element = ScreenElements.first(name, in: window), !element.accessibilityFrame.isEmpty { found[name] = element.accessibilityFrame }
+                }
+                let end = list.contentSize.height + list.adjustedContentInset.bottom - list.bounds.height
+                guard found.count < names.count, list.contentOffset.y < end - 1 else { break }
+                list.setContentOffset(CGPoint(x: 0, y: min(list.contentOffset.y + 400, end)), animated: false)
             }
-            let end = list.contentSize.height + list.adjustedContentInset.bottom - list.bounds.height
-            guard found.count < names.count, list.contentOffset.y < end - 1 else { break }
-            list.setContentOffset(CGPoint(x: 0, y: min(list.contentOffset.y + 400, end)), animated: false)
         }
         return found
     }
