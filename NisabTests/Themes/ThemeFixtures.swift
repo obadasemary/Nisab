@@ -27,7 +27,7 @@ enum ThemeFixtures {
             good: 0x8CCBA3, warning: 0xE8B27A, critical: 0xFF8A80,
             providers: ProviderColors(codex: 0x7E9EF9, claude: 0xD57958, cursor: 0x29BCA2, antigravity: 0xDCB00D, other: 0xA6A6AD)
         ),
-        bar: ThemeBarStyle(shape: .endDot(line: 2), heights: .init(app: 9, widget: 9, widgetRectangle: 5, activity: 9, activityWeek: 9)),
+        bar: ThemeBarStyle(shape: .endDot(line: 2), heights: .init(app: 9, widget: 7, widgetRectangle: 4, activity: 9, activityWeek: 9)),
         card: ThemeCardStyle(radius: 0, isFilled: false),
         chart: ThemeChartStyle(columnWidth: 0.36, segmentGap: 1.5)
     )
@@ -41,7 +41,7 @@ enum ThemeFixtures {
             providers: ProviderColors(codex: 0x9595FE, claude: 0xCF6C49, cursor: 0x2ABD93, antigravity: 0xD1A70E, other: 0xB4B4BC)
         ),
         letters: ThemeLetters(hasLargeThinNumbers: true),
-        bar: ThemeBarStyle(shape: .outline(inset: 2), heights: .init(app: 10, widgetRectangle: 5, activity: 8, activityWeek: 7)),
+        bar: ThemeBarStyle(shape: .outline(inset: 2), heights: .init(app: 10, widgetRectangle: 4, activity: 8, activityWeek: 7)),
         card: ThemeCardStyle(radius: 0, isFilled: false),
         chart: ThemeChartStyle(columnWidth: 0.45, segmentGap: 1.5)
     )
@@ -59,7 +59,7 @@ enum ThemeFixtures {
             providers: ProviderColors(codex: 0x7F9EF8, claude: 0xC97152, cursor: 0x28BE93, antigravity: 0xD3AC39, other: 0xB3AB9B)
         ),
         letters: ThemeLetters(design: .serif),
-        bar: ThemeBarStyle(shape: .ruled(endLine: 2), heights: .init(app: 11, widgetRectangle: 5, activity: 8, activityWeek: 6)),
+        bar: ThemeBarStyle(shape: .ruled(endLine: 2), heights: .init(app: 11, widgetRectangle: 4, activity: 8, activityWeek: 6)),
         card: ThemeCardStyle(radius: 3),
         chart: ThemeChartStyle(columnWidth: 0.72, segmentGap: 1.5, baseline: 1.5)
     )
@@ -77,7 +77,7 @@ enum ThemeFixtures {
             providers: ProviderColors(codex: 0x9595FE, claude: 0xCF6C49, cursor: 0x2ABD93, antigravity: 0xD1A70E, other: 0x8FA898)
         ),
         letters: ThemeLetters(design: .monospaced),
-        bar: ThemeBarStyle(shape: .cells(count: 24, gap: 2), heights: .init(app: 11, widgetRectangle: 5, activity: 8, activityWeek: 6)),
+        bar: ThemeBarStyle(shape: .cells(count: 24, gap: 2), heights: .init(app: 11, widgetRectangle: 4, activity: 8, activityWeek: 6)),
         card: ThemeCardStyle(radius: 6),
         chart: ThemeChartStyle(cells: .init(height: 5, gap: 2))
     )
@@ -97,7 +97,7 @@ enum ThemeFixtures {
             providerEnds: ProviderColors(codex: 0xB88BFF, claude: 0xFF6F8E, cursor: 0x3FB6EE, antigravity: 0xFF9F3A, other: 0xE4DCF5)
         ),
         letters: ThemeLetters(design: .rounded),
-        bar: ThemeBarStyle(shape: .capsule, heights: .init(app: 15, widget: 10, widgetRectangle: 5, activity: 8, activityWeek: 6)),
+        bar: ThemeBarStyle(shape: .capsule, heights: .init(app: 15, widget: 7, widgetRectangle: 4, activity: 8, activityWeek: 6)),
         card: ThemeCardStyle(radius: 28),
         chart: ThemeChartStyle(segmentGap: 1.5, topRadius: 5, bottomRadius: 5)
     )
@@ -117,7 +117,7 @@ enum ThemeFixtures {
         letters: ThemeLetters(design: .rounded),
         bar: ThemeBarStyle(
             shape: .capsule, track: .provider(opacity: 0.2, onIsland: 0.26),
-            heights: .init(app: 11, widgetRectangle: 5, activity: 8, activityWeek: 6)
+            heights: .init(app: 11, widgetRectangle: 4, activity: 8, activityWeek: 6)
         ),
         card: ThemeCardStyle(radius: 24),
         chart: ThemeChartStyle(segmentGap: 1.5, topRadius: 5)

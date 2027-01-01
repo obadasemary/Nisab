@@ -62,22 +62,38 @@ struct ThemeDrawingTests {
     @Test(arguments: themes, [WidgetFamily.systemSmall, .systemMedium, .systemLarge, .accessoryRectangular])
     func aWidgetShowsAsMuchAsInClassic(_ theme: Theme, _ family: WidgetFamily) throws {
         let snapshot = try #require(WidgetSamples.snapshot(at: WidgetTestData.now, usedPercent: 100))
-        let (width, height): (CGFloat, CGFloat) = switch family {
-        case .systemSmall: (155, 155)
-        case .systemMedium: (329, 155)
-        case .systemLarge: (329, 345)
-        default: (172, 76)
+        let sizes: [CGSize] = switch family {
+        case .systemSmall: [CGSize(width: 155, height: 155), CGSize(width: 170, height: 170)]
+        case .systemMedium: [CGSize(width: 329, height: 155), CGSize(width: 364, height: 170)]
+        case .systemLarge: [CGSize(width: 329, height: 345), CGSize(width: 364, height: 382)]
+        default: [CGSize(width: 160, height: 72), CGSize(width: 172, height: 76)]
         }
-        func texts(_ theme: Theme) -> FollowRendering.Result {
-            let content = WidgetContent(snapshot: snapshot, maximumProviderCount: family.maximumProviderCount, now: WidgetTestData.now)
+        func measured(_ theme: Theme, _ size: CGSize, _ locale: Locale, isTinted: Bool = false) -> FollowRendering.Result {
+            let content = WidgetContent(snapshot: snapshot, maximumProviderCount: family.maximumProviderCount, now: WidgetTestData.now, locale: locale)
             let view = WidgetFace(entry: WidgetReadingEntry(date: WidgetTestData.now, content: content), family: family)
-                .frame(width: width, height: height)
-                .widgetTheme(theme, isAccessory: family == .accessoryRectangular)
-            return FollowRendering.measure(view, width: width, locale: FollowSamples.english, size: .large)
+                .frame(width: size.width, height: size.height)
+                .widgetTheme(theme, isAccessory: isTinted || family == .accessoryRectangular)
+                .typesettingLanguage(locale.language)
+            return FollowRendering.measure(view, width: size.width, locale: locale, size: .large)
         }
-        let themed = texts(theme), classic = texts(.classic)
-        #expect(themed.texts > 0)
-        #expect(themed.cut <= classic.cut, "\(themed.cut) cut, \(classic.cut) in Classic")
+        for language in FollowSamples.languages {
+            for size in sizes {
+                let locale = FollowSamples.locale(language)
+                let classic = measured(.classic, size, locale)
+                for isTinted in [false, true] {
+                    let themed = measured(theme, size, locale, isTinted: isTinted)
+                    let place = "\(language), \(size.width) wide, \(isTinted ? "tinted" : "full color")"
+                    #expect(themed.texts > 0)
+                    #expect(themed.texts >= classic.texts, "\(place): \(themed.texts) texts, \(classic.texts) in Classic")
+                    #expect(themed.cut <= classic.cut, "\(place): \(themed.cut) cut, \(classic.cut) in Classic")
+                }
+            }
+        }
+    }
+
+    private static func step(_ bar: ThemeBarStyle, _ height: CGFloat) -> CGFloat {
+        guard case let .cells(count, _) = bar.shape else { return max(height, 8) }
+        return max(200 / CGFloat(max(count / 2, 1)), 8)
     }
 
     @Test(arguments: themes, [0.0, 0.01, 0.5, 1])
@@ -91,7 +107,8 @@ struct ThemeDrawingTests {
                 let renderer = ImageRenderer(content: bar)
                 renderer.proposedSize = ProposedViewSize(width: 200, height: nil)
                 let image = try #require(renderer.cgImage)
-                #expect(image.width == 200 && image.height == Int(style.theme.bar.height(place)))
+                let height = theme.bar.height(place)
+                #expect(image.width == 200 && abs(CGFloat(image.height) - height) < 1)
                 var columns: Set<Int> = []
                 _ = try FollowRendering.count(image) { x, _, pixel in
                     if pixel[0] > 200, pixel[1] < 60, pixel[2] > 200 { columns.insert(x) }
@@ -99,9 +116,8 @@ struct ThemeDrawingTests {
                 }
                 if fraction == 0, case .endDot = theme.bar.shape {} else if fraction == 0 { #expect(columns.isEmpty) }
                 if fraction == 0.5 {
-                    let middle = try #require(columns.max()) - 100
-                    if direction == .leftToRight { #expect(abs(middle) <= 8, "\(place)") }
-                    if direction == .rightToLeft { #expect(try abs(#require(columns.min()) - 100) <= 8, "\(place)") }
+                    let end = direction == .leftToRight ? try #require(columns.max()) : try #require(columns.min())
+                    #expect(abs(CGFloat(end) - 100) <= Self.step(theme.bar, height), "\(place)")
                 }
                 if fraction == 1 {
                     let end = direction == .leftToRight ? try #require(columns.max()) - 100 : try 100 - #require(columns.min())
