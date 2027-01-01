@@ -311,3 +311,47 @@ extension FollowRenewalTests {
         #expect(client.running.filter { !$0.isSample }.map(\.id) == ["new-3"])
     }
 }
+
+extension FollowRenewalTests {
+    private static let look = FollowLook(shows: .week, compact: .rings, besideOne: .nothing, layout: .columns)
+
+    @Test(arguments: [2 * hour, 9 * hour], [false, true])
+    func aRenewedCardKeepsTheChosenLook(_ age: TimeInterval, _ isSeenInTheBackground: Bool) async {
+        await follow.change(FollowSettings(look: Self.look)).value
+        #expect(client.running.map(\.state.look) == [Self.look])
+        rig.rig.advance(age)
+        if age > FollowListing.lifetime { client.endAll() }
+        rig.rig.place.isInBackground = isSeenInTheBackground
+        rig.relaunch()
+        await rig.mode.resumeFollowing()
+        rig.rig.place.isInBackground = false
+
+        await open()
+
+        #expect(client.started.count == 2)
+        #expect(client.running.map(\.state.look) == [Self.look])
+        #expect(client.running.first?.state.providers == ["claude", "codex"])
+    }
+
+    @Test func aLookChosenAfterTheTimeLimitIsOnTheFreshCard() async {
+        rig.rig.advance(9 * Self.hour)
+        client.endAll()
+        await follow.change(FollowSettings(look: Self.look)).value
+        await open()
+        #expect(client.running.map(\.state.look) == [Self.look])
+    }
+
+    @Test func aLookChosenDuringTheRenewalReachesTheFreshCard() async {
+        rig.rig.advance(2 * Self.hour)
+        let gate = Gate()
+        client.holdNextStart(at: gate)
+        let opening = Task { await open() }
+        await gate.waitUntilReached()
+        let change = follow.change(FollowSettings(look: Self.look))
+        await gate.open()
+        await opening.value
+        await change.value
+        #expect(client.running.count == 1)
+        #expect(client.running.first?.state.look == Self.look)
+    }
+}
