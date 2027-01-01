@@ -44,15 +44,16 @@ private struct ThemeText: ViewModifier {
 
     func body(content: Content) -> some View {
         content
+            .fontDesign(style.design(for: locale))
             .transformEnvironment(\.self) { values in
                 let untouched = values.untouched
                 values.untouched = nil
                 if let untouched, values.themeStyle.hasSystemMarks { values = untouched.values }
             }
             .foregroundStyle(style.primary, style.secondary, style.tertiary)
+            .symbolRenderingMode(.monochrome)
             .labeledContentStyle(ThemeValues())
             .tint(style.tint)
-            .fontDesign(style.design(for: locale))
             .transformEnvironment(\.self) { $0.untouched = Untouched(values: $0) }
     }
 }
@@ -76,7 +77,7 @@ private struct SystemText: ViewModifier {
         if theme.usesSystemColors, (contrast ?? systemContrast) != .increased {
             content
         } else {
-            content.foregroundStyle(Color.primary, Color.secondary, Color(uiColor: .tertiaryLabel)).fontDesign(.default)
+            content.foregroundStyle(Color.primary, Color.secondary, Color(uiColor: .tertiaryLabel)).fontDesign(nil)
         }
     }
 }

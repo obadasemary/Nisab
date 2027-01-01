@@ -51,8 +51,12 @@ struct ThemeStyle: Equatable {
     var primaryColor: Color { usesSystemText ? .primary : palette.text.color }
     var secondaryColor: Color { usesSystemText ? .secondary : palette.secondary.color }
 
-    var tint: Color? { usesSystemText ? nil : palette.tint.color }
-    var tintColor: Color { tint ?? .accentColor }
+    var tint: Color? {
+        guard !usesSystemText else { return nil }
+        let (light, dark) = (theme.palette(.light, isIncreasedContrast: isIncreasedContrast), theme.palette(.dark, isIncreasedContrast: isIncreasedContrast))
+        return Color(uiColor: UIColor { UIColor(($0.userInterfaceStyle == .dark ? dark : light).tint.color) })
+    }
+    var tintColor: Color { usesSystemText ? .accentColor : palette.tint.color }
     var toggleTint: Color? { hasSystemSurfaces ? nil : palette.good.color }
     var textOnTint: AnyShapeStyle { usesSystemText ? AnyShapeStyle(.primary) : AnyShapeStyle(palette.textOnTint.color) }
 

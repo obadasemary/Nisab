@@ -3,7 +3,7 @@ import UIKit
 
 extension View {
     func appTheme(_ store: ThemeStore) -> some View {
-        themeText()
+        modifier(ThemeTint())
             .environment(\.theme, store.theme)
             .environment(store)
             .preferredColorScheme(store.theme.isDarkOnly ? .dark : nil)
@@ -26,6 +26,14 @@ extension View {
     func themeDestructive() -> some View { modifier(ThemeDestructive()) }
 
     func themeNumber(_ place: ThemeNumber.Place) -> some View { modifier(ThemeNumber(place: place)) }
+}
+
+private struct ThemeTint: ViewModifier {
+    @Environment(\.themeStyle) private var style
+
+    func body(content: Content) -> some View {
+        content.tint(style.tint)
+    }
 }
 
 private struct SheetTheme: ViewModifier {

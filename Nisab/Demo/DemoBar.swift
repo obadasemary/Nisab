@@ -20,6 +20,7 @@ struct DemoBar: View {
         .padding(.horizontal, 16)
         .padding(.vertical, 6)
         .background(.regularMaterial, ignoresSafeAreaEdges: [])
+        .themeText()
     }
 }
 
