@@ -151,7 +151,6 @@ final class FollowController {
     func resume(renewingWith readings: (() -> [String: FollowReading])? = nil) async {
         if let readings {
             if await renew(with: readings) { return await reportFollowing() }
-            if listing.hasTimedOut, store.followed != nil { showEnd() }
         }
         guard await isRunning() else {
             if hasReturns() { await checkAccount() }
@@ -161,13 +160,19 @@ final class FollowController {
         _ = await serialized { await $0.publish([:], keptRows: .show) }
     }
 
-    private func renew(with readings: () -> [String: FollowReading]) async -> Bool {
-        guard await serialized({ await $0.isDue() }), await checkAccount() else { return false }
+    func renew(with readings: () -> [String: FollowReading], isAskedFor: Bool = false) async -> Bool {
+        let hasRenewed = await startAgainIfDue(readings, isAskedFor: isAskedFor)
+        if !hasRenewed, listing.hasTimedOut, store.followed != nil { showEnd() }
+        return hasRenewed
+    }
+
+    private func startAgainIfDue(_ readings: () -> [String: FollowReading], isAskedFor: Bool) async -> Bool {
+        guard await serialized({ await $0.isDue(isAskedFor: isAskedFor) }), await checkAccount() else { return false }
         let round = round
         let readings = readings()
         return await serialized { controller in
             guard round == controller.round else { return false }
-            return await controller.startAgain(readings)
+            return await controller.startAgain(readings, isAskedFor: isAskedFor)
         }
     }
 
@@ -233,11 +238,6 @@ final class FollowController {
 }
 
 private extension FollowController {
-    func reportFollowing() async {
-        guard status != .off || store.followed == nil else { return }
-        await onFollowing?(status == .following)
-    }
-
     func publish(_ choice: FollowChoice, readings: [String: FollowReading]?, owner: String) async -> StartResult {
         let round = round
         let running = await running()
@@ -294,7 +294,7 @@ private extension FollowController {
         } else {
             heldRows = []
         }
-        guard running.state.needsUpdate(to: next, at: now()) else { return .unchanged }
+        guard running.state.needsUpdate(to: next, at: now()) || running.state.needsContinue(since: running.continuesSince, at: now()) else { return .unchanged }
         await send(next, to: running)
         return .sent
     }
@@ -316,15 +316,15 @@ private extension FollowController {
         await client.follows().filter { $0.isSample == isSample }
     }
 
-    func isDue() async -> Bool {
-        guard !isSample, client.isAllowed, !isInBackground() else { return false }
-        await look()
+    func isDue(isAskedFor: Bool) async -> Bool {
+        guard !isSample, client.isAllowed, isAskedFor || !isInBackground() else { return false }
+        await look(isInBackground: !isAskedFor && isInBackground())
         return store.followed != nil && listing.isDue(at: now())
     }
 
-    func startAgain(_ readings: [String: FollowReading]) async -> Bool {
+    func startAgain(_ readings: [String: FollowReading], isAskedFor: Bool) async -> Bool {
         let round = round
-        guard await isDue(), round == self.round, let choice = store.followed else { return false }
+        guard await isDue(isAskedFor: isAskedFor), round == self.round, let choice = store.followed else { return false }
         let published = (listing.live.map(latest) ?? listing.timedOut)?.state.adding(heldRows)
         guard let state = state(choice, readings: readings, published: published) else { return false }
         do {
@@ -340,10 +340,10 @@ private extension FollowController {
         return await running() != nil
     }
 
-    func look() async {
+    func look(isInBackground: Bool? = nil) async {
         let follows = await ownFollows()
         listing = store.followed == nil ? FollowListing()
-            : FollowListing(follows, now: now(), hasTimedOut: store.hasTimedOut, isInBackground: isInBackground())
+            : FollowListing(follows, now: now(), hasTimedOut: store.hasTimedOut, isInBackground: isInBackground ?? self.isInBackground())
         store.hasTimedOut = listing.remembersTimeOut
         watch.watch(listing.live, client: client, now: now) { [weak self] in await self?.noticeEnd(of: $0) ?? nil }
         for follow in follows where follow.id != listing.kept?.id {
