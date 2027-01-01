@@ -137,11 +137,13 @@ private struct ThemeGrid: View {
     var body: some View {
         LazyVGrid(columns: [GridItem(.adaptive(minimum: dynamicTypeSize.isAccessibilitySize ? 240 : 130, maximum: 320), spacing: 14, alignment: .top)], spacing: 16) {
             ForEach(themes.themes) { theme in
-                ThemeChoice(theme: theme, isSelected: theme.id == themes.theme.id) { themes.apply(theme) }
+                ThemeChoice(theme: theme, tallest: tallest ?? theme, isSelected: theme.id == themes.theme.id) { themes.apply(theme) }
             }
         }
         .padding(2)
     }
+
+    private var tallest: Theme? { themes.themes.max { $0.bar.height(.share) < $1.bar.height(.share) } }
 }
 
 private struct ThemeChoice: View {
@@ -150,6 +152,7 @@ private struct ThemeChoice: View {
     @Environment(\.themeStyle) private var style
     @Environment(\.colorScheme) private var colorScheme
     let theme: Theme
+    let tallest: Theme
     let isSelected: Bool
     let apply: () -> Void
 
@@ -157,8 +160,13 @@ private struct ThemeChoice: View {
         Button(action: apply) {
             VStack(spacing: 8) {
                 ThemeTile()
-                    .environment(\.theme, theme)
-                    .environment(\.colorScheme, theme.scheme(for: colorScheme))
+                    .environment(\.theme, tallest)
+                    .hidden()
+                    .overlay {
+                        ThemeTile()
+                            .environment(\.theme, theme)
+                            .environment(\.colorScheme, theme.scheme(for: colorScheme))
+                    }
                     .clipShape(.rect(cornerRadius: Self.corner))
                     .overlay {
                         RoundedRectangle(cornerRadius: Self.corner, style: .continuous)
@@ -210,7 +218,7 @@ private struct ThemeTile: View {
             .themeCard(isPadded: false)
         }
         .padding(12)
-        .frame(maxWidth: .infinity, minHeight: 130, alignment: .topLeading)
+        .frame(maxWidth: .infinity, minHeight: 130, maxHeight: .infinity, alignment: .topLeading)
         .background { PreviewPage() }
         .dynamicTypeSize(.large)
     }

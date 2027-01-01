@@ -16,6 +16,9 @@ struct ThemePageTests {
             let frame = try #require(found[name], "\(name) is missing")
             #expect(frame.minX >= 0 && frame.maxX <= screen.window.bounds.width, "\(name) is cut")
         }
+        let heights = names.filter { $0.hasPrefix("theme-") }.compactMap { found[$0]?.height }
+        let difference = try #require(heights.max()) - #require(heights.min())
+        #expect(difference < 1, "choices are \(heights) high")
     }
 
     @Test func onlyThemesOfThisBuildAreOffered() async throws {

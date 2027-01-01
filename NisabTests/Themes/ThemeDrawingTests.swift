@@ -103,6 +103,26 @@ struct ThemeDrawingTests {
         }
     }
 
+    @Test(arguments: FollowSamples.languages, [1, 2, 3])
+    func aMediumWidgetKeepsItsTextWithLargeNumbers(_ language: String, _ count: Int) throws {
+        let locale = FollowSamples.locale(language)
+        for used in [32, 100] {
+            let snapshot = try #require(WidgetSamples.snapshot(at: WidgetTestData.now, usedPercent: used))
+            let content = WidgetContent(
+                snapshot: snapshot, providerIdentifiers: Array(["codex", "claude", "cursor"].prefix(count)), maximumProviderCount: 3, now: WidgetTestData.now,
+                locale: locale
+            )
+            for size in [CGSize(width: 329, height: 155), CGSize(width: 338, height: 158), CGSize(width: 364, height: 170)] {
+                let view = WidgetFace(entry: WidgetReadingEntry(date: WidgetTestData.now, content: content), family: .systemMedium)
+                    .frame(width: size.width, height: size.height)
+                    .widgetTheme(ThemeFixtures.outlines, isAccessory: false)
+                let result = FollowRendering.measure(view, width: size.width, locale: locale, size: .large)
+                #expect(result.texts == 7 * count, "\(used)%, \(size.width) wide: \(result)")
+                #expect(result.cut == 0, "\(used)%, \(size.width) wide: \(result)")
+            }
+        }
+    }
+
     private static func step(_ bar: ThemeBarStyle, _ height: CGFloat) -> CGFloat {
         guard case let .cells(count, _) = bar.shape else { return max(height, 8) }
         return max(200 / CGFloat(max(count / 2, 1)), 8)

@@ -51,14 +51,22 @@ struct WidgetProviderCard: View {
     let readingDate: Date?
     let date: Date
     let layout: Layout
+    var hasOnlyLargeNumbers = false
 
     var body: some View {
-        ViewThatFits(in: .vertical) {
-            ForEach(amounts, id: \.self) { amount in
-                rows(amount)
+        Group {
+            if hasOnlyLargeNumbers {
+                rows(Amount.standard[0].withLargeNumbers)
+                    .frame(maxWidth: .infinity, alignment: .topLeading)
+            } else {
+                ViewThatFits(in: .vertical) {
+                    ForEach(amounts, id: \.self) { amount in
+                        rows(amount)
+                    }
+                }
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
             }
         }
-        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(accessibilityLabel)
         .accessibilityValue(provider.spokenUsage(isHidden: redactionReasons.contains(.privacy)))
@@ -71,7 +79,7 @@ struct WidgetProviderCard: View {
     }
 
     private func rows(_ amount: Amount) -> some View {
-        VStack(alignment: .leading, spacing: layout.spacing) {
+        VStack(alignment: .leading, spacing: hasOnlyLargeNumbers ? 4 : layout.spacing) {
             HStack(alignment: .firstTextBaseline, spacing: 5) {
                 Text(provider.title)
                     .font(layout.usesLargeText ? .headline : .subheadline.weight(.semibold))
@@ -86,14 +94,17 @@ struct WidgetProviderCard: View {
                         .minimumScaleFactor(style.theme.usesSystemColors ? 1 : 0.8)
                 }
             }
+            .yieldingWidth(hasOnlyLargeNumbers)
             if let error = provider.error {
                 Text(error.message())
                     .font(.caption)
                     .foregroundStyle(.themeSecondary)
+                    .yieldingWidth(hasOnlyLargeNumbers)
             } else if provider.windows.isEmpty {
                 Text("No limits reported", tableName: "Shared")
                     .font(.caption)
                     .foregroundStyle(.themeSecondary)
+                    .yieldingWidth(hasOnlyLargeNumbers)
             } else {
                 if layout == .wide {
                     HStack(alignment: .top, spacing: 16) {
@@ -127,6 +138,12 @@ struct WidgetProviderCard: View {
     }
 }
 
+private extension View {
+    @ViewBuilder func yieldingWidth(_ isYielding: Bool) -> some View {
+        if isYielding { frame(idealWidth: 80, maxWidth: .infinity, alignment: .leading) } else { self }
+    }
+}
+
 private struct WidgetWindowRow: View {
     @Environment(\.themeStyle) private var style
     @Environment(\.redactionReasons) private var redactionReasons
@@ -138,7 +155,7 @@ private struct WidgetWindowRow: View {
     let hasLargeNumber: Bool
 
     var body: some View {
-        VStack(alignment: .leading, spacing: layout == .rectangle ? 2 : 3) {
+        VStack(alignment: .leading, spacing: layout == .rectangle || (hasLargeNumber && layout == .narrow) ? 2 : 3) {
             HStack(alignment: .firstTextBaseline, spacing: 4) {
                 Text(DisplayText.isolated(window.label))
                     .lineLimit(1)
@@ -166,6 +183,7 @@ private struct WidgetWindowRow: View {
                 }
                 .font(.caption2)
                 .foregroundStyle(.themeSecondary)
+                .yieldingWidth(hasLargeNumber && layout == .narrow)
             }
         }
     }
