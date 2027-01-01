@@ -77,32 +77,39 @@ struct FollowLookView: View {
 
     private var general: some View {
         Section {
-            Picker(selection: binding(\.look.shows, .everything)) {
-                Text("5-hour and weekly", comment: "Choice for the limits the Live Activity shows").tag(FollowLook.Shows.both)
-                Text("5-hour only", comment: "Choice for the limits the Live Activity shows").tag(FollowLook.Shows.session)
-                Text("Weekly only", comment: "Choice for the limits the Live Activity shows").tag(FollowLook.Shows.week)
-            } label: {
-                Text("Limits")
-            }
-            .modifier(WholeChoices())
+            FollowSettingMenu<FollowLook.Shows>(
+                title: Text("Limits"),
+                options: [
+                    .init(value: .both, text: Text("5-hour and weekly", comment: "Choice for the limits the Live Activity shows")),
+                    .init(value: .session, text: Text("5-hour only", comment: "Choice for the limits the Live Activity shows")),
+                    .init(value: .week, text: Text("Weekly only", comment: "Choice for the limits the Live Activity shows")),
+                ],
+                selection: binding(\.look.shows, .everything)
+            )
             .accessibilityIdentifier("lookShows")
             if hasIsland {
-                Picker(selection: binding(\.look.compact, .everything)) {
-                    Text("Numbers", comment: "Choice for the small view of the Dynamic Island").tag(FollowLook.Compact.numbers)
-                    Text("Rings", comment: "Choice for the small view of the Dynamic Island: circles that fill up").tag(FollowLook.Compact.rings)
-                } label: {
-                    Text("Small view", comment: "Setting: how the small view of the Dynamic Island shows the usage. Followed by Numbers or Rings")
-                }
-                .modifier(WholeChoices())
+                FollowSettingMenu<FollowLook.Compact>(
+                    title: Text(
+                        "Small view", comment: "Setting: how the small view of the Dynamic Island shows the usage. Followed by Numbers or Rings"
+                    ),
+                    options: [
+                        .init(value: .numbers, text: Text("Numbers", comment: "Choice for the small view of the Dynamic Island")),
+                        .init(value: .rings, text: Text("Rings", comment: "Choice for the small view of the Dynamic Island: circles that fill up")),
+                    ],
+                    selection: binding(\.look.compact, .everything)
+                )
                 .accessibilityIdentifier("lookCompact")
             }
-            Picker(selection: binding(\.look.layout, .rows)) {
-                Text("Automatic", comment: "Choice for the layout of the Live Activity").tag(FollowLook.Layout.automatic)
-                Text("Columns", comment: "Choice for the layout of the Live Activity: numbers below each other, without bars").tag(FollowLook.Layout.columns)
-            } label: {
-                Text("Layout", comment: "Setting: how the large view of the Live Activity is arranged. Followed by Automatic or Columns")
-            }
-            .modifier(WholeChoices())
+            FollowSettingMenu<FollowLook.Layout>(
+                title: Text("Layout", comment: "Setting: how the large view of the Live Activity is arranged. Followed by Automatic or Columns"),
+                options: [
+                    .init(value: .automatic, text: Text("Automatic", comment: "Choice for the layout of the Live Activity")),
+                    .init(value: .columns, text: Text(
+                        "Columns", comment: "Choice for the layout of the Live Activity: numbers below each other, without bars"
+                    )),
+                ],
+                selection: binding(\.look.layout, .rows)
+            )
             .accessibilityIdentifier("lookLayout")
         } footer: {
             Text(
@@ -114,36 +121,32 @@ struct FollowLookView: View {
 
     private var oneProvider: some View {
         Section {
-            Picker(selection: binding(\.look.besideOne, .oneProvider)) {
-                Text("Reset timer", comment: "Choice for the small view of the Live Activity: the time left until the reset").tag(FollowLook.BesideOne.resetTimer)
-                nothing.tag(FollowLook.BesideOne.nothing)
-            } label: {
-                Text("Beside the usage", comment: "Setting: what the small view shows on its other side. Followed by Reset timer or Nothing")
-            }
-            .modifier(WholeChoices())
+            FollowSettingMenu<FollowLook.BesideOne>(
+                title: Text("Beside the usage", comment: "Setting: what the small view shows on its other side. Followed by Reset timer or Nothing"),
+                options: [.init(value: .resetTimer, text: resetTimer), .init(value: .nothing, text: nothing)],
+                selection: binding(\.look.besideOne, .oneProvider)
+            )
             .accessibilityIdentifier("lookBesideOne")
-            Picker(selection: binding(\.oldReadingShows, .oldReading)) {
-                Group {
-                    if follow.settings.look.besideOne == .nothing {
-                        nothing
-                    } else {
-                        Text("Reset timer", comment: "Choice for the small view of the Live Activity: the time left until the reset")
-                    }
-                }
-                .tag(OldReadingShows.resetTimer)
-                Text("Time of the reading", comment: "Choice for the small view of the Live Activity").tag(OldReadingShows.readingTime)
-            } label: {
-                Text(
+            FollowSettingMenu<OldReadingShows>(
+                title: Text(
                     "When the reading is old, the small view shows",
                     comment: "Setting: what the Dynamic Island shows. Followed by Reset timer or Time of the reading"
-                )
-            }
-            .modifier(WholeChoices())
+                ),
+                options: [
+                    .init(value: .resetTimer, text: follow.settings.look.besideOne == .nothing ? nothing : resetTimer),
+                    .init(value: .readingTime, text: Text("Time of the reading", comment: "Choice for the small view of the Live Activity")),
+                ],
+                selection: binding(\.oldReadingShows, .oldReading)
+            )
             .accessibilityIdentifier("followOldReading")
         } header: {
             Text("With one provider", comment: "Heading above settings that only matter while a single provider is followed")
                 .textCase(nil)
         }
+    }
+
+    private var resetTimer: Text {
+        Text("Reset timer", comment: "Choice for the small view of the Live Activity: the time left until the reset")
     }
 
     private var nothing: Text {
@@ -158,18 +161,6 @@ struct FollowLookView: View {
             changed[keyPath: value] = $0
             sample.show(subject)
             follow.change(changed)
-        }
-    }
-}
-
-private struct WholeChoices: ViewModifier {
-    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
-
-    func body(content: Content) -> some View {
-        if dynamicTypeSize.isAccessibilitySize {
-            content.pickerStyle(.inline)
-        } else {
-            content
         }
     }
 }
