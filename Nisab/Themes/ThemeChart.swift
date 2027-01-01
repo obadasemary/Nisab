@@ -2,11 +2,6 @@ import Charts
 import SwiftUI
 
 extension ThemeStyle {
-    func column(_ provider: String) -> AnyShapeStyle {
-        guard let end = providerEnd(provider) else { return AnyShapeStyle(self.provider(provider)) }
-        return AnyShapeStyle(LinearGradient(colors: [self.provider(provider), end], startPoint: .bottom, endPoint: .top))
-    }
-
     func axis(_ label: Text) -> Text { hasSystemMarks ? label : label.foregroundStyle(secondary) }
 
     var columnWidth: MarkDimension { theme.chart.columnWidth.map { .ratio($0) } ?? .automatic }
@@ -53,12 +48,48 @@ struct ThemeBaseline: ChartContent {
 }
 
 extension View {
+    func themeDayLine(_ day: String?) -> some View { modifier(ThemeDayLine(day: day)) }
+
     @ViewBuilder
     func themeCells(_ chart: ThemeChartStyle) -> some View {
         if let cells = chart.cells {
             chartPlotStyle { $0.mask { CellRows(cells: cells) } }
         } else {
             self
+        }
+    }
+}
+
+private struct ThemeDayLine: ViewModifier {
+    @Environment(\.themeStyle) private var style
+    @Environment(\.layoutDirection) private var layoutDirection
+    let day: String?
+
+    func body(content: Content) -> some View {
+        if style.theme.chart.cells == nil {
+            content
+        } else {
+            content.chartOverlay { chart in
+                GeometryReader { geometry in
+                    if let day, let x = chart.position(forX: day), let plot = chart.plotFrame.map({ geometry[$0] }) {
+                        DayLine(x: layoutDirection == .leftToRight ? plot.minX + x : plot.maxX - x, plot: plot).stroke(style.secondary, lineWidth: 1)
+                    }
+                }
+                .allowsHitTesting(false)
+                .accessibilityHidden(true)
+            }
+        }
+    }
+}
+
+private struct DayLine: Shape {
+    let x: CGFloat
+    let plot: CGRect
+
+    func path(in rect: CGRect) -> Path {
+        Path { path in
+            path.move(to: CGPoint(x: x, y: plot.minY))
+            path.addLine(to: CGPoint(x: x, y: plot.maxY))
         }
     }
 }

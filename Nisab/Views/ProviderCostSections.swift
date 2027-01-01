@@ -77,7 +77,7 @@ struct CostDailyChartSection: View {
                 .font(.subheadline.weight(.medium))
             Chart(daily, id: \.dayKey) { day in
                 BarMark(x: .value("Day", day.dayKey), y: .value("Cost", day.cost), width: style.columnWidth)
-                    .foregroundStyle(style.column(provider))
+                    .foregroundStyle(style.provider(provider))
                     .themeColumn(style.theme)
             }
             .themeCells(style.theme.chart)

@@ -4,12 +4,9 @@ import SwiftUI
 
 struct CostHeadlineSection: View {
     let model: CostTabModel
-    @Environment(\.themeStyle) private var style
     @State private var selectedDay: String?
 
     private var selection: CostTabModel.Line? { model.showsHistory ? selectedDay.flatMap { model.dayLabels[$0] } : nil }
-
-    private var accents: [AnyShapeStyle] { model.providers.map { style.column($0.provider) } }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
@@ -21,7 +18,7 @@ struct CostHeadlineSection: View {
             Text(selection?.label ?? model.subtitle).font(.caption).foregroundStyle(.themeSecondary).fixedSize(horizontal: false, vertical: true)
             if let comparison = model.comparison { Text(comparison).font(.subheadline).foregroundStyle(.themeSecondary) }
             if model.showsHistory {
-                chart
+                CostHeadlineChart(model: model, selectedDay: $selectedDay)
                 HStack(alignment: .top) {
                     Text(model.firstDate)
                     Spacer()
@@ -35,8 +32,18 @@ struct CostHeadlineSection: View {
         }
         .detailCard()
     }
+}
 
-    private var chart: some View {
+struct CostHeadlineChart: View {
+    let model: CostTabModel
+    @Binding var selectedDay: String?
+    @Environment(\.themeStyle) private var style
+
+    private var shownDay: String? { selectedDay.flatMap { model.dayLabels[$0] == nil ? nil : $0 } }
+
+    private var accents: [Color] { model.providers.map { style.provider($0.provider) } }
+
+    var body: some View {
         let ends = model.columnEnds
         return Chart {
             ForEach(model.chart) { entry in
@@ -46,12 +53,13 @@ struct CostHeadlineSection: View {
                     .accessibilityLabel(Text(verbatim: DisplayText.joined([entry.label, entry.provider], .comma)))
                     .accessibilityValue(entry.formattedValue)
             }
-            if let selectedDay, selection != nil {
-                RuleMark(x: .value("Selected day", selectedDay)).foregroundStyle(style.secondary)
+            if let shownDay, style.theme.chart.cells == nil {
+                RuleMark(x: .value("Selected day", shownDay)).foregroundStyle(style.secondary)
             }
             ThemeBaseline(style: style)
         }
         .themeCells(style.theme.chart)
+        .themeDayLine(shownDay)
         .chartForegroundStyleScale(domain: model.providerNames, range: accents)
         .chartXScale(domain: model.chartDays)
         .chartXAxis(.hidden)
