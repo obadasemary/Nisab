@@ -2,6 +2,14 @@
 
 All notable changes to Nisab are documented in this file. Each section is a TestFlight build or a NisabBridge release, newest first. A heading is `<version>.<build>`: `## 0.1.1` is version 0.1, build 1. Builds made before this repository was public have no tag here. A heading that starts with NisabBridge is a version of the Mac helper alone.
 
+## 1.0.19
+- Choose how Nisab looks. Settings has a new Appearance section, where the Theme page shows each theme before you pick it: Classic, Ink, Midnight, Paper, Terminal, Aurora, Sand, Violet and Solarized.
+- A theme changes the app, its widgets, the Lock Screen card and the colors in the Dynamic Island. Tinted, clear and Lock Screen widgets keep the system's colors. Midnight is dark only. Classic is the look you had, and stays chosen until you change it.
+- The Dynamic Island page moved to the Appearance section.
+- When iOS ends a Live Activity, Nisab notices, and the Follow button no longer says that you are still following.
+- The Live Activity's card is drawn faster, most of all with four or five providers.
+- With Increase Contrast on, light colors that were hard to read are darker.
+
 ## 1.0.18
 - The Live Activity shows the 5-hour and the weekly limit of each provider together, on the Lock Screen and in the Dynamic Island. When the weekly limit is used up, it says so. A provider with one limit keeps one number.
 - A new page in Settings and in the Follow sheet lets you choose what the Live Activity shows: the 5-hour limit, the weekly limit or both, numbers or rings in the small view, and the layout. A preview shows each choice, and Reset to defaults brings the original look back.

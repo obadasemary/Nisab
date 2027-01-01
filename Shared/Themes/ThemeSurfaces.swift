@@ -173,7 +173,10 @@ struct ThemePage: View {
     @Environment(\.themeStyle) private var style
     @Environment(\.themePageFrame) private var whole
 
-    var body: some View {
+    var body: some View { page.environment(\.layoutDirection, .leftToRight) }
+
+    @ViewBuilder
+    private var page: some View {
         let colors = style.palette.page.map(\.color)
         if colors.count > 1, let whole {
             GeometryReader { geometry in

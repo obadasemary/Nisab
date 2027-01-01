@@ -40,7 +40,7 @@ struct ThemeBar: View {
 
     @ViewBuilder
     private func filled(_ shape: some Shape, width: CGFloat) -> some View {
-        let fill = shape.fill(color).frame(width: width * part).modifier(FilledPart(isHidden: isHidden))
+        let fill = colored(shape).frame(width: width * part).modifier(FilledPart(isHidden: isHidden))
         if isSmall {
             shape.fill(track).overlay(alignment: .leading) { fill }
         } else if hasTicks {
@@ -63,12 +63,16 @@ struct ThemeBar: View {
         }
     }
 
+    private func colored(_ shape: some Shape) -> some View {
+        shape.fill(color).environment(\.layoutDirection, .leftToRight)
+    }
+
     private func endDot(line: CGFloat, size: CGSize) -> some View {
         ZStack(alignment: .leading) {
             Capsule().fill(track).frame(height: line)
             Group {
                 Capsule().fill(style.primary).frame(width: size.width * part, height: line)
-                Circle().fill(color).frame(width: size.height, height: size.height).padding(.leading, max(size.width - size.height, 0) * part)
+                colored(Circle()).frame(width: size.height, height: size.height).padding(.leading, max(size.width - size.height, 0) * part)
             }
             .modifier(FilledPart(isHidden: isHidden))
         }
@@ -79,8 +83,7 @@ struct ThemeBar: View {
         ZStack(alignment: .leading) {
             Capsule().fill(track)
             Capsule().strokeBorder(trackBorder, lineWidth: 1)
-            Capsule()
-                .fill(color)
+            colored(Capsule())
                 .frame(width: max(size.width - 2 * inset, 0) * part, height: max(size.height - 2 * inset, 0))
                 .padding(.horizontal, inset)
                 .modifier(FilledPart(isHidden: isHidden))
@@ -91,8 +94,7 @@ struct ThemeBar: View {
         ZStack(alignment: .leading) {
             Rectangle().fill(track)
             Rectangle().strokeBorder(trackBorder, lineWidth: 1)
-            Rectangle()
-                .fill(color)
+            colored(Rectangle())
                 .overlay(alignment: .trailing) { Rectangle().fill(style.primary).frame(width: min(endLine, width * part)) }
                 .frame(width: width * part)
                 .modifier(FilledPart(isHidden: isHidden))
@@ -108,7 +110,7 @@ struct ThemeBar: View {
                 Rectangle()
                     .fill(track)
                     .overlay(alignment: .leading) {
-                        Rectangle().fill(color).frame(width: cell * min(max(full - CGFloat(index), 0), 1)).modifier(FilledPart(isHidden: isHidden))
+                        colored(Rectangle()).frame(width: cell * min(max(full - CGFloat(index), 0), 1)).modifier(FilledPart(isHidden: isHidden))
                     }
             }
         }

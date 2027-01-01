@@ -76,19 +76,23 @@ struct ThemeControlsTests {
         #expect(sequence(first: control as UIView, next: \.superview).allSatisfy { $0.alpha == 1 })
     }
 
-    @Test func bothPanesShowOneGradient() async throws {
+    @Test(arguments: [LayoutDirection.leftToRight, .rightToLeft])
+    func bothPanesShowOneGradient(_ direction: LayoutDirection) async throws {
         let size = CGSize(width: 1_024, height: 1_366)
         func pane() -> some View { ScrollView { Color.clear.frame(height: 20) }.themeScreen() }
         let follow = FollowController(client: FakeActivityClient(), store: FollowStore(defaults: nil), isSample: false) { "A" }
         let mode = DemoMode(live: try AppSession.demo(now: SurfaceScreen.now, follow: follow), router: AppRouter())
         let split = ProviderSplitView(title: "Limits", listWidth: 380, fold: nil, path: .constant([]), list: { pane() }, detail: { pane() })
             .environment(mode)
-        let screen = try ControlHost(split, frame: size), whole = try ControlHost(Color.clear.themeScreen(), frame: size)
+            .environment(\.layoutDirection, direction)
+        let page = Color.clear.themeScreen().environment(\.layoutDirection, direction)
+        let screen = try ControlHost(split, frame: size), whole = try ControlHost(page, frame: size)
         defer { screen.close(); whole.close() }
         let insets = UIEdgeInsets(top: 40, left: 60, bottom: 40, right: 80)
         for host in [screen, whole] { host.window.rootViewController?.additionalSafeAreaInsets = insets }
         func difference() throws -> Int {
-            let divider = Int(insets.left + 380)
+            let safe = try #require(screen.window.rootViewController?.view.safeAreaInsets)
+            let divider = Int(direction == .leftToRight ? safe.left + 380 : size.width - safe.right - 380)
             return zip(try screen.row(at: 900), try whole.row(at: 900)).enumerated().filter { abs($0.offset - divider) > 3 }
                 .map { zip($0.element.0, $0.element.1).map { abs($0 - $1) }.max() ?? 0 }.max() ?? 255
         }
