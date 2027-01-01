@@ -242,7 +242,7 @@ struct FollowModelTests {
     }
 }
 
-@MainActor
+@MainActor @Suite(.changesLaunchHooks)
 struct StopFollowingIntentTests {
     @Test func onlyFollowingForRealClearsTheChoice() throws {
         let name = "follow-intent-\(UUID().uuidString)"
@@ -259,7 +259,6 @@ struct StopFollowingIntentTests {
     func theAppStopsWhenItIsConnected(isSample: Bool) async throws {
         var stopped: [Bool] = []
         StopFollowingIntent.stop = { stopped.append($0) }
-        defer { StopFollowingIntent.stop = nil }
         _ = try await StopFollowingIntent(isSample: isSample).perform()
         #expect(stopped == [isSample])
     }
