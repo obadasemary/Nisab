@@ -48,6 +48,18 @@ struct ThemeDrawingTests {
         }
     }
 
+    @Test(arguments: themes, [ColorScheme.light, .dark])
+    func theLockScreenActivityBringsTheCardItsTextIsMadeFor(_ theme: Theme, _ scheme: ColorScheme) throws {
+        let view = Color.clear.frame(width: 60, height: 40).lockScreenTheme(theme).environment(\.colorScheme, scheme)
+        let image = try #require(ImageRenderer(content: view).cgImage)
+        let card = theme.palette(theme.scheme(for: scheme)).solidCard
+        let expected = [card.red, card.green, card.blue].map { Int(($0 * 255).rounded()) }
+        let filled = try FollowRendering.count(image) { _, _, pixel in
+            pixel[3] == 255 && zip(0..<3, expected).allSatisfy { abs(Int(pixel[$0]) - $1) <= 2 }
+        }
+        #expect(theme.usesSystemColors ? filled == 0 : filled >= 2_100, "\(filled)")
+    }
+
     @Test(arguments: themes, FollowSamples.languages)
     func nothingIsCutByTheIsland(_ theme: Theme, _ language: String) throws {
         for kinds in [[FollowSamples.Kind.current, .current, .current], [.runOut, .weeklyUsedUp, .days, .old, .current]] {

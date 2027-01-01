@@ -9,7 +9,7 @@ extension View {
     }
 
     func lockScreenTheme(_ theme: Theme) -> some View {
-        modifier(LockScreenTheme()).environment(\.themeSurface, .lockScreen).modifier(ChosenTheme(theme: theme))
+        modifier(LockScreenSurface()).modifier(LockScreenTheme()).environment(\.themeSurface, .lockScreen).modifier(ChosenTheme(theme: theme))
     }
 
     func islandText() -> some View {
@@ -110,8 +110,24 @@ private struct LockScreenTheme: ViewModifier {
     func body(content: Content) -> some View {
         content
             .themeText()
-            .activityBackgroundTint(style.hasSystemSurfaces ? nil : style.palette.solidCard.color)
-            .activitySystemActionForegroundColor(style.hasSystemSurfaces ? nil : style.palette.text.color)
+            .activityBackgroundTint(style.activityTint)
+            .activitySystemActionForegroundColor(style.activityText)
+    }
+}
+
+private struct LockScreenSurface: ViewModifier {
+    @Environment(\.themeStyle) private var style
+
+    func body(content: Content) -> some View {
+        if style.hasSystemSurfaces {
+            content
+        } else {
+            content
+                .background { ContainerRelativeShape().fill(style.palette.solidCard.color) }
+                .overlay {
+                    if let border = style.activityBorder { ContainerRelativeShape().strokeBorder(border, lineWidth: 1).allowsHitTesting(false) }
+                }
+        }
     }
 }
 
@@ -122,6 +138,9 @@ private struct LockScreenCard: ViewModifier {
         content.background(
             style.hasSystemSurfaces ? Color(uiColor: .secondarySystemGroupedBackground) : style.palette.solidCard.color, in: .rect(cornerRadius: 24)
         )
+        .overlay {
+            if let border = style.activityBorder { RoundedRectangle(cornerRadius: 24).strokeBorder(border, lineWidth: 1).allowsHitTesting(false) }
+        }
     }
 }
 
@@ -152,6 +171,7 @@ struct ThemePage: View {
     private static let gradientAngle = Angle.degrees(160)
 
     @Environment(\.themeStyle) private var style
+    @Environment(\.themePageFrame) private var whole
 
     var body: some View {
         let colors = style.palette.page.map(\.color)
@@ -171,12 +191,18 @@ struct ThemePage: View {
     private static let end = UnitPoint(x: 0.5 + sin(gradientAngle.radians) / 2, y: 0.5 - cos(gradientAngle.radians) / 2)
 }
 
+private extension UnitPoint {
+    func moved(from whole: CGRect, to part: CGRect) -> UnitPoint {
+        guard part.width > 0, part.height > 0 else { return self }
+        return UnitPoint(x: (whole.minX + x * whole.width - part.minX) / part.width, y: (whole.minY + y * whole.height - part.minY) / part.height)
+    }
+}
+
 struct WidgetPage: View {
     @Environment(\.themeStyle) private var style
 
     var body: some View {
         if style.hasSystemSurfaces {
-    @Environment(\.themePageFrame) private var whole
             Color(uiColor: .secondarySystemBackground)
         } else if style.palette.page.count > 1 {
             ThemePage().overlay((style.palette.widgetCover ?? style.palette.card).color)
@@ -187,10 +213,3 @@ struct WidgetPage: View {
         }
     }
 }
-private extension UnitPoint {
-    func moved(from whole: CGRect, to part: CGRect) -> UnitPoint {
-        guard part.width > 0, part.height > 0 else { return self }
-        return UnitPoint(x: (whole.minX + x * whole.width - part.minX) / part.width, y: (whole.minY + y * whole.height - part.minY) / part.height)
-    }
-}
-
