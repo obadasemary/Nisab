@@ -51,11 +51,13 @@ struct BudgetSectionModel: Equatable {
 struct BudgetSection: View {
     let model: BudgetSectionModel
 
+    @Environment(\.themeStyle) private var style
+
     private var tint: Color {
         switch model.level {
-        case .under: .green
-        case .projectedOver: .orange
-        case .over: .red
+        case .under: style.good
+        case .projectedOver: style.warning
+        case .over: style.critical
         }
     }
 
@@ -63,14 +65,18 @@ struct BudgetSection: View {
         VStack(alignment: .leading, spacing: 10) {
             Text("Monthly budget")
                 .font(.subheadline.weight(.medium))
-            ProgressView(value: model.fraction)
-                .tint(tint)
+            if style.hasSystemSurfaces {
+                ProgressView(value: model.fraction)
+                    .tint(tint)
+            } else {
+                ThemeBar(fraction: model.fraction, fill: .state(tint), place: .share)
+            }
             AmountText(model.headline)
                 .font(.title3.weight(.semibold))
                 .monospacedDigit()
             AmountText(model.detail)
                 .font(.caption)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.themeSecondary)
         }
         .detailCard()
         .accessibilityElement(children: .ignore)

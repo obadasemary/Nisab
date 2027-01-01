@@ -4,7 +4,7 @@ import WidgetKit
 
 struct WidgetCircle: View {
     @Environment(\.locale) private var locale
-    @Environment(\.widgetRenderingMode) private var renderingMode
+    @Environment(\.themeStyle) private var style
     @Environment(\.redactionReasons) private var redactionReasons
     let provider: WidgetContent.ProviderEntry?
     let readingDate: Date?
@@ -39,7 +39,13 @@ struct WidgetCircle: View {
             }
         }
         .multilineTextAlignment(.center)
+        .fontDesign(design)
         .padding(2)
+    }
+
+    private var design: Font.Design? {
+        let design = style.design(for: locale)
+        return design == .monospaced ? nil : design
     }
 
     private func gauge(_ provider: WidgetContent.ProviderEntry, window: WidgetContent.WindowEntry, isSmall: Bool) -> some View {
@@ -47,7 +53,7 @@ struct WidgetCircle: View {
             Circle()
                 .inset(by: 1.5)
                 .trim(from: 0, to: window.fraction)
-                .stroke(renderingMode == .fullColor ? ProviderStyle.accent(provider.identifier) : Color.primary, lineWidth: 3)
+                .stroke(style.provider(provider.identifier), lineWidth: 3)
                 .rotationEffect(.degrees(-90))
                 .environment(\.layoutDirection, .leftToRight)
                 .opacity(redactionReasons.contains(.privacy) ? 0 : 1)
@@ -82,7 +88,7 @@ struct WidgetCircle: View {
         Group {
             if let reading = Self.oldReading(readingDate, at: date, isSmall: isSmall, locale: locale) {
                 Text(reading)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.themeSecondary)
             } else {
                 Text(provider.title)
             }
@@ -104,7 +110,7 @@ struct WidgetCircle: View {
             }
         }
         .font(.caption2)
-        .foregroundStyle(.secondary)
+        .foregroundStyle(.themeSecondary)
         .lineLimit(1)
     }
 

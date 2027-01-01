@@ -26,7 +26,7 @@ struct FollowSettingMenu<Value: Hashable>: View {
                             .imageScale(.small)
                             .accessibilityHidden(true)
                     }
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.themeSecondary)
                 }
                 .multilineTextAlignment(.leading)
                 .fixedSize(horizontal: false, vertical: true)

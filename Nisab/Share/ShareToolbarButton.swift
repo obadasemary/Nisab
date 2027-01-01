@@ -4,6 +4,7 @@ import SwiftUI
 struct ShareToolbarButton: View {
     @Environment(DemoMode.self) private var demoMode
     @Environment(CostPreferences.self) private var preferences
+    @Environment(\.themeStyle) private var style
 
     let colorScheme: ColorScheme
 
@@ -25,6 +26,11 @@ struct ShareToolbarButton: View {
     }
 
     var body: some View {
+        button.tint(style.hasSystemMarks ? nil : style.primaryColor)
+    }
+
+    @ViewBuilder
+    private var button: some View {
         if let image = Self.shareImage(session: demoMode.activeSession, date: .now, range: preferences.range, colorScheme: colorScheme) {
             ShareLink(
                 item: image,

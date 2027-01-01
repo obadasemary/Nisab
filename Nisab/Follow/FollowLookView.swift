@@ -23,19 +23,24 @@ struct FollowLookView: View {
     var body: some View {
         Form {
             preview
-            general
-            if hasIsland { oneProvider }
-            Section {
-                Button {
-                    sample.show(.everything)
-                    follow.change(follow.settings.withDefaultLook)
-                } label: {
-                    Text("Reset to defaults", comment: "Button: undoes every choice on the page where the Live Activity is customised")
+            Group {
+                general
+                if hasIsland { oneProvider }
+                Section {
+                    Button {
+                        sample.show(.everything)
+                        follow.change(follow.settings.withDefaultLook)
+                    } label: {
+                        Text("Reset to defaults", comment: "Button: undoes every choice on the page where the Live Activity is customised")
+                    }
+                    .themeLink()
+                    .disabled(follow.settings.hasDefaultLook)
+                    .accessibilityIdentifier("resetLook")
                 }
-                .disabled(follow.settings.hasDefaultLook)
-                .accessibilityIdentifier("resetLook")
             }
+            .themeRows()
         }
+        .themeScreen()
         .navigationTitle(Self.title(hasIsland: hasIsland))
         .navigationBarTitleDisplayMode(.inline)
         .onChange(of: scenePhase) {
@@ -61,11 +66,12 @@ struct FollowLookView: View {
                 Text("Providers in the preview", comment: "Setting: how many providers the preview of the Live Activity shows. Followed by a number from 1 to 5")
             }
             .accessibilityIdentifier("previewCount")
+            .themeRows()
         } footer: {
             Text(
                 "Sample numbers. The first provider you follow gets the main place.",
                 comment: "Under the preview of the Live Activity. Its numbers are made up"
-            )
+            ).themeNote()
         }
     }
 
@@ -102,7 +108,7 @@ struct FollowLookView: View {
             Text(
                 "A used-up limit is always shown, and a provider with one limit shows that one. Automatic uses bars for up to 3 providers and columns for more.",
                 comment: "Under the settings Limits and Layout of the Live Activity"
-            )
+            ).themeNote()
         }
     }
 
@@ -215,7 +221,7 @@ private struct FollowLookPreview: View {
                         .overlay { RoundedRectangle(cornerRadius: FollowPreview.corner).strokeBorder(.gray.opacity(0.35)) }
                 } else {
                     preview.lockScreen
-                        .background(Color(uiColor: .secondarySystemGroupedBackground), in: .rect(cornerRadius: 24))
+                        .lockScreenCard()
                 }
             }
             .allowsHitTesting(false)
@@ -232,6 +238,7 @@ private struct FollowLookPreview: View {
                     Text("Preview", comment: "Read by VoiceOver: the sample of the Live Activity")
                 }
                 .pickerStyle(.segmented)
+                .themeSegments()
                 .padding(.horizontal, 12)
                 .padding(.bottom, 8)
                 .accessibilityIdentifier("previewPlace")

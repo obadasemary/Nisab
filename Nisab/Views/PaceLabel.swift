@@ -2,6 +2,7 @@ import NisabCore
 import SwiftUI
 
 struct PaceLabel: View {
+    @Environment(\.themeStyle) private var style
     let pace: PaceText
     var isOld = false
 
@@ -12,7 +13,7 @@ struct PaceLabel: View {
         }
         .font(.footnote.weight(.medium))
         .fixedSize(horizontal: false, vertical: true)
-        .foregroundStyle(isOld ? Color.secondary : pace.tone.color)
+        .foregroundStyle(isOld ? style.secondaryColor : style.color(pace.tone))
     }
 
     private var text: String {

@@ -3,6 +3,7 @@ import SwiftUI
 import WidgetKit
 
 struct WidgetFace: View {
+    @Environment(\.themeStyle) private var style
     let entry: WidgetReadingEntry
     let family: WidgetFamily
 
@@ -55,28 +56,38 @@ struct WidgetFace: View {
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
             } else {
                 VStack(alignment: .leading, spacing: 5) {
-                    HStack(alignment: .top, spacing: 12) {
-                        ForEach(providers, id: \.identifier) { provider in
-                            if medium, let url = WidgetLink.url(provider: provider.identifier) {
-                                Link(destination: url) {
-                                    card(provider, compact: providers.count == 3)
-                                }
-                                .buttonStyle(.plain)
-                            } else {
-                                card(provider, compact: false)
-                            }
+                    if medium, providers.count == 3, style.theme.letters.hasLargeThinNumbers {
+                        ViewThatFits(in: [.horizontal, .vertical]) {
+                            EqualColumns(spacing: 12) { homeCards(medium: true, hasLargeNumbers: true) }
+                            HStack(alignment: .top, spacing: 12) { homeCards(medium: true) }
                         }
+                        .frame(maxHeight: .infinity, alignment: .top)
+                    } else {
+                        HStack(alignment: .top, spacing: 12) { homeCards(medium: medium) }
                     }
                     if let readingDate {
                         readingTime(readingDate)
                             .font(.caption2)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(.themeSecondary)
                             .accessibilityHidden(true)
                     }
                 }
             }
         }
         .padding(14)
+    }
+
+    private func homeCards(medium: Bool, hasLargeNumbers: Bool = false) -> some View {
+        ForEach(providers, id: \.identifier) { provider in
+            if medium, let url = WidgetLink.url(provider: provider.identifier) {
+                Link(destination: url) {
+                    card(provider, compact: providers.count == 3, hasLargeNumbers: hasLargeNumbers)
+                }
+                .buttonStyle(.plain)
+            } else {
+                card(provider, compact: false)
+            }
+        }
     }
 
     private var large: some View {
@@ -97,7 +108,7 @@ struct WidgetFace: View {
                     if let readingDate {
                         readingTime(readingDate)
                             .font(.caption2)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(.themeSecondary)
                             .accessibilityHidden(true)
                     }
                 }
@@ -120,7 +131,7 @@ struct WidgetFace: View {
                     if let readingDate {
                         readingTime(readingDate)
                             .font(.caption2)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(.themeSecondary)
                             .accessibilityHidden(true)
                     }
                 }
@@ -178,8 +189,10 @@ struct WidgetFace: View {
         .padding(.vertical, 2)
     }
 
-    private func card(_ provider: WidgetContent.ProviderEntry, compact: Bool) -> some View {
-        WidgetProviderCard(provider: provider, readingDate: readingDate, date: entry.date, layout: compact ? .narrow : .home)
+    private func card(_ provider: WidgetContent.ProviderEntry, compact: Bool, hasLargeNumbers: Bool = false) -> some View {
+        WidgetProviderCard(
+            provider: provider, readingDate: readingDate, date: entry.date, layout: compact ? .narrow : .home, hasOnlyLargeNumbers: hasLargeNumbers
+        )
     }
 
     private func readingTime(_ readingDate: Date) -> some View {
@@ -233,5 +246,26 @@ extension WidgetContent.ProviderEntry {
             return window.countdown.map { DisplayText.joined([usage, $0], .comma, locale: locale) } ?? usage
         }
         return DisplayText.joined(limits + [pace?.headline].compactMap(\.self), .comma, locale: locale)
+    }
+}
+
+private struct EqualColumns: Layout {
+    let spacing: CGFloat
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        let gaps = spacing * CGFloat(max(subviews.count - 1, 0))
+        let count = CGFloat(max(subviews.count, 1))
+        let column = proposal.width.map { max(($0 - gaps) / count, 0) }
+        let sizes = subviews.map { $0.sizeThatFits(ProposedViewSize(width: column, height: nil)) }
+        return CGSize(width: proposal.width ?? (sizes.map(\.width).max() ?? 0) * count + gaps, height: sizes.map(\.height).max() ?? 0)
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        let count = CGFloat(max(subviews.count, 1))
+        let column = (bounds.width - spacing * (count - 1)) / count
+        for (index, subview) in subviews.enumerated() {
+            let origin = CGPoint(x: bounds.minX + CGFloat(index) * (column + spacing), y: bounds.minY)
+            subview.place(at: origin, proposal: ProposedViewSize(width: column, height: bounds.height))
+        }
     }
 }

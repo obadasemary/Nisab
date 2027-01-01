@@ -272,6 +272,37 @@ enum FollowRendering {
         return box.result
     }
 
+    private final class Frames {
+        var all: [CGRect] = []
+
+        func keep(_ frames: [CGRect]) -> Color {
+            all = frames
+            return .clear
+        }
+    }
+
+    static func textFrames(_ view: some View, locale: Locale, size: DynamicTypeSize) -> [CGRect] {
+        let frames = Frames()
+        let content = view
+            .overlayPreferenceValue(Text.LayoutKey.self) { layouts in
+                GeometryReader { geometry in
+                    frames.keep(layouts.flatMap { item in
+                        let origin = geometry[item.origin]
+                        return item.layout.map { $0.typographicBounds.rect.offsetBy(dx: origin.x, dy: origin.y) }
+                    })
+                }
+            }
+            .displayEnvironment(locale: locale)
+            .dynamicTypeSize(size)
+        let renderer = ImageRenderer(content: content)
+        renderer.proposedSize = ProposedViewSize(width: FollowPreview.width, height: nil)
+        _ = renderer.cgImage
+        return frames.all.map { frame in
+            func rounded(_ value: CGFloat) -> CGFloat { (value * 10).rounded() / 10 }
+            return CGRect(x: rounded(frame.minX), y: rounded(frame.minY), width: rounded(frame.width), height: rounded(frame.height))
+        }
+    }
+
     static func picture(_ view: some View, width: CGFloat) throws -> Data {
         try #require(renderer(view, width: width).uiImage?.pngData())
     }

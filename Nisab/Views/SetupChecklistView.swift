@@ -33,11 +33,11 @@ struct SetupChecklistModel {
             }
         }
 
-        var tint: Color {
+        func tint(_ style: ThemeStyle) -> Color {
             switch self {
-            case .done: .green
-            case .inProgress: .accentColor
-            case .notYet: .secondary
+            case .done: style.good
+            case .inProgress: style.tintColor
+            case .notYet: style.secondaryColor
             }
         }
     }
@@ -80,6 +80,7 @@ struct SetupChecklistModel {
 
 struct SetupChecklistView: View {
     @Environment(DemoMode.self) private var demoMode
+    @Environment(\.themeStyle) private var style
 
     let model: SetupChecklistModel
 
@@ -90,7 +91,7 @@ struct SetupChecklistView: View {
                     .font(.title2.bold())
                     .accessibilityAddTraits(.isHeader)
                 Text("Nisab shows the AI usage limits from your Mac.")
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.themeSecondary)
             }
 
             VStack(alignment: .leading, spacing: 14) {
@@ -98,27 +99,27 @@ struct SetupChecklistView: View {
                     checklistRow(row)
                 }
             }
-            .padding(16)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .background(.background.secondary, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+            .themeCard()
 
             Text(model.setup.hint.text())
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.themeSecondary)
 
             if model.showsSendLink {
                 VStack(alignment: .leading, spacing: 6) {
                     ShareLink(item: HelperDownload.url) {
                         Label("Send to your Mac", systemImage: "square.and.arrow.up")
+                            .foregroundStyle(style.textOnTint)
                     }
                     .buttonStyle(.borderedProminent)
                     Text("You can send the link with AirDrop.")
                         .font(.subheadline)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.themeSecondary)
                 }
             }
 
             Button("Try with sample data", action: demoMode.start)
                 .buttonStyle(.bordered)
+                .themeButtonLabel()
                 .accessibilityIdentifier("sampleData")
         }
     }
@@ -126,18 +127,18 @@ struct SetupChecklistView: View {
     private func checklistRow(_ row: SetupChecklistModel.Row) -> some View {
         HStack(alignment: .firstTextBaseline, spacing: 12) {
             Image(systemName: row.state.symbol)
-                .foregroundStyle(row.state.tint)
+                .foregroundStyle(row.state.tint(style))
             VStack(alignment: .leading, spacing: 2) {
                 Text(row.title)
                     .font(.headline)
                 if let detail = row.detail {
                     Text(DisplayText.isolated(detail))
                         .font(.subheadline)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.themeSecondary)
                 }
                 Text(row.state.title)
                     .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.themeSecondary)
             }
         }
         .accessibilityElement(children: .ignore)

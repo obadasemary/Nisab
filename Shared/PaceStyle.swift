@@ -9,12 +9,4 @@ extension PaceText.Tone {
         case .neutral: "equal.circle.fill"
         }
     }
-
-    var color: Color {
-        switch self {
-        case .reserve: .green
-        case .deficit: .orange
-        case .neutral: .secondary
-        }
-    }
 }

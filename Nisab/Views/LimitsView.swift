@@ -82,6 +82,7 @@ struct LimitsView: View {
         }
         .sheet(isPresented: $isChoosingFollowed) {
             FollowSheet(follow: demoMode.activeSession.follow, providers: providerOrder)
+                .sheetTheme()
                 .displayEnvironment()
         }
         .onChange(of: providerOrder) { _, providers in
@@ -145,6 +146,7 @@ struct LimitsView: View {
                 .frame(maxWidth: contentWidth)
                 .frame(maxWidth: .infinity)
             }
+            .themeScreen()
         }
         .refreshable {
             await repository.refresh()

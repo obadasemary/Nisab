@@ -57,11 +57,12 @@ struct SyncNowHeader: View {
                 ? AnyLayout(VStackLayout(alignment: .leading, spacing: 8)) : AnyLayout(HStackLayout(spacing: 12))
             layout {
                 title
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.themeSecondary)
                     .frame(maxWidth: .infinity, alignment: .leading)
                 if model.showsButton {
                     Button("Sync Now", action: onSync)
                         .buttonStyle(.bordered)
+                        .themeButtonLabel()
                         .disabled(!model.isEnabled)
                         .fixedSize(horizontal: !dynamicTypeSize.isAccessibilitySize, vertical: true)
                 }
@@ -74,7 +75,7 @@ struct SyncNowHeader: View {
                             .accessibilityHidden(true)
                     }
                     Text(message)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.themeSecondary)
                         .fixedSize(horizontal: false, vertical: true)
                 }
             }

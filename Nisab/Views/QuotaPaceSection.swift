@@ -57,6 +57,7 @@ private struct QuotaPaceChart: View {
     let series: QuotaPaceSeries
     let accent: Color
 
+    @Environment(\.themeStyle) private var style
     @Environment(\.locale) private var locale
     @Environment(\.timeZone) private var timeZone
     @Environment(\.dynamicTypeSize) private var typeSize
@@ -108,10 +109,10 @@ private struct QuotaPaceChart: View {
                         .symbolSize(20)
                 }
                 LineMark(x: .value("Time", series.start), y: .value("Used", 0.0), series: .value("Series", "Pace"))
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(style.secondary)
                     .lineStyle(StrokeStyle(lineWidth: 1, dash: [4, 4]))
                 LineMark(x: .value("Time", series.end), y: .value("Used", 100.0), series: .value("Series", "Pace"))
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(style.secondary)
                     .lineStyle(StrokeStyle(lineWidth: 1, dash: [4, 4]))
             }
             .chartXScale(domain: series.start...series.end)
@@ -124,12 +125,12 @@ private struct QuotaPaceChart: View {
                     if let date = value.as(Date.self), hasRoom(at: date, value) {
                         if showsDates || showsOnlyHours || typeSize.isAccessibilitySize {
                             AxisValueLabel {
-                                Text(verbatim: label(date))
+                                style.axis(Text(verbatim: label(date)))
                                     .fixedSize()
                                     .frame(width: typeSize.isAccessibilitySize ? 1 : nil, alignment: .leading)
                             }
                         } else {
-                            AxisValueLabel()
+                            if style.hasSystemMarks { AxisValueLabel() } else { AxisValueLabel().foregroundStyle(style.secondary) }
                         }
                     }
                 }
@@ -139,7 +140,7 @@ private struct QuotaPaceChart: View {
                     AxisGridLine()
                     AxisValueLabel {
                         if let percent = value.as(Double.self) {
-                            Text(verbatim: DisplayText.percent(String(Int(percent)), locale: locale))
+                            style.axis(Text(verbatim: DisplayText.percent(String(Int(percent)), locale: locale)))
                         }
                     }
                 }
@@ -152,7 +153,7 @@ private struct QuotaPaceChart: View {
             .accessibilityLabel(caption)
             Text(caption)
                 .font(.caption)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.themeSecondary)
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityHidden(true)
         }

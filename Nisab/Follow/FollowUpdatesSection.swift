@@ -34,8 +34,12 @@ struct FollowUpdatesSection: View {
         }
     }
 
-    @ViewBuilder
     private var button: some View {
+        action.themeLink()
+    }
+
+    @ViewBuilder
+    private var action: some View {
         switch updates.action {
         case .openSettings:
             Button("Open Settings") { open(UIApplication.openSettingsURLString) }

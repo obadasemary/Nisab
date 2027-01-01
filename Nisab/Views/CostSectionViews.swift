@@ -6,7 +6,7 @@ struct CostEmptyState: View {
 
     var body: some View {
         Text(message)
-            .foregroundStyle(.secondary)
+            .foregroundStyle(.themeSecondary)
             .padding(.vertical, 24)
             .frame(maxWidth: .infinity, alignment: .leading)
     }
@@ -20,10 +20,10 @@ struct CostOverviewSection: View {
         LazyVGrid(columns: columns, alignment: .leading, spacing: 14) {
             ForEach(Array(lines.enumerated()), id: \.offset) { _, line in
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(line.label).font(.caption).foregroundStyle(.secondary)
+                    Text(line.label).font(.caption).foregroundStyle(.themeSecondary)
                     Text(line.value).font(.title3.weight(.semibold)).monospacedDigit()
                     if let detail = line.detail {
-                        Text(detail).font(.caption).foregroundStyle(.secondary)
+                        Text(detail).font(.caption).foregroundStyle(.themeSecondary)
                     }
                 }
                 .fixedSize(horizontal: false, vertical: true)
@@ -50,7 +50,8 @@ struct CostShareSection: View {
                     CostProviderLineView(line: line)
                     if providers.indices.contains(index) {
                         let provider = providers[index]
-                        ShareBar(fraction: measure == .cost ? provider.share : provider.tokenShare, accent: ProviderStyle.accent(provider.provider))
+                        ThemeBar(fraction: measure == .cost ? provider.share : provider.tokenShare, fill: .provider(provider.provider), place: .share)
+                            .accessibilityHidden(true)
                     }
                 }
             }
@@ -70,27 +71,11 @@ private struct CostProviderLineView: View {
             if !typeSize.isAccessibilitySize { Spacer(minLength: 8) }
             Text(line.value).font(.subheadline).monospacedDigit()
             if let detail = line.detail {
-                Text(detail).font(.caption).foregroundStyle(.secondary)
+                Text(detail).font(.caption).foregroundStyle(.themeSecondary)
             }
         }
         .fixedSize(horizontal: false, vertical: true)
         .accessibilityElement(children: .combine)
-    }
-}
-
-private struct ShareBar: View {
-    let fraction: Double
-    let accent: Color
-
-    var body: some View {
-        GeometryReader { proxy in
-            ZStack(alignment: .leading) {
-                Capsule().fill(.quaternary)
-                Capsule().fill(accent).frame(width: proxy.size.width * min(max(fraction, 0), 1))
-            }
-        }
-        .frame(height: 8)
-        .accessibilityHidden(true)
     }
 }
 
@@ -104,7 +89,7 @@ struct CostLineView: View {
             VStack(alignment: .leading, spacing: 2) {
                 Text(line.label).font(.subheadline)
                 if let detail = line.detail {
-                    Text(detail).font(.caption).foregroundStyle(.secondary)
+                    Text(detail).font(.caption).foregroundStyle(.themeSecondary)
                 }
             }
             if !typeSize.isAccessibilitySize { Spacer(minLength: 8) }
@@ -126,7 +111,7 @@ struct CostTokenTypesSection: View {
             LazyVGrid(columns: columns, alignment: .leading, spacing: 12) {
                 ForEach(Array(lines.enumerated()), id: \.offset) { _, line in
                     VStack(alignment: .leading, spacing: 2) {
-                        Text(line.label).font(.caption).foregroundStyle(.secondary)
+                        Text(line.label).font(.caption).foregroundStyle(.themeSecondary)
                         Text(line.value).font(.headline).monospacedDigit()
                     }
                     .fixedSize(horizontal: false, vertical: true)
@@ -151,9 +136,10 @@ struct CostBreakdownSection: View {
             }
             .pickerStyle(.segmented)
             .accessibilityLabel("Breakdown")
+            .themeSegments()
             ForEach(Array(lines.enumerated()), id: \.offset) { _, line in CostLineView(line: line) }
             if byDay, !showAll, model.days.count > 7 {
-                Button("Show all") { showAll = true }
+                Button("Show all") { showAll = true }.themeLink()
             }
         }
         .detailCard()

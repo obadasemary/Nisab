@@ -34,18 +34,22 @@ struct SettingsView: View {
     var body: some View {
         NavigationStack {
             Form {
-                sampleDataSection
-                icloudSection
-                macSection
-                NotificationsSection()
-                followingSection
-                budgetSection
-                dataSection
-                if let deletion = session.deletion {
-                    CloudDeletionSection(deletion: deletion, isClearing: isClearing)
+                Group {
+                    sampleDataSection
+                    AppearanceSection(follow: session.follow)
+                    icloudSection
+                    macSection
+                    NotificationsSection()
+                    budgetSection
+                    dataSection
+                    if let deletion = session.deletion {
+                        CloudDeletionSection(deletion: deletion, isClearing: isClearing)
+                    }
+                    aboutSection
                 }
-                aboutSection
+                .themeRows()
             }
+            .themeScreen()
             .demoBar()
             .navigationTitle("Settings")
         }
@@ -59,9 +63,9 @@ struct SettingsView: View {
                 set: { enabled in
                     if enabled { demoMode.start() } else { demoMode.stop() }
                 }
-            ))
+            )).themeToggle()
         } footer: {
-            Text("Fills the app with made-up numbers so you can look around. Nothing is saved.")
+            Text("Fills the app with made-up numbers so you can look around. Nothing is saved.").themeNote()
         }
     }
 
@@ -114,7 +118,7 @@ struct SettingsView: View {
                         if let note = CompatibilityText.updateNote(heartbeat, now: demoMode.displayDate(at: context.date)) {
                             Text(note)
                                 .font(.footnote)
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(.themeSecondary)
                         }
                     }
                     .multilineTextAlignment(.trailing)
@@ -140,18 +144,6 @@ struct SettingsView: View {
         }
     }
 
-    private var followingSection: some View {
-        Section("Following") {
-            NavigationLink {
-                FollowLookView(follow: session.follow)
-                    .demoBar()
-            } label: {
-                FollowLookView.title(hasIsland: DeviceIsland.isPresent)
-            }
-            .accessibilityIdentifier("followLook")
-        }
-    }
-
     private var budgetSection: some View {
         Section {
             BudgetField(budget: session.budget)
@@ -159,15 +151,17 @@ struct SettingsView: View {
             Text("Monthly budget")
         } footer: {
             if session.sampleDate == nil {
-                Text("Stored on this device only.")
+                Text("Stored on this device only.").themeNote()
             }
         }
     }
 
     private var dataSection: some View {
         Section("Data") {
-            Button("Clear local cache", role: .destructive) {
+            Button(role: .destructive) {
                 Task { await clearCache() }
+            } label: {
+                Text("Clear local cache").themeDestructive()
             }
             .disabled(isClearing || session.deletion?.state == .deleting)
         }
@@ -176,12 +170,12 @@ struct SettingsView: View {
     private var aboutSection: some View {
         Section {
             LabeledContent("Version", value: Self.appVersion)
-            Link("Privacy Policy", destination: AppLinks.privacyPolicy)
-            Link("Support", destination: AppLinks.support)
+            Link("Privacy Policy", destination: AppLinks.privacyPolicy).themeLink()
+            Link("Support", destination: AppLinks.support).themeLink()
         } header: {
             Text("About")
         } footer: {
-            Text("Nisab is not affiliated with OpenAI, Anthropic or Cursor.")
+            Text("Nisab is not affiliated with OpenAI, Anthropic or Cursor.").themeNote()
         }
     }
 

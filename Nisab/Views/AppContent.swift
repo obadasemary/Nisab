@@ -70,6 +70,7 @@ struct AppContent: View {
             guard oldPhase == .active, newPhase != .active else { return }
             Task { await live.alerts.flushPendingSave() }
         }
+        .appTheme(app.themes)
         .displayEnvironment()
     }
 

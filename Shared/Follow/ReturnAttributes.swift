@@ -5,6 +5,7 @@ import NisabCore
 struct ReturnAttributes: ActivityAttributes {
     struct ContentState: Codable, Hashable {
         let isLate: Bool
+        var theme: String?
     }
 
     static let lateAfter: TimeInterval = 900

@@ -3,7 +3,7 @@ import SwiftUI
 import WidgetKit
 
 struct WidgetPaceLine: View {
-    @Environment(\.widgetRenderingMode) private var renderingMode
+    @Environment(\.themeStyle) private var style
     @Environment(\.redactionReasons) private var redactionReasons
     let pace: PaceText
 
@@ -14,7 +14,7 @@ struct WidgetPaceLine: View {
                 .lineLimit(1)
         }
         .font(.caption2.weight(.medium))
-        .foregroundStyle(renderingMode == .fullColor ? pace.tone.color : .primary)
+        .foregroundStyle(style.color(pace.tone))
         .opacity(redactionReasons.contains(.privacy) ? 0 : 1)
         .privacySensitive()
     }

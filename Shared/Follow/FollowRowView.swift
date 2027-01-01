@@ -2,6 +2,7 @@ import NisabCore
 import SwiftUI
 
 struct FollowRing: View {
+    @Environment(\.themeStyle) private var style
     let row: FollowRowModel
     let size: CGFloat
 
@@ -17,17 +18,17 @@ struct FollowRing: View {
     var body: some View {
         let line = size * (row.week == nil ? 0.16 : 0.13)
         ZStack {
-            circle(row.mark == .back ? 1 : row.fraction, color: row.mark == .back ? .green : ProviderStyle.accent(row.provider), line: line)
+            circle(row.mark == .back ? 1 : row.fraction, color: row.mark == .back ? style.good : style.provider(row.provider), line: line)
                 .opacity(row.isDimmed ? FollowRowView.dimmed : 1)
             if let week = row.week {
-                circle(week.fraction, color: ProviderStyle.accent(row.provider), line: line)
+                circle(week.fraction, color: style.provider(row.provider), line: line)
                     .padding(line * 1.4)
                     .opacity(week.isDimmed ? FollowRowView.dimmed : 1)
             }
             if let symbol {
                 Image(systemName: symbol)
                     .font(.system(size: size * (row.week == nil ? 0.42 : 0.3), weight: .bold))
-                    .foregroundStyle(row.mark == .back ? .green : .primary)
+                    .foregroundStyle(row.mark == .back ? AnyShapeStyle(style.good) : AnyShapeStyle(.primary))
                     .opacity(row.isDimmed ? FollowRowView.dimmed : 1)
             }
         }
@@ -58,7 +59,7 @@ struct FollowRowView: View {
 
     static let dimmed = 0.55
 
-    @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.themeStyle) private var style
     @Environment(\.locale) private var locale
     let row: FollowRowModel
     let rulers: FollowRulers
@@ -94,7 +95,7 @@ struct FollowRowView: View {
                     }
                     .frame(maxWidth: .infinity, alignment: .trailing)
                 } else if layout.hasBar {
-                    FollowBar(provider: row.provider, fraction: row.fraction, height: 6)
+                    FollowBar(provider: row.provider, fraction: row.fraction, place: .activity)
                 } else {
                     Spacer(minLength: 0)
                 }
@@ -109,7 +110,7 @@ struct FollowRowView: View {
                         .minimumScaleFactor(0.75)
                 }
                 .font(.caption2)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.themeSecondary)
             }
         }
         .font(.footnote)
@@ -179,7 +180,7 @@ struct FollowRowView: View {
 
     private var timeStyle: AnyShapeStyle {
         guard row.mark == .waiting else { return row.isDimmed ? AnyShapeStyle(.primary) : AnyShapeStyle(.secondary) }
-        return colorScheme == .dark ? AnyShapeStyle(ProviderStyle.accent(row.provider)) : AnyShapeStyle(.primary)
+        return style.countdown(row.provider)
     }
 
     @ViewBuilder

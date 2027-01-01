@@ -73,6 +73,11 @@ struct CostTabModel: Equatable {
         emptyMessage = Self.emptyMessage(overview, notes: DisplayText.joined(notes, .dot))
     }
 
+    var columnEnds: (top: Set<String>, bottom: Set<String>) {
+        let columns = Dictionary(grouping: chart.filter { $0.value > 0 }, by: \.dayKey).values
+        return (Set(columns.compactMap(\.last?.id)), Set(columns.compactMap(\.first?.id)))
+    }
+
     func visibleDays(showAll: Bool) -> [Line] { showAll ? days : Array(days.prefix(7)) }
 
     private static func subtitle(_ overview: CostOverview, measure: CostMeasure) -> String {

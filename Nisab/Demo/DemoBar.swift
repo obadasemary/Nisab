@@ -4,6 +4,7 @@ struct DemoBar: View {
     let exit: () -> Void
 
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @Environment(\.themeStyle) private var style
 
     var body: some View {
         let layout = dynamicTypeSize.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading)) : AnyLayout(HStackLayout())
@@ -14,11 +15,13 @@ struct DemoBar: View {
                 .accessibilityAddTraits(.isHeader)
             Button(action: exit) { Text("Exit", comment: "Leaves the sample data") }
                 .buttonStyle(.bordered)
+                .themeButtonLabel()
                 .accessibilityLabel("Exit sample data")
         }
         .padding(.horizontal, 16)
         .padding(.vertical, 6)
-        .background(.regularMaterial, ignoresSafeAreaEdges: [])
+        .background(style.strip, ignoresSafeAreaEdges: [])
+        .themeText()
     }
 }
 

@@ -9,8 +9,6 @@ struct PageDots: UIViewRepresentable {
 
     func makeUIView(context: Context) -> UIPageControl {
         let dots = UIPageControl()
-        dots.currentPageIndicatorTintColor = .label
-        dots.pageIndicatorTintColor = .tertiaryLabel
         dots.addAction(UIAction { [coordinator = context.coordinator] action in
             guard let dots = action.sender as? UIPageControl else { return }
             coordinator.select(dots.currentPage)
@@ -20,6 +18,9 @@ struct PageDots: UIViewRepresentable {
 
     func updateUIView(_ dots: UIPageControl, context: Context) {
         context.coordinator.select = { index = $0 }
+        let style = context.environment.themeStyle
+        dots.currentPageIndicatorTintColor = style.hasSystemMarks ? .label : UIColor(style.primaryColor)
+        dots.pageIndicatorTintColor = style.hasSystemMarks ? .tertiaryLabel : UIColor(style.primaryColor.opacity(0.35))
         dots.numberOfPages = count
         dots.currentPage = index
     }

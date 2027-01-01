@@ -67,6 +67,7 @@ struct ProviderDetailModel {
 }
 
 struct ProviderDetailView: View {
+    @Environment(\.themeStyle) private var style
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     let usage: ProviderUsage
@@ -100,11 +101,11 @@ struct ProviderDetailView: View {
                         .scrollSection("reading")
                     }
                     if !model.windows.isEmpty {
-                        DetailWindowsSection(windows: model.windows, accent: ProviderStyle.accent(usage.provider))
+                        DetailWindowsSection(windows: model.windows, provider: usage.provider)
                             .scrollSection("windows")
                     }
                     if !pace.isEmpty {
-                        QuotaPaceSection(series: pace, accent: ProviderStyle.accent(usage.provider)).scrollSection("pace")
+                        QuotaPaceSection(series: pace, accent: style.provider(usage.provider)).scrollSection("pace")
                     }
                     if let renews = model.renews {
                         DetailRenewalSection(text: renews).scrollSection("renewal")
@@ -116,7 +117,7 @@ struct ProviderDetailView: View {
                         if let costStale = cost.staleMessage {
                             StaleBanner(message: costStale)
                         }
-                        ProviderCostSections(cost: cost, accent: ProviderStyle.accent(usage.provider))
+                        ProviderCostSections(cost: cost, provider: usage.provider)
                             .opacity(cost.staleMessage == nil ? 1 : StaleBanner.dimmedOpacity)
                     }
                     .cardColumn(.leading)

@@ -20,6 +20,12 @@ struct ProviderCardModel {
     let pace: PaceText?
     let failure: Failure?
 
+    init(title: String, plan: String?, rows: [WindowRow]) {
+        (self.title, self.plan, self.rows) = (title, plan, rows)
+        pace = nil
+        failure = nil
+    }
+
     init(_ usage: ProviderUsage, remembered: ProviderReading? = nil, now: Date) {
         title = Self.title(for: usage.provider)
         plan = usage.identity?.loginMethod ?? (usage.error == nil ? nil : remembered?.usage.identity?.loginMethod)
@@ -79,6 +85,7 @@ struct ProviderCardModel {
 }
 
 struct ProviderCardView: View {
+    @Environment(\.themeStyle) private var style
     let usage: ProviderUsage
     let remembered: ProviderReading?
     let now: Date
@@ -101,28 +108,43 @@ struct ProviderCardView: View {
             .wholeText()
             if let failure = model.failure {
                 ProviderErrorDisclosure(details: failure.details)
-                    .padding([.horizontal, .bottom], 16)
+                    .padding(failurePadding)
             }
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background(.background.secondary, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+        .themeCard(isPadded: false)
         .opacity(isDimmed ? StaleBanner.dimmedOpacity : 1)
         .overlay {
             if isSelected {
-                RoundedRectangle(cornerRadius: 20, style: .continuous)
-                    .strokeBorder(ProviderStyle.accent(usage.provider), lineWidth: 2)
+                RoundedRectangle(cornerRadius: style.theme.card.selectionRadius, style: .continuous)
+                    .strokeBorder(style.provider(usage.provider), lineWidth: 2)
+                    .padding(style.theme.card.selectionInsets)
                     .allowsHitTesting(false)
             }
         }
     }
 
+    private var failurePadding: EdgeInsets {
+        var padding = style.theme.card.padding
+        padding.top = 0
+        return padding
+    }
+
     private func summary(_ model: ProviderCardModel) -> some View {
+        ProviderCardSummary(model: model, provider: usage.provider).contentShape(Rectangle())
+    }
+}
+
+struct ProviderCardSummary: View {
+    @Environment(\.themeStyle) private var style
+    let model: ProviderCardModel
+    let provider: String
+
+    var body: some View {
         VStack(alignment: .leading, spacing: 14) {
             ProviderTitleRow(title: model.title, plan: model.plan.map { DisplayText.isolated($0) }, titleFont: .headline, planFont: .caption)
-            ProviderCardReadingView(model: model, provider: usage.provider)
+            ProviderCardReadingView(model: model, provider: provider)
         }
-        .padding(16)
-        .contentShape(Rectangle())
+        .padding(style.theme.card.padding)
     }
 }
 
@@ -141,7 +163,7 @@ struct ProviderTitleRow: View {
             if let plan {
                 Text(plan)
                     .font(planFont)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.themeSecondary)
             }
         }
         .fixedSize(horizontal: false, vertical: true)
@@ -151,13 +173,14 @@ struct ProviderTitleRow: View {
 struct ProviderCardReadingView: View {
     let model: ProviderCardModel
     let provider: String
+    @Environment(\.themeStyle) private var style
     @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
         let isOld = model.failure != nil
         ForEach(Array(model.rows.enumerated()), id: \.offset) { _, row in
-            WindowBarView(row: row, accent: isOld ? .secondary : ProviderStyle.accent(provider))
-                .foregroundStyle(isOld ? Color.secondary : Color.primary)
+            WindowBarView(row: row, fill: isOld ? .old : .provider(provider))
+                .foregroundStyle(isOld ? style.secondaryColor : style.primaryColor)
         }
         if let pace = model.pace {
             PaceLabel(pace: pace, isOld: isOld)
@@ -166,7 +189,7 @@ struct ProviderCardReadingView: View {
             if let lastUpdated = failure.lastUpdated {
                 Text(lastUpdated)
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.themeSecondary)
             }
             Group {
                 if typeSize.isAccessibilitySize {
@@ -179,7 +202,7 @@ struct ProviderCardReadingView: View {
                 }
             }
             .font(.subheadline)
-            .foregroundStyle(.secondary)
+            .foregroundStyle(.themeSecondary)
             .fixedSize(horizontal: false, vertical: true)
         }
     }
@@ -195,7 +218,7 @@ struct ProviderErrorDisclosure: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
         }
         .font(.subheadline)
-        .foregroundStyle(.secondary)
+        .foregroundStyle(.themeSecondary)
     }
 }
 

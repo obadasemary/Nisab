@@ -77,11 +77,11 @@ struct NarrowLayoutImageTests {
         let renewal = String(localized: "Plan renews \(DisplayDate.text(Self.now, .monthDayYear, timeZone: .gmt))", locale: DisplayLocale.current)
         return [
             Card("details-1-header") { DetailHeaderSection(header: model.header) },
-            Card("details-2-windows") { DetailWindowsSection(windows: model.windows, accent: accent) },
+            Card("details-2-windows") { DetailWindowsSection(windows: model.windows, provider: "codex") },
             Card("details-3-pace") { QuotaPaceSection(series: pace, accent: accent) },
             Card("details-4-renewal") { DetailRenewalSection(text: renewal) },
             Card("details-5-stats") { CostStatsSection(stats: cost.stats, notes: cost.notes) },
-            Card("details-6-daily") { CostDailyChartSection(daily: cost.daily, accent: accent) },
+            Card("details-6-daily") { CostDailyChartSection(daily: cost.daily, provider: "codex") },
             Card("details-7-recent") { CostWindowsSection(windows: cost.windows) },
             Card("details-8-model") { CostTopModelSection(text: cost.topModel ?? "") },
             Card("details-9-credits") { DetailCreditsSection(credits: model.credits, providerName: model.header.title, now: Self.now) },
@@ -138,6 +138,7 @@ struct NarrowLayoutImageTests {
             .frame(width: width)
             .background(Color(uiColor: .systemBackground))
             .displayEnvironment()
+            .environment(AppRouter())
             .environment(\.colorScheme, .light)
             .environment(\.dynamicTypeSize, size)
         let host = UIHostingController(rootView: canvas)

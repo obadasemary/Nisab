@@ -8,9 +8,7 @@ extension View {
     }
 
     func cardBackground() -> some View {
-        padding(16)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .background(.background.secondary, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+        themeCard()
     }
 }
 
@@ -23,12 +21,12 @@ struct DetailHeaderSection: View {
             if let email = header.accountEmail {
                 Text(email)
                     .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.themeSecondary)
             }
             if let updated = header.updated {
                 Text(updated)
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.themeSecondary)
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -38,13 +36,13 @@ struct DetailHeaderSection: View {
 
 struct DetailWindowsSection: View {
     let windows: [ProviderDetailModel.WindowDetail]
-    let accent: Color
+    let provider: String
 
     var body: some View {
         VStack(alignment: .leading, spacing: 18) {
             ForEach(Array(windows.enumerated()), id: \.offset) { _, window in
                 VStack(alignment: .leading, spacing: 8) {
-                    WindowBarView(row: window.row, accent: accent)
+                    WindowBarView(row: window.row, fill: .provider(provider))
                     if let pace = window.pace {
                         PaceLabel(pace: pace)
                     }
@@ -84,7 +82,7 @@ struct DetailCreditsSection: View {
                     if let secondary = credit.secondary {
                         Text(secondary)
                             .font(.caption)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(.themeSecondary)
                     }
                     if ResetCreditCalendarEvent(line: credit, providerName: providerName, now: now) != nil {
                         Button {
