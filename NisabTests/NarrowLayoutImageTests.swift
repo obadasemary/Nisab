@@ -138,6 +138,7 @@ struct NarrowLayoutImageTests {
             .frame(width: width)
             .background(Color(uiColor: .systemBackground))
             .displayEnvironment()
+            .environment(AppRouter())
             .environment(\.colorScheme, .light)
             .environment(\.dynamicTypeSize, size)
         let host = UIHostingController(rootView: canvas)
