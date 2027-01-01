@@ -21,7 +21,7 @@ struct WidgetProviderCard: View {
         }
     }
 
-    struct Amount: Hashable {
+    struct Amount: Hashable, Encodable {
         let limits: Int
         var showsPace = false
         let showsCountdown: Bool
