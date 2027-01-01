@@ -68,6 +68,21 @@ struct AuroraThemeTests {
         }
     }
 
+    @Test(arguments: schemes, pages)
+    func thePageIsTheSameFromRightToLeft(_ scheme: ColorScheme, _ size: CGSize) throws {
+        let part = CGRect(x: 0, y: 0, width: size.width, height: size.height)
+        for whole in [nil, part.insetBy(dx: -size.width / 2, dy: 0)] {
+            let page = ThemePage().environment(\.themePageFrame, whole)
+            let fromLeft = try Self.rows(page, ProposedViewSize(size), scheme), fromRight = try Self.rows(page, ProposedViewSize(size), scheme, .rightToLeft)
+            let corners = [(0, 0), (0, fromLeft[0].count - 1), (fromLeft.count - 1, 0), (fromLeft.count - 1, fromLeft[0].count - 1)]
+            #expect(!Self.isClose(fromLeft[0][0], fromLeft[fromLeft.count - 1][0]))
+            for (y, x) in corners + [(fromLeft.count / 2, 0), (fromLeft.count / 2, fromLeft[0].count - 1)] {
+                let (left, right) = (fromLeft[y][x], fromRight[y][x])
+                #expect(max(abs(left.red - right.red), abs(left.green - right.green), abs(left.blue - right.blue)) < 0.01, "\(x), \(y)")
+            }
+        }
+    }
+
     @Test(arguments: ["en", "ar", "ja", "zh-Hans"])
     func lettersAreRoundOnlyWhereNisabDrawsThem(_ language: String) throws {
         let theme = try #require(Theme.aurora), locale = Locale(identifier: language)
