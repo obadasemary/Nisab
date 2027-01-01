@@ -1,3 +1,5 @@
+import SwiftUI
+
 struct ThemePalette: Equatable, Sendable {
     var page: [ThemeColor]
     var card: ThemeColor
@@ -12,11 +14,26 @@ struct ThemePalette: Equatable, Sendable {
     var critical: ThemeColor
     var providers: ProviderColors
     var providerEnds: ProviderColors?
-
-    var middleOfThePage: ThemeColor { page[page.count / 2] }
     var widgetCover: ThemeColor?
 
+    var middleOfThePage: ThemeColor { page[page.count / 2] }
+
     var solidCard: ThemeColor { card.over(middleOfThePage) }
+
+    func buttonFills(_ scheme: ColorScheme) -> [ThemeColor] {
+        let fill = tint.opacity(scheme == .dark ? 0.25 : 0.18)
+        return (page + page.map { card.over($0) }).map { fill.over($0) }
+    }
+
+    func buttonLabel(_ scheme: ColorScheme) -> ThemeColor {
+        let fills = buttonFills(scheme)
+        return stride(from: 0, to: 1, by: 0.05).lazy.map { text.opacity($0).over(tint) }
+            .first { label in fills.allSatisfy { label.contrast(with: $0) >= 4.5 } } ?? text
+    }
+
+    func selectedSegment(_ scheme: ColorScheme) -> ThemeColor {
+        scheme == .dark ? text.opacity(0.24).over(solidCard) : card.opacity(1)
+    }
 
     var textOnTint: ThemeColor {
         tint.contrast(with: .white) >= tint.contrast(with: .black) ? .white : .black

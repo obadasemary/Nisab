@@ -52,12 +52,18 @@ struct ThemeStyle: Equatable {
     var primaryColor: Color { usesSystemText ? .primary : palette.text.color }
     var secondaryColor: Color { usesSystemText ? .secondary : palette.secondary.color }
 
+    private func changing(_ color: KeyPath<ThemePalette, ThemeColor>) -> Color {
+        let (light, dark) = (theme.palette(.light, isIncreasedContrast: isIncreasedContrast), theme.palette(.dark, isIncreasedContrast: isIncreasedContrast))
+        let colors = (light: light[keyPath: color].color, dark: dark[keyPath: color].color)
+        return Color(uiColor: UIColor { UIColor($0.userInterfaceStyle == .dark ? colors.dark : colors.light) })
+    }
+
     var tint: Color? {
         guard !usesSystemText else { return nil }
-        let (light, dark) = (theme.palette(.light, isIncreasedContrast: isIncreasedContrast), theme.palette(.dark, isIncreasedContrast: isIncreasedContrast))
-        return Color(uiColor: UIColor { UIColor(($0.userInterfaceStyle == .dark ? dark : light).tint.color) })
+        return changing(\.tint)
     }
     var tintColor: Color { usesSystemText ? .accentColor : palette.tint.color }
+    var buttonLabel: Color { usesSystemText ? .accentColor : palette.buttonLabel(scheme).color }
     var toggleTint: Color? { hasSystemSurfaces ? nil : palette.good.color }
     var textOnTint: AnyShapeStyle { usesSystemText ? AnyShapeStyle(.primary) : AnyShapeStyle(palette.textOnTint.color) }
 
@@ -104,6 +110,16 @@ struct ThemeStyle: Equatable {
     func cardFill() -> AnyShapeStyle {
         hasSystemSurfaces ? AnyShapeStyle(.background.secondary) : AnyShapeStyle(palette.card.color)
     }
+
+    var strip: AnyShapeStyle {
+        hasSystemSurfaces ? AnyShapeStyle(.regularMaterial) : AnyShapeStyle(palette.solidCard.color)
+    }
+
+    var segment: ThemeColor? { hasSystemSurfaces ? nil : palette.selectedSegment(scheme) }
+
+    var activityTint: Color? { hasSystemSurfaces ? nil : changing(\.solidCard) }
+    var activityText: Color? { hasSystemSurfaces ? nil : changing(\.text) }
+    var activityBorder: Color? { theme.card.isFilled ? border : nil }
 
     var border: Color? { hasSystemSurfaces ? nil : palette.border?.color }
 }

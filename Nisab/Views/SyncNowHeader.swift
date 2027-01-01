@@ -62,7 +62,7 @@ struct SyncNowHeader: View {
                 if model.showsButton {
                     Button("Sync Now", action: onSync)
                         .buttonStyle(.bordered)
-                        .themeLink()
+                        .themeButtonLabel()
                         .disabled(!model.isEnabled)
                         .fixedSize(horizontal: !dynamicTypeSize.isAccessibilitySize, vertical: true)
                 }

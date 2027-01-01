@@ -136,6 +136,7 @@ struct CostBreakdownSection: View {
             }
             .pickerStyle(.segmented)
             .accessibilityLabel("Breakdown")
+            .themeSegments()
             ForEach(Array(lines.enumerated()), id: \.offset) { _, line in CostLineView(line: line) }
             if byDay, !showAll, model.days.count > 7 {
                 Button("Show all") { showAll = true }.themeLink()

@@ -52,14 +52,8 @@ struct AlertThresholdsSection: View {
         let isOff = !settings.quietHoursEnabled || !alerts.canEdit
         return Section {
             Toggle("Quiet hours", isOn: quietEnabledBinding).themeToggle()
-            DatePicker(selection: quietTimeBinding(\.quietStartMinute), displayedComponents: .hourAndMinute) {
-                Text("From", comment: "The time quiet hours start")
-            }
-            .disabled(isOff)
-            DatePicker(selection: quietTimeBinding(\.quietEndMinute), displayedComponents: .hourAndMinute) {
-                Text("Until", comment: "The time quiet hours end")
-            }
-            .disabled(isOff)
+            ThemeTimePicker(title: Text("From", comment: "The time quiet hours start"), time: quietTimeBinding(\.quietStartMinute)).disabled(isOff)
+            ThemeTimePicker(title: Text("Until", comment: "The time quiet hours end"), time: quietTimeBinding(\.quietEndMinute)).disabled(isOff)
         } header: {
             Text("Quiet hours")
         } footer: {

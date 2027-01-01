@@ -34,7 +34,7 @@ import Testing
 
     @Test(arguments: corrected)
     func everythingCanBeRead(_ look: Look) {
-        for check in Self.texts(look) + Self.bars(look) {
+        for check in Self.texts(look) + Self.bars(look) + Self.controls(look) + Self.widgets(look) {
             #expect(check.value >= check.needed, "\(check)")
         }
     }
@@ -72,6 +72,26 @@ import Testing
         return onCards.map { Check(what: "\($0) on card", value: lowest($1, cards), needed: 4.5) }
             + everywhere.map { Check(what: "\($0) on page", value: lowest($1, palette.page), needed: 4.5) }
             + [Check(what: "text on tint", value: palette.textOnTint.contrast(with: palette.tint), needed: 4.5)]
+    }
+
+    private static func controls(_ look: Look) -> [Check] {
+        let palette = look.palette
+        let button = Check(what: "label on a tinted button", value: lowest(palette.buttonLabel(look.scheme), palette.buttonFills(look.scheme)), needed: 4.5)
+        guard !look.theme.usesSystemColors else { return [button] }
+        return [button, Check(what: "text on the chosen segment", value: palette.text.contrast(with: palette.selectedSegment(look.scheme)), needed: 4.5)]
+    }
+
+    private static func widgets(_ look: Look) -> [Check] {
+        let palette = look.palette
+        guard let cover = palette.widgetCover else { return [] }
+        let below = palette.page.map { cover.over($0) }
+        let texts = [
+            ("text", palette.text), ("secondary", palette.secondary), ("good", palette.good), ("warning", palette.warning), ("critical", palette.critical)
+        ]
+        let ends = palette.providerEnds
+        let bars = ProviderColors.known.flatMap { name in [(name, palette.providers[name])] + (ends.map { [("end of \(name)", $0[name])] } ?? []) }
+        return texts.map { Check(what: "\($0) on the widget", value: lowest($1, below), needed: 4.5) }
+            + bars.map { Check(what: "\($0) on the widget", value: lowest($1, below), needed: 3) }
     }
 
     private static func bars(_ look: Look) -> [Check] {

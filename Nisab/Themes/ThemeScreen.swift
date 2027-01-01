@@ -19,7 +19,9 @@ extension View {
 
     func themeNote() -> some View { modifier(ThemeNote()) }
 
-    func themeLink() -> some View { modifier(ThemeLink()) }
+    func themeLink() -> some View { modifier(ThemeLink(color: \.tintColor)) }
+
+    func themeButtonLabel() -> some View { modifier(ThemeLink(color: \.buttonLabel)) }
 
     func themeStepper() -> some View { modifier(ThemeStepper()) }
 
@@ -102,9 +104,10 @@ private struct ThemeNote: ViewModifier {
 private struct ThemeLink: ViewModifier {
     @Environment(\.themeStyle) private var style
     @Environment(\.isEnabled) private var isEnabled
+    let color: KeyPath<ThemeStyle, Color>
 
     func body(content: Content) -> some View {
-        if style.hasSystemMarks { content } else { content.foregroundStyle(style.tintColor.opacity(isEnabled ? 1 : 0.5)) }
+        if style.hasSystemMarks { content } else { content.foregroundStyle(style[keyPath: color].opacity(isEnabled ? 1 : 0.5)) }
     }
 }
 

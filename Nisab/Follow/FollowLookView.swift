@@ -238,6 +238,7 @@ private struct FollowLookPreview: View {
                     Text("Preview", comment: "Read by VoiceOver: the sample of the Live Activity")
                 }
                 .pickerStyle(.segmented)
+                .themeSegments()
                 .padding(.horizontal, 12)
                 .padding(.bottom, 8)
                 .accessibilityIdentifier("previewPlace")

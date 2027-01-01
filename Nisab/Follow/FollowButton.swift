@@ -15,7 +15,7 @@ struct FollowButton: View {
                 Label("Follow", systemImage: isFollowing ? "checkmark.circle.fill" : "dot.radiowaves.left.and.right")
             }
             .buttonStyle(.bordered)
-            .themeLink()
+            .themeButtonLabel()
             .accessibilityValue(isFollowing ? Text("On") : Text(verbatim: ""))
             .accessibilityIdentifier("follow")
             if follow.status == .stoppedBySystem {

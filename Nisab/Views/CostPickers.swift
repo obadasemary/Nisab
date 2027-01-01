@@ -19,12 +19,14 @@ struct CostPickers: View {
                 }
             }
             .accessibilityLabel("History range")
+            .themeSegments()
             .frame(width: fold?.lowerBound)
             Picker("Usage measure", selection: $preferences.measure) {
                 Text(String(localized: "cost.measure.cost", defaultValue: "Cost", locale: DisplayLocale.current, comment: "Shows money instead of tokens")).tag(CostMeasure.cost)
                 Text("Tokens").tag(CostMeasure.tokens)
             }
             .accessibilityLabel("Usage measure")
+            .themeSegments()
         }
         .pickerStyle(.segmented)
     }
