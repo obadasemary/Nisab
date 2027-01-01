@@ -43,7 +43,7 @@ import Testing
     func providersCanBeToldApart(_ look: Look) {
         let separation = Self.separation(look.palette)
         #expect(separation.normal >= 15, "normal vision \(separation.normal)")
-        #expect(separation.colorBlind >= 8, "colour blind \(separation.colorBlind)")
+        #expect(separation.colorBlind >= 8, "color blind \(separation.colorBlind)")
     }
 
     @Test func classicKeepsItsKnownWeakColors() {
@@ -92,7 +92,7 @@ import Testing
                 islandTrack = color.opacity(onIsland).over(.black)
             } else {
                 track = palette.track
-                islandTrack = 0x262626
+                islandTrack = if case .outline = theme.bar.shape { 0x000000 } else { 0x262626 }
             }
             checks += shades.flatMap { shade in
                 [Check(what: "\(name) on card", value: lowest(shade, cards), needed: 3), Check(what: "\(name) on track", value: shade.contrast(with: track), needed: 3)]

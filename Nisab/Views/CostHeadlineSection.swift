@@ -42,7 +42,7 @@ struct CostHeadlineSection: View {
             ForEach(model.chart) { entry in
                 BarMark(x: .value("Day", entry.dayKey), y: .value("Usage", entry.value), width: style.columnWidth)
                     .foregroundStyle(by: .value("Provider", entry.provider))
-                    .themeColumn(style.theme.chart, isTop: ends.top.contains(entry.id), isBottom: ends.bottom.contains(entry.id))
+                    .themeColumn(style.theme, isTop: ends.top.contains(entry.id), isBottom: ends.bottom.contains(entry.id))
                     .accessibilityLabel(Text(verbatim: DisplayText.joined([entry.label, entry.provider], .comma)))
                     .accessibilityValue(entry.formattedValue)
             }
