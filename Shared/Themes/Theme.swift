@@ -87,6 +87,12 @@ struct ThemeCardStyle: Equatable, Sendable {
     var padding: EdgeInsets {
         isFilled ? EdgeInsets(top: 16, leading: 16, bottom: 16, trailing: 16) : EdgeInsets(top: 14, leading: 4, bottom: 14, trailing: 4)
     }
+
+    var selectionRadius: CGFloat { isFilled ? radius : 12 }
+
+    var selectionInsets: EdgeInsets {
+        isFilled ? EdgeInsets() : EdgeInsets(top: 4, leading: -8, bottom: 4, trailing: -8)
+    }
 }
 
 struct ThemeChartStyle: Equatable, Sendable {

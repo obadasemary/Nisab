@@ -115,8 +115,9 @@ struct ProviderCardView: View {
         .opacity(isDimmed ? StaleBanner.dimmedOpacity : 1)
         .overlay {
             if isSelected {
-                RoundedRectangle(cornerRadius: style.theme.card.radius, style: .continuous)
+                RoundedRectangle(cornerRadius: style.theme.card.selectionRadius, style: .continuous)
                     .strokeBorder(style.provider(usage.provider), lineWidth: 2)
+                    .padding(style.theme.card.selectionInsets)
                     .allowsHitTesting(false)
             }
         }
