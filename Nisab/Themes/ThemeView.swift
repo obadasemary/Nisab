@@ -24,17 +24,8 @@ struct ThemeView: View {
                     .listRowInsets(EdgeInsets())
                     .listRowBackground(Color.clear)
             } footer: {
-                if hasIsland {
-                    Text(
-                        "Used in the app, the widgets, the Lock Screen and the Dynamic Island. Light or Dark follows your iPhone.",
-                        comment: "Under the themes to choose from"
-                    ).themeNote()
-                } else {
-                    Text(
-                        "Used in the app, the widgets and the Lock Screen. Light or Dark follows your device.",
-                        comment: "Under the themes to choose from, on devices without a Dynamic Island"
-                    ).themeNote()
-                }
+                Text(note: whereItIsUsed).themeNote()
+                    .accessibilityIdentifier("themeUse")
             }
             Section {
                 NavigationLink {
@@ -53,6 +44,35 @@ struct ThemeView: View {
         .themeScreen()
         .navigationTitle(Self.title)
         .navigationBarTitleDisplayMode(.inline)
+    }
+
+    private var whereItIsUsed: String {
+        switch (hasIsland, themes.theme.isDarkOnly) {
+        case (true, false):
+            String(
+                localized: "Used in the app, the widgets, the Lock Screen and the Dynamic Island. Light or Dark follows your iPhone.",
+                locale: DisplayLocale.current,
+                comment: "Under the themes to choose from"
+            )
+        case (true, true):
+            String(
+                localized: "Used in the app, the widgets, the Lock Screen and the Dynamic Island. Dark only.",
+                locale: DisplayLocale.current,
+                comment: "Under the themes to choose from, while the chosen theme has no light colors"
+            )
+        case (false, false):
+            String(
+                localized: "Used in the app, the widgets and the Lock Screen. Light or Dark follows your device.",
+                locale: DisplayLocale.current,
+                comment: "Under the themes to choose from, on devices without a Dynamic Island"
+            )
+        case (false, true):
+            String(
+                localized: "Used in the app, the widgets and the Lock Screen. Dark only.",
+                locale: DisplayLocale.current,
+                comment: "Under the themes to choose from, on devices without a Dynamic Island, while the chosen theme has no light colors"
+            )
+        }
     }
 }
 
@@ -171,7 +191,7 @@ private struct ThemeTile: View {
 
     var body: some View {
         if style.hasSystemMarks {
-            drawing.foregroundStyle(Color.primary).fontDesign(.default)
+            drawing.foregroundStyle(Color.primary).fontDesign(nil)
         } else {
             drawing.themeText()
         }

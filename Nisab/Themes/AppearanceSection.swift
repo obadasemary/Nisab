@@ -1,3 +1,4 @@
+import NisabCore
 import SwiftUI
 
 struct AppearanceSection: View {
@@ -34,17 +35,21 @@ struct AppearanceSection: View {
         } header: {
             Text("Appearance", comment: "Heading in Settings above Theme and Dynamic Island")
         } footer: {
-            if hasIsland {
-                Text(
-                    "Theme sets colours, letters and bars everywhere. Dynamic Island sets what it shows.",
-                    comment: "Under the rows Theme and Dynamic Island in Settings"
-                ).themeNote()
-            } else {
-                Text(
-                    "Theme sets colours, letters and bars everywhere. Lock Screen sets what it shows.",
-                    comment: "Under the rows Theme and Lock Screen in Settings, on devices without a Dynamic Island"
-                ).themeNote()
-            }
+            Text(note: note).themeNote()
+        }
+    }
+
+    private var note: String {
+        if hasIsland {
+            String(
+                localized: "Theme sets colors, letters and bars everywhere. Dynamic Island sets what it shows.", locale: DisplayLocale.current,
+                comment: "Under the rows Theme and Dynamic Island in Settings"
+            )
+        } else {
+            String(
+                localized: "Theme sets colors, letters and bars everywhere. Lock Screen sets what it shows.", locale: DisplayLocale.current,
+                comment: "Under the rows Theme and Lock Screen in Settings, on devices without a Dynamic Island"
+            )
         }
     }
 }
