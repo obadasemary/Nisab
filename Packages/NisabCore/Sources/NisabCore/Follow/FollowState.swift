@@ -81,17 +81,19 @@ public struct FollowState: Codable, Hashable, Sendable {
     public let preparedAt: Date
     public let changesAt: Date?
     public let oldReadingShows: OldReadingShows
+    public let theme: String?
     private let customLook: FollowLook?
 
     private enum CodingKeys: String, CodingKey {
-        case rows, preparedAt, changesAt, oldReadingShows
+        case rows, preparedAt, changesAt, oldReadingShows, theme
         case customLook = "look"
     }
 
-    public init(rows: [FollowRow], preparedAt: Date, oldReadingShows: OldReadingShows = .resetTimer, look: FollowLook = FollowLook()) {
+    public init(rows: [FollowRow], preparedAt: Date, oldReadingShows: OldReadingShows = .resetTimer, look: FollowLook = FollowLook(), theme: String? = nil) {
         self.rows = rows
         self.preparedAt = preparedAt
         self.oldReadingShows = oldReadingShows
+        self.theme = theme
         customLook = look == FollowLook() ? nil : look
         let change = rows.compactMap { $0.nextChange(after: preparedAt) }.min()
             ?? rows.compactMap(\.week?.resetsAt).filter { $0 > preparedAt }.min()
@@ -100,8 +102,8 @@ public struct FollowState: Codable, Hashable, Sendable {
 
     public var look: FollowLook { customLook ?? FollowLook() }
 
-    public func looking(_ look: FollowLook) -> FollowState {
-        FollowState(rows: rows, preparedAt: preparedAt, oldReadingShows: oldReadingShows, look: look)
+    public func looking(_ look: FollowLook, theme: String? = nil) -> FollowState {
+        FollowState(rows: rows, preparedAt: preparedAt, oldReadingShows: oldReadingShows, look: look, theme: theme)
     }
 
     public func shows(of row: FollowRow, isStale: Bool) -> FollowLook.Shows {
@@ -150,8 +152,12 @@ public struct FollowState: Codable, Hashable, Sendable {
         isStale || changesAt.map { resetsAt >= $0 } ?? true
     }
 
+    public func isDrawn(like other: FollowState) -> Bool {
+        oldReadingShows == other.oldReadingShows && look == other.look && theme == other.theme
+    }
+
     public func needsUpdate(to new: FollowState, at now: Date) -> Bool {
-        guard rows == new.rows, oldReadingShows == new.oldReadingShows, look == new.look else { return true }
+        guard rows == new.rows, isDrawn(like: new) else { return true }
         let isStale = changesAt.map { now >= $0 } ?? false
         if isStale, new.changesAt != nil {
             return true
