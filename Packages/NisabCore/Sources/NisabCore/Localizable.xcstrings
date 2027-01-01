@@ -2851,30 +2851,30 @@
         }
       }
     },
-    "Nisab could not save CodexBar in Applications" : {
+    "NisabBridge could not save CodexBar in Applications" : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "تعذّر على Nisab حفظ CodexBar في مجلد التطبيقات"
+            "state" : "needs_review",
+            "value" : "تعذّر على NisabBridge حفظ CodexBar في مجلد التطبيقات"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nisab konnte CodexBar nicht im Ordner „Programme“ sichern"
+            "state" : "needs_review",
+            "value" : "NisabBridge konnte CodexBar nicht im Ordner „Programme“ sichern"
           }
         },
         "es" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nisab no pudo guardar CodexBar en Aplicaciones"
+            "state" : "needs_review",
+            "value" : "NisabBridge no pudo guardar CodexBar en Aplicaciones"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nisab n’a pas pu enregistrer CodexBar dans Applications"
+            "state" : "needs_review",
+            "value" : "NisabBridge n’a pas pu enregistrer CodexBar dans Applications"
           }
         },
         "ja" : {
@@ -2885,48 +2885,48 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "O Nisab não conseguiu salvar o CodexBar na pasta Aplicativos"
+            "state" : "needs_review",
+            "value" : "O NisabBridge não conseguiu salvar o CodexBar na pasta Aplicativos"
           }
         },
         "tr" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nisab, CodexBar’ı Uygulamalar klasörüne kaydedemedi"
+            "state" : "needs_review",
+            "value" : "NisabBridge, CodexBar’ı Uygulamalar klasörüne kaydedemedi"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nisab无法将CodexBar存储到“应用程序”文件夹"
+            "state" : "needs_review",
+            "value" : "NisabBridge无法将CodexBar存储到“应用程序”文件夹"
           }
         }
       }
     },
-    "Nisab couldn’t install CodexBar. Try again." : {
+    "NisabBridge couldn’t install CodexBar. Try again." : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "تعذّر على Nisab تثبيت CodexBar. أعد المحاولة."
+            "state" : "needs_review",
+            "value" : "تعذّر على NisabBridge تثبيت CodexBar. أعد المحاولة."
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nisab konnte CodexBar nicht installieren. Versuche es erneut."
+            "state" : "needs_review",
+            "value" : "NisabBridge konnte CodexBar nicht installieren. Versuche es erneut."
           }
         },
         "es" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nisab no pudo instalar CodexBar. Vuelve a intentarlo."
+            "state" : "needs_review",
+            "value" : "NisabBridge no pudo instalar CodexBar. Vuelve a intentarlo."
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nisab n’a pas pu installer CodexBar. Réessayez."
+            "state" : "needs_review",
+            "value" : "NisabBridge n’a pas pu installer CodexBar. Réessayez."
           }
         },
         "ja" : {
@@ -2937,25 +2937,25 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "O Nisab não conseguiu instalar o CodexBar. Tente novamente."
+            "state" : "needs_review",
+            "value" : "O NisabBridge não conseguiu instalar o CodexBar. Tente novamente."
           }
         },
         "tr" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nisab, CodexBar’ı yükleyemedi. Yeniden deneyin."
+            "state" : "needs_review",
+            "value" : "NisabBridge, CodexBar’ı yükleyemedi. Yeniden deneyin."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nisab无法安装CodexBar。请重试。"
+            "state" : "needs_review",
+            "value" : "NisabBridge无法安装CodexBar。请重试。"
           }
         }
       }
     },
-    "Nisab couldn’t put the older copy back. Try again to install this one." : {
+    "NisabBridge couldn’t put the older copy back. Try again to install this one." : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -2965,20 +2965,20 @@
         },
         "de" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nisab konnte die ältere Kopie nicht wiederherstellen. Versuche es erneut, um die neue zu installieren."
+            "state" : "needs_review",
+            "value" : "NisabBridge konnte die ältere Kopie nicht wiederherstellen. Versuche es erneut, um die neue zu installieren."
           }
         },
         "es" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nisab no pudo restaurar la copia anterior. Vuelve a intentarlo para instalar esta."
+            "state" : "needs_review",
+            "value" : "NisabBridge no pudo restaurar la copia anterior. Vuelve a intentarlo para instalar esta."
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nisab n’a pas pu restaurer l’ancienne copie. Réessayez pour installer celle-ci."
+            "state" : "needs_review",
+            "value" : "NisabBridge n’a pas pu restaurer l’ancienne copie. Réessayez pour installer celle-ci."
           }
         },
         "ja" : {
@@ -2989,48 +2989,48 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "O Nisab não conseguiu restaurar a cópia anterior. Tente novamente para instalar esta."
+            "state" : "needs_review",
+            "value" : "O NisabBridge não conseguiu restaurar a cópia anterior. Tente novamente para instalar esta."
           }
         },
         "tr" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nisab eski kopyayı geri koyamadı. Bu kopyayı yüklemek için yeniden deneyin."
+            "state" : "needs_review",
+            "value" : "NisabBridge eski kopyayı geri koyamadı. Bu kopyayı yüklemek için yeniden deneyin."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nisab无法恢复旧副本。请重试以安装此副本。"
+            "state" : "needs_review",
+            "value" : "NisabBridge无法恢复旧副本。请重试以安装此副本。"
           }
         }
       }
     },
-    "Nisab couldn’t read your Codex limits yet" : {
+    "NisabBridge couldn’t read your Codex limits yet" : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "لم يتمكن Nisab من قراءة حدود Codex بعد"
+            "state" : "needs_review",
+            "value" : "لم يتمكن NisabBridge من قراءة حدود Codex بعد"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nisab konnte deine Codex-Limits noch nicht lesen"
+            "state" : "needs_review",
+            "value" : "NisabBridge konnte deine Codex-Limits noch nicht lesen"
           }
         },
         "es" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nisab aún no pudo leer tus límites de Codex"
+            "state" : "needs_review",
+            "value" : "NisabBridge aún no pudo leer tus límites de Codex"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nisab n’a pas encore pu lire vos limites Codex"
+            "state" : "needs_review",
+            "value" : "NisabBridge n’a pas encore pu lire vos limites Codex"
           }
         },
         "ja" : {
@@ -3041,72 +3041,72 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "O Nisab ainda não conseguiu ler seus limites do Codex"
+            "state" : "needs_review",
+            "value" : "O NisabBridge ainda não conseguiu ler seus limites do Codex"
           }
         },
         "tr" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nisab henüz Codex limitlerinizi okuyamadı"
+            "state" : "needs_review",
+            "value" : "NisabBridge henüz Codex limitlerinizi okuyamadı"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nisab尚无法读取你的Codex限额"
+            "state" : "needs_review",
+            "value" : "NisabBridge尚无法读取你的Codex限额"
           }
         }
       }
     },
-    "Nisab reads your limits from CodexBar, a free app" : {
+    "NisabBridge reads your limits from CodexBar, a free app" : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "يقرأ Nisab حدودك من CodexBar، وهو تطبيق مجاني"
+            "state" : "needs_review",
+            "value" : "يقرأ NisabBridge حدودك من CodexBar، وهو تطبيق مجاني"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nisab liest deine Limits aus CodexBar, einer kostenlosen App"
+            "state" : "needs_review",
+            "value" : "NisabBridge liest deine Limits aus CodexBar, einer kostenlosen App"
           }
         },
         "es" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nisab lee tus límites desde CodexBar, una app gratuita"
+            "state" : "needs_review",
+            "value" : "NisabBridge lee tus límites desde CodexBar, una app gratuita"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nisab lit vos limites depuis CodexBar, une app gratuite"
+            "state" : "needs_review",
+            "value" : "NisabBridge lit vos limites depuis CodexBar, une app gratuite"
           }
         },
         "ja" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nisabは、無料アプリのCodexBarから制限を読み取ります"
+            "state" : "needs_review",
+            "value" : "NisabBridgeは、無料アプリのCodexBarから制限を読み取ります"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "O Nisab lê seus limites pelo CodexBar, um app gratuito"
+            "state" : "needs_review",
+            "value" : "O NisabBridge lê seus limites pelo CodexBar, um app gratuito"
           }
         },
         "tr" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nisab, limitlerinizi ücretsiz bir uygulama olan CodexBar’dan okur"
+            "state" : "needs_review",
+            "value" : "NisabBridge, limitlerinizi ücretsiz bir uygulama olan CodexBar’dan okur"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nisab从免费App CodexBar读取你的限额"
+            "state" : "needs_review",
+            "value" : "NisabBridge从免费App CodexBar读取你的限额"
           }
         }
       }
