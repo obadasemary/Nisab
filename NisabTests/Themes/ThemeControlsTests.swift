@@ -85,17 +85,21 @@ struct ThemeControlsTests {
             .environment(mode)
         let screen = try ControlHost(split, frame: size), whole = try ControlHost(Color.clear.themeScreen(), frame: size)
         defer { screen.close(); whole.close() }
+        let insets = UIEdgeInsets(top: 40, left: 60, bottom: 40, right: 80)
+        for host in [screen, whole] { host.window.rootViewController?.additionalSafeAreaInsets = insets }
         func difference() throws -> Int {
-            zip(try screen.row(at: 900), try whole.row(at: 900)).enumerated().filter { abs($0.offset - 380) > 3 }
+            let divider = Int(insets.left + 380)
+            return zip(try screen.row(at: 900), try whole.row(at: 900)).enumerated().filter { abs($0.offset - divider) > 3 }
                 .map { zip($0.element.0, $0.element.1).map { abs($0 - $1) }.max() ?? 0 }.max() ?? 255
         }
-        for scheme in [ColorScheme.light, .dark] {
+        for scheme in [ColorScheme.light, .dark, .light] {
             try await whole.show(ThemeFixtures.gradient, scheme)
             try await screen.show(ThemeFixtures.gradient, scheme)
             try await screen.wait { try difference() <= 3 }
             let row = try whole.row(at: 900)
             #expect(row.first != row.last)
-            #expect(try difference() <= 3, "\(scheme)")
+            let shown = try difference()
+            #expect(shown <= 3, "\(scheme)")
         }
     }
 }

@@ -50,7 +50,7 @@ struct ProviderSplitView<List: View, Detail: View>: View {
         .demoBarAbovePanes(isShown: isWide)
         .environment(\.themePageFrame, isWide ? page : nil)
         .background {
-            Color.clear.ignoresSafeArea().onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { page = $0 }
+            Color.clear.onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { page = $0 }.ignoresSafeArea()
         }
         .themeScreen()
     }
