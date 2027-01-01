@@ -46,8 +46,8 @@ struct ProviderSplitView<List: View, Detail: View>: View {
                 }
             }
         }
-        .themeScreen()
         .demoBarAbovePanes(isShown: isWide)
+        .themeScreen()
     }
 
     private var header: some View {
