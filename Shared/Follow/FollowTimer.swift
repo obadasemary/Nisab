@@ -5,8 +5,10 @@ struct FollowTimer: View {
     var alignment = Alignment.trailing
 
     static func widest(_ range: ClosedRange<Date>) -> Text {
-        Text(verbatim: isLong(range) ? "00:00:00" : "0:00:00").monospacedDigit()
+        Text(verbatim: widestText(range)).monospacedDigit()
     }
+
+    static func widestText(_ range: ClosedRange<Date>) -> String { isLong(range) ? "00:00:00" : "0:00:00" }
 
     static func isLong(_ range: ClosedRange<Date>) -> Bool {
         range.upperBound.timeIntervalSince(range.lowerBound) >= 36_000

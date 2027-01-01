@@ -26,6 +26,8 @@ struct FollowRowModel: Equatable, Identifiable {
     let spoken: String
 
     var isBlocked: Bool { week?.isUsedUp == true }
+
+    func time(isWeek: Bool) -> Time? { isWeek ? week?.time : time }
 }
 
 extension FollowRowModel {

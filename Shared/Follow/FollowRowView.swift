@@ -61,7 +61,7 @@ struct FollowRowView: View {
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.locale) private var locale
     let row: FollowRowModel
-    let rows: [FollowRowModel]
+    let rulers: FollowRulers
     let layout: Layout
 
     private var statusInLine: String? {
@@ -74,10 +74,10 @@ struct FollowRowView: View {
     private var alignsWithOtherRows: Bool { statusInLine == nil && layout != .noBar }
     private var showsPercent: Bool {
         guard statusInLine == nil else { return row.mark == .none && layout != .short }
-        return row.percent != nil || alignsWithOtherRows && rows.contains { $0.percent != nil }
+        return row.percent != nil || alignsWithOtherRows && rulers.percents.widest.contains { $0.row.percent != nil }
     }
     private var showsTime: Bool {
-        row.time != nil || alignsWithOtherRows && rows.contains { $0.time != nil }
+        row.time != nil || alignsWithOtherRows && !rulers.times.isEmpty
     }
 
     var body: some View {
@@ -121,7 +121,7 @@ struct FollowRowView: View {
     private var name: some View {
         ZStack(alignment: .leading) {
             if alignsWithOtherRows, layout.hasBar {
-                ForEach(rows) { Text($0.title).hidden() }
+                ForEach(rulers.titles.others(than: row)) { Text($0.row.title).hidden() }
             }
             Text(row.title)
         }
@@ -133,7 +133,7 @@ struct FollowRowView: View {
     private var percent: some View {
         ZStack(alignment: .trailing) {
             if alignsWithOtherRows {
-                ForEach(rows) { FollowPercent(row: $0).hidden() }
+                ForEach(rulers.percents.others(than: row)) { FollowPercent(row: $0.row).hidden() }
             }
             FollowPercent(row: row)
         }
@@ -144,8 +144,8 @@ struct FollowRowView: View {
     private var time: some View {
         ZStack(alignment: .trailing) {
             if alignsWithOtherRows {
-                ForEach(rows) { row in
-                    if let time = row.time { Self.widest(time, locale: locale).lineLimit(1).hidden() }
+                ForEach(rulers.times.others(than: row)) { mark in
+                    if let time = mark.row.time { Self.widest(time, locale: locale).lineLimit(1).hidden() }
                 }
             }
             time(row)
@@ -167,6 +167,13 @@ struct FollowRowView: View {
         switch time {
         case let .timer(range): FollowTimer.widest(range)
         case let .days(count): Text(FollowRowModel.days(count, locale: locale))
+        }
+    }
+
+    static func widestText(_ time: FollowRowModel.Time, locale: Locale) -> String {
+        switch time {
+        case let .timer(range): FollowTimer.widestText(range)
+        case let .days(count): FollowRowModel.days(count, locale: locale)
         }
     }
 

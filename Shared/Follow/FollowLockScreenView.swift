@@ -29,43 +29,46 @@ enum FollowRowsLayout: Hashable {
 struct FollowLockScreenView: View {
     private struct Arrangement: Hashable {
         let layout: FollowRowsLayout
-        let spacing: CGFloat
-        var minimumRowHeight: CGFloat = 0
+        let steps: [FollowSteps.Step]
+
+        init(_ layout: FollowRowsLayout, _ spacings: [CGFloat], minimumRowHeight: CGFloat? = nil) {
+            self.layout = layout
+            steps = (minimumRowHeight.map { [.init(spacing: 0, minimumRowHeight: $0)] } ?? []) + spacings.map { .init(spacing: $0) }
+        }
 
         static let bars = [
-            Self(layout: .oneLimit(.barAndStatus), spacing: 0, minimumRowHeight: 33),
-            Self(layout: .oneLimit(.barAndStatus), spacing: 3),
-            Self(layout: .oneLimit(.barAndStatus), spacing: 0),
-            Self(layout: .oneLimit(.barOrStatus), spacing: 3),
-            Self(layout: .oneLimit(.barOrStatus), spacing: 0),
-            Self(layout: .oneLimit(.noBar), spacing: 0)
+            Self(.oneLimit(.barAndStatus), [3, 0], minimumRowHeight: 33), Self(.oneLimit(.barOrStatus), [3, 0]), Self(.oneLimit(.noBar), [0])
         ]
-        static let short = [4, 2, 0, -2].map { Self(layout: .oneLimit(.short), spacing: $0) }
-        static let columns = [4, 1.5, 0, -0.8, -1.4].map { Self(layout: .columns, spacing: $0) }
-        static let twoBars = [
-            Self(layout: .twoBars(putsStatusBelow: true), spacing: 7),
-            Self(layout: .twoBars(putsStatusBelow: true), spacing: 4),
-            Self(layout: .twoBars(putsStatusBelow: false), spacing: 7),
-            Self(layout: .twoBars(putsStatusBelow: false), spacing: 4)
-        ]
-        static let closeTwoBars = Self(layout: .twoBars(putsStatusBelow: true), spacing: 3)
-        static let smallWeek = Self(layout: .twoBars(putsStatusBelow: false, keepsWeekSmall: true), spacing: 3)
-        static let closeSmallWeek = Self(layout: .twoBars(putsStatusBelow: false, keepsWeekSmall: true), spacing: 1)
+        static let short = [Self(.oneLimit(.short), [4, 2, 0, -2])]
+        static let columns = [Self(.columns, [4, 1.5, 0, -0.8, -1.4])]
+
+        static func twoBars(_ model: FollowModel, closest: [CGFloat] = []) -> [Self] {
+            let below = Self(.twoBars(putsStatusBelow: true), [7, 4] + closest)
+            return model.rows.contains(where: \.isBlocked) ? [below, Self(.twoBars(putsStatusBelow: false), [7, 4])] : [below]
+        }
+
+        static func smallWeek(_ spacings: [CGFloat]) -> [Self] {
+            [Self(.twoBars(putsStatusBelow: false, keepsWeekSmall: true), spacings)]
+        }
 
         @MainActor static func all(_ model: FollowModel, look: FollowLook, size: DynamicTypeSize, place: FollowPlace, hasTopLine: Bool) -> [Self] {
             let isShort = look.layout == .columns || FollowLockScreenView.isShort(providers: model.rows.count)
             let hasLabels = model.rows.contains { $0.week != nil || look.shows != .both && $0.label != nil }
             guard hasLabels else { return isShort ? short : bars }
             guard !isShort else { return columns }
-            guard size <= .xLarge else { return (place == .expanded && hasTopLine ? [] : twoBars) + columns }
-            guard place == .expanded else { return twoBars + [smallWeek] + columns }
-            return twoBars.prefix(2) + [closeTwoBars] + twoBars.dropFirst(2) + [smallWeek, closeSmallWeek] + columns
+            guard size <= .xLarge else { return (place == .expanded && hasTopLine ? [] : twoBars(model)) + columns }
+            guard place == .expanded else { return twoBars(model) + smallWeek([3]) + columns }
+            return twoBars(model, closest: [3]) + smallWeek([3, 1]) + columns
         }
     }
 
     @Environment(\.locale) private var locale
     @Environment(\.redactionReasons) private var redactionReasons
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @ScaledMetric(relativeTo: .footnote) private var nameHeight: CGFloat = 20
+    @ScaledMetric(relativeTo: .caption2) private var statusHeight: CGFloat = 15
+    @ScaledMetric(relativeTo: .caption) private var paceHeight: CGFloat = 20
+    @ScaledMetric(relativeTo: .caption) private var footerHeight: CGFloat = 24
     let state: FollowState
     let isStale: Bool
     let isSample: Bool
@@ -88,10 +91,13 @@ struct FollowLockScreenView: View {
     var body: some View {
         let model = FollowModel(state, isStale: isStale, isHidden: redactionReasons.contains(.privacy), locale: locale)
         let hasTopLine = Self.hasTopLine(state)
+        let arrangements = arrangements(model, hasTopLine: hasTopLine)
         LimitedSize(height: place.maximumHeight(hasTopLine: hasTopLine)) {
-            ViewThatFits(in: .vertical) {
-                ForEach(Arrangement.all(model, look: state.look, size: dynamicTypeSize, place: place, hasTopLine: hasTopLine), id: \.self) { arrangement in
-                    content(model, arrangement)
+            if arrangements.count == 1 {
+                content(model, arrangements[0])
+            } else {
+                ViewThatFits(in: .vertical) {
+                    ForEach(arrangements, id: \.self) { content(model, $0) }
                 }
             }
         }
@@ -100,50 +106,77 @@ struct FollowLockScreenView: View {
         .dynamicTypeSize(...Self.maximumTextSize(providers: model.rows.count))
     }
 
+    private func arrangements(_ model: FollowModel, hasTopLine: Bool) -> [Arrangement] {
+        let all = Arrangement.all(model, look: state.look, size: dynamicTypeSize, place: place, hasTopLine: hasTopLine)
+        guard let first = all.first, all.count > 1, let step = first.steps.last else { return all }
+        let parts = [model.pace == nil ? nil : paceHeight, hasFooter ? footerHeight : nil].compactMap(\.self)
+        let height = step.height(rows: model.rows.map { highest($0, first.layout) }, parts: parts)
+        return height <= place.maximumHeight(hasTopLine: hasTopLine) ? [first] : all
+    }
+
+    private func highest(_ row: FollowRowModel, _ layout: FollowRowsLayout) -> CGFloat {
+        switch layout {
+        case .oneLimit: nameHeight + (row.status == nil ? 0 : statusHeight)
+        case .twoBars, .columns: nameHeight + (row.week == nil ? 0 : statusHeight) + (row.isBlocked ? statusHeight : 0)
+        }
+    }
+
+    private var hasFooter: Bool { place == .lockScreen || !Self.hasTopLine(state) }
+
     private func content(_ model: FollowModel, _ arrangement: Arrangement) -> some View {
-        VStack(alignment: .leading, spacing: arrangement.spacing <= 0 && arrangement.minimumRowHeight == 0 ? 1 : 4) {
-            VStack(alignment: .leading, spacing: arrangement.spacing) {
-                if arrangement.layout == .columns, model.rows.contains(where: { $0.week != nil }) {
-                    FollowColumnsRow(content: .headings, rows: model.rows)
-                }
-                ForEach(model.rows) { row in
-                    link(row) {
-                        self.row(row, rows: model.rows, arrangement.layout)
-                            .frame(minHeight: arrangement.minimumRowHeight)
-                    }
-                }
-            }
+        FollowSteps(steps: arrangement.steps) {
+            rows(model, arrangement.layout)
             if let pace = model.pace {
                 Label(pace, systemImage: "exclamationmark.triangle.fill")
                     .labelStyle(FollowPaceStyle())
+                    .layoutValue(key: FollowPart.self, value: true)
             }
-            if place == .lockScreen || !Self.hasTopLine(state) {
+            if hasFooter {
                 HStack(spacing: 8) {
                     FollowReadingLabel(text: model.readingTime)
                         .frame(maxWidth: .infinity, alignment: .leading)
                     FollowStopButton(isSample: isSample)
                 }
+                .layoutValue(key: FollowPart.self, value: true)
             }
         }
-        .fixedSize(horizontal: false, vertical: true)
     }
 
     @ViewBuilder
-    private func row(_ row: FollowRowModel, rows: [FollowRowModel], _ layout: FollowRowsLayout) -> some View {
+    private func rows(_ model: FollowModel, _ layout: FollowRowsLayout) -> some View {
         switch layout {
-        case let .oneLimit(layout): FollowRowView(row: row, rows: rows, layout: layout)
-        case let .twoBars(putsStatusBelow, keepsWeekSmall): FollowTwoBarRow(row: row, rows: rows, putsStatusBelow: putsStatusBelow, keepsWeekSmall: keepsWeekSmall)
-        case .columns: FollowColumnsRow(content: .row(row), rows: rows)
+        case let .oneLimit(layout):
+            let rulers = FollowRulers(model.rows, locale: locale)
+            ForEach(model.rows) { row in
+                link(row) { FollowRowView(row: row, rulers: rulers, layout: layout) }
+            }
+        case let .twoBars(putsStatusBelow, keepsWeekSmall):
+            let rulers = FollowRulers(model.rows, locale: locale)
+            ForEach(model.rows) { row in
+                link(row) { FollowTwoBarRow(row: row, rulers: rulers, putsStatusBelow: putsStatusBelow, keepsWeekSmall: keepsWeekSmall) }
+            }
+        case .columns:
+            let rulers = FollowColumnsRow.Rulers(model.rows, locale: locale)
+            if rulers.hasHeadings { FollowColumnsRow(content: .headings, rulers: rulers) }
+            ForEach(model.rows) { row in
+                link(row) { FollowColumnsRow(content: .row(row), rulers: rulers) }
+            }
         }
     }
 
     @ViewBuilder
     private func link(_ row: FollowRowModel, @ViewBuilder content: () -> some View) -> some View {
+        let content = content().fixedSize(horizontal: false, vertical: true).frame(maxHeight: .infinity)
         if let url = WidgetLink.url(provider: row.provider, isSample: isSample) {
-            Link(destination: url, label: content)
-                .buttonStyle(.plain)
+            content
+                .accessibilityHidden(true)
+                .overlay {
+                    Link(destination: url) { Color.clear.contentShape(.rect) }
+                        .buttonStyle(.plain)
+                        .accessibilityLabel(row.spoken)
+                }
         } else {
-            content()
+            content
         }
     }
 }
