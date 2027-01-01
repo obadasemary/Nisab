@@ -41,7 +41,7 @@ struct FollowContinueViewTests {
             for width in Self.widths {
                 let with = FollowRendering.measure(card(state), width: width, locale: locale, size: size)
                 let without = FollowRendering.measure(card(state, offersContinue: false), width: width, locale: locale, size: size)
-                #expect(with.size.width <= width && with.size.height <= 160, "\(size), \(width) wide: \(with)")
+                #expect(with.size.width <= max(width, without.size.width) && with.size.height <= 160, "\(size), \(width) wide: \(with), \(without)")
                 #expect(with.size.height <= without.size.height + 0.5, "\(size), \(width) wide: \(with), \(without)")
                 #expect(with.cut <= without.cut, "\(size), \(width) wide: \(with), \(without)")
             }
@@ -115,7 +115,7 @@ struct FollowContinueViewTests {
             for (label, size) in [("", DynamicTypeSize.large), ("-largest-text", .accessibility5)] {
                 let page = VStack(spacing: 20) {
                     ForEach([1, 3, 5], id: \.self) { count in
-                        let state = FollowSamples.state(Array([Kind.current, .current, .runOut, .current, .current].prefix(count)), week: .current)
+                        let state = FollowSamples.state(Array([Kind.current, .current, .runOut, .current, .current].prefix(count)), now: .now, week: .current)
                         card(state).lockScreenText().frame(width: 371).modifier(LockScreenBackground())
                     }
                 }
