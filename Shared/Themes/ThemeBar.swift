@@ -10,6 +10,7 @@ struct ThemeBar: View {
 
     private static let ticks = [0.2, 0.4, 0.6, 0.8]
     private static let smallestCell: CGFloat = 2
+    private static let leastOfACell: (shown: CGFloat, empty: CGFloat) = (0.5, 0.25)
 
     @Environment(\.themeStyle) private var style
     @Environment(\.layoutDirection) private var layoutDirection
@@ -20,6 +21,7 @@ struct ThemeBar: View {
 
     private var bar: ThemeBarStyle { style.theme.bar }
     private var part: Double { min(max(fraction, 0), 1) }
+    private var isInWidget: Bool { place == .widget || place == .widgetRectangle }
     private var isSmall: Bool { place != .limit && place != .share }
 
     var body: some View {
@@ -30,7 +32,7 @@ struct ThemeBar: View {
             case let .endDot(line): endDot(line: line, size: geometry.size)
             case let .outline(inset): outline(inset: isSmall ? min(inset, 1.5) : inset, size: geometry.size)
             case let .ruled(endLine): ruled(endLine: endLine, width: geometry.size.width)
-            case let .cells(count, gap): cells(count: isSmall ? count / 2 : count, gap: isSmall ? gap * 0.75 : gap, width: geometry.size.width)
+            case let .cells(count, gap): cells(count: isInWidget ? count / 2 : count, gap: isInWidget ? gap * 0.75 : gap, width: geometry.size.width)
             }
         }
         .frame(height: bar.height(place))
@@ -99,16 +101,22 @@ struct ThemeBar: View {
 
     private func cells(count: Int, gap: CGFloat, width: CGFloat) -> some View {
         let shown = max(min(count, Int((width + gap) / (Self.smallestCell + gap))), 1)
-        let full = part == 0 ? 0 : max(Int((Double(shown) * part).rounded()), 1)
+        let cell = max((width - gap * CGFloat(shown - 1)) / CGFloat(shown), 0)
+        let full = filledCells(of: CGFloat(shown))
         return HStack(spacing: gap) {
             ForEach(0..<shown, id: \.self) { index in
                 Rectangle()
                     .fill(track)
-                    .overlay {
-                        if index < full { Rectangle().fill(color).modifier(FilledPart(isHidden: isHidden)) }
+                    .overlay(alignment: .leading) {
+                        Rectangle().fill(color).frame(width: cell * min(max(full - CGFloat(index), 0), 1)).modifier(FilledPart(isHidden: isHidden))
                     }
             }
         }
+    }
+
+    private func filledCells(of count: CGFloat) -> CGFloat {
+        guard part > 0, part < 1 else { return count * part }
+        return min(max(count * part, Self.leastOfACell.shown), count - Self.leastOfACell.empty)
     }
 
     private var hasTicks: Bool { bar.hasTicks && place == .limit }

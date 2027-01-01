@@ -39,7 +39,13 @@ struct WidgetCircle: View {
             }
         }
         .multilineTextAlignment(.center)
+        .fontDesign(design)
         .padding(2)
+    }
+
+    private var design: Font.Design? {
+        let design = style.design(for: locale)
+        return design == .monospaced ? nil : design
     }
 
     private func gauge(_ provider: WidgetContent.ProviderEntry, window: WidgetContent.WindowEntry, isSmall: Bool) -> some View {

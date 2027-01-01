@@ -83,6 +83,7 @@ struct WidgetProviderCard: View {
                         .font(.caption2)
                         .foregroundStyle(.themeSecondary)
                         .lineLimit(1)
+                        .minimumScaleFactor(style.theme.usesSystemColors ? 1 : 0.8)
                 }
             }
             if let error = provider.error {
