@@ -20,7 +20,7 @@ import Testing
         return CostOverview(histories: histories, now: now, days: range.days)
     }
 
-    @Test(arguments: CostRange.allCases.filter { $0 != .today }, CostMeasure.allCases)
+    @Test(.comparesWithEnglish, arguments: CostRange.allCases.filter { $0 != .today }, CostMeasure.allCases)
     func windowText(range: CostRange, measure: CostMeasure) {
         let overview = overview(range: range)
         let tab = CostTabModel(overview: overview, measure: measure, staleMessage: nil, errorMessage: nil)
@@ -35,7 +35,7 @@ import Testing
         #expect(tab.days.first?.label == CostTabModel.dateLabel("2026-11-16"))
     }
 
-    @Test func tokenOrderingAndShares() {
+    @Test(.comparesWithEnglish) func tokenOrderingAndShares() {
         let tab = CostTabModel(overview: overview(range: .week), measure: .tokens, staleMessage: nil, errorMessage: nil)
         #expect(tab.providers.first?.provider == "codex")
         #expect(tab.shares.first?.value == CostFormatter.tokens(700))
@@ -46,7 +46,7 @@ import Testing
         #expect(tab.overview[0].value == "200")
     }
 
-    @Test func missingTokenTypes() {
+    @Test(.comparesWithEnglish) func missingTokenTypes() {
         let missing = CostTabModel(overview: overview(range: .month), staleMessage: nil, errorMessage: nil)
         #expect(missing.tokenTypes.isEmpty)
         let partial = CostTabModel(overview: overview(range: .week, types: true), staleMessage: nil, errorMessage: nil)
@@ -54,7 +54,7 @@ import Testing
         #expect(partial.tokenTypes.map(\.value) == ["140", "0"])
     }
 
-    @Test(arguments: ["America/Los_Angeles", "Asia/Tokyo"])
+    @Test(.comparesWithEnglish, arguments: ["America/Los_Angeles", "Asia/Tokyo"])
     func shortHistoryAndDates(zoneID: String) throws {
         let zone = try #require(TimeZone(identifier: zoneID))
         let date = try #require(CostCalendar(timeZone: zone).interval(forDayKey: "2026-11-16")?.start)

@@ -40,7 +40,7 @@ private final class CostTabBundleToken {}
         CostTabModel(overview: overview, staleMessage: stale, errorMessage: error)
     }
 
-    @Test func overviewLines() throws {
+    @Test(.comparesWithEnglish) func overviewLines() throws {
         let tab = model(try fixtureOverview())
         #expect(tab.overview.map(\.label) == ["Today", "Top driver", "Active days"])
         #expect(tab.headline == "$307.50")
@@ -49,7 +49,7 @@ private final class CostTabBundleToken {}
         #expect(!tab.isEmpty)
     }
 
-    @Test func todayIsDashWithoutTodayCost() throws {
+    @Test(.comparesWithEnglish) func todayIsDashWithoutTodayCost() throws {
         let overview = try fixtureOverview()
         let late = CostOverview(histories: [], now: now)
         #expect(late.todayCost == nil)
@@ -58,13 +58,13 @@ private final class CostTabBundleToken {}
         #expect(overview.todayCost != nil)
     }
 
-    @Test func shareLines() throws {
+    @Test(.comparesWithEnglish) func shareLines() throws {
         let tab = model(try fixtureOverview())
         #expect(tab.shares.first == .init(label: "Claude", value: "$300.00", detail: "98%"))
         #expect(tab.shares.count == 3)
     }
 
-    @Test func modelLinesCapAtSix() throws {
+    @Test(.comparesWithEnglish) func modelLinesCapAtSix() throws {
         let tab = model(try syntheticOverview(models: 9))
         #expect(tab.models.count == 6)
         #expect(tab.models.first?.label == "model-0")
@@ -79,7 +79,7 @@ private final class CostTabBundleToken {}
         #expect(tab.emptyMessage == CostTabModel.emptyMessage)
     }
 
-    @Test func captionMentionsUnpriced() throws {
+    @Test(.comparesWithEnglish) func captionMentionsUnpriced() throws {
         let tab = model(try syntheticOverview(models: 2, unpriced: true))
         #expect(tab.caption == "Some usage is unpriced")
     }
@@ -91,19 +91,19 @@ private final class CostTabBundleToken {}
         #expect(empty.overview.first?.value == "—")
     }
 
-    @Test func captionJoinsEveryNote() throws {
+    @Test(.comparesWithEnglish) func captionJoinsEveryNote() throws {
         let tab = model(try syntheticOverview(models: 2, unpriced: true, incomplete: true))
         #expect(tab.caption == "Some usage is unpriced · Some totals are incomplete")
     }
 
-    @Test func captionCountsExcludedProviders() throws {
+    @Test(.comparesWithEnglish) func captionCountsExcludedProviders() throws {
         let tab = model(try syntheticOverview(models: 1, currency: "EUR"))
         #expect(tab.caption == "1 provider not in USD left out")
         #expect(tab.isEmpty)
         #expect(tab.emptyMessage == "No cost data in USD. 1 provider not in USD left out.")
     }
 
-    @Test func providersLeftOutArePlural() throws {
+    @Test(.comparesWithEnglish) func providersLeftOutArePlural() throws {
         let euro = try syntheticHistories(models: 1, currency: "EUR")
         let one = model(CostOverview(histories: euro, now: now))
         let two = model(CostOverview(histories: euro + euro, now: now))

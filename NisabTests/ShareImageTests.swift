@@ -133,7 +133,7 @@ private struct StressProvider {
 @Suite @MainActor struct ShareImageTests {
     private typealias Fixture = ShareImageFixture
 
-    @Test(arguments: [ColorScheme.light, .dark])
+    @Test(.comparesWithEnglish, arguments: [ColorScheme.light, .dark])
     func rendersTheHeroNumber(colorScheme: ColorScheme) throws {
         let image = try #require(ShareImage.render(try Fixture.fixtureSnapshot(), colorScheme: colorScheme)?.cgImage)
         let hero = CGRect(x: 60, y: 170, width: 340, height: 70)
@@ -153,7 +153,7 @@ private struct StressProvider {
         }
     }
 
-    @Test func rendersTheStressCard() throws {
+    @Test(.comparesWithEnglish) func rendersTheStressCard() throws {
         let snapshot = try Fixture.stressSnapshot()
         #expect(snapshot.subscriptions.count == 6)
         #expect(snapshot.subscriptions.last?.detail == "Not in USD")
@@ -166,7 +166,7 @@ private struct StressProvider {
         #expect(image.height == 630)
     }
 
-    @Test func stressCardKeepsFourRowsMoreLineAndFooter() throws {
+    @Test(.comparesWithEnglish) func stressCardKeepsFourRowsMoreLineAndFooter() throws {
         let image = try #require(ShareImage.render(try Fixture.stressSnapshot(), colorScheme: .light)?.cgImage)
         let fourthRow = CGRect(x: 52, y: 482, width: 520, height: 24)
         let moreLine = CGRect(x: 52, y: 518, width: 150, height: 22)
@@ -189,7 +189,7 @@ private struct StressProvider {
         #expect(try Fixture.brandMarkPixelCount(image, in: Fixture.headerRight) == 0)
     }
 
-    @Test(arguments: [ColorScheme.light, .dark])
+    @Test(.comparesWithEnglish, arguments: [ColorScheme.light, .dark])
     func marksSampleData(colorScheme: ColorScheme) throws {
         let snapshot = try Fixture.fixtureSnapshot()
         let sample = try #require(ShareImage.render(snapshot, colorScheme: colorScheme, isSample: true)?.cgImage)
@@ -199,7 +199,7 @@ private struct StressProvider {
         #expect(try Fixture.sampleMarkPixelCount(real, in: whole) == 0)
     }
 
-    @Test func exportsTheSampleMark() throws {
+    @Test(.comparesWithEnglish) func exportsTheSampleMark() throws {
         let data = try ShareImage(snapshot: try Fixture.fixtureSnapshot(), colorScheme: .light, isSample: true).pngData()
         let image = try #require(UIImage(data: data)?.cgImage)
         #expect(try Fixture.sampleMarkPixelCount(image, in: Fixture.headerRight) > 3_000)
@@ -287,7 +287,7 @@ private struct StressProvider {
         return try #require(ShareSnapshot.make(snapshot: nil, histories: [history], now: Fixture.now, range: range))
     }
 
-    @Test func writesRangeSamples() throws {
+    @Test(.comparesWithEnglish) func writesRangeSamples() throws {
         let directory = FileManager.default.temporaryDirectory.appendingPathComponent("Nisab-share-ranges", isDirectory: true)
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         for range in CostRange.allCases {

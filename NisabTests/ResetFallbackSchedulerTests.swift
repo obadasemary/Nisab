@@ -124,7 +124,7 @@ struct ResetFallbackSchedulerTests {
         #expect(await center.pending.isEmpty)
     }
 
-    @Test func thresholdPushSchedulesReminder() async {
+    @Test(.comparesWithEnglish) func thresholdPushSchedulesReminder() async {
         let center = FakeFallbackCenter()
         let scheduler = ResetFallbackScheduler(center: center) { baseTime }
         let resetsAt = baseTime.addingTimeInterval(3600)

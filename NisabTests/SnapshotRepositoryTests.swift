@@ -134,7 +134,7 @@ struct SnapshotRepositoryTests {
         #expect(reloaded.lastHealthyReadings == repository.lastHealthyReadings)
     }
 
-    @Test func notAuthenticatedKeepsCacheAndExplains() async throws {
+    @Test(.comparesWithEnglish) func notAuthenticatedKeepsCacheAndExplains() async throws {
         try seedCache(at: older)
         let store = FakeCloudStore()
         store.failFetches(with: CKError(.notAuthenticated))
@@ -230,7 +230,7 @@ struct SnapshotRepositoryTests {
         await clear.value
     }
 
-    @Test func newerSchemaVersionExplainsAndStillUpdatesHeartbeat() async throws {
+    @Test(.comparesWithEnglish) func newerSchemaVersionExplainsAndStillUpdatesHeartbeat() async throws {
         try seedCache(at: older)
         let store = FakeCloudStore()
         let record = CloudRecords.record(try snapshot(at: newer))
@@ -285,7 +285,7 @@ struct SnapshotRepositoryTests {
         #expect(reloaded?.compatibilityIssues == [])
     }
 
-    @Test func staleMessageOnlyWhenStale() async throws {
+    @Test(.comparesWithEnglish) func staleMessageOnlyWhenStale() async throws {
         let capturedAt = try #require(Calendar.current.date(from: DateComponents(year: 2026, month: 12, day: 18, hour: 18)))
         try seedCache(at: capturedAt)
 
@@ -296,7 +296,7 @@ struct SnapshotRepositoryTests {
         #expect(stale.staleMessage == "Last data from the Mac at \(capturedAt.formatted(.dateTime.hour().minute()))")
     }
 
-    @Test func staleMessageIncludesEarlierDay() throws {
+    @Test(.comparesWithEnglish) func staleMessageIncludesEarlierDay() throws {
         let capturedAt = try #require(Calendar.current.date(from: DateComponents(year: 2026, month: 12, day: 18, hour: 18)))
         let now = try #require(Calendar.current.date(from: DateComponents(year: 2026, month: 12, day: 19, hour: 18)))
         try seedCache(at: capturedAt)
@@ -307,7 +307,7 @@ struct SnapshotRepositoryTests {
         #expect(repository.staleMessage == "Last data from the Mac on \(date) at \(time)")
     }
 
-    @Test func staleMessageIncludesDifferentYear() throws {
+    @Test(.comparesWithEnglish) func staleMessageIncludesDifferentYear() throws {
         let capturedAt = try #require(Calendar.current.date(from: DateComponents(year: 2025, month: 12, day: 18, hour: 18)))
         let now = try #require(Calendar.current.date(from: DateComponents(year: 2026, month: 12, day: 19, hour: 18)))
         try seedCache(at: capturedAt)
@@ -318,7 +318,7 @@ struct SnapshotRepositoryTests {
         #expect(repository.staleMessage == "Last data from the Mac on \(date) at \(time)")
     }
 
-    @Test func staleMessageIncludesYesterdayJustAfterMidnight() throws {
+    @Test(.comparesWithEnglish) func staleMessageIncludesYesterdayJustAfterMidnight() throws {
         let capturedAt = try #require(Calendar.current.date(from: DateComponents(year: 2026, month: 12, day: 18, hour: 23, minute: 50)))
         let now = try #require(Calendar.current.date(from: DateComponents(year: 2026, month: 12, day: 19, hour: 0, minute: 5)))
         try seedCache(at: capturedAt)

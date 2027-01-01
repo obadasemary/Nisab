@@ -22,7 +22,7 @@ struct ProviderDetailModelTests {
         return ProviderDetailModel(providers[index], credits: credits, now: now ?? self.now, timeZone: utc)
     }
 
-    @Test func claudeDetailHasRenewalAndCloudCredits() throws {
+    @Test(.comparesWithEnglish) func claudeDetailHasRenewalAndCloudCredits() throws {
         let credits = try #require(try ProviderCreditsDecoder.decode(fixtureData())["claude"])
         let detail = try model(at: 0, credits: credits)
         #expect(detail.renews == "Plan renews Nov 15, 2026")
@@ -32,7 +32,7 @@ struct ProviderDetailModelTests {
         #expect(detail.windows[1].pace?.tone == .deficit)
     }
 
-    @Test func codexDetailHasResetCredits() throws {
+    @Test(.comparesWithEnglish) func codexDetailHasResetCredits() throws {
         let expires = try #require(ISO8601DateFormatter().date(from: "2026-10-29T18:33:02Z"))
         let credits = try ProviderCreditsDecoder.decode(fixtureData())["codex"]
         let detail = try model(at: 1, credits: credits, now: expires.addingTimeInterval(-(23 * 3600 + 54 * 60)))

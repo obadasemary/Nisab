@@ -10,7 +10,7 @@ private let t0 = Date(timeIntervalSince1970: 1_798_000_000)
 
 @MainActor
 struct RemoteRepositoryTests {
-    private static let notSent = RemoteRepository.Status.notSent("Couldn’t send the request. Check your internet connection.")
+    private static let notSent = RemoteRepository.Status.notSent(String(localized: "Couldn’t send the request. Check your internet connection."))
 
     @Test func tapReadsICloudFirst() async throws {
         let rig = try await Rig(shown: t0 - 3_600, inICloud: t0 - 60)

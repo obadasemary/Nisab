@@ -39,7 +39,7 @@ import UIKit
 
         await screen.resize(isWide: false)
         #expect(await screen.waitUntil { !navigation.isNavigationBarHidden })
-        #expect(navigation.topViewController?.navigationItem.title == "Limits")
+        #expect(navigation.topViewController?.navigationItem.title == String(localized: "Limits"))
         #expect(await screen.waitUntil { abs(navigation.navigationBar.frame.height - largeTitleHeight) < 1 })
     }
 
@@ -130,8 +130,13 @@ import UIKit
         let detailsWidth = screen.contentWidth(of: details)
         try #require(listWidth > 0 && detailsWidth > 0)
 
-        list.additionalSafeAreaInsets.right = 84
-        details.additionalSafeAreaInsets.left = 84
+        if screen.isRightToLeft {
+            list.additionalSafeAreaInsets.left = 84
+            details.additionalSafeAreaInsets.right = 84
+        } else {
+            list.additionalSafeAreaInsets.right = 84
+            details.additionalSafeAreaInsets.left = 84
+        }
         await screen.settle()
         #expect(screen.contentWidth(of: list) == listWidth)
         #expect(screen.contentWidth(of: details) == detailsWidth)
@@ -226,6 +231,8 @@ private final class ScreenHost {
         navigationControllers.last.map(contentWidth) ?? 0
     }
 
+    var isRightToLeft: Bool { window.effectiveUserInterfaceLayoutDirection == .rightToLeft }
+
     func contentWidth(of navigation: UINavigationController) -> CGFloat {
         navigation.topViewController?.view.flatMap(visibleScrollView)?.contentSize.width ?? 0
     }
@@ -283,8 +290,11 @@ private final class ScreenHost {
 
     private func layout(isWide: Bool, addsSafeArea: Bool = false) {
         window.traitOverrides.horizontalSizeClass = isWide ? .regular : .compact
-        let safeArea = addsSafeArea ? window.safeAreaInsets.left + window.safeAreaInsets.right : 0
-        window.frame = CGRect(x: 0, y: 0, width: (isWide ? 744 : 402) + safeArea, height: 480)
+        let width: CGFloat = isWide ? 744 : 402
+        window.frame = CGRect(x: 0, y: 0, width: width, height: 480)
+        guard addsSafeArea else { return }
+        window.layoutIfNeeded()
+        window.frame.size.width = width + window.safeAreaInsets.left + window.safeAreaInsets.right
     }
 
     private static func navigationControllers(in controller: UIViewController) -> [UINavigationController] {

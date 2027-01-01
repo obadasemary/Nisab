@@ -34,7 +34,7 @@ private final class CostDetailBundleToken {}
         )
     }
 
-    @Test func claudeStats() throws {
+    @Test(.comparesWithEnglish) func claudeStats() throws {
         let detail = try #require(try model("claude"))
         #expect(detail.stats == [
             .init(label: "Today", value: "$10.00", detail: "1.0M tokens"),
@@ -47,7 +47,7 @@ private final class CostDetailBundleToken {}
         #expect(detail.notes.isEmpty)
     }
 
-    @Test func windowsHaveFourLabelledRows() throws {
+    @Test(.comparesWithEnglish) func windowsHaveFourLabelledRows() throws {
         let detail = try #require(try model("claude"))
         #expect(detail.windows.map(\.label) == ["Current", "Previous", "2 ago", "3 ago"])
         #expect(detail.windows[0].range == "Nov 12 – Nov 19")
@@ -55,7 +55,7 @@ private final class CostDetailBundleToken {}
         #expect(detail.windows[0].value == "$40.00")
     }
 
-    @Test func cursorWithoutSecondaryHasNoWindowsOrCurrentWindowStat() throws {
+    @Test(.comparesWithEnglish) func cursorWithoutSecondaryHasNoWindowsOrCurrentWindowStat() throws {
         let detail = try #require(try model("cursor", secondary: false))
         #expect(detail.windows.isEmpty)
         #expect(detail.stats.map(\.label) == ["Today", "30d cost", "30d tokens"])
@@ -66,13 +66,13 @@ private final class CostDetailBundleToken {}
         #expect(missing == nil)
     }
 
-    @Test func todayDashAfterMidnight() throws {
+    @Test(.comparesWithEnglish) func todayDashAfterMidnight() throws {
         let tomorrow = Date(timeIntervalSince1970: 1_794_859_200 + 5 * 3600)
         let detail = try #require(try model("claude", at: tomorrow))
         #expect(detail.stats[0] == .init(label: "Today", value: "—", detail: nil))
     }
 
-    @Test func unpricedNoteForCodex() throws {
+    @Test(.comparesWithEnglish) func unpricedNoteForCodex() throws {
         let detail = try #require(try model("codex"))
         #expect(detail.notes == ["Some usage is unpriced"])
     }

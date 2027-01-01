@@ -18,7 +18,7 @@ import Testing
         return CostTabModel(overview: overview, measure: measure, staleMessage: nil, errorMessage: nil)
     }
 
-    @Test func todayHeadlineAndComparison() {
+    @Test(.comparesWithEnglish) func todayHeadlineAndComparison() {
         let tab = model()
         #expect(!tab.isEmpty)
         #expect(tab.headline == "$5.20")
@@ -28,21 +28,21 @@ import Testing
         #expect(tab.shares.first?.value == "$5.20")
     }
 
-    @Test func tokenComparison() {
+    @Test(.comparesWithEnglish) func tokenComparison() {
         let tab = model(measure: .tokens)
         #expect(tab.headline == "800.0K")
         #expect(tab.comparison == "−1.2M tokens vs yesterday")
     }
 
-    @Test func lowerSpendComparison() {
+    @Test(.comparesWithEnglish) func lowerSpendComparison() {
         #expect(model(yesterdayCost: 8).comparison == "−$2.80 vs yesterday")
     }
 
-    @Test func higherTokenComparison() {
+    @Test(.comparesWithEnglish) func higherTokenComparison() {
         #expect(model(yesterdayTokens: 300_000, measure: .tokens).comparison == "+500.0K tokens vs yesterday")
     }
 
-    @Test func yesterdayOnlyIsEmpty() {
+    @Test(.comparesWithEnglish) func yesterdayOnlyIsEmpty() {
         let tab = model(today: false)
         #expect(tab.isEmpty)
         #expect(tab.emptyMessage == "No cost for today yet")
@@ -53,7 +53,7 @@ import Testing
         #expect(model(yesterday: false).comparison == nil)
     }
 
-    @Test func equalSpendSaysSame() {
+    @Test(.comparesWithEnglish) func equalSpendSaysSame() {
         #expect(model(yesterdayCost: 5.2).comparison == "Same as yesterday")
     }
 }

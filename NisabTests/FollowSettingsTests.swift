@@ -126,7 +126,7 @@ struct FollowSettingsTests {
         #expect(rig.rig.defaults.data(forKey: Self.key) == nil)
     }
 
-    @Test func theNoteSaysWhatHappensWithoutAnActivity() {
+    @Test(.comparesWithEnglish) func theNoteSaysWhatHappensWithoutAnActivity() {
         let notification = "The Live Activity can only be planned while Nisab is open. Otherwise you get the notification."
         #expect(FollowSettings().note(canNotify: true) == notification)
         #expect(FollowSettings(announce: .notification).note(canNotify: true) == nil)
@@ -135,7 +135,7 @@ struct FollowSettingsTests {
         #expect(FollowSettings(announce: .liveActivity, timing: .everyReset).note(canNotify: true) == notification)
     }
 
-    @Test(arguments: [ReturnTiming.afterAlertLevel, .everyReset])
+    @Test(.comparesWithEnglish, arguments: [ReturnTiming.afterAlertLevel, .everyReset])
     func withoutNotificationsTheNoteDoesNotPromiseOne(_ timing: ReturnTiming) {
         #expect(FollowSettings(announce: .both, timing: timing).note(canNotify: false) == nil)
         #expect(FollowSettings(announce: .notification, timing: timing).note(canNotify: false) == nil)

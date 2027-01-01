@@ -9,8 +9,8 @@ struct LocalizationTests {
         #expect(Bundle.main.localizedString(forKey: AlertSubscription.bodyKey, value: missing, table: nil) == "%@")
     }
 
-    @Test func photoPermissionTextIsInTheCatalog() {
-        let text = Bundle.main.localizedString(forKey: "NSPhotoLibraryAddUsageDescription", value: "<missing>", table: "InfoPlist")
+    @Test func photoPermissionTextIsInTheCatalog() throws {
+        let text = try Self.bundle(in: .main, for: "en").localizedString(forKey: "NSPhotoLibraryAddUsageDescription", value: "<missing>", table: "InfoPlist")
         #expect(text == "Nisab saves the usage image you share to your photo library.")
     }
 

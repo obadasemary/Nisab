@@ -86,7 +86,7 @@ private final class ShareToolbarBundleToken {}
         #expect(share.totalTokens == row.tokens)
     }
 
-    @Test(arguments: CostRange.allCases)
+    @Test(.comparesWithEnglish, arguments: CostRange.allCases)
     func shareUsesSelectedRange(range: CostRange) throws {
         let costs = try seededCosts()
         let share = try #require(ShareToolbarButton.shareSnapshot(snapshot: nil, costs: costs, now: now, range: range))
@@ -97,7 +97,7 @@ private final class ShareToolbarBundleToken {}
         if range == .today { #expect(share.rangeText == "Today") }
     }
 
-    @Test func sharesTheSampleWithItsMark() throws {
+    @Test(.comparesWithEnglish) func sharesTheSampleWithItsMark() throws {
         let session = try AppSession.demo(now: now)
 
         let image = try #require(ShareToolbarButton.shareImage(session: session, date: now.addingTimeInterval(86_400), range: .month, colorScheme: .light))
