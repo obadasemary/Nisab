@@ -87,7 +87,7 @@ struct MidnightThemeTests {
 
     private func content(_ family: WidgetFamily) throws -> WidgetContent {
         let snapshot = try #require(WidgetSamples.snapshot(at: WidgetTestData.now))
-        return WidgetContent(snapshot: snapshot, maximumProviderCount: family.maximumProviderCount, now: WidgetTestData.now)
+        return WidgetContent(snapshot: snapshot, maximumProviderCount: family.providerCount(for: []), now: WidgetTestData.now)
     }
 
     private func image(_ view: some View, _ scheme: ColorScheme) throws -> CGImage {

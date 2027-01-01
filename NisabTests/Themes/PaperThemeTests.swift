@@ -78,7 +78,7 @@ struct PaperThemeTests {
         default: CGSize(width: 172, height: 76)
         }
         func drawn(_ theme: Theme) -> FollowRendering.Result {
-            let content = WidgetContent(snapshot: snapshot, maximumProviderCount: family.maximumProviderCount, now: WidgetTestData.now)
+            let content = WidgetContent(snapshot: snapshot, maximumProviderCount: family.providerCount(for: []), now: WidgetTestData.now)
             let view = WidgetFace(entry: WidgetReadingEntry(date: WidgetTestData.now, content: content), family: family)
                 .frame(width: size.width, height: size.height)
                 .widgetTheme(theme, isAccessory: family == .accessoryRectangular)

@@ -16,8 +16,8 @@ struct LimitsWidgetConfiguration: WidgetConfigurationIntent {
             .systemMedium: .init(min: 0, max: 3),
             .systemLarge: .init(min: 0, max: 6),
             .systemExtraLarge: .init(min: 0, max: 6),
-            .accessoryCircular: .init(min: 0, max: 1),
-            .accessoryRectangular: .init(min: 0, max: 1)
+            .accessoryCircular: .init(min: 0, max: 3),
+            .accessoryRectangular: .init(min: 0, max: 3)
         ]
     )
     var providers: [WidgetProviderOption]?
@@ -39,8 +39,9 @@ struct LimitsTimelineProvider: AppIntentTimelineProvider {
     }
 
     func timeline(for configuration: LimitsWidgetConfiguration, in context: Context) async -> Timeline<WidgetReadingEntry> {
+        let providers = configuration.providers?.map(\.id) ?? []
         let result = await feed.timeline(
-            providerIdentifiers: configuration.providers?.map(\.id) ?? [], maximumProviderCount: maximum(for: context),
+            providerIdentifiers: providers, maximumProviderCount: context.family.providerCount(for: providers),
             isDetailed: context.family.showsDetails
         )
         return Timeline(entries: result.entries, policy: .after(result.nextFetchDate))
@@ -55,14 +56,10 @@ struct LimitsTimelineProvider: AppIntentTimelineProvider {
         WidgetReadingEntry(
             date: now,
             content: WidgetContent(
-                snapshot: snapshot, providerIdentifiers: providers, maximumProviderCount: maximum(for: context),
+                snapshot: snapshot, providerIdentifiers: providers, maximumProviderCount: context.family.providerCount(for: providers),
                 isDetailed: context.family.showsDetails, now: now
             )
         )
-    }
-
-    private func maximum(for context: Context) -> Int {
-        context.family.maximumProviderCount
     }
 }
 
@@ -99,7 +96,7 @@ private struct LimitsWidgetEntryView: View {
                     WidgetPage().widgetTheme(theme, isAccessory: false)
                 }
             }
-            .widgetTheme(theme, isAccessory: family == .accessoryCircular || family == .accessoryRectangular)
+            .widgetTheme(theme, isAccessory: family.isAccessory)
             .displayEnvironment()
     }
 }
