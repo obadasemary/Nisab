@@ -12,7 +12,15 @@ extension FollowController {
         var sentAt: Date?
     }
 
+    enum KeptRows { case wait, drop, show }
+    enum Publication { case sent, unchanged, waiting }
     enum AlertResult: String { case updated, unchanged, failed, noActivity = "none" }
+
+    var isFollowed: Bool { status == .following || (status == .off && store.followed != nil) }
+
+    var announcedChoice: FollowChoice? { status == .following ? store.followed : nil }
+
+    var hasAccount: Bool { store.followed != nil || (store.account != nil && hasReturns()) }
 
     func alertResult(since earlier: Progress) -> AlertResult {
         guard isFollowed else { return .noActivity }
@@ -34,5 +42,11 @@ extension FollowState {
         let missing = held.filter { row in !rows.contains { $0.provider == row.provider } }
         guard !missing.isEmpty else { return self }
         return FollowState(rows: rows + missing, preparedAt: preparedAt, oldReadingShows: oldReadingShows)
+    }
+
+    func rows(without kept: [FollowRow]) -> [FollowRow]? {
+        let fresh = rows.filter { !kept.contains($0) }
+        guard let newest = fresh.map(\.observedAt).max(), kept.allSatisfy({ $0.observedAt <= newest }) else { return nil }
+        return fresh
     }
 }

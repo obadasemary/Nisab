@@ -22,6 +22,10 @@ struct FollowListing {
         endLine = "no live activity: \(newest), can renew: \(timedOut != nil || remembersTimeOut)"
     }
 
+    static func line(_ end: FollowEnd, age: TimeInterval, canRenew: Bool) -> String {
+        "Live Activity is gone: \(end.rawValue), age \(Int(age)) s, can renew: \(canRenew)"
+    }
+
     var kept: RunningFollow? { live ?? (remembersTimeOut ? nil : timedOut) }
 
     var hasTimedOut: Bool { timedOut != nil || remembersTimeOut }

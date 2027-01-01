@@ -11,6 +11,11 @@ struct RunningFollow: Equatable, Sendable {
     var isDismissed = false
 }
 
+enum FollowEnd: String, Sendable {
+    case ended, dismissed
+    case notListed = "not listed"
+}
+
 struct ReturnActivity: Equatable, Sendable {
     let id: String
     let item: PlannedReturn
@@ -33,6 +38,7 @@ protocol ActivityClient: Sendable {
     func start(_ state: FollowState, isSample: Bool, startedAt: Date) async throws
     func update(_ id: String, to state: FollowState) async
     func remove(_ id: String) async
+    func end(of id: String) async -> FollowEnd?
     func scheduledReturns() async -> [ReturnActivity]
     func scheduleReturn(_ item: PlannedReturn, relevance: Double, hasSound: Bool) async throws -> ReturnActivity
     func endReturn(_ id: String) async
@@ -63,6 +69,18 @@ struct SystemActivityClient: ActivityClient {
 
     func remove(_ id: String) async {
         await Self.activity(id)?.end(nil, dismissalPolicy: .immediate)
+    }
+
+    func end(of id: String) async -> FollowEnd? {
+        guard let activity = Self.activity(id) else { return .notListed }
+        for await state in activity.activityStateUpdates {
+            switch state {
+            case .ended: return .ended
+            case .dismissed: return .dismissed
+            default: continue
+            }
+        }
+        return nil
     }
 
     func scheduledReturns() async -> [ReturnActivity] {

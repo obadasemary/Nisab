@@ -9,7 +9,7 @@ struct FollowTwoBarRow: View {
     @ScaledMetric(relativeTo: .footnote) private var firstHeight = 16
     @ScaledMetric(relativeTo: .caption2) private var weekHeight = 13
     let row: FollowRowModel
-    let rows: [FollowRowModel]
+    let rulers: FollowRulers
     let putsStatusBelow: Bool
     var keepsWeekSmall = false
 
@@ -45,7 +45,7 @@ struct FollowTwoBarRow: View {
     private func line(_ line: Line) -> some View {
         HStack(spacing: 6) {
             HStack(spacing: 6) {
-                if line == .first { name } else { name.hidden().frame(height: 0) }
+                if line == .first { name } else { titles(rulers.titles.widest).frame(height: 0) }
                 label(line)
             }
             .layoutPriority(1)
@@ -81,7 +81,7 @@ struct FollowTwoBarRow: View {
 
     private var name: some View {
         ZStack(alignment: .leading) {
-            ForEach(rows) { Text($0.title).hidden() }
+            titles(rulers.titles.others(than: row))
             Text(row.title)
         }
         .font(.footnote.weight(.semibold))
@@ -90,10 +90,21 @@ struct FollowTwoBarRow: View {
         .opacity(row.isDimmed ? FollowRowView.dimmed : 1)
     }
 
+    private func titles(_ marks: [FollowRuler.Mark]) -> some View {
+        ZStack {
+            ForEach(marks) { Text($0.row.title) }
+        }
+        .font(.footnote.weight(.semibold))
+        .lineLimit(1)
+        .fixedSize()
+        .hidden()
+    }
+
     private func label(_ line: Line) -> some View {
-        ZStack(alignment: .leading) {
-            ForEach(Array(labels), id: \.self) { Text($0).hidden() }
-            Text((line == .first ? row.label : .week)?.text(locale) ?? "")
+        let text = (line == .first ? row.label : .week)?.text(locale) ?? ""
+        return ZStack(alignment: .leading) {
+            ForEach(rulers.labels.filter { $0 != text }, id: \.self) { Text($0).hidden() }
+            Text(text)
         }
         .font(.caption2)
         .dynamicTypeSize(...(keepsWeekSmall || dynamicTypeSize > .xLarge ? DynamicTypeSize.large : .xLarge))
@@ -103,13 +114,9 @@ struct FollowTwoBarRow: View {
         .opacity(dimming(line))
     }
 
-    private var labels: Set<String> {
-        Set(rows.flatMap { [$0.label, $0.week == nil ? nil : .week] }.compactMap { $0?.text(locale) })
-    }
-
     private func percent(_ line: Line) -> some View {
         ZStack(alignment: .trailing) {
-            ForEach(rows) { FollowPercent(row: $0).font(.footnote).hidden().frame(height: 0) }
+            ForEach(line == .first ? rulers.percents.others(than: row) : rulers.percents.widest) { FollowPercent(row: $0.row).font(.footnote).hidden().frame(height: 0) }
             Group {
                 if line == .first {
                     FollowPercent(row: row)
@@ -126,8 +133,10 @@ struct FollowTwoBarRow: View {
 
     private func time(_ line: Line) -> some View {
         ZStack(alignment: .trailing) {
-            ForEach(rows) { FollowLimitTime(row: $0, isWeek: false, isLive: false).font(.footnote).hidden().frame(height: 0) }
-            ForEach(rows) { FollowLimitTime(row: $0, isWeek: true, isLive: false).font(.caption2).hidden().frame(height: 0) }
+            ForEach(line == .first ? rulers.times.others(than: row) : rulers.times.widest) {
+                FollowLimitTime(row: $0.row, isWeek: false, isLive: false).font(.footnote).hidden().frame(height: 0)
+            }
+            ForEach(rulers.weekTimes.widest) { FollowLimitTime(row: $0.row, isWeek: true, isLive: false).font(.caption2).hidden().frame(height: 0) }
             FollowLimitTime(row: row, isWeek: line == .week, isLive: true)
                 .dynamicTypeSize(line == .week ? weekSize : ...(.xxxLarge))
                 .opacity(dimming(line))
@@ -192,10 +201,12 @@ struct FollowLimitTime: View {
     let isLive: Bool
     var hasMark = true
 
-    private var isWaiting: Bool { row.mark == .waiting && row.isBlocked == isWeek }
+    static func isWaiting(_ row: FollowRowModel, isWeek: Bool) -> Bool { row.mark == .waiting && row.isBlocked == isWeek }
+
+    private var isWaiting: Bool { Self.isWaiting(row, isWeek: isWeek) }
 
     var body: some View {
-        if let time = isWeek ? row.week?.time : row.time {
+        if let time = row.time(isWeek: isWeek) {
             HStack(spacing: 3) {
                 if isWaiting, hasMark { Image(systemName: "hourglass").imageScale(.small) }
                 if isLive, case let .timer(range) = time {

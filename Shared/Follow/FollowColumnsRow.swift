@@ -4,23 +4,36 @@ import SwiftUI
 struct FollowColumnsRow: View {
     enum Content { case headings, row(FollowRowModel) }
 
+    struct Rulers {
+        let session: String
+        let hasHeadings: Bool
+        let percents: FollowRuler
+        let weekPercents: FollowRuler
+        let times: FollowRuler
+
+        init(_ rows: [FollowRowModel], locale: Locale) {
+            let both = rows.filter { $0.week != nil }
+            let names = Set(both.compactMap(\.label))
+            session = (names.count == 1 ? names.first : .session)?.text(locale) ?? ""
+            hasHeadings = !both.isEmpty
+            percents = FollowRulers.percents(both)
+            weekPercents = FollowRulers.weekPercents(both)
+            times = FollowRulers.times(rows.filter { FollowColumnsRow.status($0, locale: locale) == nil }, isWeek: false, locale: locale)
+        }
+    }
+
     @Environment(\.locale) private var locale
     @ScaledMetric(relativeTo: .footnote) private var height = 16
     let content: Content
-    let rows: [FollowRowModel]
-
-    private var session: String {
-        let names = Set(rows.filter { $0.week != nil }.compactMap(\.label))
-        return (names.count == 1 ? names.first : .session)?.text(locale) ?? ""
-    }
+    let rulers: Rulers
 
     var body: some View {
         switch content {
         case .headings:
             HStack(spacing: 6) {
                 Spacer(minLength: 0)
-                column(isWeek: false) { heading(session) }
-                column(isWeek: true) { heading(FollowLimitName.week.text(locale)) }
+                column(nil, isWeek: false) { heading(rulers.session) }
+                column(nil, isWeek: true) { heading(FollowLimitName.week.text(locale)) }
                 time(nil)
             }
             .font(.footnote)
@@ -63,15 +76,17 @@ struct FollowColumnsRow: View {
         }
     }
 
-    private func status(_ row: FollowRowModel) -> String? {
+    private func status(_ row: FollowRowModel) -> String? { Self.status(row, locale: locale) }
+
+    private static func status(_ row: FollowRowModel, locale: Locale) -> String? {
         row.mark == .waiting && !row.isBlocked && row.percent != nil ? nil : row.shortStatus(locale: locale)
     }
 
     @ViewBuilder
     private func values(_ row: FollowRowModel) -> some View {
         if let week = row.week {
-            column(isWeek: false) { FollowPercent(row: row) }
-            column(isWeek: true) { Text(week.percent).monospacedDigit() }
+            column(row, isWeek: false) { FollowPercent(row: row) }
+            column(row, isWeek: true) { Text(week.percent).monospacedDigit() }
         } else {
             HStack(spacing: 4) {
                 if let label = row.label { heading(label.text(locale)) }
@@ -90,16 +105,18 @@ struct FollowColumnsRow: View {
             .lineLimit(1)
     }
 
-    private func column(isWeek: Bool, @ViewBuilder content: () -> some View) -> some View {
+    private func column(_ row: FollowRowModel?, isWeek: Bool, @ViewBuilder content: () -> some View) -> some View {
         ZStack(alignment: .trailing) {
-            heading(isWeek ? FollowLimitName.week.text(locale) : session).hidden().frame(height: 0)
-            ForEach(rows.filter { $0.week != nil }) { row in
-                Group {
-                    if isWeek { Text(row.week?.percent ?? "").monospacedDigit() } else { FollowPercent(row: row) }
+            heading(isWeek ? FollowLimitName.week.text(locale) : rulers.session).hidden().frame(height: 0)
+            Group {
+                if isWeek {
+                    ForEach(rulers.weekPercents.others(than: row)) { Text($0.row.week?.percent ?? "").monospacedDigit() }
+                } else {
+                    ForEach(rulers.percents.others(than: row)) { FollowPercent(row: $0.row) }
                 }
-                .hidden()
-                .frame(height: 0)
             }
+            .hidden()
+            .frame(height: 0)
             content()
         }
         .fixedSize()
@@ -108,8 +125,8 @@ struct FollowColumnsRow: View {
 
     private func time(_ row: FollowRowModel?) -> some View {
         ZStack(alignment: .trailing) {
-            ForEach(rows.filter { status($0) == nil }) {
-                FollowLimitTime(row: $0, isWeek: false, isLive: false, hasMark: false).hidden().frame(height: 0)
+            ForEach(rulers.times.others(than: row)) {
+                FollowLimitTime(row: $0.row, isWeek: false, isLive: false, hasMark: false).hidden().frame(height: 0)
             }
             if let row { FollowLimitTime(row: row, isWeek: false, isLive: true, hasMark: false) }
         }

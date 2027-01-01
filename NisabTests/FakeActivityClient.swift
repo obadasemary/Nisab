@@ -17,6 +17,9 @@ final class FakeActivityClient: ActivityClient {
         var updateGate: Gate?
         var lookupGate: Gate?
         var startGate: Gate?
+        var endsNextStart: FollowEnd?
+        var watchers: [String: AsyncStream<FollowEnd>.Continuation] = [:]
+        var watched: [String] = []
         var returns: [ReturnActivity] = []
         var scheduled: [ReturnActivity] = []
         var endedReturns: [PlannedReturn] = []
@@ -51,7 +54,13 @@ final class FakeActivityClient: ActivityClient {
     func holdNextStart(at gate: Gate) { state.withLock { $0.startGate = gate } }
     func holdNextLookup(at gate: Gate) { state.withLock { $0.lookupGate = gate } }
     func seed(_ follow: RunningFollow) { state.withLock { $0.follows.append(follow) } }
-    func dismissAll() { state.withLock { $0.follows = [] } }
+    func endNextStart(_ end: FollowEnd) { state.withLock { $0.endsNextStart = end } }
+    var watched: [String] { state.withLock(\.watched) }
+
+    func dismissAll() {
+        state.withLock { $0.follows = [] }
+        tellWatchers(.dismissed)
+    }
 
     func swipeAll() {
         state.withLock { state in
@@ -59,6 +68,7 @@ final class FakeActivityClient: ActivityClient {
                 RunningFollow(id: $0.id, isSample: $0.isSample, startedAt: $0.startedAt, state: $0.state, hasEnded: true, isDismissed: true)
             }
         }
+        tellWatchers(.dismissed)
     }
 
     func endAll() {
@@ -67,6 +77,24 @@ final class FakeActivityClient: ActivityClient {
                 RunningFollow(id: $0.id, isSample: $0.isSample, startedAt: $0.startedAt, state: $0.state, hasEnded: true)
             }
         }
+        tellWatchers(.ended)
+    }
+
+    func tellWatchers(_ end: FollowEnd, of id: String? = nil) {
+        let watchers = state.withLock { state in state.watchers.filter { id == nil || $0.key == id }.map(\.value) }
+        for watcher in watchers { watcher.yield(end) }
+    }
+
+    func end(of id: String) async -> FollowEnd? {
+        let (ends, continuation) = AsyncStream.makeStream(of: FollowEnd.self)
+        let isListed = state.withLock { state in
+            state.watchers[id] = continuation
+            state.watched.append(id)
+            return state.follows.contains { $0.id == id && !$0.hasEnded }
+        }
+        guard isListed else { return .notListed }
+        for await end in ends { return end }
+        return nil
     }
 
     func follows() async -> [RunningFollow] {
@@ -87,7 +115,11 @@ final class FakeActivityClient: ActivityClient {
         await gate?.pass()
         try self.state.withLock {
             if $0.refuses { throw Refused() }
-            let follow = RunningFollow(id: "new-\($0.started.count + 1)", isSample: isSample, startedAt: startedAt, state: state, hasEnded: false)
+            let end = $0.endsNextStart
+            $0.endsNextStart = nil
+            let follow = RunningFollow(
+                id: "new-\($0.started.count + 1)", isSample: isSample, startedAt: startedAt, state: state, hasEnded: end != nil, isDismissed: end == .dismissed
+            )
             $0.follows.append(follow)
             $0.started.append(follow)
         }
@@ -112,6 +144,7 @@ final class FakeActivityClient: ActivityClient {
             $0.follows.removeAll { $0.id == id }
             $0.removed.append(id)
         }
+        tellWatchers(.dismissed, of: id)
     }
 
     func scheduledReturns() async -> [ReturnActivity] { state.withLock(\.returns) }
