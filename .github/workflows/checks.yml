@@ -25,6 +25,8 @@ jobs:
           persist-credentials: false
       - name: Show the Xcode version
         run: xcodebuild -version
+      - name: Test the release scripts
+        run: Scripts/test_release_scripts.sh
       - name: Install SwiftLint 0.65.1
         run: |
           curl -fsSL -o "$RUNNER_TEMP/swiftlint.zip" https://github.com/realm/SwiftLint/releases/download/0.65.1/portable_swiftlint.zip

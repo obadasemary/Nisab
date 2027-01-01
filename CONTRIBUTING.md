@@ -116,16 +116,25 @@ If you cannot test something on a real iPhone or iPad, say so in the pull reques
 ## Pull requests
 
 - Add or update tests for any change in behaviour.
-- Keep the tests passing and SwiftLint clean. On every pull request, GitHub uses Xcode 27.3 to run the package tests, SwiftLint and the app tests in English and Arabic on iPhone 18 Pro and iPhone Duo with iOS 27.2. It builds the Mac helper with the maintainer's IDs and with made-up ones, and makes Release archives of both apps without signing them. One job uses Xcode 26.3 to run the app tests on iOS 26.2, so the app has to compile with both. The translation check runs too. It does not run the iPad tests or `NisabUITests`.
+- Keep the tests passing and SwiftLint clean. On every pull request, GitHub uses Xcode 27.3 to run the package tests, SwiftLint and the app tests in English and Arabic on iPhone 18 Pro and iPhone Duo with iOS 27.2. It builds the Mac helper with the maintainer's IDs and with made-up ones, and makes Release archives of both apps without signing them. It also runs `Scripts/test_release_scripts.sh`, which checks the scripts for iPhone releases in a temporary repository. One job uses Xcode 26.3 to run the app tests on iOS 26.2, so the app has to compile with both. The translation check runs too. It does not run the iPad tests or `NisabUITests`.
 - Write a commit message that says what changed and why.
 - Say in the pull request if you change the CloudKit schema. It has to be deployed before a release.
 - Nisab reads the official CodexBar. Please do not add a fork of it or a copy of its binary.
 
 ## Releasing the iPhone app
 
-For the maintainer. Pushing a build tag archives the iPhone app with Xcode 27.3 and uploads it to TestFlight through `.github/workflows/release.yml`. The Mac helper is built locally, as described [below](#releasing-nisabbridge), and its releases use `bridge-v` tags. The download link in the app opens the latest GitHub release, so only a helper release may be marked as latest.
+For the maintainer. A `v<version>.<build>` tag is a pre-release: a build for testing in TestFlight. Pushing one archives the iPhone app with Xcode 27.3, uploads it to TestFlight and adds a pre-release on GitHub, through `.github/workflows/release.yml`. Nothing here sends a build to App Review. That happens by hand in App Store Connect, and the build becomes a release only [after Apple has approved it](#after-apple-approves-a-build). Builds are made when they are needed, not on a schedule.
 
-1. In a pull request, raise `CURRENT_PROJECT_VERSION` and add the build's section to `CHANGELOG.md`.
+The Mac helper is built locally, as described [below](#releasing-nisabbridge), and its releases use `bridge-v` tags. The download link in the app opens the latest GitHub release, so only a helper release may be marked as latest. `Scripts/github_release.sh` keeps it that way, so use the workflows and not GitHub's release page for an iPhone build.
+
+### Choosing the version and build
+
+- The build number goes up with every upload. Use the next number that no tag has, on any branch.
+- The version stays the same until Apple approves it for the App Store. From then on TestFlight takes only a higher version, so raise `MARKETING_VERSION` too, for example from 0.1 to 0.1.1 or 0.2.
+
+### Making a test build
+
+1. In a pull request, raise `CURRENT_PROJECT_VERSION` and add the build's section to `CHANGELOG.md`. That section becomes the text of the GitHub pre-release.
 2. After the merge, tag that commit on `main` and push the tag. For version 0.1, build 10:
 
    ```sh
@@ -133,9 +142,31 @@ For the maintainer. Pushing a build tag archives the iPhone app with Xcode 27.3 
    Scripts/check_release_tag.sh v0.1.10
    git push origin v0.1.10
    ```
-3. Approve the waiting **Release** run in the Actions tab. The upload doesn't start before that.
+3. Approve the waiting **TestFlight pre-release** run in the Actions tab. The upload doesn't start before that.
 
-The workflow stops before archiving if the tag is lightweight, is not on `main`, does not match the version and build of the `Nisab` target, has no section in `CHANGELOG.md`, or holds translated text that is missing or not approved yet. To retry a tag, re-run the failed job, or start a new run from the tag itself, because the environment refuses runs that start from a branch: `gh workflow run release.yml --ref v0.1.10 -f tag=v0.1.10`. App Store Connect rejects a build number it already has.
+The workflow stops before archiving if the tag is lightweight, is not on `main` or on a [release branch](#fixing-an-earlier-build), does not match the version and build of the `Nisab` target, has no section in `CHANGELOG.md`, or holds translated text that is missing or not approved yet. To retry a tag, re-run the failed job, or start a new run from the tag itself, because the environment refuses runs that start from a branch: `gh workflow run release.yml --ref v0.1.10 -f tag=v0.1.10`. App Store Connect rejects a build number it already has, so if only the GitHub job failed, re-run only that job.
+
+### After Apple approves a build
+
+Turn its pre-release into the App Store release. This changes only the GitHub entry and doesn't contact Apple:
+
+```sh
+gh workflow run github-release.yml -f tag=v0.1.10 -f stage=app-store
+```
+
+If a build in TestFlight has no pre-release on GitHub, run the same workflow with `stage=testflight` first. To see what either step would do, run `Scripts/github_release.sh app-store v0.1.10 --dry-run` on your Mac. If the workflow says that the latest release is not NisabBridge, run the command it shows at once, because the helper's download link is broken until then.
+
+### Fixing an earlier build
+
+When an earlier build needs a fix and `main` already has other changes, release the fix from a branch that starts at that build's tag:
+
+1. Push the branch: `git push origin 'v0.1.10^{commit}:refs/heads/release/0.1'`.
+2. Open a pull request against `release/0.1` with the fix, the next free build number and its changelog section. Wait for the checks. Don't merge `main` into this branch.
+3. After the merge, run `git fetch origin` and tag the commit on `release/0.1`. Run `Scripts/check_release_tag.sh` from an up-to-date `main`, because the branch has the script as it was at the earlier tag. Then push the tag and approve the run as above.
+4. The run uses the workflow file of the tagged commit. If that file is too old to add the GitHub pre-release, add it with `stage=testflight` as above.
+5. Bring the fix and its changelog section to `main` in another pull request. The next build from `main` needs a higher build number than the fix.
+
+### The signing environment
 
 The workflow runs in the `testflight` environment, which accepts only `v*` tags and needs the maintainer's approval for each run. These secrets are stored in that environment, not in the repository. Without them, as in a fork, the workflow stops at its first step:
 

@@ -1,0 +1,45 @@
+name: GitHub release of an iPhone build
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Tag of a build that is already in TestFlight, like v0.1.10
+        required: true
+        type: string
+      stage:
+        description: app-store only after Apple has approved the build. testflight adds a missing pre-release.
+        required: true
+        default: app-store
+        type: choice
+        options: [app-store, testflight]
+
+permissions: {}
+
+concurrency:
+  group: github-release
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  github:
+    name: Change the GitHub release
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: refs/heads/main
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Change the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          STAGE: ${{ inputs.stage }}
+          TAG: ${{ inputs.tag }}
+        run: Scripts/github_release.sh "$STAGE" "$TAG"
