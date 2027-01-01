@@ -14,7 +14,7 @@ struct FollowPicture {
     var lockScreen: some View {
         preview.lockScreen
             .frame(width: FollowPreview.width)
-            .background(Color(uiColor: .secondarySystemBackground), in: .rect(cornerRadius: 24))
+            .modifier(LockScreenBackground())
     }
 
     var expanded: some View { preview.expanded.frame(width: FollowPreview.width) }
@@ -26,5 +26,16 @@ struct FollowPicture {
             .frame(width: 36.67, height: 36.67)
             .background(.black, in: .circle)
             .environment(\.colorScheme, .dark)
+            .environment(\.themeSurface, .island)
+    }
+}
+
+struct LockScreenBackground: ViewModifier {
+    @Environment(\.themeStyle) private var style
+
+    func body(content: Content) -> some View {
+        content.background(
+            style.hasSystemSurfaces ? Color(uiColor: .secondarySystemBackground) : style.palette.solidCard.color, in: .rect(cornerRadius: 24)
+        )
     }
 }

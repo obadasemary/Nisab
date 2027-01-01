@@ -8,11 +8,14 @@ import UIKit
 @Suite(.serialized) @MainActor
 struct SurfacePictureTests {
     private nonisolated static let directory = ProcessInfo.processInfo.environment["NISAB_SURFACE_DIR"]
+    private nonisolated static let themeName = ProcessInfo.processInfo.environment["NISAB_SURFACE_THEME"]
+    private static let theme = themeName.flatMap(ThemeFixtures.named) ?? .classic
+    private static let contrast: ColorSchemeContrast? = ProcessInfo.processInfo.environment["NISAB_SURFACE_CONTRAST"] == nil ? nil : .increased
     private nonisolated static let language = DisplayLocale.current.language.languageCode?.identifier ?? "en"
 
     @Test(.enabled(if: directory != nil), arguments: SurfaceScreen.Place.allCases, [DynamicTypeSize.large, .accessibility3])
     func writesTheScreensWhenAsked(_ place: SurfaceScreen.Place, _ size: DynamicTypeSize) async throws {
-        let screen = try await SurfaceScreen(place, size: size)
+        let screen = try await SurfaceScreen(place, size: size, theme: Self.theme, contrast: Self.contrast)
         defer { screen.close() }
         for style in [UIUserInterfaceStyle.light, .dark] {
             try write(try await screen.picture(style), "screen-\(place.rawValue)-\(size == .large ? "normal" : "large")-\(style == .dark ? "dark" : "light")")
@@ -22,6 +25,8 @@ struct SurfacePictureTests {
     @Test(.enabled(if: directory != nil), arguments: [ColorScheme.light, .dark], [DynamicTypeSize.large, .accessibility3])
     func writesTheActivitiesWhenAsked(_ colorScheme: ColorScheme, _ size: DynamicTypeSize) throws {
         let page = SurfaceActivities(locale: FollowSamples.locale(Self.language))
+            .environment(\.theme, Self.theme)
+            .environment(\.themeContrast, Self.contrast)
             .displayEnvironment(locale: FollowSamples.locale(Self.language))
             .environment(\.colorScheme, colorScheme)
             .dynamicTypeSize(size)
@@ -34,7 +39,7 @@ struct SurfacePictureTests {
     private func write(_ picture: Data, _ name: String) throws {
         let directory = URL(fileURLWithPath: try #require(Self.directory), isDirectory: true)
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
-        try picture.write(to: directory.appending(path: "\(Self.language)-\(name).png"))
+        try picture.write(to: directory.appending(path: "\(Self.language)-\(Self.themeName.map { "\($0)-" } ?? "")\(name).png"))
     }
 }
 
@@ -71,12 +76,14 @@ struct SurfaceActivities: View {
                 ForEach([false, true], id: \.self) { isLate in
                     let item = PlannedReturn(provider: "claude", resetsAt: FollowSamples.evening)
                     ReturnLockScreenView(item: item, isLate: isLate)
+                        .lockScreenText()
                         .frame(width: FollowPreview.width)
-                        .background(Color(uiColor: .secondarySystemBackground), in: .rect(cornerRadius: 24))
+                        .modifier(LockScreenBackground())
                     ReturnLockScreenView(item: item, isLate: isLate, place: .expanded)
                         .frame(width: FollowPreview.width)
                         .background(.black, in: .rect(cornerRadius: 40))
                         .environment(\.colorScheme, .dark)
+                        .environment(\.themeSurface, .island)
                     HStack {
                         ForEach([FollowCompactView.Side.leading, .trailing, .minimal], id: \.self) { side in
                             ReturnCompactView(item: item, isLate: isLate, side: side)
@@ -85,6 +92,7 @@ struct SurfaceActivities: View {
                     .padding(8)
                     .background(.black, in: .capsule)
                     .environment(\.colorScheme, .dark)
+                    .environment(\.themeSurface, .island)
                 }
             }
         }
@@ -96,7 +104,7 @@ struct SurfaceActivities: View {
 @MainActor
 final class SurfaceScreen {
     enum Place: String, CaseIterable, Sendable {
-        case limits, limitsWide, details, cost, alerts, settings, checklist, island, follow
+        case limits, limitsWide, details, cost, alerts, settings, checklist, island, follow, theme, themeWithoutIsland
     }
 
     static let now = Date(timeIntervalSince1970: 1_798_747_200)
@@ -105,7 +113,7 @@ final class SurfaceScreen {
     private let defaults: UserDefaults
     private let suite = "SurfaceScreen-\(UUID())"
 
-    init(_ place: Place, size: DynamicTypeSize = .large, height: CGFloat = 1_900) async throws {
+    init(_ place: Place, size: DynamicTypeSize = .large, height: CGFloat = 1_900, theme: Theme = .classic, contrast: ColorSchemeContrast? = nil) async throws {
         defaults = try #require(UserDefaults(suiteName: suite))
         let router = AppRouter()
         let store = FollowStore(defaults: defaults)
@@ -114,6 +122,8 @@ final class SurfaceScreen {
         let mode = DemoMode(live: session, router: router, sampleFollow: follow) { Self.now }
         if place != .checklist { mode.start() }
         let sample = mode.activeSession
+        let themes = ThemeStore(defaults: nil, themes: theme.id == .classic ? Theme.registered : ThemeFixtures.shown)
+        themes.apply(theme)
         let view = Self.view(place, session: sample, follow: follow)
             .environment(mode)
             .environment(router)
@@ -127,6 +137,8 @@ final class SurfaceScreen {
             .environment(sample.remote)
             .environment(sample.budget)
             .dynamicTypeSize(size)
+            .appTheme(themes)
+            .environment(\.themeContrast, contrast)
             .displayEnvironment()
         let scene = try #require(UIApplication.shared.connectedScenes.first as? UIWindowScene)
         window = UIWindow(windowScene: scene)
@@ -147,6 +159,7 @@ final class SurfaceScreen {
         case .checklist:
             AnyView(ScrollView { SetupChecklistView(model: SetupChecklistModel(setup: PhoneSetup(heartbeat: nil, snapshot: nil))).padding(16) })
         case .island: AnyView(NavigationStack { FollowLookView(follow: follow, hasIsland: true) })
+        case .theme, .themeWithoutIsland: AnyView(NavigationStack { ThemeView(follow: follow, hasIsland: place == .theme) })
         case .follow: AnyView(FollowSheet(follow: follow, providers: ["claude", "codex", "cursor"]) { true })
         }
     }
