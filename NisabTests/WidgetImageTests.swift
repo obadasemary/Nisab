@@ -74,7 +74,7 @@ struct WidgetImageTests {
             WidgetSample(title: "Normal", entry: entry(sample, family: family)),
             WidgetSample(title: "Old reading", entry: entry(old, family: family)),
             WidgetSample(title: "No data", entry: entry(nil, family: family)),
-            WidgetSample(title: "Unavailable", entry: entry(failed, family: family, selected: ["gemini", "codex", "claude"])),
+            WidgetSample(title: "Unavailable", entry: entry(failed, family: family, selected: family.isAccessory ? ["gemini"] : ["gemini", "codex", "claude"])),
             WidgetSample(title: "100% used, long countdown", entry: entry(maximum, family: family)),
             WidgetSample(title: "No usage", entry: entry(try snapshot(usage: "{}"), family: family)),
             WidgetSample(title: "Old reading, 100% used", entry: entry(try snapshot(usage: #"{"primary":{"usedPercent":100}}"#, at: date.addingTimeInterval(-86_400)), family: family))
@@ -89,7 +89,7 @@ struct WidgetImageTests {
         let date = WidgetTestData.now
         return WidgetReadingEntry(
             date: date,
-            content: WidgetContent(snapshot: snapshot, providerIdentifiers: selected, maximumProviderCount: family.kind.maximumProviderCount, now: date)
+            content: WidgetContent(snapshot: snapshot, providerIdentifiers: selected, maximumProviderCount: family.kind.providerCount(for: selected), now: date)
         )
     }
 

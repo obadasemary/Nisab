@@ -13,12 +13,16 @@ struct WidgetFace: View {
     var body: some View {
         Group {
             switch family {
+            case .accessoryCircular where providers.count > 1:
+                rings(.circle)
+            case .accessoryRectangular where providers.count > 1:
+                rings(.rectangle)
             case .accessoryCircular:
                 WidgetCircle(provider: providers.first, readingDate: readingDate, date: entry.date)
-                    .widgetURL(WidgetLink.url(provider: providers.first?.identifier))
+                    .widgetURL(Self.lockScreenLink(providers))
             case .accessoryRectangular:
                 rectangle
-                    .widgetURL(WidgetLink.url(provider: providers.first?.identifier))
+                    .widgetURL(Self.lockScreenLink(providers))
             case .systemLarge:
                 large
                     .widgetURL(WidgetLink.url())
@@ -34,6 +38,15 @@ struct WidgetFace: View {
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
+    }
+
+    static func lockScreenLink(_ providers: [WidgetContent.ProviderEntry]) -> URL? {
+        WidgetLink.url(provider: providers.count > 1 ? nil : providers.first?.identifier)
+    }
+
+    private func rings(_ layout: WidgetRings.Layout) -> some View {
+        WidgetRings(providers: providers, readingDate: readingDate, date: entry.date, layout: layout)
+            .widgetURL(Self.lockScreenLink(providers))
     }
 
     private func home(medium: Bool) -> some View {

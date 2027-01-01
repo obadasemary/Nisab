@@ -104,7 +104,7 @@ struct ThemeDrawingTests {
         default: [CGSize(width: 160, height: 72), CGSize(width: 172, height: 76)]
         }
         func measured(_ theme: Theme, _ size: CGSize, _ locale: Locale, isTinted: Bool = false) -> FollowRendering.Result {
-            let content = WidgetContent(snapshot: snapshot, maximumProviderCount: family.maximumProviderCount, now: WidgetTestData.now, locale: locale)
+            let content = WidgetContent(snapshot: snapshot, maximumProviderCount: family.providerCount(for: []), now: WidgetTestData.now, locale: locale)
             let view = WidgetFace(entry: WidgetReadingEntry(date: WidgetTestData.now, content: content), family: family)
                 .frame(width: size.width, height: size.height)
                 .widgetTheme(theme, isAccessory: isTinted || family == .accessoryRectangular)
