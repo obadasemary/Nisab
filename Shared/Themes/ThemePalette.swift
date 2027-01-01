@@ -14,6 +14,7 @@ struct ThemePalette: Equatable, Sendable {
     var providerEnds: ProviderColors?
 
     var middleOfThePage: ThemeColor { page[page.count / 2] }
+    var widgetCover: ThemeColor?
 
     var solidCard: ThemeColor { card.over(middleOfThePage) }
 

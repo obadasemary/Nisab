@@ -7,6 +7,7 @@ struct ProviderSplitView<List: View, Detail: View>: View {
     private let path: Binding<[String]>
     private let list: List
     private let detail: Detail
+    @State private var page: CGRect?
 
     init(
         title: LocalizedStringKey,
@@ -47,6 +48,10 @@ struct ProviderSplitView<List: View, Detail: View>: View {
             }
         }
         .demoBarAbovePanes(isShown: isWide)
+        .environment(\.themePageFrame, isWide ? page : nil)
+        .background {
+            Color.clear.ignoresSafeArea().onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { page = $0 }
+        }
         .themeScreen()
     }
 

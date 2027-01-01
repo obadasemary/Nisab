@@ -44,7 +44,7 @@ private struct SheetTheme: ViewModifier {
     @Environment(\.theme) private var theme
 
     func body(content: Content) -> some View {
-        content.themeText().preferredColorScheme(theme.isDarkOnly ? .dark : nil)
+        content.themeText().preferredColorScheme(theme.isDarkOnly ? .dark : nil).environment(\.themePageFrame, nil)
     }
 }
 

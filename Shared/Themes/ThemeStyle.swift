@@ -7,6 +7,7 @@ extension EnvironmentValues {
     @Entry var theme = Theme.classic
     @Entry var themeSurface = ThemeSurface.screen
     @Entry var themeContrast: ColorSchemeContrast?
+    @Entry var themePageFrame: CGRect?
 
     var themeStyle: ThemeStyle {
         ThemeStyle(

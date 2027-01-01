@@ -155,7 +155,12 @@ struct ThemePage: View {
 
     var body: some View {
         let colors = style.palette.page.map(\.color)
-        if colors.count > 1 {
+        if colors.count > 1, let whole {
+            GeometryReader { geometry in
+                let part = geometry.frame(in: .global)
+                LinearGradient(colors: colors, startPoint: Self.start.moved(from: whole, to: part), endPoint: Self.end.moved(from: whole, to: part))
+            }
+        } else if colors.count > 1 {
             LinearGradient(colors: colors, startPoint: Self.start, endPoint: Self.end)
         } else if let color = colors.first {
             color
@@ -171,9 +176,10 @@ struct WidgetPage: View {
 
     var body: some View {
         if style.hasSystemSurfaces {
+    @Environment(\.themePageFrame) private var whole
             Color(uiColor: .secondarySystemBackground)
         } else if style.palette.page.count > 1 {
-            ThemePage().overlay(style.palette.card.color)
+            ThemePage().overlay((style.palette.widgetCover ?? style.palette.card).color)
         } else if style.theme.card.isFilled {
             style.palette.card.color
         } else {
@@ -181,3 +187,10 @@ struct WidgetPage: View {
         }
     }
 }
+private extension UnitPoint {
+    func moved(from whole: CGRect, to part: CGRect) -> UnitPoint {
+        guard part.width > 0, part.height > 0 else { return self }
+        return UnitPoint(x: (whole.minX + x * whole.width - part.minX) / part.width, y: (whole.minY + y * whole.height - part.minY) / part.height)
+    }
+}
+
