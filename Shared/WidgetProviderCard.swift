@@ -25,6 +25,13 @@ struct WidgetProviderCard: View {
         let limits: Int
         var showsPace = false
         let showsCountdown: Bool
+        var hasLargeNumbers = false
+
+        var withLargeNumbers: Self {
+            var amount = self
+            amount.hasLargeNumbers = true
+            return amount
+        }
 
         static let standard = [
             Self(limits: 2, showsCountdown: true),
@@ -38,6 +45,7 @@ struct WidgetProviderCard: View {
         }
     }
 
+    @Environment(\.themeStyle) private var style
     @Environment(\.redactionReasons) private var redactionReasons
     let provider: WidgetContent.ProviderEntry
     let readingDate: Date?
@@ -57,7 +65,9 @@ struct WidgetProviderCard: View {
     }
 
     private var amounts: [Amount] {
-        layout == .detailed ? Amount.detailed(limitCount: provider.windows.count) : Amount.standard
+        let amounts = layout == .detailed ? Amount.detailed(limitCount: provider.windows.count) : Amount.standard
+        guard layout.usesLargeText, style.theme.letters.hasLargeThinNumbers else { return amounts }
+        return amounts.flatMap { [$0.withLargeNumbers, $0] }
     }
 
     private func rows(_ amount: Amount) -> some View {
@@ -101,7 +111,10 @@ struct WidgetProviderCard: View {
 
     private func windows(_ amount: Amount) -> some View {
         ForEach(Array(provider.windows.prefix(amount.limits).enumerated()), id: \.offset) { _, window in
-            WidgetWindowRow(window: window, provider: provider.identifier, date: date, layout: layout, showCountdown: amount.showsCountdown)
+            WidgetWindowRow(
+                window: window, provider: provider.identifier, date: date, layout: layout, showCountdown: amount.showsCountdown,
+                hasLargeNumber: amount.hasLargeNumbers
+            )
         }
     }
 
@@ -121,12 +134,14 @@ private struct WidgetWindowRow: View {
     let date: Date
     let layout: WidgetProviderCard.Layout
     let showCountdown: Bool
+    let hasLargeNumber: Bool
 
     var body: some View {
         VStack(alignment: .leading, spacing: layout == .rectangle ? 2 : 3) {
             HStack(alignment: .firstTextBaseline, spacing: 4) {
                 Text(DisplayText.isolated(window.label))
                     .lineLimit(1)
+                    .minimumScaleFactor(style.theme.usesSystemColors ? 1 : 0.8)
                 Spacer(minLength: 0)
                 if layout == .rectangle, showCountdown, let reset = window.resetsAt, reset.timeIntervalSince(date) > 60 {
                     Text(CountdownFormatter.short(reset, now: date))
@@ -156,9 +171,7 @@ private struct WidgetWindowRow: View {
 
     private var labelFont: Font { layout.usesLargeText ? .caption : .caption2 }
 
-    private var numberFont: Font {
-        layout.usesLargeText && style.theme.letters.hasLargeThinNumbers ? .title3.weight(.light) : labelFont
-    }
+    private var numberFont: Font { hasLargeNumber ? .title3.weight(.light) : labelFont }
 
     private var bar: some View {
         ThemeBar(
