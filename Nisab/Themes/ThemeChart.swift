@@ -14,21 +14,29 @@ extension ThemeStyle {
 
 extension ChartContent {
     @ChartContentBuilder
-    func themeColumn(_ chart: ThemeChartStyle, isTop: Bool = true, isBottom: Bool = true) -> some ChartContent {
-        if chart.hasShapedColumns {
-            let (top, bottom) = (isTop ? chart.topRadius : 0, isBottom ? chart.bottomRadius : 0)
-            offset(yStart: isBottom ? 0 : -chart.segmentGap)
-                .clipShape(UnevenRoundedRectangle(
-                    topLeadingRadius: top, bottomLeadingRadius: bottom, bottomTrailingRadius: bottom, topTrailingRadius: top, style: .continuous
-                ))
-        } else {
+    func themeColumn(_ theme: Theme, isTop: Bool = true, isBottom: Bool = true) -> some ChartContent {
+        if theme.usesSystemColors {
             self
+        } else {
+            cornerRadius(0).clipShape(ColumnSegment(
+                gap: isTop ? 0 : theme.chart.segmentGap, top: isTop ? theme.chart.topRadius : 0, bottom: isBottom ? theme.chart.bottomRadius : 0
+            ))
         }
     }
 }
 
-private extension ThemeChartStyle {
-    var hasShapedColumns: Bool { segmentGap > 0 || topRadius > 0 || bottomRadius > 0 }
+struct ColumnSegment: Shape {
+    let gap: CGFloat
+    let top: CGFloat
+    let bottom: CGFloat
+
+    func path(in rect: CGRect) -> Path {
+        let space = min(gap, rect.height / 2)
+        let shown = CGRect(x: rect.minX, y: rect.minY + space, width: rect.width, height: rect.height - space)
+        return UnevenRoundedRectangle(
+            topLeadingRadius: top, bottomLeadingRadius: bottom, bottomTrailingRadius: bottom, topTrailingRadius: top, style: .continuous
+        ).path(in: shown)
+    }
 }
 
 struct ThemeBaseline: ChartContent {

@@ -88,12 +88,12 @@ struct ThemeBar: View {
     private func ruled(endLine: CGFloat, width: CGFloat) -> some View {
         ZStack(alignment: .leading) {
             Rectangle().fill(track)
+            Rectangle().strokeBorder(trackBorder, lineWidth: 1)
             Rectangle()
                 .fill(color)
                 .overlay(alignment: .trailing) { Rectangle().fill(style.primary).frame(width: min(endLine, width * part)) }
                 .frame(width: width * part)
                 .modifier(FilledPart(isHidden: isHidden))
-            Rectangle().strokeBorder(trackBorder, lineWidth: 1)
         }
     }
 
@@ -134,6 +134,7 @@ struct ThemeBar: View {
             return AnyShapeStyle(style.provider(name).opacity(style.surface == .island ? onIsland : opacity))
         }
         guard style.hasSystemMarks else { return AnyShapeStyle(style.palette.track.color) }
+        if case .outline = bar.shape, style.surface == .island { return AnyShapeStyle(.clear) }
         return switch place {
         case .limit, .share: AnyShapeStyle(.quaternary)
         case .widget, .widgetRectangle: AnyShapeStyle(.primary.opacity(0.13))
