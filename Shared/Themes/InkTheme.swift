@@ -3,9 +3,9 @@ extension Theme {
         id: .ink,
         light: .inkLight,
         dark: .inkDark,
-        bar: ThemeBarStyle(shape: .endDot(line: 2), heights: .init(app: 9, widget: 9, widgetRectangle: 5, activity: 9, activityWeek: 9)),
+        bar: ThemeBarStyle(shape: .endDot(line: 2), heights: .init(app: 9, widget: 7, widgetRectangle: 4, activity: 9, activityWeek: 9)),
         card: ThemeCardStyle(radius: 0, isFilled: false),
-        chart: ThemeChartStyle(columnWidth: 0.36, segmentGap: 1.5)
+        chart: ThemeChartStyle(columnWidth: 0.48, segmentGap: 1.5)
     )
 }
 

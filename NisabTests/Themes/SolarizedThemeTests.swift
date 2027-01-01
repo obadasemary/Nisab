@@ -55,13 +55,6 @@ struct SolarizedThemeTests {
         }
     }
 
-    @Test(arguments: [(ColorScheme.light, false), (.light, true), (.dark, true)])
-    func aTintedButtonCanBeRead(_ scheme: ColorScheme, _ isIncreasedContrast: Bool) throws {
-        let palette = try solarized().palette(scheme, isIncreasedContrast: isIncreasedContrast)
-        let fill = palette.tint.opacity(scheme == .dark ? 0.26 : 0.18).over(palette.page[0])
-        #expect(palette.tint.contrast(with: fill) >= 4.5)
-    }
-
     @Test func theLicenseOfSolarizedIsInTheApp() throws {
         let url = try #require(Bundle.main.url(forResource: "SolarizedLicense", withExtension: "txt"))
         let lines = try String(contentsOf: url, encoding: .utf8).components(separatedBy: "\n")

@@ -12,7 +12,7 @@ extension Theme {
 
 private extension ThemePalette {
     static let solarizedLight = ThemePalette(
-        page: [0xEEE8D5], card: 0xFDF6E3, border: 0xD6CFB8, text: 0x073642, secondary: 0x556A71, track: 0xE7E0C9, tint: 0x165A8D,
+        page: [0xEEE8D5], card: 0xFDF6E3, border: 0xD6CFB8, text: 0x073642, secondary: 0x556A71, track: 0xE7E0C9, tint: 0x1A69A4,
         good: 0x5C6F00, warning: 0x8A6A00, critical: 0xB3261E,
         providers: ProviderColors(codex: 0x4564D0, claude: 0x903309, cursor: 0x157F76, antigravity: 0x9E7401, other: 0x586E75)
     )

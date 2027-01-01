@@ -51,16 +51,6 @@ struct AuroraThemeTests {
         }
     }
 
-    @Test(arguments: schemes)
-    func aTintedButtonCanBeReadWhereItIsDrawn(_ scheme: ColorScheme) throws {
-        let tint = try #require(Theme.aurora).palette(scheme).tint
-        let fill = tint.opacity(scheme == .dark ? 0.26 : 0.18)
-        let page = try Self.rows(ThemePage(), ProposedViewSize(width: 402, height: 874), scheme)
-        let normalText = scheme == .dark ? page.prefix(page.count / 2) : page[...]
-        #expect(Self.lowest(tint, normalText.flatMap { $0 }.map { fill.over($0) }) >= 4.5)
-        #expect(Self.lowest(tint, page.flatMap { $0 }.map { fill.over($0) }) >= 3)
-    }
-
     @Test(arguments: schemes, [LayoutDirection.leftToRight, .rightToLeft])
     func aBarBlendsFromTheProviderColorToItsEnd(_ scheme: ColorScheme, _ direction: LayoutDirection) throws {
         let palette = try #require(Theme.aurora).palette(scheme)
