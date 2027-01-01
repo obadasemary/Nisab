@@ -31,7 +31,7 @@ struct AlertHistorySection: View {
         if days.isEmpty {
             Section("History") {
                 Text("No alerts yet")
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.themeSecondary)
             }
         } else {
             ForEach(days) { day in
@@ -68,17 +68,18 @@ struct AlertHistorySection: View {
 
 struct AlertHistoryRow: View {
     let model: AlertRowModel
+    @Environment(\.themeStyle) private var style
     @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
         HStack(alignment: .top, spacing: 12) {
             Circle()
-                .fill(ProviderStyle.accent(model.provider))
+                .fill(style.provider(model.provider))
                 .frame(width: 10, height: 10)
                 .padding(.top, 5)
             VStack(alignment: .leading, spacing: 2) {
                 Text(model.title).font(.headline)
-                Text(model.body).font(.subheadline).foregroundStyle(.secondary)
+                Text(model.body).font(.subheadline).foregroundStyle(.themeSecondary)
                 if typeSize.isAccessibilitySize { time }
             }
             if !typeSize.isAccessibilitySize {
@@ -94,6 +95,6 @@ struct AlertHistoryRow: View {
     private var time: some View {
         Text(model.time)
             .font(.caption)
-            .foregroundStyle(.secondary)
+            .foregroundStyle(.themeSecondary)
     }
 }

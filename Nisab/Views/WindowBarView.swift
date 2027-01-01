@@ -3,11 +3,10 @@ import SwiftUI
 
 struct WindowBarView: View {
     let row: WindowRow
-    let accent: Color
+    let fill: ThemeBar.Fill
 
+    @Environment(\.themeStyle) private var style
     @Environment(\.dynamicTypeSize) private var typeSize
-
-    private static let tickFractions: [Double] = [0.2, 0.4, 0.6, 0.8]
 
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
@@ -23,11 +22,11 @@ struct WindowBarView: View {
             } else {
                 HStack { titles }
             }
-            bar
+            ThemeBar(fraction: row.usedPercent / 100, fill: fill, place: .limit)
             if let countdown = row.countdown {
                 Text(countdown)
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(style.secondary)
             }
         }
         .fixedSize(horizontal: false, vertical: true)
@@ -50,7 +49,7 @@ struct WindowBarView: View {
 
     private var percent: some View {
         Text(percentText)
-            .font(.subheadline.monospacedDigit())
+            .themeNumber(.limit)
     }
 
     private var accessibilityValue: String {
@@ -62,24 +61,5 @@ struct WindowBarView: View {
 
     private var percentText: String {
         DisplayText.percent(row.usedPercent.formatted(.number.precision(.fractionLength(0...1)).locale(DisplayLocale.numbers(for: DisplayLocale.current))))
-    }
-
-    private var bar: some View {
-        GeometryReader { proxy in
-            let width = proxy.size.width
-            let fill = width * min(max(row.usedPercent, 0), 100) / 100
-            ZStack(alignment: .leading) {
-                Capsule().fill(.quaternary)
-                Capsule().fill(accent).frame(width: fill)
-                ForEach(Self.tickFractions, id: \.self) { fraction in
-                    Rectangle()
-                        .fill(.background.opacity(0.7))
-                        .frame(width: 1)
-                        .offset(x: width * fraction)
-                }
-            }
-            .clipShape(Capsule())
-        }
-        .frame(height: 8)
     }
 }

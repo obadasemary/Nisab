@@ -12,12 +12,21 @@ extension FollowController {
         var sentAt: Date?
     }
 
+    enum KeptRows { case wait, drop, show }
+    enum Publication { case sent, unchanged, waiting }
     enum AlertResult: String { case updated, unchanged, failed, noActivity = "none" }
 
     func alertResult(since earlier: Progress) -> AlertResult {
         guard isFollowed else { return .noActivity }
         if progress.sends != earlier.sends { return .updated }
         return progress.answers == earlier.answers ? .failed : .unchanged
+    }
+
+    @discardableResult
+    func show(theme: String?) -> Task<Void, Never> {
+        guard theme != self.theme else { return Task {} }
+        self.theme = theme
+        return Task { await showSettings() }
     }
 
     static func sample(client: any ActivityClient, now: @escaping () -> Date = Date.init) -> FollowController {
@@ -33,6 +42,6 @@ extension FollowState {
     func adding(_ held: [FollowRow]) -> FollowState {
         let missing = held.filter { row in !rows.contains { $0.provider == row.provider } }
         guard !missing.isEmpty else { return self }
-        return FollowState(rows: rows + missing, preparedAt: preparedAt, oldReadingShows: oldReadingShows)
+        return FollowState(rows: rows + missing, preparedAt: preparedAt, oldReadingShows: oldReadingShows, look: look, theme: theme)
     }
 }

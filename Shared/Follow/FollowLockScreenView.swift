@@ -149,13 +149,13 @@ struct FollowLockScreenView: View {
 }
 
 private struct FollowPaceStyle: LabelStyle {
-    @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.themeStyle) private var style
 
     func makeBody(configuration: Configuration) -> some View {
         HStack(spacing: 4) {
-            configuration.icon.foregroundStyle(.orange)
+            configuration.icon.foregroundStyle(style.warning)
             configuration.title
-                .foregroundStyle(colorScheme == .dark ? AnyShapeStyle(.orange) : AnyShapeStyle(.primary))
+                .foregroundStyle(style.warningText)
                 .lineLimit(1)
                 .minimumScaleFactor(0.75)
         }
@@ -169,7 +169,7 @@ private struct FollowReadingLabel: View {
     var body: some View {
         Text(text)
             .font(.caption)
-            .foregroundStyle(.secondary)
+            .foregroundStyle(.themeSecondary)
             .lineLimit(1)
             .minimumScaleFactor(0.75)
             .accessibilityHidden(true)
@@ -190,7 +190,7 @@ struct FollowReadingTime: View {
                 .minimumScaleFactor(0.75)
         }
         .font(.caption2)
-        .foregroundStyle(.secondary)
+        .foregroundStyle(.themeSecondary)
         .lineLimit(1)
         .dynamicTypeSize(...DynamicTypeSize.large)
         .accessibilityHidden(true)

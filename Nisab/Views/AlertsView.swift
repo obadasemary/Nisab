@@ -64,25 +64,30 @@ struct AlertsView: View {
     private func list(onSelect: ((String) -> Void)?) -> some View {
         List {
             banners
-            if permission.state == .denied {
-                Section {
-                    Text("Notifications are off")
-                    Button("Open Settings", action: openNotificationSettings)
-                }
-            }
-            if permission.deliveryFailed {
-                Section {
-                    Text("Alerts can’t reach this device yet")
-                    Button("Try Again") {
-                        Task { await permission.refresh() }
+            Group {
+                if permission.state == .denied {
+                    Section {
+                        Text("Notifications are off")
+                        Button("Open Settings", action: openNotificationSettings).themeLink()
                     }
-                } footer: {
-                    Text("Check that this device is online and signed in to iCloud.")
                 }
+                if permission.deliveryFailed {
+                    Section {
+                        Text("Alerts can’t reach this device yet")
+                        Button("Try Again") {
+                            Task { await permission.refresh() }
+                        }
+                        .themeLink()
+                    } footer: {
+                        Text("Check that this device is online and signed in to iCloud.").themeNote()
+                    }
+                }
+                AlertThresholdsSection(providers: providerList)
+                AlertHistorySection(days: alerts.days, providers: Set(snapshotProviders), onSelect: onSelect)
             }
-            AlertThresholdsSection(providers: providerList)
-            AlertHistorySection(days: alerts.days, providers: Set(snapshotProviders), onSelect: onSelect)
+            .themeRows()
         }
+        .themeScreen()
         .refreshable { await alerts.refresh() }
     }
 

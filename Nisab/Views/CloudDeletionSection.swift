@@ -9,8 +9,10 @@ struct CloudDeletionSection: View {
 
     var body: some View {
         Section {
-            Button("Delete data from iCloud", role: .destructive) {
+            Button(role: .destructive) {
                 Task { isConfirming = await deletion.confirm() }
+            } label: {
+                Text("Delete data from iCloud").themeDestructive()
             }
                 .disabled(isClearing || deletion.state == .deleting)
                 .alert("Delete all Nisab data from iCloud?", isPresented: $isConfirming) {
@@ -31,7 +33,7 @@ struct CloudDeletionSection: View {
             Text("""
             First quit Nisab Bridge on every Mac and delete Nisab from your other iPhones and iPads. \
             Until then, they keep their copies and can upload data again.
-            """)
+            """).themeNote()
         }
         .onChange(of: deletion.state) { _, state in
             if let message = Self.message(for: state) { AccessibilityNotification.Announcement(message).post() }

@@ -23,6 +23,7 @@ final class FakeActivityClient: ActivityClient {
         var refusedReturns: Set<String> = []
         var returnLimit = Int.max
         var scheduleGate: Gate?
+        var returnThemes: [String?] = []
     }
 
     private let state = Mutex(State())
@@ -38,6 +39,8 @@ final class FakeActivityClient: ActivityClient {
     var returns: [ReturnActivity] { state.withLock { $0.returns.sorted { $0.item.provider < $1.item.provider } } }
     var scheduled: [ReturnActivity] { state.withLock(\.scheduled) }
     var endedReturns: [PlannedReturn] { state.withLock(\.endedReturns) }
+
+    var returnThemes: [String?] { state.withLock(\.returnThemes) }
 
     func refuseReturns(_ providers: String...) { state.withLock { $0.refusedReturns = Set(providers) } }
     func limitReturns(to limit: Int) { state.withLock { $0.returnLimit = limit } }
@@ -131,6 +134,8 @@ final class FakeActivityClient: ActivityClient {
             return activity
         }
     }
+
+    func showReturns(theme: String?) async { state.withLock { $0.returnThemes.append(theme) } }
 
     func endReturn(_ id: String) async {
         state.withLock { state in

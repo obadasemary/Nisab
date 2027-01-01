@@ -20,6 +20,7 @@ struct PlacedScrollView<Content: View>: View {
             ScrollView {
                 content.coordinateSpace(.named(SectionPositions.space))
             }
+            .themeScreen()
             .onPreferenceChange(SectionPositionsKey.self) { [positions] in positions.values = $0 }
             .onScrollPhaseChange { oldPhase, phase, context in
                 guard phase == .idle, oldPhase != .idle else { return }

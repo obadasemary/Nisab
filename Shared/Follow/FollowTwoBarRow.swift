@@ -34,7 +34,7 @@ struct FollowTwoBarRow: View {
                         .minimumScaleFactor(0.75)
                 }
                 .font(.caption2)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.themeSecondary)
                 .frame(height: weekHeight)
             }
         }
@@ -58,7 +58,7 @@ struct FollowTwoBarRow: View {
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
             } else {
-                FollowBar(provider: row.provider, fraction: fraction(line), height: line == .first ? 6 : 4, minimumWidth: 16)
+                FollowBar(provider: row.provider, fraction: fraction(line), place: line == .first ? .activity : .activityWeek, minimumWidth: 16)
                     .opacity(dimming(line))
                 percent(line)
                 time(line)
@@ -97,7 +97,7 @@ struct FollowTwoBarRow: View {
         }
         .font(.caption2)
         .dynamicTypeSize(...(keepsWeekSmall || dynamicTypeSize > .xLarge ? DynamicTypeSize.large : .xLarge))
-        .foregroundStyle(.secondary)
+        .foregroundStyle(.themeSecondary)
         .lineLimit(1)
         .fixedSize()
         .opacity(dimming(line))
@@ -139,21 +139,12 @@ struct FollowTwoBarRow: View {
 struct FollowBar: View {
     let provider: String
     let fraction: Double
-    let height: CGFloat
+    let place: ThemeBarStyle.Place
     var minimumWidth: CGFloat = 40
 
     var body: some View {
-        GeometryReader { geometry in
-            Capsule()
-                .fill(.primary.opacity(0.15))
-                .overlay(alignment: .leading) {
-                    Capsule()
-                        .fill(ProviderStyle.accent(provider))
-                        .frame(width: geometry.size.width * fraction)
-                }
-        }
-        .frame(minWidth: minimumWidth)
-        .frame(height: height)
+        ThemeBar(fraction: fraction, fill: .provider(provider), place: place)
+            .frame(minWidth: minimumWidth)
     }
 }
 
@@ -173,19 +164,20 @@ struct FollowPercent: View {
 }
 
 struct FollowMark: View {
+    @Environment(\.themeStyle) private var style
     let row: FollowRowModel
 
     var body: some View {
         switch row.mark {
-        case .waiting: Image(systemName: "hourglass").foregroundStyle(ProviderStyle.accent(row.provider))
-        case .back: Image(systemName: "checkmark.circle.fill").foregroundStyle(.green)
+        case .waiting: Image(systemName: "hourglass").foregroundStyle(style.provider(row.provider))
+        case .back: Image(systemName: "checkmark.circle.fill").foregroundStyle(style.good)
         case .none, .old: EmptyView()
         }
     }
 }
 
 struct FollowLimitTime: View {
-    @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.themeStyle) private var style
     @Environment(\.locale) private var locale
     let row: FollowRowModel
     let isWeek: Bool
@@ -205,12 +197,12 @@ struct FollowLimitTime: View {
                 }
             }
             .lineLimit(1)
-            .foregroundStyle(style)
+            .foregroundStyle(color)
         }
     }
 
-    private var style: AnyShapeStyle {
+    private var color: AnyShapeStyle {
         guard isWaiting, !isWeek else { return AnyShapeStyle(.secondary) }
-        return colorScheme == .dark ? AnyShapeStyle(ProviderStyle.accent(row.provider)) : AnyShapeStyle(.primary)
+        return style.countdown(row.provider)
     }
 }

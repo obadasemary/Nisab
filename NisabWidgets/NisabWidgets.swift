@@ -92,12 +92,14 @@ private struct LimitsWidgetEntryView: View {
     let entry: WidgetReadingEntry
 
     var body: some View {
+        let theme = SavedTheme.load()
         WidgetFace(entry: entry, family: family)
             .containerBackground(for: .widget) {
                 if family == .systemSmall || family == .systemMedium || family == .systemLarge || family == .systemExtraLarge {
-                    Color(uiColor: .secondarySystemBackground)
+                    WidgetPage().widgetTheme(theme, isAccessory: false)
                 }
             }
+            .widgetTheme(theme, isAccessory: family == .accessoryCircular || family == .accessoryRectangular)
             .displayEnvironment()
     }
 }

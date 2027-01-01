@@ -36,6 +36,7 @@ struct ProviderPagerView: View {
                 }
             }
             .tabViewStyle(.page(indexDisplayMode: .never))
+            .themeScreen()
         }
         .task(id: repository.snapshot?.generatedAt) {
             await history.refresh(usages: repository.snapshot?.providers ?? [])

@@ -71,18 +71,18 @@ struct WidgetProviderCard: View {
                     Spacer(minLength: 0)
                     Text(WidgetReadingDate.formatted(readingDate, relativeTo: date))
                         .font(.caption2)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.themeSecondary)
                         .lineLimit(1)
                 }
             }
             if let error = provider.error {
                 Text(error.message())
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.themeSecondary)
             } else if provider.windows.isEmpty {
                 Text("No limits reported", tableName: "Shared")
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.themeSecondary)
             } else {
                 if layout == .wide {
                     HStack(alignment: .top, spacing: 16) {
@@ -114,7 +114,7 @@ struct WidgetProviderCard: View {
 }
 
 private struct WidgetWindowRow: View {
-    @Environment(\.widgetRenderingMode) private var renderingMode
+    @Environment(\.themeStyle) private var style
     @Environment(\.redactionReasons) private var redactionReasons
     let window: WidgetContent.WindowEntry
     let provider: String
@@ -131,14 +131,15 @@ private struct WidgetWindowRow: View {
                 if layout == .rectangle, showCountdown, let reset = window.resetsAt, reset.timeIntervalSince(date) > 60 {
                     Text(CountdownFormatter.short(reset, now: date))
                         .lineLimit(1)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.themeSecondary)
                 }
                 Text(window.widgetPercent())
+                    .font(numberFont)
                     .monospacedDigit()
                     .fixedSize()
                     .privacySensitive()
             }
-            .font(layout.usesLargeText ? .caption : .caption2)
+            .font(labelFont)
             bar
             if layout != .rectangle, showCountdown, let countdown = window.countdown {
                 ViewThatFits(in: .horizontal) {
@@ -148,24 +149,22 @@ private struct WidgetWindowRow: View {
                     }
                 }
                 .font(.caption2)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.themeSecondary)
             }
         }
     }
 
+    private var labelFont: Font { layout.usesLargeText ? .caption : .caption2 }
+
+    private var numberFont: Font {
+        layout.usesLargeText && style.theme.letters.hasLargeThinNumbers ? .title3.weight(.light) : labelFont
+    }
+
     private var bar: some View {
-        GeometryReader { geometry in
-            Capsule()
-                .fill(.primary.opacity(0.13))
-                .overlay(alignment: .leading) {
-                    Capsule()
-                        .fill(renderingMode == .fullColor ? ProviderStyle.accent(provider) : Color.primary)
-                        .frame(width: geometry.size.width * window.fraction)
-                        .opacity(redactionReasons.contains(.privacy) ? 0 : 1)
-                        .widgetAccentable()
-                }
-        }
-        .frame(height: layout == .rectangle ? 3 : 5)
+        ThemeBar(
+            fraction: window.fraction, fill: .provider(provider), place: layout == .rectangle ? .widgetRectangle : .widget,
+            isHidden: redactionReasons.contains(.privacy)
+        )
         .privacySensitive()
         .accessibilityHidden(true)
     }

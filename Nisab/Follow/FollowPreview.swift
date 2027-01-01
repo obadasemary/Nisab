@@ -41,9 +41,10 @@ struct FollowPreview {
 }
 
 extension FollowPreview {
-    var lockScreen: some View {
+    @MainActor var lockScreen: some View {
         FollowLockScreenView(state: state, isStale: isStale, isSample: true)
             .frame(maxWidth: Self.width)
+            .lockScreenText()
     }
 
     @MainActor var expanded: some View {
@@ -65,10 +66,11 @@ extension FollowPreview {
         .padding(.bottom, 13)
         .frame(maxWidth: Self.width)
         .background(.black, in: .rect(cornerRadius: Self.corner))
+        .islandText()
         .environment(\.colorScheme, .dark)
     }
 
-    func island(isNarrow: Bool = false) -> some View {
+    @MainActor func island(isNarrow: Bool = false) -> some View {
         FollowIslandSides(
             spacing: isNarrow ? 40 : 124, width: isNarrow ? 28 : 52.33,
             leading: FollowCompactView(state: state, isStale: isStale, side: .leading, isNarrow: isNarrow),
@@ -77,6 +79,7 @@ extension FollowPreview {
         .padding(.horizontal, 7)
         .frame(height: 36.67)
         .background(.black, in: .capsule)
+        .islandText()
         .environment(\.colorScheme, .dark)
     }
 }

@@ -15,11 +15,12 @@ struct FollowButton: View {
                 Label("Follow", systemImage: isFollowing ? "checkmark.circle.fill" : "dot.radiowaves.left.and.right")
             }
             .buttonStyle(.bordered)
+            .themeLink()
             .accessibilityValue(isFollowing ? Text("On") : Text(verbatim: ""))
             .accessibilityIdentifier("follow")
             if follow.status == .stoppedBySystem {
                 Text("Following stopped")
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.themeSecondary)
             }
         }
         .font(.subheadline)

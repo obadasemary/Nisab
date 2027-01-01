@@ -4,21 +4,22 @@ import SwiftUI
 
 struct CostHeadlineSection: View {
     let model: CostTabModel
+    @Environment(\.themeStyle) private var style
     @State private var selectedDay: String?
 
     private var selection: CostTabModel.Line? { model.showsHistory ? selectedDay.flatMap { model.dayLabels[$0] } : nil }
 
-    private var accents: [Color] { model.providers.map { ProviderStyle.accent($0.provider) } }
+    private var accents: [AnyShapeStyle] { model.providers.map { style.column($0.provider) } }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             Text(selection?.value ?? model.headline)
-                .font(.largeTitle.bold())
+                .themeNumber(.total)
                 .monospacedDigit()
                 .lineLimit(1)
                 .minimumScaleFactor(0.5)
-            Text(selection?.label ?? model.subtitle).font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
-            if let comparison = model.comparison { Text(comparison).font(.subheadline).foregroundStyle(.secondary) }
+            Text(selection?.label ?? model.subtitle).font(.caption).foregroundStyle(.themeSecondary).fixedSize(horizontal: false, vertical: true)
+            if let comparison = model.comparison { Text(comparison).font(.subheadline).foregroundStyle(.themeSecondary) }
             if model.showsHistory {
                 chart
                 HStack(alignment: .top) {
@@ -27,26 +28,30 @@ struct CostHeadlineSection: View {
                     Text(model.lastDate)
                 }
                 .font(.caption)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.themeSecondary)
             }
-            if let caption = model.caption { Text(caption).font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true) }
-            if let caption = model.historyCaption { Text(caption).font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true) }
+            if let caption = model.caption { Text(caption).font(.caption).foregroundStyle(.themeSecondary).fixedSize(horizontal: false, vertical: true) }
+            if let caption = model.historyCaption { Text(caption).font(.caption).foregroundStyle(.themeSecondary).fixedSize(horizontal: false, vertical: true) }
         }
         .detailCard()
     }
 
     private var chart: some View {
-        Chart {
+        let ends = model.columnEnds
+        return Chart {
             ForEach(model.chart) { entry in
-                BarMark(x: .value("Day", entry.dayKey), y: .value("Usage", entry.value))
+                BarMark(x: .value("Day", entry.dayKey), y: .value("Usage", entry.value), width: style.columnWidth)
                     .foregroundStyle(by: .value("Provider", entry.provider))
+                    .themeColumn(style.theme.chart, isTop: ends.top.contains(entry.id), isBottom: ends.bottom.contains(entry.id))
                     .accessibilityLabel(Text(verbatim: DisplayText.joined([entry.label, entry.provider], .comma)))
                     .accessibilityValue(entry.formattedValue)
             }
             if let selectedDay, selection != nil {
-                RuleMark(x: .value("Selected day", selectedDay)).foregroundStyle(.secondary)
+                RuleMark(x: .value("Selected day", selectedDay)).foregroundStyle(style.secondary)
             }
+            ThemeBaseline(style: style)
         }
+        .themeCells(style.theme.chart)
         .chartForegroundStyleScale(domain: model.providerNames, range: accents)
         .chartXScale(domain: model.chartDays)
         .chartXAxis(.hidden)

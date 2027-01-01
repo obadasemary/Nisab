@@ -36,6 +36,7 @@ protocol ActivityClient: Sendable {
     func scheduledReturns() async -> [ReturnActivity]
     func scheduleReturn(_ item: PlannedReturn, relevance: Double, hasSound: Bool) async throws -> ReturnActivity
     func endReturn(_ id: String) async
+    func showReturns(theme: String?) async
 }
 
 struct SystemActivityClient: ActivityClient {
@@ -82,7 +83,7 @@ struct SystemActivityClient: ActivityClient {
         return try Activity.request(
             attributes: ReturnAttributes(provider: item.provider, resetsAt: item.resetsAt, hasSound: hasSound),
             content: ActivityContent(
-                state: ReturnAttributes.ContentState(isLate: false), staleDate: item.resetsAt.addingTimeInterval(ReturnAttributes.lateAfter),
+                state: ReturnAttributes.ContentState(isLate: false, theme: SavedTheme.load().savedName), staleDate: item.resetsAt.addingTimeInterval(ReturnAttributes.lateAfter),
                 relevanceScore: relevance
             ),
             style: .standard,
@@ -96,6 +97,16 @@ struct SystemActivityClient: ActivityClient {
 
     func endReturn(_ id: String) async {
         await ReturnAttributes.end { $0 == id }
+    }
+
+    func showReturns(theme: String?) async {
+        for activity in Activity<ReturnAttributes>.activities where activity.content.state.theme != theme {
+            let content = activity.content
+            await activity.update(ActivityContent(
+                state: ReturnAttributes.ContentState(isLate: content.state.isLate, theme: theme), staleDate: content.staleDate,
+                relevanceScore: content.relevanceScore
+            ))
+        }
     }
 
     private static func activity(_ id: String) -> Activity<FollowAttributes>? {
