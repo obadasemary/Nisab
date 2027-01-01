@@ -6,12 +6,11 @@ import UIKit
 @testable import Nisab
 
 @MainActor
-@Suite(.serialized)
+@Suite(.serialized, .changesLaunchHooks)
 final class LaunchBeforeUnlockTests {
     private let rig: ReturnRig
     private let delegate = AppDelegate()
     private let reminders = FakeFallbackCenter()
-    private let previousStop = StopFollowingIntent.stop
     private var isUnlocked = false
     private var opened = 0
 
@@ -19,10 +18,6 @@ final class LaunchBeforeUnlockTests {
         rig = try ReturnRig()
         delegate.settingsDefaults = rig.rig.defaults
         delegate.scheduler = ResetFallbackScheduler(center: reminders, defaults: rig.rig.defaults)
-    }
-
-    isolated deinit {
-        StopFollowingIntent.stop = previousStop
     }
 
     private func makeLaunch() -> AppLaunch {

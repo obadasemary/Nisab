@@ -110,13 +110,9 @@ struct DelegateWiringTests {
         #expect(AlertSettingsMirror.read(from: defaults) == saved)
     }
 
-    @Test func launchConnectsTheDelegate() {
-        let onLaunch = AppDelegate.onLaunch
+    @Test(.changesLaunchHooks) func launchConnectsTheDelegate() {
         let notificationDelegate = UNUserNotificationCenter.current().delegate
-        defer {
-            AppDelegate.onLaunch = onLaunch
-            UNUserNotificationCenter.current().delegate = notificationDelegate
-        }
+        defer { UNUserNotificationCenter.current().delegate = notificationDelegate }
         AppDelegate.onLaunch = wiring.connect
 
         _ = delegate.application(UIApplication.shared, didFinishLaunchingWithOptions: nil)
@@ -124,7 +120,7 @@ struct DelegateWiringTests {
         #expect(delegate.onAlertReceived != nil)
     }
 
-    @Test func theAppConnectsTheDelegateAtLaunch() {
+    @Test(.changesLaunchHooks) func theAppConnectsTheDelegateAtLaunch() {
         #expect(AppDelegate.onLaunch != nil)
     }
 

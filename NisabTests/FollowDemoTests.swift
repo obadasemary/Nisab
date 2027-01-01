@@ -6,7 +6,7 @@ import SwiftUI
 import Testing
 @testable import Nisab
 
-@MainActor @Suite(.serialized, .endsAHang)
+@MainActor @Suite(.serialized, .endsAHang, .changesLaunchHooks)
 struct FollowDemoTests {
     private let rig: FollowRig
     private let mode: DemoMode
@@ -210,8 +210,6 @@ struct FollowDemoTests {
         try await followForReal()
         rig.relaunch()
         let relaunched = rig.mode()
-        let previous = StopFollowingIntent.stop
-        defer { StopFollowingIntent.stop = previous }
 
         FollowWiring(demoMode: relaunched).connect()
         _ = try await StopFollowingIntent(isSample: false).perform()
@@ -228,8 +226,6 @@ struct FollowDemoTests {
         try await followForReal()
         rig.relaunch()
         let relaunched = rig.mode()
-        let previous = (StopFollowingIntent.stop, AppDelegate.onLaunch)
-        defer { (StopFollowingIntent.stop, AppDelegate.onLaunch) = previous }
         rig.advance(300)
         try rig.publish(["claude": 82])
 

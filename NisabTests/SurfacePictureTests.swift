@@ -104,13 +104,14 @@ struct SurfaceActivities: View {
 @MainActor
 final class SurfaceScreen {
     enum Place: String, CaseIterable, Sendable {
-        case limits, limitsWide, details, cost, alerts, settings, checklist, island, follow, theme, themeWithoutIsland
+        case limits, limitsWide, details, cost, alerts, settings, checklist, island, follow, theme, themeWithoutIsland, tabs
     }
 
     static let now = Date(timeIntervalSince1970: 1_798_747_200)
 
     private let window: UIWindow
     private let defaults: UserDefaults
+    private let delegate = AppDelegate()
     private let suite = "SurfaceScreen-\(UUID())"
 
     init(_ place: Place, size: DynamicTypeSize = .large, height: CGFloat = 1_900, theme: Theme = .classic, contrast: ColorSchemeContrast? = nil) async throws {
@@ -124,11 +125,18 @@ final class SurfaceScreen {
         let sample = mode.activeSession
         let themes = ThemeStore(defaults: nil, themes: theme.id == .classic ? Theme.registered : ThemeFixtures.shown)
         themes.apply(theme)
-        let view = Self.view(place, session: sample, follow: follow)
+        let app = OpenedApp(
+            demoMode: mode, setupProgress: SetupProgress(defaults: defaults), costPreferences: CostPreferences(defaults: defaults), themes: themes
+        )
+        delegate.settingsDefaults = defaults
+        delegate.scheduler = ResetFallbackScheduler(center: FakeFallbackCenter(), defaults: defaults)
+        let screen = place == .tabs
+            ? AnyView(AppContent(app: app, appDelegate: delegate, scenePhase: .inactive)) : Self.view(place, session: sample, follow: follow)
+        let view = screen
             .environment(mode)
             .environment(router)
-            .environment(SetupProgress(defaults: defaults))
-            .environment(CostPreferences(defaults: defaults))
+            .environment(app.setupProgress)
+            .environment(app.costPreferences)
             .environment(sample.repository)
             .environment(sample.costs)
             .environment(sample.history)
@@ -144,7 +152,11 @@ final class SurfaceScreen {
         window = UIWindow(windowScene: scene)
         window.rootViewController = UIHostingController(rootView: view)
         window.traitOverrides.horizontalSizeClass = place == .limitsWide ? .regular : .compact
-        window.frame = CGRect(x: 0, y: 0, width: place == .limitsWide ? 1_024 : 402, height: place == .limitsWide ? 1_366 : height)
+        window.frame = switch place {
+        case .limitsWide: CGRect(x: 0, y: 0, width: 1_024, height: 1_366)
+        case .tabs: CGRect(x: 0, y: 0, width: 402, height: 874)
+        default: CGRect(x: 0, y: 0, width: 402, height: height)
+        }
         window.makeKeyAndVisible()
         if place == .details { router.select("codex", in: .limits) }
         try await Task.sleep(for: .milliseconds(900))
@@ -152,12 +164,14 @@ final class SurfaceScreen {
 
     private static func view(_ place: Place, session: AppSession, follow: FollowController) -> AnyView {
         switch place {
-        case .limits, .limitsWide, .details: AnyView(LimitsView())
+        case .limits, .limitsWide, .details, .tabs: AnyView(LimitsView())
         case .cost: AnyView(CostView())
         case .alerts: AnyView(AlertsView())
         case .settings: AnyView(SettingsView(session: session))
         case .checklist:
-            AnyView(ScrollView { SetupChecklistView(model: SetupChecklistModel(setup: PhoneSetup(heartbeat: nil, snapshot: nil))).padding(16) })
+            AnyView(
+                ScrollView { SetupChecklistView(model: SetupChecklistModel(setup: PhoneSetup(heartbeat: nil, snapshot: nil))).padding(16) }.themeScreen()
+            )
         case .island: AnyView(NavigationStack { FollowLookView(follow: follow, hasIsland: true) })
         case .theme, .themeWithoutIsland: AnyView(NavigationStack { ThemeView(follow: follow, hasIsland: place == .theme) })
         case .follow: AnyView(FollowSheet(follow: follow, providers: ["claude", "codex", "cursor"]) { true })

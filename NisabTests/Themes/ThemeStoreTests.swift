@@ -7,8 +7,12 @@ import Testing
 @MainActor @Suite(.serialized, .endsAHang)
 struct ThemeStoreTests {
     private let defaults: UserDefaults
+    private let paper: Theme
 
-    init() throws { defaults = try #require(UserDefaults(suiteName: "ThemeStoreTests-\(UUID())")) }
+    init() throws {
+        defaults = try #require(UserDefaults(suiteName: "ThemeStoreTests-\(UUID())"))
+        paper = try #require(ThemeFixtures.named("paper"))
+    }
 
     private func store() -> ThemeStore { ThemeStore(defaults: defaults, themes: ThemeFixtures.shown) }
 
@@ -33,9 +37,9 @@ struct ThemeStoreTests {
     }
 
     @Test func theChoiceIsSavedAndClassicClearsIt() {
-        store().apply(ThemeFixtures.ruled)
-        #expect(defaults.string(forKey: SavedTheme.key) == ThemeFixtures.ruled.id.rawValue)
-        #expect(store().theme == ThemeFixtures.ruled)
+        store().apply(paper)
+        #expect(defaults.string(forKey: SavedTheme.key) == paper.id.rawValue)
+        #expect(store().theme == paper)
         store().apply(.classic)
         #expect(defaults.object(forKey: SavedTheme.key) == nil)
     }
@@ -51,8 +55,8 @@ struct ThemeStoreTests {
         let (themes, _) = connected(try FollowRig(), reloads: reloads)
         themes.apply(.classic)
         #expect(reloads.value == 0)
-        themes.apply(ThemeFixtures.ruled)
-        themes.apply(ThemeFixtures.ruled)
+        themes.apply(paper)
+        themes.apply(paper)
         #expect(reloads.value == 1)
     }
 
@@ -66,7 +70,7 @@ struct ThemeStoreTests {
         #expect(rig.client.running.allSatisfy { $0.state.theme == nil })
         let before = rig.client.running.map(\.state)
 
-        themes.apply(ThemeFixtures.ruled)
+        themes.apply(paper)
         try await waitUntil { rig.client.updates.count == 2 && rig.client.returnThemes.count == 1 }
 
         #expect(rig.client.running.map(\.state.theme) == ["paper", "paper"])
@@ -81,7 +85,7 @@ struct ThemeStoreTests {
 
     @Test func aNewReadingKeepsTheTheme() async throws {
         let rig = try FollowRig()
-        defaults.set(ThemeFixtures.ruled.id.rawValue, forKey: SavedTheme.key)
+        defaults.set(paper.id.rawValue, forKey: SavedTheme.key)
         _ = connected(rig)
         try rig.publish(["claude": 20, "codex": 30])
         #expect(await rig.start("claude", "codex") == .started)
