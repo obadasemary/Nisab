@@ -14702,7 +14702,7 @@
       }
     },
     "Aurora" : {
-      "comment" : "Name of a theme: the colours of the northern lights",
+      "comment" : "Name of a theme: the colors of the northern lights",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -14755,7 +14755,7 @@
       }
     },
     "Sand" : {
-      "comment" : "Name of a theme: the colours of golden dunes",
+      "comment" : "Name of a theme: the colors of golden dunes",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -14861,7 +14861,7 @@
       }
     },
     "Solarized" : {
-      "comment" : "Name of a theme: a known colour palette for code editors",
+      "comment" : "Name of a theme: a known color palette for code editors",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -14966,7 +14966,7 @@
         }
       }
     },
-    "For people who want calm: no boxes, almost no colour." : {
+    "For people who want calm: no boxes, almost no color." : {
       "comment" : "Describes the theme Ink",
       "localizations" : {
         "ar" : {
@@ -15178,7 +15178,7 @@
         }
       }
     },
-    "For people who like colour: a bright sky, round letters, thick bars." : {
+    "For people who like color: a bright sky, round letters, thick bars." : {
       "comment" : "Describes the theme Aurora",
       "localizations" : {
         "ar" : {
@@ -15496,7 +15496,7 @@
         }
       }
     },
-    "Theme sets colours, letters and bars everywhere. Dynamic Island sets what it shows." : {
+    "Theme sets colors, letters and bars everywhere. Dynamic Island sets what it shows." : {
       "comment" : "Under the rows Theme and Dynamic Island in Settings",
       "localizations" : {
         "ar" : {
@@ -15549,7 +15549,7 @@
         }
       }
     },
-    "Theme sets colours, letters and bars everywhere. Lock Screen sets what it shows." : {
+    "Theme sets colors, letters and bars everywhere. Lock Screen sets what it shows." : {
       "comment" : "Under the rows Theme and Lock Screen in Settings, on devices without a Dynamic Island",
       "localizations" : {
         "ar" : {
@@ -15863,6 +15863,112 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "主题预览"
+          }
+        }
+      }
+    },
+    "Used in the app, the widgets, the Lock Screen and the Dynamic Island. Dark only." : {
+      "comment" : "Under the themes to choose from, while the chosen theme has no light colors",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يُستخدم في التطبيق والأدوات وشاشة القفل وDynamic Island. داكن فقط."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gilt für die App, die Widgets, den Sperrbildschirm und die Dynamic Island. Nur dunkel."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Se usa en la app, los widgets, la pantalla bloqueada y la Dynamic Island. Solo en modo oscuro."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Utilisé dans l’app, les widgets, l’écran verrouillé et la Dynamic Island. Mode sombre uniquement."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "アプリ、ウィジェット、ロック画面、Dynamic Islandで使われます。ダークのみ。"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Usado no app, nos widgets, na Tela Bloqueada e na Dynamic Island. Somente no modo escuro."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Uygulamada, araç takımlarında, Kilitli Ekran’da ve Dynamic Island’da kullanılır. Yalnızca koyu."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "用于 App、小组件、锁定屏幕和灵动岛。仅深色。"
+          }
+        }
+      }
+    },
+    "Used in the app, the widgets and the Lock Screen. Dark only." : {
+      "comment" : "Under the themes to choose from, on devices without a Dynamic Island, while the chosen theme has no light colors",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يُستخدم في التطبيق والأدوات وشاشة القفل. داكن فقط."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gilt für die App, die Widgets und den Sperrbildschirm. Nur dunkel."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Se usa en la app, los widgets y la pantalla bloqueada. Solo en modo oscuro."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Utilisé dans l’app, les widgets et l’écran verrouillé. Mode sombre uniquement."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "アプリ、ウィジェット、ロック画面で使われます。ダークのみ。"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Usado no app, nos widgets e na Tela Bloqueada. Somente no modo escuro."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Uygulamada, araç takımlarında ve Kilitli Ekran’da kullanılır. Yalnızca koyu."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "用于 App、小组件和锁定屏幕。仅深色。"
           }
         }
       }

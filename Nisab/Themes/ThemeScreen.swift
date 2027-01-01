@@ -28,6 +28,10 @@ extension View {
     func themeNumber(_ place: ThemeNumber.Place) -> some View { modifier(ThemeNumber(place: place)) }
 }
 
+extension Text {
+    init(note: String) { self.init(verbatim: note + "\u{200B}") }
+}
+
 private struct ThemeTint: ViewModifier {
     @Environment(\.themeStyle) private var style
 

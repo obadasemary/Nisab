@@ -41,7 +41,8 @@ struct ThemePageTests {
     @Test func tappingAppliesTheThemeAndStaysOnThePage() async throws {
         let screen = try ThemeScreenHost()
         defer { screen.close() }
-        for (name, theme) in [("ink", ThemeFixtures.lines), ("midnight", ThemeFixtures.outlines), ("classic", .classic)] {
+        for name in ["ink", "midnight", "classic"] {
+            let theme = try #require(ThemeFixtures.named(name))
             let choice = try #require(await screen.element("theme-\(name)"))
             #expect(choice.accessibilityActivate())
             try await screen.wait { screen.themes.theme == theme }
@@ -52,6 +53,22 @@ struct ThemePageTests {
             #expect(screen.pages == 2, "applying \(name) left the page")
         }
     }
+
+    @Test(arguments: [true, false])
+    func thePageSaysWhenAThemeIsDarkOnly(_ hasIsland: Bool) async throws {
+        for theme in ThemeFixtures.shown {
+            let screen = try ThemeScreenHost(hasIsland: hasIsland)
+            defer { screen.close() }
+            screen.themes.apply(theme)
+            #expect(try await screen.framesWhileScrolling(["themeUse"]).count == 1)
+            let text = try #require(ScreenElements.first("themeUse", in: screen.window)?.accessibilityLabel)
+            let places = hasIsland ? "the widgets, the Lock Screen and the Dynamic Island" : "the widgets and the Lock Screen"
+            let light = theme.isDarkOnly ? "Dark only." : "Light or Dark follows your \(hasIsland ? "iPhone" : "device")."
+            let english = "Used in the app, \(places). \(light)"
+            let expected = String(localized: String.LocalizationValue(english), locale: DisplayLocale.current)
+            #expect(text.hasPrefix(expected), "\(theme.id.rawValue): \(text)")
+        }
+    }
 }
 
 @MainActor
@@ -59,7 +76,7 @@ final class ThemeScreenHost {
     let themes: ThemeStore
     let window: UIWindow
 
-    init(themes: [Theme] = ThemeFixtures.shown, language: String = "en", size: DynamicTypeSize = .large) throws {
+    init(themes: [Theme] = ThemeFixtures.shown, language: String = "en", size: DynamicTypeSize = .large, hasIsland: Bool = true) throws {
         try #require(ScreenElements.prepare())
         let store = ThemeStore(defaults: nil, themes: themes)
         self.themes = store
@@ -67,7 +84,7 @@ final class ThemeScreenHost {
         let page = NavigationStack(path: .constant(["theme"])) {
             Form { Text(verbatim: "Settings").themeRows() }
                 .themeScreen()
-                .navigationDestination(for: String.self) { _ in ThemeView(follow: follow, hasIsland: true) }
+                .navigationDestination(for: String.self) { _ in ThemeView(follow: follow, hasIsland: hasIsland) }
         }
         .dynamicTypeSize(size)
         .appTheme(store)
