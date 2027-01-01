@@ -1,4 +1,4 @@
-name: Release
+name: TestFlight pre-release
 
 on:
   push:
@@ -120,3 +120,23 @@ jobs:
         run: |
           security delete-keychain "$RUNNER_TEMP/signing.keychain-db" 2> /dev/null || true
           rm -f "$RUNNER_TEMP"/AuthKey_*.p8 "$RUNNER_TEMP/development.p12"
+
+  github:
+    name: Add the GitHub pre-release
+    needs: testflight
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    env:
+      TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: refs/heads/main
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Add the GitHub pre-release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: Scripts/github_release.sh testflight "$TAG"

@@ -12,7 +12,19 @@ tag="${1:-}"
 ref="refs/tags/$tag"
 git rev-parse --quiet --verify "$ref" > /dev/null || fail "$tag does not exist"
 [[ $(git cat-file -t "$ref") == tag ]] || fail "$tag is a lightweight tag; recreate it with 'git tag -a'"
-git merge-base --is-ancestor "$ref^{commit}" refs/remotes/origin/main || fail "$tag is not on main"
+
+main=refs/remotes/origin/main
+if git merge-base --is-ancestor "$ref^{commit}" "$main"; then
+  place=main
+else
+  place=$(git for-each-ref --count=1 --contains "$ref^{commit}" --format='%(refname:lstrip=3)' refs/remotes/origin/release/)
+  [[ -n "$place" ]] || fail "$tag is not on main or on a release/* branch"
+  start=$(git merge-base "$ref^{commit}" "$main") || fail "$place shares no history with main"
+  base=$(git for-each-ref --points-at "$start" --format='%(objecttype) %(refname:lstrip=2)' refs/tags/ \
+    | sed -nE 's/^tag (v[0-9]+(\.[0-9]+){2,3})$/\1/p' | head -n 1)
+  [[ -n "$base" ]] || fail "$place does not start at an earlier v<version>.<build> tag"
+  place="$place, which starts at $base"
+fi
 
 numbers=${tag#v}
 version=${numbers%.*}
@@ -29,4 +41,4 @@ project=$(git show "$ref:Nisab.xcodeproj/project.pbxproj" | plutil -convert json
 changelog=$(git show "$ref:CHANGELOG.md") || fail "$tag has no CHANGELOG.md"
 grep -qxF "## $numbers" <<< "$changelog" || fail "CHANGELOG.md has no '## $numbers' section at $tag"
 
-echo "$tag is ready to archive: Nisab $project"
+echo "$tag is ready to archive: Nisab $project, on $place"
