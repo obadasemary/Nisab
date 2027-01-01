@@ -2,6 +2,7 @@ import NisabCore
 import SwiftUI
 
 struct FollowCompactStack: View {
+    @Environment(\.themeStyle) private var style
     @Environment(\.locale) private var locale
     let row: FollowRowModel
     let showsCountdown: Bool
@@ -47,12 +48,12 @@ struct FollowCompactStack: View {
         }
     }
 
-    private var accent: Color { ProviderStyle.accent(row.provider) }
+    private var accent: Color { style.provider(row.provider) }
 
     @ViewBuilder
     private func session(_ size: CGFloat) -> some View {
         if row.mark == .back {
-            Image(systemName: "checkmark").font(.system(size: size * 0.83, weight: .bold)).foregroundStyle(.green)
+            Image(systemName: "checkmark").font(.system(size: size * 0.83, weight: .bold)).foregroundStyle(style.good)
         } else if row.mark == .waiting, !row.isBlocked {
             hourglass(size)
         } else {
@@ -82,6 +83,7 @@ struct FollowCompactStack: View {
 }
 
 struct FollowCompactCountdown: View {
+    @Environment(\.themeStyle) private var style
     let range: ClosedRange<Date>
     let row: FollowRowModel
 
@@ -89,6 +91,6 @@ struct FollowCompactCountdown: View {
         FollowTimer(range: range, alignment: .center)
             .font(.system(size: FollowTimer.isLong(range) ? 11 : 12, weight: .semibold))
             .fixedSize()
-            .foregroundStyle(row.mark == .waiting ? AnyShapeStyle(ProviderStyle.accent(row.provider)) : AnyShapeStyle(.primary))
+            .foregroundStyle(row.mark == .waiting ? AnyShapeStyle(style.provider(row.provider)) : AnyShapeStyle(.primary))
     }
 }

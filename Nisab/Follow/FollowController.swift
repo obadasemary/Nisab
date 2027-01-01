@@ -16,6 +16,7 @@ final class FollowController {
     @ObservationIgnored var onFollowing: ((Bool) async -> Void)?
     @ObservationIgnored var onStop: ((_ forgetsReturns: Bool) async -> Void)?
     @ObservationIgnored var hasReturns: () -> Bool = { false }
+    @ObservationIgnored var theme: String?
 
     @ObservationIgnored private let client: any ActivityClient
     @ObservationIgnored let store: FollowStore
@@ -211,6 +212,19 @@ final class FollowController {
         }
     }
 
+    func showSettings() async {
+        guard store.followed != nil else { return }
+        await serialized { controller in
+            guard let running = await controller.running(), let choice = controller.store.followed,
+                  let next = controller.state(
+                      FollowChoice(running.state.rows.map(\.provider)), readings: [:], published: running.state, shows: controller.settings.oldReadingShows(for: choice)
+                  ),
+                  !next.isDrawn(like: running.state)
+            else { return }
+            await controller.send(next, to: running)
+        }
+    }
+
     func dismissStopped() {
         guard status == .stoppedBySystem, !listing.hasTimedOut else { return }
         store.stop(keepsAccount: hasReturns())
@@ -254,19 +268,6 @@ private extension FollowController {
         return .started
     }
 
-    func showSettings() async {
-        guard store.followed != nil else { return }
-        await serialized { controller in
-            guard let running = await controller.running(), let choice = controller.store.followed,
-                  let next = controller.state(
-                      FollowChoice(running.state.rows.map(\.provider)), readings: [:], published: running.state, shows: controller.settings.oldReadingShows(for: choice)
-                  ),
-                  next.oldReadingShows != running.state.oldReadingShows || next.look != running.state.look
-            else { return }
-            await controller.send(next, to: running)
-        }
-    }
-
     @discardableResult
     func send(_ readings: [String: FollowReading], keptRows: KeptRows, round: Int, owner: String?) async -> Publication {
         let publication = await serialized { controller -> Publication in
@@ -303,7 +304,7 @@ private extension FollowController {
     ) -> FollowState? {
         FollowStateBuilder.state(
             choice: choice, readings: readings, published: published, oldReadingShows: shows ?? settings.oldReadingShows(for: choice), now: now()
-        )?.looking(settings.look)
+        )?.looking(settings.look, theme: theme)
     }
 
     func send(_ state: FollowState, to follow: RunningFollow) async {

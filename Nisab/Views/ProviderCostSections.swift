@@ -4,12 +4,12 @@ import SwiftUI
 
 struct ProviderCostSections: View {
     let cost: ProviderCostDetailModel
-    let accent: Color
+    let provider: String
 
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
             CostStatsSection(stats: cost.stats, notes: cost.notes).scrollSection("costStats")
-            CostDailyChartSection(daily: cost.daily, accent: accent).scrollSection("costChart")
+            CostDailyChartSection(daily: cost.daily, provider: provider).scrollSection("costChart")
             if !cost.windows.isEmpty {
                 CostWindowsSection(windows: cost.windows).scrollSection("costWindows")
             }
@@ -32,14 +32,14 @@ struct CostStatsSection: View {
                     VStack(alignment: .leading, spacing: 2) {
                         Text(stat.label)
                             .font(.caption)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(.themeSecondary)
                         Text(stat.value)
                             .font(.title3.weight(.semibold))
                             .monospacedDigit()
                         if let detail = stat.detail {
                             Text(detail)
                                 .font(.caption)
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(.themeSecondary)
                         }
                     }
                     .fixedSize(horizontal: false, vertical: true)
@@ -48,7 +48,7 @@ struct CostStatsSection: View {
             ForEach(notes, id: \.self) { note in
                 Text(note)
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.themeSecondary)
             }
         }
         .detailCard()
@@ -57,8 +57,9 @@ struct CostStatsSection: View {
 
 struct CostDailyChartSection: View {
     let daily: [DailySpend]
-    let accent: Color
+    let provider: String
 
+    @Environment(\.themeStyle) private var style
     @Environment(\.dynamicTypeSize) private var typeSize
 
     static func axisLabel(_ value: Double, index: Int, locale: Locale = DisplayLocale.current) -> String {
@@ -75,16 +76,18 @@ struct CostDailyChartSection: View {
             Text("Last 30 days")
                 .font(.subheadline.weight(.medium))
             Chart(daily, id: \.dayKey) { day in
-                BarMark(x: .value("Day", day.dayKey), y: .value("Cost", day.cost))
-                    .foregroundStyle(accent)
+                BarMark(x: .value("Day", day.dayKey), y: .value("Cost", day.cost), width: style.columnWidth)
+                    .foregroundStyle(style.column(provider))
+                    .themeColumn(style.theme.chart)
             }
+            .themeCells(style.theme.chart)
             .chartXAxis(.hidden)
             .chartYAxis {
                 AxisMarks(values: .automatic(desiredCount: typeSize.isAccessibilitySize ? 2 : nil)) { value in
                     AxisGridLine()
                     AxisValueLabel {
                         if let cost = value.as(Double.self) {
-                            Text(verbatim: Self.axisLabel(cost, index: value.index))
+                            style.axis(Text(verbatim: Self.axisLabel(cost, index: value.index)))
                         }
                     }
                 }
@@ -111,7 +114,7 @@ struct CostWindowsSection: View {
                         Text(window.label).font(.subheadline)
                         Text(window.range)
                             .font(.caption)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(.themeSecondary)
                     }
                     if !typeSize.isAccessibilitySize { Spacer() }
                     Text(window.value)
@@ -132,7 +135,7 @@ struct CostTopModelSection: View {
         VStack(alignment: .leading, spacing: 4) {
             Text("Top model")
                 .font(.caption)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.themeSecondary)
             Text(text)
                 .font(.subheadline)
         }

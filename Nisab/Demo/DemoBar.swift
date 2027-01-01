@@ -14,6 +14,7 @@ struct DemoBar: View {
                 .accessibilityAddTraits(.isHeader)
             Button(action: exit) { Text("Exit", comment: "Leaves the sample data") }
                 .buttonStyle(.bordered)
+                .themeLink()
                 .accessibilityLabel("Exit sample data")
         }
         .padding(.horizontal, 16)

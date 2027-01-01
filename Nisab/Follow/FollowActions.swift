@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct FollowActions: View {
+    @Environment(\.themeStyle) private var style
     let isFollowing: Bool
     let isStarting: Bool
     let canSubmit: Bool
@@ -41,6 +42,7 @@ struct FollowActions: View {
     private var startButton: some View {
         Button(action: start) {
             Text(isFollowing ? "Update" : "Start Following")
+                .foregroundStyle(style.textOnTint)
                 .opacity(isStarting ? 0 : 1)
                 .frame(maxWidth: .infinity)
                 .overlay {
@@ -55,7 +57,7 @@ struct FollowActions: View {
     private var stopButton: some View {
         Button(role: .destructive, action: stop) {
             Text("Stop Following", tableName: "Shared")
-                .foregroundStyle(.red)
+                .foregroundStyle(style.critical)
                 .frame(maxWidth: .infinity)
         }
         .buttonStyle(.glass)

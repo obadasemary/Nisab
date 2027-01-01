@@ -24,13 +24,14 @@ struct ReturnModel: Equatable {
 }
 
 private struct ReturnMark: View {
+    @Environment(\.themeStyle) private var style
     let size: CGFloat
 
     var body: some View {
         Image(systemName: "checkmark.circle.fill")
             .resizable()
             .scaledToFit()
-            .foregroundStyle(.green)
+            .foregroundStyle(style.good)
             .frame(width: size, height: size)
             .accessibilityHidden(true)
     }
@@ -81,7 +82,7 @@ struct ReturnLockScreenView: View {
                     .lineLimit(1)
                 Text(model.status)
                     .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.themeSecondary)
                     .lineLimit(2)
                     .fixedSize(horizontal: false, vertical: true)
             }

@@ -99,7 +99,7 @@ struct LanguageLayoutTests {
 
     @Test(arguments: ["Session", "Semaine", "Woche"])
     func percentageGoesUnderALimitNameThatWouldBreak(_ label: String) {
-        let row = WindowBarView(row: WindowRow(label: label, usedPercent: 42, countdown: nil), accent: .blue)
+        let row = WindowBarView(row: WindowRow(label: label, usedPercent: 42, countdown: nil), fill: .state(.blue))
         let stacked = VStack(alignment: .leading, spacing: 6) {
             VStack(alignment: .leading, spacing: 4) {
                 Text(verbatim: label).font(.subheadline.weight(.medium))

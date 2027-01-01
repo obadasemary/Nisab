@@ -101,7 +101,7 @@ struct FollowColumnsRow: View {
         Text(text)
             .font(.caption2)
             .dynamicTypeSize(...DynamicTypeSize.large)
-            .foregroundStyle(.secondary)
+            .foregroundStyle(.themeSecondary)
             .lineLimit(1)
     }
 

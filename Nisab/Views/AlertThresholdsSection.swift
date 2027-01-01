@@ -9,40 +9,40 @@ struct AlertThresholdsSection: View {
     var body: some View {
         let settings = alerts.settings
         Section {
-            StackedControlRow("Pace deficit") { Toggle($0, isOn: binding(\.weeklyDeficitEnabled)) }
+            StackedControlRow("Pace deficit") { Toggle($0, isOn: binding(\.weeklyDeficitEnabled)).themeToggle() }
             StackedControlRow("\(settings.weeklyDeficitPoints) points ahead of pace") {
-                Stepper($0, value: binding(\.weeklyDeficitPoints), in: AlertSettings.deficitRange)
+                Stepper($0, value: binding(\.weeklyDeficitPoints), in: AlertSettings.deficitRange).themeStepper()
             }
             .disabled(!settings.weeklyDeficitEnabled)
-            StackedControlRow("Runs out before reset") { Toggle($0, isOn: binding(\.runsOutEnabled)) }
+            StackedControlRow("Runs out before reset") { Toggle($0, isOn: binding(\.runsOutEnabled)).themeToggle() }
             StackedControlRow("\(AlertText.leadTime(hours: settings.runsOutLeadHours)) before the reset") {
-                Stepper($0, value: binding(\.runsOutLeadHours), in: AlertSettings.runsOutLeadRange, step: AlertSettings.runsOutLeadStep)
+                Stepper($0, value: binding(\.runsOutLeadHours), in: AlertSettings.runsOutLeadRange, step: AlertSettings.runsOutLeadStep).themeStepper()
             }
             .disabled(!settings.runsOutEnabled)
         } header: {
             Text(String(localized: "alerts.section.weekly", defaultValue: "Weekly", locale: DisplayLocale.current, comment: "Heading above the weekly limit alerts"))
         } footer: {
             if !alerts.canEdit {
-                Text("Loading your thresholds from iCloud…")
+                Text("Loading your thresholds from iCloud…").themeNote()
             }
         }
         .disabled(!alerts.canEdit)
         Section(String(localized: "alerts.section.session", defaultValue: "Session", locale: DisplayLocale.current, comment: "Heading above the session limit alerts")) {
             ForEach(AlertSettings.sessionThresholdChoices, id: \.self) { value in
-                Toggle("\(DisplayText.percent(String(value))) used", isOn: thresholdBinding(value))
+                Toggle("\(DisplayText.percent(String(value))) used", isOn: thresholdBinding(value)).themeToggle()
             }
-            Toggle("Session reset notice", isOn: binding(\.sessionResetEnabled))
+            Toggle("Session reset notice", isOn: binding(\.sessionResetEnabled)).themeToggle()
         }
         .disabled(!alerts.canEdit)
         quietHoursSection
         Section {
             ForEach(providers, id: \.self) { provider in
-                Toggle(ProviderCardModel.title(for: provider), isOn: providerBinding(provider))
+                Toggle(ProviderCardModel.title(for: provider), isOn: providerBinding(provider)).themeToggle()
             }
         } header: {
             Text("Providers")
         } footer: {
-            Text("Your Mac checks these every 5 minutes and alerts only while it is awake.")
+            Text("Your Mac checks these every 5 minutes and alerts only while it is awake.").themeNote()
         }
         .disabled(!alerts.canEdit)
     }
@@ -51,7 +51,7 @@ struct AlertThresholdsSection: View {
         let settings = alerts.settings
         let isOff = !settings.quietHoursEnabled || !alerts.canEdit
         return Section {
-            Toggle("Quiet hours", isOn: quietEnabledBinding)
+            Toggle("Quiet hours", isOn: quietEnabledBinding).themeToggle()
             DatePicker(selection: quietTimeBinding(\.quietStartMinute), displayedComponents: .hourAndMinute) {
                 Text("From", comment: "The time quiet hours start")
             }
@@ -64,9 +64,9 @@ struct AlertThresholdsSection: View {
             Text("Quiet hours")
         } footer: {
             VStack(alignment: .leading, spacing: 4) {
-                Text("Alerts wait until quiet hours end. A session reset notice that would arrive during quiet hours is not sent.")
+                Text("Alerts wait until quiet hours end. A session reset notice that would arrive during quiet hours is not sent.").themeNote()
                 if settings.quietHoursEnabled, let note = AlertText.quietZoneNote(storedZone: settings.quietTimeZone, current: .current) {
-                    Text(note)
+                    Text(note).themeNote()
                 }
             }
         }

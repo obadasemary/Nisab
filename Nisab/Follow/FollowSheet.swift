@@ -4,6 +4,7 @@ import SwiftUI
 import UIKit
 
 struct FollowSheet: View {
+    @Environment(\.themeStyle) private var style
     @Environment(DemoMode.self) private var demoMode
     @Environment(\.dismiss) private var dismiss
     @Environment(\.openURL) private var openURL
@@ -30,21 +31,25 @@ struct FollowSheet: View {
     var body: some View {
         NavigationStack {
             List {
-                notice
-                if let updates = demoMode.followUpdates(for: picker.choice, canRefreshInBackground: isBackgroundRefreshOn) {
-                    FollowUpdatesSection(updates: updates)
+                Group {
+                    notice
+                    if let updates = demoMode.followUpdates(for: picker.choice, canRefreshInBackground: isBackgroundRefreshOn) {
+                        FollowUpdatesSection(updates: updates)
+                    }
+                    chosen
+                    others
+                    FollowSettingsView(
+                        settings: follow.settings, canNotify: demoMode.canNotifyReturns, hasIsland: DeviceIsland.isPresent
+                    ) {
+                        showsLook = true
+                    } change: {
+                        follow.change($0)
+                    }
                 }
-                chosen
-                others
-                FollowSettingsView(
-                    settings: follow.settings, canNotify: demoMode.canNotifyReturns, hasIsland: DeviceIsland.isPresent
-                ) {
-                    showsLook = true
-                } change: {
-                    follow.change($0)
-                }
+                .themeRows()
             }
             .environment(\.editMode, .constant(.active))
+            .themeScreen()
             .safeAreaBar(edge: .bottom) { actions }
             .scrollEdgeEffectStyle(.hard, for: .bottom)
             .navigationDestination(isPresented: $showsLook) { FollowLookView(follow: follow) }
@@ -76,6 +81,7 @@ struct FollowSheet: View {
                     guard let url = URL(string: UIApplication.openSettingsURLString) else { return }
                     openURL(url)
                 }
+                .themeLink()
             }
         } else if follow.status == .stoppedBySystem {
             Section {
@@ -107,12 +113,12 @@ struct FollowSheet: View {
                     } label: {
                         HStack(spacing: 12) {
                             Image(systemName: "plus.circle.fill")
-                                .foregroundStyle(picker.canAdd ? Color.green : .secondary)
+                                .foregroundStyle(picker.canAdd ? style.good : style.secondaryColor)
                                 .accessibilityHidden(true)
                             name(provider)
                         }
                     }
-                    .foregroundStyle(picker.canAdd ? .primary : .secondary)
+                    .foregroundStyle(picker.canAdd ? style.primary : style.secondary)
                     .disabled(!picker.canAdd)
                     .accessibilityIdentifier("addFollowed")
                 }

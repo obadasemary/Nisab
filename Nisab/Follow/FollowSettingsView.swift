@@ -27,7 +27,7 @@ struct FollowSettingsView: View {
                 .textCase(nil)
         } footer: {
             if let note = settings.note(canNotify: canNotify) {
-                Text(note)
+                Text(note).themeNote()
             }
         }
         Section {

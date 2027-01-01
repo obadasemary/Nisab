@@ -28,6 +28,13 @@ extension FollowController {
         return progress.answers == earlier.answers ? .failed : .unchanged
     }
 
+    @discardableResult
+    func show(theme: String?) -> Task<Void, Never> {
+        guard theme != self.theme else { return Task {} }
+        self.theme = theme
+        return Task { await showSettings() }
+    }
+
     static func sample(client: any ActivityClient, now: @escaping () -> Date = Date.init) -> FollowController {
         FollowController(client: client, store: FollowStore(defaults: nil), isSample: true, now: now) { "" }
     }
@@ -41,7 +48,7 @@ extension FollowState {
     func adding(_ held: [FollowRow]) -> FollowState {
         let missing = held.filter { row in !rows.contains { $0.provider == row.provider } }
         guard !missing.isEmpty else { return self }
-        return FollowState(rows: rows + missing, preparedAt: preparedAt, oldReadingShows: oldReadingShows)
+        return FollowState(rows: rows + missing, preparedAt: preparedAt, oldReadingShows: oldReadingShows, look: look, theme: theme)
     }
 
     func rows(without kept: [FollowRow]) -> [FollowRow]? {

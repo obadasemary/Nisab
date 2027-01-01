@@ -8,6 +8,7 @@ struct FollowActivityWidget: Widget {
         ActivityConfiguration(for: FollowAttributes.self) { context in
             FollowLockScreenView(state: context.state, isStale: context.isStale, isSample: context.attributes.isSample)
                 .widgetURL(context.firstProviderLink)
+                .lockScreenTheme(context.theme)
                 .displayEnvironment()
         } dynamicIsland: { context in
             let hasTopLine = FollowLockScreenView.hasTopLine(context.state)
@@ -16,6 +17,7 @@ struct FollowActivityWidget: Widget {
                     if hasTopLine {
                         FollowReadingTime(state: context.state, isStale: context.isStale)
                             .padding(.leading, 6)
+                            .islandTheme(context.theme)
                             .displayEnvironment()
                     }
                 }
@@ -23,11 +25,13 @@ struct FollowActivityWidget: Widget {
                     if hasTopLine {
                         FollowStopButton(isSample: context.attributes.isSample, isBesideSensor: true)
                             .padding(.trailing, 6)
+                            .islandTheme(context.theme)
                             .displayEnvironment()
                     }
                 }
                 DynamicIslandExpandedRegion(.bottom) {
                     FollowLockScreenView(state: context.state, isStale: context.isStale, isSample: context.attributes.isSample, place: .expanded)
+                        .islandTheme(context.theme)
                         .displayEnvironment()
                 }
             } compactLeading: {
@@ -48,11 +52,14 @@ struct FollowActivityWidget: Widget {
             FollowCompactView(state: context.state, isStale: context.isStale, side: side, isNarrow: isNarrow)
                 .modifier(FollowCompactMargin(side: side, isNarrow: isNarrow))
         }
+        .islandTheme(context.theme)
         .displayEnvironment()
     }
 }
 
 private extension ActivityViewContext<FollowAttributes> {
+    var theme: Theme { Theme.saved(state.theme) }
+
     var firstProviderLink: URL? {
         WidgetLink.url(provider: state.rows.first?.provider, isSample: attributes.isSample)
     }

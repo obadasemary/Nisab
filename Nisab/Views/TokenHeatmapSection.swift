@@ -6,6 +6,7 @@ struct TokenHeatmapSection: View {
     static let spacing: CGFloat = 2
     static let levelOpacities: [Double] = [0.25, 0.45, 0.7, 1.0]
 
+    @Environment(\.themeStyle) private var style
     @Environment(\.horizontalSizeClass) private var sizeClass
     @Environment(\.dynamicTypeSize) private var typeSize
 
@@ -74,7 +75,7 @@ struct TokenHeatmapSection: View {
                 }
             }
             .font(.caption)
-            .foregroundStyle(.secondary)
+            .foregroundStyle(.themeSecondary)
             .fixedSize(horizontal: false, vertical: true)
         }
         .detailCard()
@@ -128,11 +129,11 @@ struct TokenHeatmapSection: View {
         let shape = RoundedRectangle(cornerRadius: 2, style: .continuous)
         switch level {
         case nil:
-            shape.stroke(Color.secondary.opacity(0.3), lineWidth: 0.5)
+            shape.stroke(style.secondaryColor.opacity(0.3), lineWidth: 0.5)
         case 0:
-            shape.fill(Color.secondary.opacity(0.15))
+            shape.fill(style.secondaryColor.opacity(0.15))
         case let level?:
-            shape.fill(Color.accentColor.opacity(Self.levelOpacities[min(max(level, 1), 4) - 1]))
+            shape.fill(style.tintColor.opacity(Self.levelOpacities[min(max(level, 1), 4) - 1]))
         }
     }
 }

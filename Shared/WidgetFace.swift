@@ -70,7 +70,7 @@ struct WidgetFace: View {
                     if let readingDate {
                         readingTime(readingDate)
                             .font(.caption2)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(.themeSecondary)
                             .accessibilityHidden(true)
                     }
                 }
@@ -97,7 +97,7 @@ struct WidgetFace: View {
                     if let readingDate {
                         readingTime(readingDate)
                             .font(.caption2)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(.themeSecondary)
                             .accessibilityHidden(true)
                     }
                 }
@@ -120,7 +120,7 @@ struct WidgetFace: View {
                     if let readingDate {
                         readingTime(readingDate)
                             .font(.caption2)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(.themeSecondary)
                             .accessibilityHidden(true)
                     }
                 }

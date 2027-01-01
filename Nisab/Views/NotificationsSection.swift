@@ -17,6 +17,7 @@ struct NotificationsSection: View {
                     guard let url = URL(string: UIApplication.openNotificationSettingsURLString) else { return }
                     openURL(url)
                 }
+                .themeLink()
             }
         }
     }
