@@ -2548,44 +2548,44 @@
         },
         "de" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Installiere Nisab Bridge auf deinem Mac. Verwende auf beiden Geräten denselben iCloud-Account."
+            "state" : "needs_review",
+            "value" : "Installiere NisabBridge auf deinem Mac. Verwende auf beiden Geräten denselben iCloud-Account."
           }
         },
         "es" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Instala Nisab Bridge en tu Mac. Usa la misma cuenta de iCloud en ambos dispositivos."
+            "state" : "needs_review",
+            "value" : "Instala NisabBridge en tu Mac. Usa la misma cuenta de iCloud en ambos dispositivos."
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Installez Nisab Bridge sur votre Mac. Utilisez le même compte iCloud sur les deux appareils."
+            "state" : "needs_review",
+            "value" : "Installez NisabBridge sur votre Mac. Utilisez le même compte iCloud sur les deux appareils."
           }
         },
         "ja" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "MacにNisab Bridgeをインストールしてください。両方のデバイスで同じiCloudアカウントを使用してください。"
+            "state" : "needs_review",
+            "value" : "MacにNisabBridgeをインストールしてください。両方のデバイスで同じiCloudアカウントを使用してください。"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Instale o Nisab Bridge no seu Mac. Use a mesma conta do iCloud nos dois dispositivos."
+            "state" : "needs_review",
+            "value" : "Instale o NisabBridge no seu Mac. Use a mesma conta do iCloud nos dois dispositivos."
           }
         },
         "tr" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mac’inize Nisab Bridge’i yükleyin. İki aygıtta da aynı iCloud hesabını kullanın."
+            "state" : "needs_review",
+            "value" : "Mac’inize NisabBridge’i yükleyin. İki aygıtta da aynı iCloud hesabını kullanın."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "请在Mac上安装Nisab Bridge。两台设备需使用同一个iCloud账户。"
+            "state" : "needs_review",
+            "value" : "请在Mac上安装NisabBridge。两台设备需使用同一个iCloud账户。"
           }
         }
       }
@@ -3761,44 +3761,44 @@
         },
         "de" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Klicke auf deinem Mac in Nisab Bridge auf „CodexBar installieren“."
+            "state" : "needs_review",
+            "value" : "Klicke auf deinem Mac in NisabBridge auf „CodexBar installieren“."
           }
         },
         "es" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "En Nisab Bridge, en tu Mac, haz clic en Instalar CodexBar."
+            "state" : "needs_review",
+            "value" : "En NisabBridge, en tu Mac, haz clic en Instalar CodexBar."
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sur votre Mac, cliquez sur « Installer CodexBar » dans Nisab Bridge."
+            "state" : "needs_review",
+            "value" : "Sur votre Mac, cliquez sur « Installer CodexBar » dans NisabBridge."
           }
         },
         "ja" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Macで、Nisab Bridgeの“CodexBarをインストール”をクリックしてください。"
+            "state" : "needs_review",
+            "value" : "Macで、NisabBridgeの“CodexBarをインストール”をクリックしてください。"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "No seu Mac, clique em Instalar CodexBar no Nisab Bridge."
+            "state" : "needs_review",
+            "value" : "No seu Mac, clique em Instalar CodexBar no NisabBridge."
           }
         },
         "tr" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mac’inizde, Nisab Bridge’de “CodexBar’ı Yükle” düğmesini tıklayın."
+            "state" : "needs_review",
+            "value" : "Mac’inizde, NisabBridge’de “CodexBar’ı Yükle” düğmesini tıklayın."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "请在Mac上点按Nisab Bridge中的“安装CodexBar”。"
+            "state" : "needs_review",
+            "value" : "请在Mac上点按NisabBridge中的“安装CodexBar”。"
           }
         }
       }
