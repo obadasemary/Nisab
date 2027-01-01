@@ -48,6 +48,29 @@ struct ThemeDrawingTests {
         }
     }
 
+    @Test(arguments: themes, ["en", "ar"])
+    func theActivityKeepsTheLayoutAndColumnsOfClassic(_ theme: Theme, _ language: String) {
+        let locale = FollowSamples.locale(language)
+        for (count, layout) in (1...5).flatMap({ count in FollowLook.Layout.allCases.map { (count, $0) } }) {
+            let rows = zip(FollowSamples.providers, [FollowSamples.Kind.current, .old, .weeklyUsedUp, .runOut, .days]).prefix(count)
+                .map { FollowSamples.row($1, provider: $0, week: .current) }
+            let state = FollowState(rows: rows, preparedAt: FollowSamples.evening, look: FollowLook(layout: layout))
+            for size in [DynamicTypeSize.large, FollowLockScreenView.maximumTextSize(providers: count)] {
+                let lockScreen = Self.cells(state, .lockScreen), expanded = Self.cells(state, .expanded)
+                let pairs = [
+                    (FollowRendering.textFrames(lockScreen.lockScreenTheme(theme), locale: locale, size: size),
+                     FollowRendering.textFrames(lockScreen.lockScreenTheme(.classic), locale: locale, size: size)),
+                    (FollowRendering.textFrames(expanded.islandText().islandTheme(theme), locale: locale, size: size),
+                     FollowRendering.textFrames(expanded.islandText().islandTheme(.classic), locale: locale, size: size)),
+                ]
+                for (themed, classic) in pairs {
+                    #expect(!classic.isEmpty)
+                    #expect(themed == classic, "\(count) in \(layout) at \(size)")
+                }
+            }
+        }
+    }
+
     @Test(arguments: themes, [ColorScheme.light, .dark])
     func theLockScreenActivityBringsTheCardItsTextIsMadeFor(_ theme: Theme, _ scheme: ColorScheme) throws {
         let view = Color.clear.frame(width: 60, height: 40).lockScreenTheme(theme).environment(\.colorScheme, scheme)
