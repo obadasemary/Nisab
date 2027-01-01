@@ -13,7 +13,7 @@ struct ThemeControlsTests {
         defer { defaults.removePersistentDomain(forName: "ThemeControlsTests") }
         let screen = try ControlHost(CostPickers(preferences: CostPreferences(defaults: defaults)))
         defer { screen.close() }
-        try await screen.settle()
+        try await screen.wait { screen.segments.count == 2 }
         let before = screen.segments.map(Look.init)
         #expect(before.count == 2)
         for theme in Self.palettes {
@@ -21,10 +21,12 @@ struct ThemeControlsTests {
                 try await screen.show(theme, scheme)
                 let palette = theme.palette(scheme)
                 let expected = Look(selected: UIColor(palette.selectedSegment(scheme).color), text: UIColor(palette.text.color))
+                try await screen.wait { screen.segments.map(Look.init) == [expected, expected] }
                 #expect(screen.segments.map(Look.init) == [expected, expected], "\(theme.id.rawValue), \(scheme)")
             }
         }
         try await screen.show(.classic, .light)
+        try await screen.wait { screen.segments.map(Look.init) == before }
         #expect(screen.segments.map(Look.init) == before)
     }
 
@@ -34,11 +36,14 @@ struct ThemeControlsTests {
         let screen = try ControlHost(ThemeTimePicker(title: Text(verbatim: "From"), time: .constant(time)).padding(), language: language, size: size)
         defer { screen.close() }
         try await screen.show(ThemeFixtures.loud, .light)
+        try await screen.wait { screen.timeControls.first?.frame.isEmpty == false }
         let control = try #require(screen.timeControls.first)
         #expect(screen.timeControls.count == 1 && control.isEnabled)
         let frame = control.convert(control.bounds, to: nil)
         #expect(screen.window.bounds.contains(frame))
-        let shown = try screen.count(in: frame) { $0 > 150 && $1 < 60 && $2 > 150 }
+        func themed() throws -> Int { try screen.count(in: frame) { $0 > 150 && $1 < 60 && $2 > 150 } }
+        try await screen.wait { try themed() > 20 }
+        let shown = try themed()
         #expect(shown > 20, "\(shown) pixels")
         let middle = CGPoint(x: frame.midX, y: frame.midY)
         let hit = try #require(screen.window.hitTest(middle, with: nil))
@@ -52,10 +57,13 @@ struct ThemeControlsTests {
         for theme in Self.palettes where theme.palette(.dark).page.count == 1 {
             for scheme in theme.isDarkOnly ? [ColorScheme.dark] : [.light, .dark] {
                 try await screen.show(theme, scheme)
-                let shown = try screen.row(at: screen.window.bounds.midY + 10)[Int(screen.window.bounds.midX)]
                 let fill = theme.palette(scheme).buttonFills(scheme)[0]
                 let expected = [fill.red, fill.green, fill.blue].map { Int(($0 * 255).rounded()) }
-                #expect(zip(shown, expected).allSatisfy { abs($0 - $1) <= 4 }, "\(theme.id.rawValue), \(scheme): \(shown), \(expected)")
+                func color() throws -> [Int] { try screen.row(at: screen.window.bounds.midY + 10)[Int(screen.window.bounds.midX)] }
+                func isExpected(_ shown: [Int]) -> Bool { zip(shown, expected).allSatisfy { abs($0 - $1) <= 4 } }
+                try await screen.wait { isExpected(try color()) }
+                let shown = try color()
+                #expect(isExpected(shown), "\(theme.id.rawValue), \(scheme): \(shown), \(expected)")
             }
         }
     }
@@ -63,7 +71,7 @@ struct ThemeControlsTests {
     @Test func classicKeepsTheSystemTime() async throws {
         let screen = try ControlHost(ThemeTimePicker(title: Text(verbatim: "From"), time: .constant(.now)))
         defer { screen.close() }
-        try await screen.settle()
+        try await screen.wait { !screen.timeControls.isEmpty }
         let control = try #require(screen.timeControls.first)
         #expect(sequence(first: control as UIView, next: \.superview).allSatisfy { $0.alpha == 1 })
     }
@@ -77,13 +85,17 @@ struct ThemeControlsTests {
             .environment(mode)
         let screen = try ControlHost(split, frame: size), whole = try ControlHost(Color.clear.themeScreen(), frame: size)
         defer { screen.close(); whole.close() }
+        func difference() throws -> Int {
+            zip(try screen.row(at: 900), try whole.row(at: 900)).enumerated().filter { abs($0.offset - 380) > 3 }
+                .map { zip($0.element.0, $0.element.1).map { abs($0 - $1) }.max() ?? 0 }.max() ?? 255
+        }
         for scheme in [ColorScheme.light, .dark] {
             try await whole.show(ThemeFixtures.gradient, scheme)
-            let expected = try whole.row(at: 900)
             try await screen.show(ThemeFixtures.gradient, scheme)
-            let shown = try screen.row(at: 900)
-            let furthest = zip(shown, expected).enumerated().filter { abs($0.offset - 380) > 3 }.map { zip($0.element.0, $0.element.1).map { abs($0 - $1) }.max() ?? 0 }.max() ?? 255
-            #expect(furthest <= 3, "\(scheme): \(furthest)")
+            try await screen.wait { try difference() <= 3 }
+            let row = try whole.row(at: 900)
+            #expect(row.first != row.last)
+            #expect(try difference() <= 3, "\(scheme)")
         }
     }
 }
@@ -131,12 +143,13 @@ private final class ControlHost {
     func show(_ theme: Theme, _ scheme: ColorScheme) async throws {
         themes.apply(theme)
         window.overrideUserInterfaceStyle = scheme == .dark ? .dark : .light
-        try await settle()
+        window.layoutIfNeeded()
+        try await Task.sleep(for: .milliseconds(100))
     }
 
-    func settle() async throws {
-        try await Task.sleep(for: .milliseconds(350))
-        window.layoutIfNeeded()
+    func wait(until condition: () throws -> Bool) async throws {
+        let end = ContinuousClock.now + .seconds(5)
+        while try !condition(), ContinuousClock.now < end { try await Task.sleep(for: .milliseconds(50)) }
     }
 
     func count(in frame: CGRect, where matches: (Int, Int, Int) -> Bool) throws -> Int {
