@@ -14,8 +14,8 @@ The name: ***Nisab*** **(نِصَابٌ)** is the threshold at which a rule star
 - **Sync Now:** ask your Mac for new numbers from your iPhone or iPad, while the Mac is awake and online. It needs a NisabBridge version later than 0.1.12.
 - **Cost:** today, or up to 180 days, in money or tokens, with a monthly budget and a token heatmap.
 - **Alerts:** notifications for weekly pace, running out before a reset, and session limits, with quiet hours.
-- **Widgets:** your limits on the home screen and the Lock Screen.
-- **Following:** up to five providers in a Live Activity on the Lock Screen and in the Dynamic Island, with their usage, reset times and the time of the last reading. The numbers update with your alerts, when you open Nisab, and in between if iOS allows it. iOS ends a Live Activity after eight hours, so opening Nisab starts a fresh one. Nisab can also tell you when a session should be back.
+- **Widgets:** your limits on the home screen and the Lock Screen, where up to three providers can be shown as rings.
+- **Following:** up to five providers in a Live Activity on the Lock Screen and in the Dynamic Island, with their usage, reset times and the time of the last reading. The numbers update with your alerts, when you open Nisab, and in between if iOS allows it. iOS ends a Live Activity after eight hours, so opening Nisab starts a fresh one. In the last two hours the Lock Screen card can also show a Continue button, which starts a fresh one without opening Nisab. Nisab can also tell you when a session should be back.
 - **Demo mode:** try the app with sample data before you set anything up.
 - **Share:** a usage image with no account details in it.
 - **Customise:** choose in Settings which limits the Live Activity shows, and how.
