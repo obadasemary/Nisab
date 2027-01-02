@@ -24,10 +24,12 @@ extension Trait where Self == LaunchHooksTrait {
 @MainActor
 private struct LaunchHooks {
     private let stop = StopFollowingIntent.stop
+    private let continueFollowing = ContinueFollowingIntent.continueFollowing
     private let onLaunch = AppDelegate.onLaunch
 
     func restore() {
         StopFollowingIntent.stop = stop
+        ContinueFollowingIntent.continueFollowing = continueFollowing
         AppDelegate.onLaunch = onLaunch
     }
 }

@@ -73,6 +73,7 @@ struct FollowLockScreenView: View {
     let isStale: Bool
     let isSample: Bool
     var place = FollowPlace.lockScreen
+    var offersContinue = false
 
     static func maximumTextSize(providers: Int) -> DynamicTypeSize {
         switch providers {
@@ -132,12 +133,24 @@ struct FollowLockScreenView: View {
                     .layoutValue(key: FollowPart.self, value: true)
             }
             if hasFooter {
-                HStack(spacing: 8) {
-                    FollowReadingLabel(text: model.readingTime)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                    FollowStopButton(isSample: isSample)
-                }
-                .layoutValue(key: FollowPart.self, value: true)
+                footer(model).layoutValue(key: FollowPart.self, value: true)
+            }
+        }
+    }
+
+    @ViewBuilder
+    private func footer(_ model: FollowModel) -> some View {
+        if offersContinue, place == .lockScreen {
+            FollowContinueFooter(isSample: isSample) {
+                FollowReadingLabel(text: model.readingTime)
+            } shortReading: {
+                FollowReadingTime(state: state, isStale: isStale)
+            }
+        } else {
+            HStack(spacing: 8) {
+                FollowReadingLabel(text: model.readingTime)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                FollowStopButton(isSample: isSample)
             }
         }
     }
@@ -237,12 +250,7 @@ struct FollowStopButton: View {
     var body: some View {
         Button(intent: StopFollowingIntent(isSample: isSample)) {
             Text("Stop", tableName: "Shared", comment: "Live Activity: button that stops following")
-                .font(.caption.weight(.semibold))
-                .lineLimit(1)
-                .padding(.horizontal, 10)
-                .padding(.vertical, 2)
-                .background(.primary.opacity(0.14), in: .capsule)
-                .contentShape(.capsule)
+                .followCapsule()
         }
         .buttonStyle(.plain)
         .fixedSize()

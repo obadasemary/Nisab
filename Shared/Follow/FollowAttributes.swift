@@ -7,6 +7,8 @@ struct FollowAttributes: ActivityAttributes {
 
     let isSample: Bool
     let startedAt: Date
+
+    var continuesSince: Date? { isSample ? nil : startedAt }
 }
 
 enum FollowStorage {

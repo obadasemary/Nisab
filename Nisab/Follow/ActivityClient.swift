@@ -9,6 +9,8 @@ struct RunningFollow: Equatable, Sendable {
     let state: FollowState
     let hasEnded: Bool
     var isDismissed = false
+
+    var continuesSince: Date? { isSample ? nil : startedAt }
 }
 
 enum FollowEnd: String, Sendable {
@@ -61,11 +63,13 @@ struct SystemActivityClient: ActivityClient {
     }
 
     func start(_ state: FollowState, isSample: Bool, startedAt: Date) async throws {
-        _ = try Activity.request(attributes: FollowAttributes(isSample: isSample, startedAt: startedAt), content: Self.content(state))
+        let attributes = FollowAttributes(isSample: isSample, startedAt: startedAt)
+        _ = try Activity.request(attributes: attributes, content: Self.content(state, since: attributes.continuesSince))
     }
 
     func update(_ id: String, to state: FollowState) async {
-        await Self.activity(id)?.update(Self.content(state))
+        guard let activity = Self.activity(id) else { return }
+        await activity.update(Self.content(state, since: activity.attributes.continuesSince))
     }
 
     func remove(_ id: String) async {
@@ -131,8 +135,8 @@ struct SystemActivityClient: ActivityClient {
         Activity<FollowAttributes>.activities.first { $0.id == id }
     }
 
-    private static func content(_ state: FollowState) -> ActivityContent<FollowState> {
-        ActivityContent(state: state, staleDate: state.changesAt, relevanceScore: relevance)
+    private static func content(_ state: FollowState, since start: Date?) -> ActivityContent<FollowState> {
+        ActivityContent(state: state, staleDate: state.staleDate(since: start), relevanceScore: relevance)
     }
 }
 

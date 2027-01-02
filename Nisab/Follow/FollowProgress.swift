@@ -28,6 +28,17 @@ extension FollowController {
         return progress.answers == earlier.answers ? .failed : .unchanged
     }
 
+    func reportFollowing() async {
+        guard status != .off || store.followed == nil else { return }
+        await onFollowing?(status == .following)
+    }
+
+    func continueFollowing(with readings: () -> [String: FollowReading]) async -> Bool {
+        let hasContinued = await renew(with: readings, isAskedFor: true)
+        await reportFollowing()
+        return hasContinued
+    }
+
     @discardableResult
     func show(theme: String?) -> Task<Void, Never> {
         guard theme != self.theme else { return Task {} }

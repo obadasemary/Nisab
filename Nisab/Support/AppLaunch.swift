@@ -60,6 +60,7 @@ final class AppLaunch {
                 await removeCards(isSample: isSample)
             }
         }
+        ContinueFollowingIntent.continueFollowing = { [weak self] in await self?.open()?.demoMode.continueFollowing() }
         let names = [
             UIApplication.protectedDataDidBecomeAvailableNotification, UIApplication.willEnterForegroundNotification,
             UIApplication.didBecomeActiveNotification,

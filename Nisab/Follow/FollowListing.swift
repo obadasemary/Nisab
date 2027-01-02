@@ -1,7 +1,8 @@
 import Foundation
+import NisabCore
 
 struct FollowListing {
-    static let lifetime: TimeInterval = 28_800
+    static let lifetime = FollowLifetime.limit
     static let renewalAge: TimeInterval = 3_600
 
     let live: RunningFollow?
