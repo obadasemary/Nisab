@@ -2548,43 +2548,43 @@
         },
         "de" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Installiere NisabBridge auf deinem Mac. Verwende auf beiden Geräten denselben iCloud-Account."
           }
         },
         "es" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Instala NisabBridge en tu Mac. Usa la misma cuenta de iCloud en ambos dispositivos."
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Installez NisabBridge sur votre Mac. Utilisez le même compte iCloud sur les deux appareils."
           }
         },
         "ja" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "MacにNisabBridgeをインストールしてください。両方のデバイスで同じiCloudアカウントを使用してください。"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Instale o NisabBridge no seu Mac. Use a mesma conta do iCloud nos dois dispositivos."
           }
         },
         "tr" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Mac’inize NisabBridge’i yükleyin. İki aygıtta da aynı iCloud hesabını kullanın."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "请在Mac上安装NisabBridge。两台设备需使用同一个iCloud账户。"
           }
         }
@@ -2855,25 +2855,25 @@
       "localizations" : {
         "ar" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "تعذّر على NisabBridge حفظ CodexBar في مجلد التطبيقات"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "NisabBridge konnte CodexBar nicht im Ordner „Programme“ sichern"
           }
         },
         "es" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "NisabBridge no pudo guardar CodexBar en Aplicaciones"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "NisabBridge n’a pas pu enregistrer CodexBar dans Applications"
           }
         },
@@ -2885,19 +2885,19 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "O NisabBridge não conseguiu salvar o CodexBar na pasta Aplicativos"
           }
         },
         "tr" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "NisabBridge, CodexBar’ı Uygulamalar klasörüne kaydedemedi"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "NisabBridge无法将CodexBar存储到“应用程序”文件夹"
           }
         }
@@ -2907,25 +2907,25 @@
       "localizations" : {
         "ar" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "تعذّر على NisabBridge تثبيت CodexBar. أعد المحاولة."
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "NisabBridge konnte CodexBar nicht installieren. Versuche es erneut."
           }
         },
         "es" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "NisabBridge no pudo instalar CodexBar. Vuelve a intentarlo."
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "NisabBridge n’a pas pu installer CodexBar. Réessayez."
           }
         },
@@ -2937,19 +2937,19 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "O NisabBridge não conseguiu instalar o CodexBar. Tente novamente."
           }
         },
         "tr" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "NisabBridge, CodexBar’ı yükleyemedi. Yeniden deneyin."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "NisabBridge无法安装CodexBar。请重试。"
           }
         }
@@ -2965,19 +2965,19 @@
         },
         "de" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "NisabBridge konnte die ältere Kopie nicht wiederherstellen. Versuche es erneut, um die neue zu installieren."
           }
         },
         "es" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "NisabBridge no pudo restaurar la copia anterior. Vuelve a intentarlo para instalar esta."
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "NisabBridge n’a pas pu restaurer l’ancienne copie. Réessayez pour installer celle-ci."
           }
         },
@@ -2989,19 +2989,19 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "O NisabBridge não conseguiu restaurar a cópia anterior. Tente novamente para instalar esta."
           }
         },
         "tr" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "NisabBridge eski kopyayı geri koyamadı. Bu kopyayı yüklemek için yeniden deneyin."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "NisabBridge无法恢复旧副本。请重试以安装此副本。"
           }
         }
@@ -3011,25 +3011,25 @@
       "localizations" : {
         "ar" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "لم يتمكن NisabBridge من قراءة حدود Codex بعد"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "NisabBridge konnte deine Codex-Limits noch nicht lesen"
           }
         },
         "es" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "NisabBridge aún no pudo leer tus límites de Codex"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "NisabBridge n’a pas encore pu lire vos limites Codex"
           }
         },
@@ -3041,19 +3041,19 @@
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "O NisabBridge ainda não conseguiu ler seus limites do Codex"
           }
         },
         "tr" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "NisabBridge henüz Codex limitlerinizi okuyamadı"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "NisabBridge尚无法读取你的Codex限额"
           }
         }
@@ -3063,49 +3063,49 @@
       "localizations" : {
         "ar" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "يقرأ NisabBridge حدودك من CodexBar، وهو تطبيق مجاني"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "NisabBridge liest deine Limits aus CodexBar, einer kostenlosen App"
           }
         },
         "es" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "NisabBridge lee tus límites desde CodexBar, una app gratuita"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "NisabBridge lit vos limites depuis CodexBar, une app gratuite"
           }
         },
         "ja" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "NisabBridgeは、無料アプリのCodexBarから制限を読み取ります"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "O NisabBridge lê seus limites pelo CodexBar, um app gratuito"
           }
         },
         "tr" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "NisabBridge, limitlerinizi ücretsiz bir uygulama olan CodexBar’dan okur"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "NisabBridge从免费App CodexBar读取你的限额"
           }
         }
@@ -3761,43 +3761,43 @@
         },
         "de" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Klicke auf deinem Mac in NisabBridge auf „CodexBar installieren“."
           }
         },
         "es" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "En NisabBridge, en tu Mac, haz clic en Instalar CodexBar."
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Sur votre Mac, cliquez sur « Installer CodexBar » dans NisabBridge."
           }
         },
         "ja" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Macで、NisabBridgeの“CodexBarをインストール”をクリックしてください。"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "No seu Mac, clique em Instalar CodexBar no NisabBridge."
           }
         },
         "tr" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Mac’inizde, NisabBridge’de “CodexBar’ı Yükle” düğmesini tıklayın."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "请在Mac上点按NisabBridge中的“安装CodexBar”。"
           }
         }
