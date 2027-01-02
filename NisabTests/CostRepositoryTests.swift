@@ -124,7 +124,7 @@ private final class CostBundleToken {}
         #expect(store.fetchCount == 3)
     }
 
-    @Test func unreadableRecordSetsErrorAndKeepsOthers() async throws {
+    @Test(.comparesWithEnglish) func unreadableRecordSetsErrorAndKeepsOthers() async throws {
         let store = FakeCloudStore()
         store.seed(try record(history("claude", at: capture)))
         store.seed(try record(history("codex", at: capture), schemaVersion: 99))
@@ -310,7 +310,7 @@ private final class CostBundleToken {}
         #expect(repository.isRefreshing == false)
     }
 
-    @Test func namedStaleMessageListsOnlyStaleProviders() throws {
+    @Test(.comparesWithEnglish) func namedStaleMessageListsOnlyStaleProviders() throws {
         try seedCache(history("cursor", at: capture))
         try seedCache(history("claude", at: capture.addingTimeInterval(7000)))
         let repository = CostRepository(store: FakeCloudStore(), context: context)

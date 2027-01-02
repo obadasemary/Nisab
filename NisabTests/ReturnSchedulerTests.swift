@@ -215,7 +215,7 @@ struct ReturnSchedulerTests {
         #expect(rig.macAlertHasSound("zai", at: ReturnRig.reset + 40))
     }
 
-    @Test func theNotificationNamesTheProviderAndTheTime() async throws {
+    @Test(.comparesWithEnglish) func theNotificationNamesTheProviderAndTheTime() async throws {
         let rig = try ReturnRig()
         try await rig.follow("claude")
         let request = try #require(rig.center.requests.first)

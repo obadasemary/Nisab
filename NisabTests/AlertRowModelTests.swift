@@ -27,7 +27,7 @@ struct AlertRowModelTests {
         #expect(!title.contains("هـ"))
     }
 
-    @Test func isNavigableOnlyWhenProviderIsKnown() throws {
+    @Test(.comparesWithEnglish) func isNavigableOnlyWhenProviderIsKnown() throws {
         let utc = try #require(TimeZone(identifier: "UTC"))
 
         let known = AlertRowModel(event, providers: ["claude", "codex"], timeZone: utc)
@@ -64,7 +64,7 @@ struct AlertRowModelTests {
         #expect(row.body.withoutIsolates == "استخدامك أسرع من المعدل بـ 7%، وينفد الحد بعد يومين و3 ساعات")
     }
 
-    @Test(arguments: [("Codex weekly", "Something new"), ("", ""), ("🎉", "7% ahead of pace")])
+    @Test(.comparesWithEnglish, arguments: [("Codex weekly", "Something new"), ("", ""), ("🎉", "7% ahead of pace")])
     func unknownAlertKeepsItsText(_ title: String, _ body: String) throws {
         let utc = try #require(TimeZone(identifier: "UTC"))
 
@@ -88,7 +88,7 @@ struct AlertRowModelTests {
         let inUTC = AlertRowModel(event, providers: [], timeZone: utc).time
         let inTokyo = AlertRowModel(event, providers: [], timeZone: tokyo).time
 
-        var format = Date.FormatStyle.dateTime.hour().minute()
+        var format = Date.FormatStyle.dateTime.hour().minute().locale(DisplayLocale.current)
         format.timeZone = utc
         #expect(inUTC == event.firedAt.formatted(format))
         format.timeZone = tokyo

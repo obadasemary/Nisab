@@ -19,7 +19,7 @@ struct SyncNowHeaderTests {
         #expect(model(.asking, isSample: true).message == nil)
     }
 
-    @Test(arguments: [
+    @Test(.comparesWithEnglish, arguments: [
         (RemoteRepository.Status.idle, true, nil),
         (.asking, false, "Asking your Mac to sync…"),
         (.syncing(macName: "MacBook Pro"), false, "MacBook Pro is syncing…"),
@@ -36,7 +36,7 @@ struct SyncNowHeaderTests {
         #expect(model(.noAnswer, availability: .needsUpdate).message != nil)
     }
 
-    @Test func settingsRow() {
+    @Test(.comparesWithEnglish) func settingsRow() {
         #expect(SyncNowModel.settingsValue(.on, isSample: false) == "On")
         #expect(SyncNowModel.settingsValue(.off, isSample: false) == "Off on your Mac")
         #expect(SyncNowModel.settingsValue(.needsUpdate, isSample: false) == "Update Nisab Bridge")

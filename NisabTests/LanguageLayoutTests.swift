@@ -36,7 +36,7 @@ struct LanguageLayoutTests {
 
     @Test func heatmapCaptionKeepsTheCountWithItsDays() {
         let heatmap = TokenHeatmap(histories: DemoData(now: start).costs, now: start)
-        #expect(TokenHeatmapSection.caption(for: heatmap).contains(" · \(heatmap.activeDays)\u{A0}"))
+        #expect(TokenHeatmapSection.caption(for: heatmap).withoutIsolates.contains(" · \(heatmap.activeDays)\u{A0}"))
     }
 
     @Test func paceChartDropsALabelWithNoRoomLeft() {

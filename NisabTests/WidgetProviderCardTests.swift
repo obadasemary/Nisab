@@ -19,6 +19,10 @@ import Testing
         #expect(Amount.detailed(limitCount: 5) == [5, 4, 3].map { Amount(limits: $0, showsPace: true, showsCountdown: true) } + shared)
     }
 
+    @Test func theAmountsCanBeSavedWithTheWidget() {
+        #expect(Amount.self is any Encodable.Type)
+    }
+
     @Test func voiceOverReadsThePaceAfterTheLimits() throws {
         let provider = try #require(try content(isDetailed: true).providers.first)
         #expect(provider.spokenUsage(isHidden: false, locale: Locale(identifier: "en_US"))

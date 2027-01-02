@@ -57,8 +57,9 @@ import Testing
     func deterministicAndCalendarSafe(instant: String, zone: String) throws {
         let date = try #require(ISO8601DateFormatter().date(from: instant))
         let calendar = try calendar(zone)
-        let data = DemoData(now: date, calendar: calendar)
-        let again = DemoData(now: date, calendar: calendar)
+        let english = Locale(identifier: "en_US")
+        let data = DemoData(now: date, calendar: calendar, locale: english)
+        let again = DemoData(now: date, calendar: calendar, locale: english)
         #expect(data.snapshot == again.snapshot)
         #expect(data.history == again.history)
         #expect(data.costs == again.costs)
@@ -105,7 +106,7 @@ import Testing
                 threshold: Int(alert.threshold), resetsAt: reset
             ))
             #expect(alert.title == alert.provider.capitalized + " session")
-            #expect(alert.body == "\(Int(alert.threshold))% used — \(CountdownFormatter.resets(reset, now: alert.firedAt))")
+            #expect(alert.body == "\(Int(alert.threshold))% used — \(CountdownFormatter.resets(reset, now: alert.firedAt, locale: english))")
         }
     }
 

@@ -20,7 +20,7 @@ struct FollowUpdatesTests {
         )
     }
 
-    @Test func normalUpdatesPointToTheAlerts() throws {
+    @Test(.comparesWithEnglish) func normalUpdatesPointToTheAlerts() throws {
         let updates = try updates()
         #expect(updates.text == "Numbers update with your alerts and when you open Nisab. Turn on more alert levels to update more often.")
         #expect(updates.action == .openAlerts)
@@ -28,14 +28,14 @@ struct FollowUpdatesTests {
         #expect(!updates.isLimited)
     }
 
-    @Test func deniedNotificationsPointToSettings() throws {
+    @Test(.comparesWithEnglish) func deniedNotificationsPointToSettings() throws {
         let updates = try updates(permission: .denied)
         #expect(updates.text == "Notifications are off, so numbers may only update when you open Nisab.")
         #expect(updates.action == .openNotificationSettings)
         #expect(updates.isLimited)
     }
 
-    @Test func notificationsThatWereNeverAskedForCanBeTurnedOnHere() throws {
+    @Test(.comparesWithEnglish) func notificationsThatWereNeverAskedForCanBeTurnedOnHere() throws {
         let updates = try updates(permission: .notDetermined)
         #expect(updates.text == "Notifications are off, so numbers may only update when you open Nisab.")
         #expect(updates.action == .askForNotifications)
@@ -45,19 +45,19 @@ struct FollowUpdatesTests {
         #expect(try updates(permission: .unknown).notice == .normal)
     }
 
-    @Test func allAlertsOffPointToTheAlerts() throws {
+    @Test(.comparesWithEnglish) func allAlertsOffPointToTheAlerts() throws {
         let updates = try updates(settings: Self.everythingOff)
         #expect(updates.text == "Alerts are off, so numbers may only update when you open Nisab.")
         #expect(updates.action == .openAlerts)
     }
 
-    @Test func backgroundAppRefreshOffPointsToSettings() throws {
+    @Test(.comparesWithEnglish) func backgroundAppRefreshOffPointsToSettings() throws {
         let updates = try updates(refreshes: false)
         #expect(updates.text == "Background App Refresh is off, so numbers may only update when you open Nisab.")
         #expect(updates.action == .openSettings)
     }
 
-    @Test func providersThatAreOffAreNamed() throws {
+    @Test(.comparesWithEnglish) func providersThatAreOffAreNamed() throws {
         let one = try updates(["claude", "codex"], settings: AlertSettings(disabledProviders: ["codex"]))
         #expect(one.text == "Alerts are off for Codex, so numbers update less often.")
         #expect(one.action == .openAlerts)
@@ -65,7 +65,7 @@ struct FollowUpdatesTests {
         #expect(two.text == "Alerts are off for Claude and Codex, so numbers update less often.")
     }
 
-    @Test(arguments: [NotificationPermission.State.denied, .notDetermined])
+    @Test(.comparesWithEnglish, arguments: [NotificationPermission.State.denied, .notDetermined])
     func notificationsThatAreOffAlsoMeanNoReturn(_ permission: NotificationPermission.State) throws {
         #expect(try updates(permission: permission).returnText == "You won’t be told when a session should be back.")
         #expect(try updates(["gemini"], permission: permission).returnText == nil)
@@ -78,7 +78,7 @@ struct FollowUpdatesTests {
         #expect(try updates(refreshes: false).returnText == nil)
     }
 
-    @Test func quietHoursAddALine() throws {
+    @Test(.comparesWithEnglish) func quietHoursAddALine() throws {
         let quiet = AlertSettings(quietHoursEnabled: true)
         let line = "In quiet hours, numbers may only update when you open Nisab."
         #expect(try updates(settings: quiet).quietText == line)

@@ -8,7 +8,7 @@ import Testing
 struct DemoModeTests {
     private let now = Date(timeIntervalSince1970: 1_798_000_000)
 
-    @Test func startPublishesSeededRepositoriesAndStopRestoresLiveObjects() throws {
+    @Test(.comparesWithEnglish) func startPublishesSeededRepositoriesAndStopRestoresLiveObjects() throws {
         let fixture = try Fixture(now: now)
         let mode = fixture.mode
         #expect(!mode.isOn)
@@ -95,7 +95,7 @@ struct DemoModeTests {
         #expect(displayDate == now)
     }
 
-    @Test func sampleAccountStatusSkipsAccountLookup() async throws {
+    @Test(.comparesWithEnglish) func sampleAccountStatusSkipsAccountLookup() async throws {
         let fixture = try Fixture(now: now)
         fixture.mode.start()
         let lookup = CallCounter()
@@ -118,7 +118,7 @@ struct DemoModeTests {
         #expect(lookup.count == 1)
     }
 
-    @Test func clearingSampleCacheLeavesLiveCacheIntact() async throws {
+    @Test(.comparesWithEnglish) func clearingSampleCacheLeavesLiveCacheIntact() async throws {
         let fixture = try Fixture(now: now, hasLiveSnapshot: true)
         fixture.mode.start()
         let sample = try #require(fixture.mode.session)

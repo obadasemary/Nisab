@@ -5,7 +5,7 @@ import Testing
 
 @MainActor
 struct ResetCreditCalendarTests {
-    @Test func demoCodexOffersCalendarEventWithoutPrivateDetails() throws {
+    @Test(.comparesWithEnglish) func demoCodexOffersCalendarEventWithoutPrivateDetails() throws {
         let now = Date()
         let demo = DemoData(now: now)
         let codex = try #require(demo.snapshot.providers.first { $0.provider == "codex" })
@@ -24,7 +24,7 @@ struct ResetCreditCalendarTests {
         #expect(event.alertOffset == 0)
     }
 
-    @Test func providerDetailRetainsStructuredExpiryAndExcludesIdentity() throws {
+    @Test(.comparesWithEnglish) func providerDetailRetainsStructuredExpiryAndExcludesIdentity() throws {
         let now = Date(timeIntervalSince1970: 1_800_000_000)
         let expiry = now.addingTimeInterval(3 * 86400)
         let json = Data("""

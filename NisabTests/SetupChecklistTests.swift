@@ -134,7 +134,7 @@ import Testing
         }
     }
 
-    @Test func rowsShowTheFirstUnfinishedStepInProgress() throws {
+    @Test(.comparesWithEnglish) func rowsShowTheFirstUnfinishedStepInProgress() throws {
         let new = SetupChecklistModel(setup: PhoneSetup(heartbeat: nil, snapshot: nil))
         #expect(new.rows.map(\.state) == [.inProgress, .notYet, .notYet])
         #expect(new.rows.map(\.state.title) == ["In progress", "Not yet", "Not yet"])
@@ -156,7 +156,7 @@ import Testing
         #expect(complete.rows.last?.accessibilityLabel == "First reading, done")
     }
 
-    @Test func checklistRowsHaveStableIDs() {
+    @Test(.comparesWithEnglish) func checklistRowsHaveStableIDs() {
         let rows = SetupChecklistModel(setup: PhoneSetup(heartbeat: nil, snapshot: nil)).rows
         #expect(rows.map(\.id) == [.mac, .codexBar, .firstReading])
         #expect(rows.map(\.title) == ["Mac found", "CodexBar ready", "First reading"])
@@ -173,7 +173,7 @@ import Testing
         #expect(HelperDownload.url.absoluteString == "https://github.com/obadasemary/Nisab/releases/latest/download/NisabBridge.dmg")
     }
 
-    @Test func checklistUsesHintInsteadOfMissingCodexBarBanner() throws {
+    @Test(.comparesWithEnglish) func checklistUsesHintInsteadOfMissingCodexBarBanner() throws {
         let heartbeat = heartbeat(lastError: HelperError.codexBarMissing.wireText, compatibility: .degraded)
         let setup = PhoneSetup(heartbeat: heartbeat, snapshot: nil)
         let message = SnapshotRepository.notAuthenticatedMessage
@@ -186,7 +186,7 @@ import Testing
         #expect(LimitsScreen.waiting.bannerMessages(state: .empty, heartbeat: heartbeat, staleMessage: nil) == banners(HelperError.codexBarMissing.wireText, compatibility))
     }
 
-    @Test func unknownHelperErrorStaysInTheBanner() {
+    @Test(.comparesWithEnglish) func unknownHelperErrorStaysInTheBanner() {
         let heartbeat = heartbeat(lastError: "exit 3: boom")
         let checklist = LimitsScreen.checklist(PhoneSetup(heartbeat: heartbeat, snapshot: nil))
         #expect(checklist.bannerMessages(state: .empty, heartbeat: heartbeat, staleMessage: nil) == banners("exit 3: boom"))

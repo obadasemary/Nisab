@@ -71,6 +71,16 @@ struct FollowLookPageTests {
         for identifier in Self.islandOnly { #expect(found.contains(identifier) == hasIsland, "\(identifier)") }
     }
 
+    @Test(arguments: [DynamicTypeSize.large, .accessibility5])
+    func eachSettingIsOneRowWithItsChoice(_ size: DynamicTypeSize) async throws {
+        let screen = try FollowLookScreen(settings: FollowSettings(look: FollowLook(shows: .week)), size: size)
+        defer { screen.close() }
+        try await screen.scroll(to: "lookShows")
+        let row = try #require(await screen.element("lookShows"))
+        let spoken = [row.accessibilityLabel, row.accessibilityValue].compactMap(\.self).joined(separator: ", ")
+        #expect(spoken == "Limits, Weekly only")
+    }
+
     @Test func voiceOverReadsThePreviewAsOneElement() async throws {
         let screen = try FollowLookScreen(providers: ["claude", "codex"])
         defer { screen.close() }
@@ -204,6 +214,15 @@ final class FollowLookScreen {
             if found.isSuperset(of: expected) { break }
         }
         return found
+    }
+
+    func scroll(to identifier: String) async throws {
+        _ = await element("lookPreview")
+        let list = try #require(list)
+        for _ in 0..<20 where ScreenElements.first(identifier, in: window) == nil {
+            list.contentOffset.y += 200
+            try await Task.sleep(for: .milliseconds(100))
+        }
     }
 
     func scrollToTheEnd() async throws {

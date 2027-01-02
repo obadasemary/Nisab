@@ -29,6 +29,13 @@ import Testing
         #expect(value.hint.text(locale: Locale(identifier: "en_US")) == "On your Mac, click Install CodexBar in NisabBridge.")
     }
 
+    @Test(arguments: TranslatedLanguage.codes)
+    func everyLanguageNamesTheHelperAsInEnglish(_ code: String) {
+        for hint in [PhoneSetup.Hint.installBridge, .installCodexBar] {
+            #expect(hint.text(locale: TranslatedLanguage.locale(code)).contains("NisabBridge"))
+        }
+    }
+
     @Test func codexSignedOut() throws {
         let value = PhoneSetup(heartbeat: nil, snapshot: try snapshot(json: #"[{"provider":"codex","error":{"message":"Signed out"}}]"#))
         #expect(value.macFound)

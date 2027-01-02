@@ -20,7 +20,7 @@ struct ProviderCardModelTests {
         return ProviderCardModel(usage, now: now)
     }
 
-    @Test func claudeCardHasThreeRowsAndDeficitPace() throws {
+    @Test(.comparesWithEnglish) func claudeCardHasThreeRowsAndDeficitPace() throws {
         let card = try model(for: "claude")
         #expect(card.rows.map(\.label) == ["Session", "Weekly", "Fable only"])
         #expect(card.pace?.tone == .deficit)
@@ -49,7 +49,7 @@ struct ProviderCardModelTests {
         #expect(ProviderStyle.accent("antigravity") != ProviderStyle.accent("unknown"))
     }
 
-    @Test func cursorCardHasSingleTotalRow() throws {
+    @Test(.comparesWithEnglish) func cursorCardHasSingleTotalRow() throws {
         let card = try model(for: "cursor")
         #expect(card.rows.count == 1)
         #expect(card.rows[0].label == "Total")
@@ -57,7 +57,7 @@ struct ProviderCardModelTests {
         #expect(card.pace?.tone == .reserve)
     }
 
-    @Test func cardPaceFallsBackToPrimaryPace() throws {
+    @Test(.comparesWithEnglish) func cardPaceFallsBackToPrimaryPace() throws {
         let json = Data(#"""
         [{"provider":"claude",
           "usage":{"primary":{"usedPercent":30,"resetsAt":"2026-11-10T13:10:00Z","windowMinutes":300},
@@ -70,12 +70,12 @@ struct ProviderCardModelTests {
         #expect(card.pace == PaceText(headline: "15% in reserve", detail: "lasts until reset", tone: .reserve))
     }
 
-    @Test func cardPacePrefersSecondaryPace() throws {
+    @Test(.comparesWithEnglish) func cardPacePrefersSecondaryPace() throws {
         let card = try model(for: "claude")
         #expect(card.pace?.headline == "13% in deficit")
     }
 
-    @Test func windowWithoutResetHasNoCountdown() throws {
+    @Test(.comparesWithEnglish) func windowWithoutResetHasNoCountdown() throws {
         let json = Data(#"[{"provider":"cursor","usage":{"primary":{"usedPercent":40}}}]"#.utf8)
         let usage = try #require(try CodexBarUsageDecoder.decode(json).first)
         let card = ProviderCardModel(usage, now: now)
@@ -84,7 +84,7 @@ struct ProviderCardModelTests {
         #expect(detail.windows.map(\.countdown) == [nil])
     }
 
-    @Test func failedCardWithoutRememberedReadingShowsMessageAndDetails() throws {
+    @Test(.comparesWithEnglish) func failedCardWithoutRememberedReadingShowsMessageAndDetails() throws {
         let json = Data(#"[{"provider":"claude","error":"Cookie expired"}]"#.utf8)
         let usage = try #require(try CodexBarUsageDecoder.decode(json).first)
         let card = ProviderCardModel(usage, now: now)
@@ -93,7 +93,7 @@ struct ProviderCardModelTests {
         #expect(card.failure == .init(message: "Sign in to Claude on your Mac", details: "Cookie expired", lastUpdated: nil))
     }
 
-    @Test func failedCardKeepsUnexpiredRowsAndPaceFromRememberedReading() throws {
+    @Test(.comparesWithEnglish) func failedCardKeepsUnexpiredRowsAndPaceFromRememberedReading() throws {
         let now = try #require(ISO8601DateFormatter().date(from: "2026-11-10T12:00:00Z"))
         let json = Data(#"""
         [{"provider":"claude","error":"Cookie expired"},
